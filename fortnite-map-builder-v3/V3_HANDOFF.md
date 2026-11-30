@@ -44,6 +44,9 @@ Siehe `TESTERGEBNIS.md`: v3 schlägt v2 in allen blind bewerteten Fällen (Schni
 - Zeiten (Rundenlänge, Pausen) der Leader sind meist geschätzt: Die Video-Zeitleisten gingen nur auf dem PC.
 
 ## Für die nächste PC-Sitzung (an Claude)
+0. **Auftrag vom Owner (2026-11-30): OG BOX PVP - Minimap weg.** HUD Controller mit `Show Minimap = No`,
+   Enabled During Phase = All (gilt für alle Teams/Klassen); Map Controller (BX_Map) danach entfernen oder in `_Old`
+   verschieben, Einträge in `ed_bx.py` / BX_NOTES.md nachziehen; 1080p-Client-Still als Nachweis, dann einchecken.
 1. `install_v3.ps1` ausführen lassen, danach die Memory-Notiz `fortnite-map-builder-skill.md` auf v3 aktualisieren.
 2. Prüfen, ob der alte PC-Workflow `wf_3e71037e-ec2` Berichte in `Konzepte\skill_v3\teardowns` / `research`
    geschrieben hat; fortnite.gg-Fakten (Release, Versionen, Max Players) und Zeitmessungen daraus in
