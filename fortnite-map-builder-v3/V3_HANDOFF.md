@@ -36,11 +36,11 @@ auf dem PC liegen (genre-playbooks, device-cookbook, roblox-hits, monetization, 
 testing-and-publishing, library), bleiben unangetastet - v3 nutzt sie weiter.
 
 ## Test alt gegen neu
-Siehe `TESTERGEBNIS.md`: v3 schlägt v2 in allen blind bewerteten Fällen (Schnitt 7,7 gegen 3,5 von 10).
+Siehe `TESTERGEBNIS.md`: v3 schlägt v2 in 16 von 16 blind bewerteten Prüfungen (Schnitt 7,5 gegen 3,4 von 10).
 
 ## Was noch offen ist (ehrlich)
-- Ein Teil der Blaupausen ist noch nicht vom zweiten Agenten nachgeprüft (steht oben in jeder Datei); die Prüfung
-  läuft und wird nachgeliefert.
+- Alle 13 Blaupausen und alle Studien sind von einem zweiten Agenten nachgeprüft (Abschnitt "Verification" am Ende
+  jeder Datei); einzelne Fakten sind dort als "(unverified)" markiert.
 - Zeiten (Rundenlänge, Pausen) der Leader sind meist geschätzt: Die Video-Zeitleisten gingen nur auf dem PC.
 
 ## Für die nächste PC-Sitzung (an Claude)

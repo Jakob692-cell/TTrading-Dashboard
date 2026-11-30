@@ -1,6 +1,6 @@
 # Roblox now: top and rising games as played, and their Fortnite status
 
-> **Read when:** gate 7 and Roblox-port ideas, with `roblox-method.md` and `trends-now.md`. Research of 2026-11-30 (skeptic pass not yet run); paths starting with `S/` point into the
+> **Read when:** gate 7 and Roblox-port ideas, with `roblox-method.md` and `trends-now.md`. Research of 2026-11-30; paths starting with `S/` point into the
 > research workspace; frames: `references/frames/roblox_now/`.
 
 Research file for `fortnite-map-builder` v3, key `roblox_now`. It **adds to** `roblox-hits.md` (v2 fragment: Steal a
@@ -49,7 +49,7 @@ description, and marked. Loop lengths are **not measured**; what to stopwatch is
    with the shape): One Block survival, hitman, lifeguard rescue, asymmetric killer-vs-survivors with generators
    (best Fortnite one 473 a day). Taken: Murder Mystery (103,459, D1 38/27), battlegrounds (Relentless
    Battlegrounds), car crash (CAR CRASH BATTLE, D1 30/11). Weak copies only: Dandy's World (best 1,205, D1 8),
-   untitled monkey game (best 372 on its last day, D1 0), 100 Miles (7,419 → 1,468), anime tower defence. [api]
+   untitled monkey game (best 372 on its last day, D1 0), 100 Miles (7,419 → 1,468), anime tower defence. [api] **Skeptic: "weak" holds for the exact copies only; the ape-chase shape is NOT weak on Fortnite: GILLA [HORROR] 2081-1655-4296 had 106,029 / 231,297 / 187,580 players on 27 / 28 / 29 Nov (D1 18 / 14), GRILLA [HORROR] 165,300 a day over 7 days, D1 21 [api] (they are not proven copies of the monkey game).**
 5. **The best port is the one whose chaser loop uses Fortnite's own hands.** Asymmetric killer vs survivors
    (FFS 8), one-block survival (FFS 8) and the hitman contract (FFS 8-9) keep shoot / pickaxe / sprint / interact
    as the core; Dandy-style extraction (FFS 7) and Lifeguard (FFS 7) need one custom system; the monkey game's
@@ -70,14 +70,14 @@ clip hook - Fortnite status - fit.
 - **Players / age:** 159,115 live [rs-live]; November average 204,798, **-49.4 %** vs October, peak 631,147
   [rs-11]; 12 years old, still #6.
 - **First 60 s (reconstructed):** spawn in a lobby with a "WAITING FOR YOUR TURN" banner across the top, a map vote
-  board ("Votes: 2") and the player list [yt:-Tf4J0w_0jk f1, f2]. Round starts after the vote (guess: tens of
+  board ("Votes: 2" (unverified: not visible in f1 or f3)) and the player list with levels [yt:-Tf4J0w_0jk f1, f3]. Round starts after the vote (guess: tens of
   seconds), role card, teleport into the voted map. **Stopwatch later:** lobby wait, role reveal to first kill.
 - **Loop:** round of about 3 min (one guide for a variant says up to 3 min [web:sportskeeda]; on screen "2m 39s"
   left [yt:EaXjgLPoNao f3] and "Survived 1m 42s" on the end card [yt:-Tf4J0w_0jk f3]) → result card with XP
   → lobby → next round. Innocents pick up floor candy/coins during the round [yt:EaXjgLPoNao f3].
-- **UI count:** lobby 3 (left column: Inventory / Shop / Spectate; player list with levels and "Trade Requests"
+- **UI count:** lobby 3 (left column: Inventory / Shop / Spectate [yt:-Tf4J0w_0jk f3, yt:EaXjgLPoNao f3] (not in f1, where only 3 tiny icons sit bottom-left); player list with levels and "Trade Requests"
   top right; banner top centre) [yt:-Tf4J0w_0jk f1]. **In round 3:** clock top centre, one ability slot bottom
-  right ("Decoy (3)", "X-Ray"), coin count beside it; the left column stays [yt:EaXjgLPoNao f1, f3]. End card
+  right (f3 shows "X-Ray" with a count of 2; "Decoy (3)" not re-checked), coin count beside it; the left column stays [yt:EaXjgLPoNao f1, f3]. End card
   bottom centre: Murderer vs Sheriff portraits + weapons, XP bar, "+510 XP" [yt:-Tf4J0w_0jk f3].
 - **Look:** warm indoor houses (orange wood, pumpkins for the event); corridors about two avatars wide; rooms with
   doors on all sides [yt:-Tf4J0w_0jk f1, yt:EaXjgLPoNao f3]. Layout: **closed building of rooms**.
@@ -87,7 +87,7 @@ clip hook - Fortnite status - fit.
 - **Clip hook:** "victory" banner after a clutch sheriff shot [yt:EaXjgLPoNao f2]; "secret spot" hiding
   [yt:-Tf4J0w_0jk thumb]; the "keyboard ASMR + calm rounds" niche (2,215 views in 3 weeks) [yt:EaXjgLPoNao].
 - **Fortnite status: taken.** Murder Mystery 5253-8468-3364: 103,459 a day, D1 38 / D7 27, 2.81 sessions per
-  player, 18.3 min per play [api]. 90 titles match; the next best is 2,526 [api]. "Murderers vs Sheriffs" (team
+  player, 18.3 min per play [api]. 89 titles match "murder mystery" (was 90); the next best is 2,526 [api]. "Murderers vs Sheriffs" (team
   duel variant, Roblox 44,817 live [rs-live]) has no Fortnite island above 237 [api] → **open as a mode**.
 - **Fit:** FFS 9 (C1 3 knife / pistol, C2 1 role deal, C3 2, C4 2, C5 1). Core verbs native.
 
@@ -115,7 +115,7 @@ clip hook - Fortnite status - fit.
 - **Fit:** FFS 7 with own move animations, 9 with native melee + ability items [ref:trends_now §1 item 3].
 
 #### 1.3 Dandy's World (place created 26 Jan 2024; "1.0" update about 21-23 Nov 2026)
-- **Sentence:** a squad of 8 cute toon characters goes down floor by floor, fills ichor machines, and runs from
+- **Sentence:** a squad of 8 (8 unverified: f3 shows about 5) cute toon characters goes down floor by floor, fills ichor machines, and runs from
   twisted versions of the toons until the elevator leaves.
 - **Players / age:** 76,222 live [rs-live]; average 98,151, -14 %, peak 796,534 [rs-11]. The 1.0 update video has
   152,826 views in 7 days [yt:q1tY_SCkovM].
@@ -135,7 +135,7 @@ clip hook - Fortnite status - fit.
   (videos titled "FULL GAMEPLAY TO FLOOR 15") [yt:fDHSpLAzDH8].
 - **Clip hook:** character drama / lore (Shorts 37K-70K) [yt:K_IB1MCPLC4] [yt:OiYcRxOWlq4].
 - **Fortnite status: weak copies.** DANDY ESCAPE [ROGUELIKE] 1,205 a day, D1 8, 3 days; DANDY'S WORLD [HORROR]
-  184, D1 5; 141 titles match "dandy|toon" [api]. The characters are IP; the **floor-extraction shape is open**.
+  184, D1 5; 145 titles match "dandy|toon" (was 141) [api]; the 1,205 is a 3-day average, daily 80 / 2,941 / 595 (a one-day spike, D1 8). The characters are IP; the **floor-extraction shape is open**.
 - **Fit:** FFS 7 (C1 2 sprint + hold interact, C2 1 floor/elevator loop, C3 2, C4 1 own monster models, C5 1
   hide-and-seek chase islands at 1,000+).
 
@@ -143,14 +143,14 @@ clip hook - Fortnite status - fit.
 - **Sentence:** one or two killers hunt a lobby of survivors who fix generators and survive the clock.
 - **Players / age:** 39,038 live [rs-live]; average 54,595, **+7.5 %**, peak 278,097 [rs-11]. Sources disagree on
   lobby size (1 vs 4, 1 vs 8, up to 10) [web:bluestacks] [web:techwiser]; the "Double Trouble" mode on screen is
-  **2 vs 12** [yt:W2MOUXB0gLQ].
+  **2 vs 12** [yt:W2MOUXB0gLQ] (unverified: the mode label is not visible in f1-f3 and the meta has no title; frames only show 12 survivor portraits).
 - **First 60 s:** not found. **Stopwatch:** lobby to first chase.
 - **Loop:** round with a clock ("Round ends in: 1:03", "0:15") [yt:W2MOUXB0gLQ f2, f3]; objective "Setup
   Generators: complete the puzzles on each generator (3/5) - survive until the timer runs out" [yt:W2MOUXB0gLQ f3];
   fixing generators shortens the clock, deaths add time [web:deltiasgaming]. End card "The Killers won." with a
-  per-player line "+$, EXP, lived for at least 60 seconds" [yt:W2MOUXB0gLQ f1].
-- **UI count (survivor):** top centre clock; reward feed line under it; objective card top right; left team panel
-  of **12 portraits with HP or "DEAD"**; own HP 100/100 + stamina 110/110 bottom left; 3 ability dials with
+  per-player line "+30 Candy & $6: Lost as a Survivor, but lived for at least 60 seconds" [yt:W2MOUXB0gLQ f1] (EXP appears in f2: "+$3 & 56.4 EXP").
+- **UI count (survivor):** top centre clock; reward feed line under it; objective card top right (only in f3, "Setup Generators 3/5"; f2 shows a "Close" label there); left team panel
+  of **12 portraits with HP or "DEAD"**; own HP 100/100 + stamina 110/110 bottom left; 3 ability dials (f2; f3 shows 2) with
   cooldown numbers bottom centre-right; 3 buff timers right ("Undetectable I 00:05", "Invisibility IV",
   "Speed II") [yt:W2MOUXB0gLQ f2, f3] = **7 groups, about 25 items** - over any Fortnite PvP budget.
 - **Look:** dark red / black killer side, bright party set dressing (bunting, pizza parlour, pastel booths); classic
@@ -193,7 +193,7 @@ clip hook - Fortnite status - fit.
 - **Sentence:** mine your single floating block for loot and guns, build out from it, survive the monsters at night.
 - **Players / age:** 85,126 live, #12 [rs-live]; 89K [ntp]; under 2 weeks old.
 - **First 60 s (from lobby frame):** a lobby island with leaderboards ("TOP KILLS"), Badges and Journal buttons,
-  a gem count 0, portals down a path; caption "SURVIVE THE NIGHT" (editor's) [yt:HncF6JlF9MI f1]. Then the block.
+  a gem count 0, a path to a stall ("portals" unverified: none visible); caption "SURVIVE THE NIGHT" (editor's) [yt:HncF6JlF9MI f1]. Then the block.
 - **Loop:** mine → the block's progress bar fills ("Progress 53 / 70", later "213 / 249") → new materials and
   traders (a villager-style trader stall) → craft (crafting table, "Diamond Pickaxe") → night clock runs out
   ("Night falls in 1:15", "2:32") → shoot creatures [yt:HncF6JlF9MI f2, f3]. Day length about 2.5-3 min (guess
@@ -206,7 +206,7 @@ clip hook - Fortnite status - fit.
   [yt:HncF6JlF9MI f1].
 - **Clip hook:** the gun-vs-horror pairing on the thumbnail [yt:HncF6JlF9MI thumb]; "Going to the Nether" Shorts
   [yt:VGoa0ncMEwQ].
-- **Fortnite status: open** - best "one block" island 688 a day, D1 8 [api] [ref:trends_now §1 item 4].
+- **Fortnite status: open** - best "one block" island 688 a day, D1 8 (ONEBLOCK BLOCK EDITION; but the adjacent LUCKY BLOCK SKYBLOCK [SURVIVAL] has 16,389 a day, D1 11 / D7 1, no retention) [api] [ref:trends_now §1 item 4].
 - **Fit:** FFS 8 [ref:trends_now §1 item 4]. Add from the frames: the HUD port is 1:1 with native pieces
   (progress bar = Tracker or HUD Message, night clock = Timer device, hotbar = native).
 
@@ -231,7 +231,7 @@ clip hook - Fortnite status - fit.
 - **Fit:** FFS 8 with a native boat, 6 with a Verse raft [ref:trends_now §1 item 6].
 
 #### 1.8 untitled monkey game (place created 17 Nov; listed release 25 Nov)
-- **Sentence:** play a legless ape that runs, climbs and leaps off walls to escape (or fight) a monster in a maze
+- **Sentence:** play a legless ape (legless is from [ntp]; not visible in f1, unverified) that runs, climbs and leaps off walls to escape (or fight) a monster in a maze
   [ntp].
 - **Players / age:** 44,255 live [rs-live]; YouTube small (13,851 in 1 day) [yt:8QKco6wslPI].
 - **First 60 s:** not filmed. Guide video lists "ALL GAMEMODES" [yt:zSOhQ_F1bFU].
@@ -245,8 +245,7 @@ clip hook - Fortnite status - fit.
   monster with a black-eyed face; teal and green apes [yt:zSOhQ_F1bFU f1-f3]. Layout: **closed maze of rooms**.
 - **Hooks:** coins; game modes; limb-loss as a running status (guess: a downed state).
 - **Clip hook:** the monster finding you ("I FOUND YOU", 36K) [yt:CO6hgWPjarA].
-- **Fortnite status:** untitled monkey Gorilla game 0 → 133 → 372 a day, D1 0 [api]; ape chase horror is late
-  (GILLA [LETHAL APE] 1,575, D1 4-7; GORILLA HIDE AND SEEK falling) [api] [ref:trends_now §1 item 15].
+- **Fortnite status:** untitled monkey Gorilla game 0 → 133 → 372 a day, D1 0 [api]. **Skeptic correction:** the original text called ape-chase horror "late" using GILLA [LETHAL APE] 1,575 (D1 7 / 6 / 4); but GILLA [HORROR] reached 231,297 on 28 Nov and 187,580 on 29 Nov (D1 18 / 14), GRILLA [HORROR] averages 165,300 (D1 21), GORILLA HIDE AND SEEK peaked at 131,819 and fell to 59,795 with D1 19 → 7 [api]. Ape chase is a live, huge Fortnite shape; only this specific monkey island is a flop. Conflicts with the "weak copies" label in §0.4; see ref:trends_now §1 item 15.
 - **Fit:** as stated FFS 4 (C1 0 arm-walking custom locomotion, C2 1, C3 2, C4 0 custom movement, C5 1); as
   "survivors vs a monster with scarce guns" FFS 8. The legless climbing is the hook and it does not port.
 
@@ -260,13 +259,12 @@ clip hook - Fortnite status - fit.
 - **Loop:** HQ call → card top right ("Paddleboarder stung - requires boat - drive out to the paddleboarder -
   35 m") → drive the red inflatable boat along buoy lines → rescue → back to tower → rank [yt:_GG-qANCpuM f2]
   [ntp]. Set-piece events (a plane crash in the water) [yt:_GG-qANCpuM thumb]. Call length not measured.
-- **UI count:** call card top right + 2 vehicle buttons bottom centre + key hints bottom right = 3 (one frame) [yt:_GG-qANCpuM f2, f3].
+- **UI count:** call card top right + 2 item slots bottom centre (binocular / whistle-like icons, labels unreadable; not "vehicle buttons") + key hints bottom right = 3 (one frame) [yt:_GG-qANCpuM f2, f3].
 - **Look:** turquoise water, sand, red boat, yellow lifeguard tower "1" with Christmas lights; yellow buoy lines
   split the water into lanes [yt:_GG-qANCpuM f2, f3]. Layout: **strip beach with numbered towers and lanes**.
 - **Hooks:** rank; vehicles unlocked by events; police-style "pull over" role-play (Short) [yt:nXFERrxObIo].
 - **Clip hook:** the disaster event (plane crash) [yt:_GG-qANCpuM thumb].
-- **Fortnite status: open** - 0 titles for "lifeguard|beach rescue"; beach islands are tycoons and RP (best 2,978,
-  D1 14) [api].
+- **Fortnite status: open** - 0 titles for "lifeguard|beach rescue"; beach islands are tycoons, RP and escape maps (BEACH CRIME CITY 965, Beach House Escape 1,593 D1 3, Beach Cafe Tycoon 251; the 2,978 / D1 14 is Defend the Beach, a tower defence, not a lifeguard shape) [api].
 - **Fit:** FFS 7 (C1 2 drive boat + swim + carry, C2 1 call dispatcher, C3 2 one call card, C4 2 at <= 30 NPC
   swimmers, C5 0).
 
@@ -275,10 +273,10 @@ clip hook - Fortnite status - fit.
   get paid [ntp] [yt:Di07Dq_PC9I f3].
 - **Players / age:** 30,827 live, #40 [rs-live]; Shorts only (up to 28K) [yt:A4Lfi7AepF8].
 - **First 60 s:** not filmed; the hideout with the contract board is the start screen of each job (guess).
-- **Loop:** pick contract (5 cards: Town, Mansion, Nightclub, Cafe, Tonight) → zone ("Lark Court", "Private Road")
-  → status pill **UNDETECTED → COMPROMISED → LOCKDOWN** → kill → "E Drag body - sells for $1,900" → money →
-  gear (camera $155, laptop $180) [yt:Di07Dq_PC9I f2, f3] [yt:9eobtjGyF84 f3].
-- **UI count:** 3: status pill + zone name top centre, 3-4 slot hotbar with prices/ammo bottom centre, interact
+- **Loop:** pick contract (5 cards: Town, Mansion, Nightclub, Labs, Tonight [f3 shows Labs, not "Cafe"; Cafe unverified]) → zone ("Lark Court", "Private Road")
+  → status pill **UNDETECTED (unverified, not in a frame I saw) → COMPROMISED [f2] → LOCKDOWN [f3, shown in the hideout]** → kill → "E Drag body - sells for $1,900" → money →
+  gear (laptop $180 seen in f2; camera $155 unverified) [yt:Di07Dq_PC9I f2, f3] [yt:9eobtjGyF84 f3].
+- **UI count:** 3: status pill + zone name top centre, 2-3 slot hotbar (+ bag) with prices/ammo bottom centre, interact
   prompt centre-low [yt:Di07Dq_PC9I f2, f3]. Very lean.
 - **Look:** low-poly grey-white town at night, warm street lamps; hideout of wood panels [yt:Di07Dq_PC9I f2, f3].
   Layout: **hub (hideout) + small zones**.
@@ -338,7 +336,7 @@ clip hook - Fortnite status - fit.
 | Forsaken | 7 (~25 items) | round clock | 12-portrait team panel |
 | ACX hub | 8 (~30 items) | - | menu wall |
 
-Median 4 groups. **Top centre = one clock or one progress bar in 8 of 11.** The 2 heavy screens are a meta hub and
+Median 4 groups. **Top centre holds something in 8 of 11, but a clock or bar in only 6 (MM2, One Block, 100 Miles, monkey, Dandy, Forsaken); Silent Killer is a status pill and JJS an event line seen only in f1.** The 2 heavy screens are a meta hub and
 a 12-player team panel; both are where the HUD complaint lives [owner:user_messages.md].
 
 ### 2.3 World layouts
@@ -365,7 +363,7 @@ No open world among the 11. The plot ring of the 2025 steal sims [ref:roblox-met
 | # | Pitch (one sentence) | Why | FFS | Watch out |
 |---|---|---|---:|---|
 | 1 | **"One killer, ten survivors, five generators: fix them before the clock runs out or get hunted."** | Forsaken grows (+7.5 %) at 54,595 average; Fortnite's best copy has 473 a day with D1 23 [api] → open; all verbs native (sprint, hold-interact, killer melee or shotgun); HUD fits in 3 elements (clock, generator count 0/5, team alive count) where Forsaken uses 7 groups. | 8 | Server size: Forsaken runs 2 v 12; keep the survivor panel as a single "alive 7/10" count, not portraits. Own killer look (no Roblox characters). |
-| 2 | **"One block in the sky: mine it with your pickaxe, build out, hold the night with your guns."** | Roblox #12 within 2 weeks; 0 Fortnite islands above 688 [api]; pickaxe harvest + build + shoot are Fortnite's own hands; the HUD is already 4 native-style items. | 8 | Use an own look (meteor rock, crate), not voxel block textures; phases or endless nights so it does not run out. [ref:trends_now §2 #1] |
+| 2 | **"One block in the sky: mine it with your pickaxe, build out, hold the night with your guns."** | Roblox #12 within 2 weeks; 0 one-block islands above 688 (skyblock lucky-block survival 16,389, D1 11 / D7 1) [api]; pickaxe harvest + build + shoot are Fortnite's own hands; the HUD is already 4 native-style items. | 8 | Use an own look (meteor rock, crate), not voxel block textures; phases or endless nights so it does not run out. [ref:trends_now §2 #1] |
 | 3 | **"Take a contract, find your target in the crowd, take them out quietly - and don't get compromised."** | Silent Killer #40 three weeks after creation; 0 Fortnite hitman islands outside clickers [api]; hidden-killer verbs retain best on Fortnite (Murder Mystery D1 38 / 27) [api]; 3-element HUD with a 3-word status pill is proven on screen. | 8-9 | Age rating (dragging bodies); <= 30 NPCs; PvP version (one hitman among look-alikes) scores 9. |
 
 Close but not chosen: a **"Murderers vs Sheriffs" duel mode** inside the owner's box/1v1 formats (FFS 10, Roblox
@@ -376,19 +374,19 @@ extraction (FFS 7, open) is the best co-op idea if the owner wants a cute horror
 
 ## 4. Ten rules for a Fortnite builder (from this wave)
 
-1. **One clock or one progress bar top centre, nothing else there.** 8 of 11 hits do exactly this (§2.2).
-2. **Median 4 HUD groups; over 6 only for a meta hub, never in live play.** Forsaken's 12 portraits → one
+1. **One clock or one progress bar top centre, nothing else there.** 6 of 11 do exactly this, 8 of 11 have one element there (§2.2). **Conflict: ref:hud-budget §b/§c: top-centre also carries a code/brand pill in 9 of 14 PvP leaders and the timer sits under it; keep the code pill, put the clock under it.**
+2. **Median 4 HUD groups; over 6 only for a meta hub, never in live play.** **Conflict: ref:hud-budget §f budgets are PvP / box / FFA <= 2, parkour <= 3, horror / RP <= 5, sim <= 8; the Roblox median 4 is not a Fortnite target. Dandy's 6 groups are above the horror cap of 5.** Forsaken's 12 portraits → one
    "alive n/N" count; ACX's 14-button wall is the anti-pattern (§1.4, §1.5).
-3. **Start every run at a gate with faces**: party portraits that tick to "ready", a 3-2-1 and a capital word
+3. **(guess for Fortnite) Start every run at a gate with faces**: party portraits that tick to "ready", a 3-2-1 and a capital word
    ("ALL ABOARD") (§2.1). Fortnite: a matchmaking or teleport pad with player name boards.
 4. **Name the state in one capital word** (HUNT / INTERMISSION / UNDETECTED / LOCKDOWN) and change it when the
    state changes; it replaces tutorials (§2.4).
-5. **Put a number on every reward, at the moment it happens** ("+$50", "+510 XP", "sells for $1,900") (§2.4).
-6. **Build the world as a lane, a stack or a closed building**, not an open map: every riser here is one of the
-   three (§2.3).
+5. **Put a number on every reward, at the moment it happens** (note: Epic rules ban "XP" in names/thumbnails [ref:clip-parkour §title words]; fine on the HUD via Accolades [ref:hud-native]) ("+$50", "+510 XP", "sells for $1,900") (§2.4).
+6. **Build the world as a lane, a stack or a closed building**, not an open map: 9 of the 11 here are one of the
+   three; JJS and Crash Engine are single arena pads (§2.3).
 7. **Give the squad a chaser on a clock**: 7 of 11 games are "do a job while something hunts you" (§0.1). A
    night timer or round clock is the tension; generators, machines or miles are the job.
-8. **Onboard with a task list of 3 ticks whose first task is the core verb** (Crash Engine: "Crash your car" →
+8. **(one frame of evidence; Tracker mapping is a guess) Onboard with a task list of 3 ticks whose first task is the core verb** (Crash Engine: "Crash your car" →
    ✓ → next) (§1.11). Fortnite: Tracker devices, first task done within the first minute.
 9. **Keep the core verb a Fortnite hand**: pickaxe, shoot, sprint, hold-interact, drive. The hooks that are custom
    movement or physics (legless arm-walking, soft-body crashes, menu placement) score FFS 2-4 and do not port
@@ -423,3 +421,32 @@ Steal a Brainrot makers sued a Fortnite copy [ref:roblox-method §4].
   monkey game or Silent Killer Simulator (only the one-line descriptions and frames).
 - Forsaken's standard lobby size is unresolved (sources say 1 v 4 to 1 v 10; 2 v 12 seen in one mode).
 - Fish It! (#14, 74,242 live) and Murderers VS Sheriffs (44,817) were not looked at beyond the chart.
+
+---
+
+## Verification (skeptic, 2026-11-30)
+
+**Checked.** All [api] numbers for 13 islands (Murder Mystery, Car Crash Battle, Forsaken, Dandy's World [HORROR], Dandy Escape, JJS, 100 Miles x2, Crash Lab, GILLA x2, Gorilla Hide and Seek, untitled monkey, One Block Powers) via `fn_platform.py island/find` and the daily script, plus title-match counts, Murderers vs Sheriffs, hitman, lifeguard, one block, beach and tower-defence searches. 20 frames opened: mm2 -Tf4J0w_0jk f1, f3; EaXjgLPoNao f3; hscKYsiQKr4 f2; 1EYzG5ZWTYg f1, f3; W2MOUXB0gLQ f1, f2, f3; HncF6JlF9MI f1, f2; PVYQOpI12-o f3; zSOhQ_F1bFU f1; _GG-qANCpuM f2, f3; Di07Dq_PC9I f2, f3; zo0EfwN2M1E f2; TIaPs69bTnw f1, f3.
+
+**Confirmed.** MM2 103,459 / D1 38 / D7 27 / 2.81 / 18.3 min, next best 2,526; Car Crash Battle 5,125 to 7,984, D1 23-33; Forsaken 473, D1 23 / 5, daily D1 14-27; JJS 1,438, D1 24 / 6; 100 Miles 31 / 7,419 / 1,468 and 961 / 1,030 D1 50; Dandy Escape D1 8; Dandy's World [HORROR] 184, D1 5; Murder vs Sheriff best 237; hitman only +1 clickers 5,415 D1 6; lifeguard 0 titles; best one-block 688 D1 8; Defend the Beach 2,978 D1 14; Brainrot Tower Defense 2,160 D1 47 / 33; untitled monkey 133 / 372, D1 0. Frames: MM2 round clock, end card (+510 XP, Survived 1m 42s), candy; JJS HP bar, kill count 19, zebra crossroads; Dandy elevator HUD (502, 39, 3 hearts, 25/150, 3 slots, ability) and 12-card book, version 1.0.0; Forsaken 12 portraits, 100/100 and 110/110, buff timers, clocks 0:15 and 1:03, "Killers won"; One Block 4-item HUD (Progress 53/70, Shop B, 9 slots, night 1:15); River 21.6 Miles, 2.5x, 0:47, igloos; monkey 1:05 HUNT, 83 coins, GLOCK 3/6; Lifeguard call card 35 m, tower "1" with lights; Silent drag body $1,900; ACX 9 + left buttons, Level 369; Crash tasks, Cars/Objects/Teleport/Shop, Rolled over +10, Controls/Repair/speedometer.
+
+**Corrected (what -> what).**
+- "ape chase horror is late / monkey shape weak" -> GILLA [HORROR] 231,297 (28 Nov) and 187,580 (29 Nov), GRILLA [HORROR] 165,300 a day, D1 14-21; only the monkey island itself flopped.
+- "beach islands are tycoons and RP, best 2,978, D1 14" -> 2,978 is Defend the Beach (tower defence); beach RP / escape best are 965 and 1,593.
+- "best one-block 688, 0 above" -> 688 holds for one-block, but LUCKY BLOCK SKYBLOCK [SURVIVAL] is 16,389 (D1 11 / D7 1).
+- "Dandy best 1,205" -> 3-day average; daily 80 / 2,941 / 595.
+- "141 titles dandy|toon" -> 145; "90 murder mystery titles" -> 89.
+- MM2 left column Inventory / Shop / Spectate cited to f1 -> it is in f3 (both videos), not f1.
+- Forsaken: objective card only in f3; 3 dials only in f2 (f3 has 2); end-card line is "+30 Candy & $6" (EXP is in f2).
+- Silent Killer: contract card "Cafe" -> "Labs"; hotbar 3-4 slots -> 2-3 plus bag; camera $155 unverified.
+- Lifeguard: "2 vehicle buttons" -> 2 item slots with unreadable labels.
+- "Top centre = clock or bar in 8 of 11" -> something top centre in 8, clock or bar in 6.
+- Rule 6 "every riser" -> 9 of 11 (JJS and Crash Engine are arena pads).
+
+**Marked unverified.** MM2 vote board "Votes: 2"; MM2 "Decoy (3)"; Forsaken "2 vs 12" label; Dandy squad of 8; One Block "portals"; legless ape; Silent "UNDETECTED" state and "Cafe" card; all round / loop lengths (never measured, as the report says); lobby-size sources.
+
+**Rules without frame evidence.** Rule 3 (gate with faces) and rule 8 (Tracker onboarding) now carry "(guess)": frames show a lobby, an elevator and one task list, not a Fortnite test.
+
+**Conflicts with references.** Rule 1 vs hud-budget (code pill top-centre in 9 of 14 PvP leaders); rule 2 vs hud-budget caps (PvP <= 2, parkour <= 3, horror <= 5); Dandy 6 groups exceeds the horror cap of 5; "ape chase weak" vs the 131K-231K ape islands in the snapshot (see platform-data genre rows); "XP" is banned in names / thumbnails per clip-parkour, so use it on the HUD only. No conflict found with fortnite-fit FFS values (MM2 FFS 9 and the 8-9 band match fortnite-fit rows).
+
+**Trust: medium.** Numbers and HUD counts are sound; layout and loop claims rest on 3 mid-video frames per game and several were over-read (columns, card names). Re-stopwatch all timings before using them as build numbers.

@@ -2,7 +2,7 @@
 
 > **Read when:** gate 3 for this format - sections 11 (winners vs losers) and 12 (blueprint) first.
 >
-> Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). The skeptic pass has not run on this file yet: treat single numbers as research notes. Re-check numbers you
+> Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
 > build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
 > is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
 > research workspace; frames: `references/frames/zonewars/` (with `captions.md`); island list: `formats/islands/zonewars.md`.
@@ -23,7 +23,7 @@ Four words in this cluster mean four different session shapes (my reading of fra
 | word | what it is in play | example |
 |---|---|---|
 | **zone wars** | many players (16-30) on a big map, several storm phases, last player / team wins the round, ROUND x/100 on a persistent server | GO GOATED (4 teams of 4 on flat grass), TILTED (solo FFA in the Tilted Towers POI) |
-| **endgame / cup / late game** | zone wars that imitates the last circles of a ranked BR match: ~30 players, natural terrain, moving zones, placement points ("REACH TOP 22 +1 POINT"), 10 rounds | SOLO / DUO CUP ZONE WARS [ENDGAME] |
+| **endgame / cup / late game** | zone wars that imitates the last circles of a ranked BR match: ~30 players, natural terrain, moving zones, placement points ("REACH TOP 22 +1 POINT" in one video, "REACH TOP 13 +1 POINT" seen in [yt:CKXMH_tNCMM f2]), 10 rounds | SOLO / DUO CUP ZONE WARS [ENDGAME] |
 | **realistics** | 1v1 to 4v4 build fight with BR loot in a tiny mid-air or terrain spot, a short storm, a match score "first to N, win by 2" | PRO REALISTICS, FINEST REALISTIC family |
 | **scrims (سكرمز)** | Arabic-titled team modes: one small server per match (2v2 = 4 players), full kit + 999 mats, BR knocks, ~1-min rounds on a small Tilted-style island | the Last STORM family (3dh), gx2 SOLO / DUO SCRIMS RELOAD |
 
@@ -32,9 +32,10 @@ Four words in this cluster mean four different session shapes (my reading of fra
 ## 0 Answers to the lead's questions
 
 **Q1. Round and zone timings.** Not stopwatched; what the frames give:
-- **Last STORM (scrims): about 1 minute per round including the gap.** In one 2v2 video the on-screen clock reads 18:34:50
-  at ROUND 07/100, 18:37:53 at ROUND 10/100 and 18:40:37 at ROUND 11/100: 3 rounds in 183 s = 61 s each (calc)
-  [yt:8Oa_BiPRc8g f1-f3]. In a 5v5 video the native counter reads about 46 / 50 / 54 at 25 / 50 / 75 % of a 17:09
+- **Last STORM (scrims): about 1 to 1.5 minutes per round including the gap.** In one 2v2 video the on-screen clock reads
+  18:34:50 at ROUND 07/100, 18:37:53 at ROUND 10/100 and 18:40:37 at ROUND 11/100: 3 rounds in 183 s = 61 s each, but the
+  next single round took 164 s; over ROUND 07 -> 11 it is 4 rounds in 347 s = 87 s each (calc, skeptic-corrected; the
+  three frames are not equally spaced in play time, so the clip is probably cut) [yt:8Oa_BiPRc8g f1-f3]. In a 5v5 video the native counter reads about 46 / 50 / 54 at 25 / 50 / 75 % of a 17:09
   video: 4 rounds in about 4.3 min = about 64 s (calc, first digit pair blurred) [yt:GAyzcEX8jeo f1-f3]. The native
   storm notice reads "STORM EYE SHRINKS IN 19s" [yt:GAyzcEX8jeo thumb]; phase timers under the minimap 0:05 / 0:07 /
   0:56 [yt:8Oa_BiPRc8g f1-f3].
@@ -59,7 +60,7 @@ Four words in this cluster mean four different session shapes (my reading of fra
 - **Inside a POI building with pickaxe only**, guns on the floor (TILTED: "PICK UP ASSAULT RIFLE EPIC x25" in the first
   room, ROUND 01/100 [yt:_vhY0I2DBbU thumb; yt:2ndnR0DYfbE thumb]); the creator's Short also shows a skydive over the
   Tilted roofs (guess: drop-in spawn) [yt:pkYbeD72NjA f1].
-- **Inside a small house with the full kit already in hand** and 999 / 999 / 999 mats (Last STORM ROUND 01/100
+- **Inside a small house with the kit already in the quickbar** (pickaxe equipped, guns in slots 2-3, not in hand) and 999 / 999 / 999 mats (Last STORM ROUND 01/100
   [yt:uzn7Zv-bi_Q thumb]).
 - **Sky lobby with queue pads "1/2"**, then a countdown "STARTING 00:03" in the arena (FINEST realistics
   [yt:R4WmIhTWVew f2, thumb]).
@@ -79,8 +80,8 @@ GO GOATED fixes 4 teams of 4 [web:sportskeeda via search]. The Last STORM 2v2 se
 
 **Q5. HUD.** Leaders carry **0-2 custom elements**; the rest is native, including the "ROUND x/100" + trophy line,
 which localises (German "RUNDE", Arabic "الجولة") and is therefore native (guess, strong) [yt:JOiiX9MM23M f2;
-yt:XQP1bbpOG90 f2]. Last STORM: 0 custom [yt:8Oa_BiPRc8g f3]. TILTED: 1-2 (code text, a green clock of unknown
-meaning) [yt:_vhY0I2DBbU f1]. GO GOATED: 2 (team diamonds, gem + coin) [yt:v4DXsLub0eY f3]. Realistics: 2 (top strip,
+yt:XQP1bbpOG90 f2]. Last STORM: 0 custom [yt:8Oa_BiPRc8g f3]. TILTED: 1 (code text; the green clock is the native Round Timer, see the skeptic note
+in section 6) [yt:_vhY0I2DBbU f1]. GO GOATED: 2 (team diamonds, gem + coin) [yt:v4DXsLub0eY f3]. Realistics: 2 (top strip,
 score) [yt:nfTJuxJ7EC8 f2; yt:H2Zx--zlixA f1]. Detail in section 6.
 
 **Q6. What do realistics and scrims add over plain zone wars?** Not more stuff: a **smaller, faster session**.
@@ -97,11 +98,12 @@ Five things line up (each tagged; the weighting is a guess):
 1. **Duo-sized servers**: the 2v2 server holds 4 players [web:games.gg]. A match needs one other duo, so there is no
    wait for 16-30 players, and the player is always next to a friend (2v2, 3v3 and 5v5 all retain: 41/26, 33/20,
    44/29 [api]).
-2. **One-minute rounds**: ~61-64 s per round (calc above) = about 14 rounds in a 15.1-min session (calc).
+2. **Short rounds**: ~64 s per round in the 5v5 video (46 -> 50 -> 54 in equal video thirds, readable), 61-164 s (avg 87 s)
+   in the 2v2 video (calc above) = roughly 10-14 rounds in a 15.1-min session (calc, skeptic-corrected from "about 14").
 3. **Real BR feel with no setup**: full current-season kit + 999 mats on spawn [yt:uzn7Zv-bi_Q thumb], knocks and
    finishes like ranked duos [yt:8Oa_BiPRc8g f3], a Tilted-style clock-tower island [yt:8Oa_BiPRc8g thumb].
-4. **Saved eliminations and XP** [web:games.gg]; native-only HUD; updated often (version 31 nine months ago, 48 five
-   months ago, 50 in a later capture [yt:7hR-sK6RZmU f3; yt:8Oa_BiPRc8g f1; yt:uzn7Zv-bi_Q thumb]).
+4. **Saved eliminations and XP** [web:games.gg]; native-only HUD; updated often (versions 31 / 48 / 50 are readable in the watermarks [yt:7hR-sK6RZmU f3; yt:8Oa_BiPRc8g f1; yt:uzn7Zv-bi_Q thumb]; the video
+   ages ("nine months", "five months") could not be re-checked because the saved metadata files hold only HTTP 429 errors (unverified)).
 5. **A language community with a home**: Arabic-titled scrims are the best-retaining block in the cluster (above);
    3dh warns publicly against copycats of the name [web:fortnite.com/@3dh via search], and the UI the player sees is
    localised [yt:XQP1bbpOG90 f2]. German-, Turkish-, Spanish- or French-titled islands: none reaches 1,000 players a day
@@ -129,9 +131,10 @@ needs a reason (guess).
   - GO GOATED! Zone Wars 🌀; TILTED ZONE WARS ⭐ (AM); the Last STORM 🌀 - 2v2 سكرمز العاصفه; SPEED 2V2 REALISTICS -
     FINEST REALISTIC; SOLO CUP ZONE WARS [ENDGAME]; PRO REALISTICS (1v1 to 4v4) [api].
   - The storm emoji 🌀 recurs (GO GOATED, the whole 3dh family, "2V2 STORM CLUTCH 🌀") [api].
-  - The team size is in the title of 8 of the 9 leaders except GO GOATED and TILTED [cluster file].
-  - Title word medians among islands >= 1,000 a day: "سكرمز" 30 islands D1 34; "scrims" 13, D1 33; "zone wars" 47, D1 25;
-    "endgame" 16, D1 25; "realistics" 15, D1 23; "late game" 5, D1 19; "ranked" 7, D1 26 [api: `words`].
+  - The team size or mode word is in the title of 7 of the 9 leaders; GO GOATED and TILTED have none (skeptic-corrected from
+  "8 of 9") [cluster file].
+  - Title word medians among islands >= 1,000 a day: "سكرمز" 30 islands D1 34; "scrims" 13, D1 33; "zone wars" 48 (author: 47), D1 25;
+    "endgame" 16, D1 25; "realistics" 15, D1 23; "late game" 6 (author: 5), D1 19; "ranked" 7, D1 26 [api: `words`].
 
 ---
 
@@ -187,7 +190,7 @@ frames.
 | first real action | build / shoot on the field | pick up floor loot ("PICK UP ... x25") | shoot the other duo | build fight |
 | seconds to first real action | not measured; pre-round timer suggests 40-75 s in the loadout room (guess) | "20 seconds" per a Short caption (uploader unknown) [yt:YTLPrmOAMk8] | <= 15 s (guess: kit in hand at spawn) | 3 s after the countdown + queue time (guess) |
 
-The fastest leaders put a gun in the hand at spawn; the loadout-room leader (GO GOATED) spends the longest before the
+The fastest leaders put the guns in the quickbar at spawn (pickaxe equipped, skeptic-corrected); the loadout-room leader (GO GOATED) spends the longest before the
 first shot but compensates with 4 teams and progress items (guess).
 
 ---
@@ -211,7 +214,7 @@ first shot but compensates with 4 teams and progress items (guess).
 - **What keeps weak players in:**
   - the round is short, so death costs about one minute at most (scrims) (calc);
   - teammates (2v2-5v5) revive and carry (knocks) [yt:8Oa_BiPRc8g f3];
-  - progression that pays for presence: GO GOATED gem + coin totals (15,956 gems, 461,780 coins on one account;
+  - progression that pays for presence: GO GOATED gem + coin totals (about 15,95x gems and 46x,xxx coins on one account, digits small in the thumbnail; the f1 frame reads 15995 / 461230;
     "Gem Earning Calibrating" line) [yt:v4DXsLub0eY thumb]; FINEST pays "+200" for trying a new loadout and shows an
     "XP REWARD 1 min" bar [yt:R4WmIhTWVew thumb]; Battle Pass XP pops "+544 ELIMINATION XP" [yt:_vhY0I2DBbU f3].
 - **How a new player learns the rules:** he already knows them. Every rule is Battle Royale's endgame. No tutorial,
@@ -253,7 +256,7 @@ Sizes are % of 720 px screen height, +-1 point. Grid: TL TC TR / ML C MR / BL BC
 | GO GOATED | gem + coin icons with totals | MR | 4 % | custom | "15995 / 461230" [yt:v4DXsLub0eY f1] |
 | GO GOATED | "VICTORY" + "WIN ROUND" | upper centre, transient | 7 % | custom (transient) | [yt:v4DXsLub0eY f1, f2] |
 | TILTED | island code as outlined white text | TC | 3 % | custom | "3729-0643-9775" [yt:_vhY0I2DBbU f1] |
-| TILTED | green clock + number | TR, in the native row | 1.8 % | not established (custom or native) | "5:32", "4:07" [yt:_vhY0I2DBbU f1; yt:2ndnR0DYfbE f1] |
+| TILTED | green clock + number | TR, in the native row | 1.8 % | native: hud-native.md row 6 lists the Round Timer as a green clock in the storm / alive / elims row (skeptic; frames show it in that row) | "5:32", "4:07" [yt:_vhY0I2DBbU f1; yt:2ndnR0DYfbE f1] |
 | Last STORM | nothing custom | - | - | - | [yt:8Oa_BiPRc8g f1-f3] |
 | PRO REALISTICS | strip: name, XP bar, timer, code | TC | 2.5 % | custom | "PRO REALISTICS  XP ▮▮▮  02:15  9520-0654-8075" [yt:nfTJuxJ7EC8 f2] |
 | PRO REALISTICS | score boxes | TR, minimap slot | 4 % | custom | "4 - 2" blue / red [yt:nfTJuxJ7EC8 f2] |
@@ -267,7 +270,7 @@ Sizes are % of 720 px screen height, +-1 point. Grid: TL TC TR / ML C MR / BL BC
 | INFINITE LATE GAME | level / XP "20/60" | BL above health | 3 % | custom | [yt:TNffKtghbVA thumb] |
 | GOTH MOMMY | code pill, "2/20 MIN" XP bar, "UNRANKED" / "BRONZE I" badge | TC, TL, BL | 3-4 % each | custom | [yt:GUt9psABn6k f1-f3] |
 
-Custom persistent count: Last STORM 0; TILTED 1 (2 if the green clock is custom); GO GOATED 2; PRO REALISTICS 2; FINEST 2;
+Custom persistent count: Last STORM 0; TILTED 1 (the green clock is the native Round Timer [ref:hud-native.md row 6]); GO GOATED 2; PRO REALISTICS 2; FINEST 2;
 SOLO CUP 1 in play (+ stats in lobby); INFINITE LATE GAME 3+; GOTH MOMMY 3.
 
 Native parts hidden: none in any leader. Realistics move the native storm / alive / elims column to the left of the
@@ -319,7 +322,7 @@ realistics point.
 - **Sound:** not available from frames. Titles of the clips sell keyboard / controller sound ("ASMR", "Satisfying
   Keyboard Sounds", "Handcam") [yt search titles: _vhY0I2DBbU, zzWNCfT19vA, T5S31YRW9Ik].
 - **Camera / movement:** native third person, native BR movement and building; edits at full speed.
-- **Why it feels fast:** no custom verb to learn, gun in hand at spawn (scrims, realistics), rounds of about a minute,
+- **Why it feels fast:** no custom verb to learn, guns in the quickbar at spawn (scrims; realistics not seen), rounds of about a minute,
   BR loot the player already masters. **Why GO GOATED feels slower:** the loadout room before each match and a 16-player
   field (guess).
 
@@ -331,12 +334,12 @@ realistics point.
 |---|---|---|---|
 | persistent gem + coin economy, weapons earned ("How to Get The AR in Go Goated", "Finally got the GOLD one") | GO GOATED | HUD MR counters; loadout walls; Shorts by players | [yt:v4DXsLub0eY thumb; yt search titles dMJe4yjNtgE, zw3AnH9py6Q] |
 | redeem-code panel at the base (codes for weapons) | GO GOATED | world panel | [web:progameguides go-goated-codes via search] |
-| very high update rhythm: version 1,341 -> 1,345 in about 8 days of uploads | GO GOATED | native watermark | [yt:ZFq22fT0iOA thumb; yt:aw9-blHUNxw thumb; yt:4apjqAtDBjg thumb; yt:v4DXsLub0eY thumb] |
+| very high update rhythm: version 1,341 -> 1,345 across four uploads (the "about 8 days" is unverified: no upload dates in the saved metadata) | GO GOATED | native watermark | [yt:ZFq22fT0iOA thumb; yt:aw9-blHUNxw thumb; yt:4apjqAtDBjg thumb; yt:v4DXsLub0eY thumb] |
 | creator-voice Shorts that answer wishes ("Add the Midas Masterpiece to Go Goated!" - "the reason we can't"; "Would these weapons ruin Go Goated!?", 12K views) | GO GOATED | YouTube Shorts | [yt:4apjqAtDBjg f1-f3] |
 | limited-time Christmas shop, RELOAD portal, community vote "YES OR NO?" | TILTED | world-sign portals in a hub | [yt:pkYbeD72NjA f2, f3] |
 | new season loot added per patch; variants (Names Off, All Weapons, Duos, Trios, Heroes) | TILTED | separate islands | [web:fortnite.com/@prettyboy via search; api] |
 | saved eliminations, XP | Last STORM | not on HUD | [web:games.gg] |
-| version 31 -> 48 -> 50 over ~9 months | Last STORM | native watermark | [yt:7hR-sK6RZmU f3; yt:8Oa_BiPRc8g f1; yt:uzn7Zv-bi_Q thumb] |
+| version 31 -> 48 -> 50 (the "~9 months" span is unverified) | Last STORM | native watermark | [yt:7hR-sK6RZmU f3; yt:8Oa_BiPRc8g f1; yt:uzn7Zv-bi_Q thumb] |
 | rule patches as headline ("*NEW SETTING* First to 8/12/20", "Win by 2") | FINEST | loading screen | [yt:E0t-JqMnWCI f1] |
 | per-player stat board (elim rate), loadout coins, seasonal decoration (pumpkins) | FINEST | sky lobby world signs | [yt:R4WmIhTWVew f2] |
 | rank in title ("RANKED", "رانك"), n = 5, median 33 / 19 | gx2, osa96 | title + rank badge | [api] |
@@ -373,7 +376,9 @@ All numbers [api]; groups computed over the 123 islands >= 1,000 players a day (
    FINEST 1V1-4V4 (PRO) 36 / 25, 2.27 vs FINEST SPEED 2V2 26 / 15, 1.63 and SPEED 3V3 17 / 8, 1.44. All "1v1 to 4v4"
    titles: n = 7, median 38 / 27, 2.27 sessions a day. Velor 1v1-4v4 Realistics: 50 / 36, 5.06 sessions a day at 9.2 min
    per session.
-2. **Uneven teams collapse.** "Clutch" 1v2 / 2v3 variants, n = 7, median 16 / 6, 1.30 sessions. FINEST 1V2 CLUTCH
+2. **Uneven teams mostly fade (skeptic: not a clean collapse).** "Clutch" 1v2 / 2v3 variants, n = 7, median 16 / 6, 1.30 sessions;
+   but the largest one, MARTOZ 1V2 CLUTCH REALISTICS 2V1 DUO (6809-4712-6549), has 42,879 players a day at 20 / 12, 1.30
+   sessions, so the effect is "weaker than the leaders", not a wall [api]. FINEST 1V2 CLUTCH
    13 / 5, 2V3 CLUTCH 7 / 3 (no-return band); 3dh 1v2 clutch 16 / 5, 2v3 clutch 14 / 1. Same brands, same maps, the only
    change is an unfair fight by design.
 3. **Small servers + friends retain; bigger squads fade.** gx2: SOLO 35 / 21, DUO 35 / 21, TRIO 26 / 14, SQUAD 17 / 8.
@@ -392,11 +397,15 @@ All numbers [api]; groups computed over the 123 islands >= 1,000 players a day (
    1.30 sessions. A spike (x4.8) with D7 5 is a Discover push, not a home (guess).
 8. **Variants under a brand neither help nor hurt.** TILTED original 25 / 12, NAMES OFF 25 / 12, ALL WEAPONS 27 / 13,
    ALL/NAMES OFF 25 / 13. Variant islands harvest the same players; they do not change the curve.
-9. **Zero build is not a hook here.** n = 6, median 25 / 12, total only 10,459 players a day; GO GOATED Zero Build 23 / 11
-   at 1,922 a day.
-10. **Ranked / reload words are neutral to positive.** Reload n = 13, 32 / 14; rank words n = 5, 33 / 19 (both mostly
+9. **Zero build is not a hook here (weakened by the skeptic).** The author's set (n = 6 "zone wars / endgame" zero-build titles,
+   median 25 / 12, 10,459 players a day) is a hand-picked subset. All 15 islands with "zero build" in the title and >= 1,000 a day:
+   median 27 / 14, 84,942 players a day, and several retain well (Rapid 2V2V2 Zero Build 43 / 32, Zero Build 2v2-4v4 by H8
+   39 / 29) [api, skeptic calc]. Claim narrowed: zero build does not lift the big zone-wars brands (GO GOATED Zero Build 23 / 11
+   at 1,922 a day); it is not a proven weakness of the genre.
+10. **Ranked / reload words are neutral to positive.** "Infinite / respawn / reload" in the cluster n = 16, 31 / 15 (skeptic
+    re-run; the author's "reload n = 13, 32 / 14" could not be reproduced: unverified); rank words n = 5, 33 / 19 (both mostly
     Arabic scrims, so confounded).
-11. **What the winners do that the losers do not** (one line each): gun in hand at spawn (Last STORM) or a short,
+11. **What the winners do that the losers do not** (one line each): guns in the quickbar at spawn (Last STORM) or a short,
     fixed pre-round (GO GOATED); a server sized for one friend group (2-8 players) or a team match with a score; 0-2
     custom HUD elements; current-season loot patched in; version counts in the hundreds to thousands; titles that say
     format + size, never a joke.
@@ -411,12 +420,12 @@ All numbers [api]; groups computed over the 123 islands >= 1,000 players a day (
    cup (10 rounds, ~30 players, placement points) or zone wars (16-player teams); write the shape in the pitch.
 2. Default team mode: let the player choose 1v1, 2v2, 3v3 or 4v4 (pads in the lobby); "1v1 to 4v4" islands median
    D1 38 / D7 27, 2.27 sessions a day [api].
-3. Never ship uneven teams as the main mode (clutch 1v2 / 2v3: median 16 / 6, worst 7 / 3) [api].
+3. Never ship uneven teams as the main mode (clutch 1v2 / 2v3: median 16 / 6, worst 7 / 3; best case MARTOZ 20 / 12 at 42,879 a day, so "weaker", not "impossible") [api].
 4. Size the server to the match: 2v2 = 4 players (Last STORM 2v2, 41 / 26) [web:games.gg]; do not pad a 2v2 into a
    16-player server.
-5. Put the full kit and max mats in the hand at spawn (999 / 999 / 999 in Last STORM [yt:uzn7Zv-bi_Q thumb]);
+5. Put the full kit and max mats in the quickbar at spawn (999 / 999 / 999 in Last STORM [yt:uzn7Zv-bi_Q thumb]; pickaxe is the equipped item there);
    first shot <= 15 s after spawn (guess target).
-6. Round target 60-90 s including the gap for 2v2-5v5 (scrims 61-64 s, calc); 2-3 min only for 16-30-player endgame.
+6. Round target 60-90 s including the gap for 2v2-5v5 (scrims 64 s in the 5v5 video, 61-164 s in the 2v2 video, calc); 2-3 min only for 16-30-player endgame. Conflict: level-metrics-and-speed.md §3 guesses 3-5 min for zone-wars leaders; this report's frames favour 1-1.5 min for scrims, ~3 min for cup / TILTED (guess).
 7. Use 100 rounds per server (native "ROUND x/100") or a match score "first to 8 / 12 / 20, win by 2"; show the score in
    the minimap slot, max 3 rows, <= 5 % H [yt:H2Zx--zlixA f1].
 8. Use current-season Battle Royale weapons and patch them in each season; announce rule changes on the loading screen
@@ -460,7 +469,7 @@ All numbers [api]; groups computed over the 123 islands >= 1,000 players a day (
 
 ### (d) Pitches
 
-- **Pass:** "2v2 STORM SCRIMS: 4-player servers, full kit and max mats at spawn, 70-second rounds on a small clock-tower
+- **Pass:** "2v2 STORM SCRIMS: 4-player servers, full kit and max mats at spawn, 70-second rounds (guess, measured range 61-164 s) on a small clock-tower
   island, first to 12 with win by 2, your elims saved on a lobby board." (shape of Last STORM + realistics score.)
 - **Pass:** "1V1 TO 4V4 REALISTICS: step on the 1v1 / 2v2 / 3v3 / 4v4 pad with your friends, a new random BR loadout every
   round for +coins, first to 8, weekly season-loot patch." (shape of PRO REALISTICS 40 / 30 + FINEST's rotating loadout.)
@@ -502,3 +511,69 @@ All numbers [api]; groups computed over the 123 islands >= 1,000 players a day (
 - No gameplay frame of the meme islands Gay Tilted Zone Wars 2 or FEMBOY ZONE WARS (only a loading screen); their
   in-game difference from the originals is unknown.
 - Sound and hit feel cannot be judged from frames.
+
+---
+
+## Verification (skeptic, 2026-11-30)
+
+**Checked.**
+- [api]: all 23 table islands re-pulled with `island`; every players / min / session / sessions / D1 / D7 / growth number matches
+  (growth recomputed as trend / 1.38). Group statistics re-run with the author's `sub.py` plus my own title-regex pass:
+  Arabic scrims, latin scrims, realistic, zone-wars word, meme words, clutch, "1v1 to 4v4", team sizes, creator families
+  (gx2, alvivb, prettyboy, finest, 3dh, chap), place / theme titles, no-return list.
+- Frames opened (all four images each, plus zoomed HUD crops): 8Oa_BiPRc8g, GAyzcEX8jeo, nfTJuxJ7EC8, H2Zx--zlixA,
+  v4DXsLub0eY (incl. zoom of thumb), CKXMH_tNCMM, uzn7Zv-bi_Q, TNffKtghbVA, R4WmIhTWVew, zzWNCfT19vA, _vhY0I2DBbU,
+  2ndnR0DYfbE (HUD crop), E0t-JqMnWCI, GUt9psABn6k = 14 videos.
+
+**Confirmed.**
+- Every [api] row of section 2 (D1 / D7 differ by 1 point in the cluster file only through rounding).
+- Round clock readings 18:34:50 / 18:37:53 / 18:40:37 at ROUND 07 / 10 / 11 and storm timers 0:05 / 0:07 / 0:56 [8Oa f1-f3];
+  0 custom HUD elements, 999 mats, current-season guns, version 48 [8Oa].
+- 5v5 counter 46 / 50 / 54 [GAyz f1-f3]; PRO REALISTICS strip + scores 3-0 / 4-2 / 7-7 [nfTJ]; FINEST score table, first
+  to 20 / 12, win by 2, "STARTING 00:03", "New Loadout +200", sky lobby "1/2" and "Elim Rate 80.00%" [H2Zx, R4Wm, E0t]; the
+  loading screen text "first to 8 / 12 / 20", "Win by 2" [E0t f1].
+- GO GOATED: loadout room, ROUND 01/100, timer 0:41, version 1,345, VICTORY banners, 4 team diamonds, gem + coin counters
+  15995 / 461230 [v4DX]; CUP: ROUND 2/10 and 4/10, 30 alive, dice option, YOUR STATS + $407 [CKXMH]; INFINITE LATE GAME:
+  ITEM ARMORY, TELL US WHAT TO ADD, Playtime 9/15, 20/60, training bots, matchmaking pad [TNff]; TILTED: ROUND 43/100, 21 elims,
+  ROUND 66/100, 23 elims, +544 ELIMINATION XP [zzWN, 2ndn, _vhY]; GOTH MOMMY: code pill, 2/20 MIN XP, UNRANKED / BRONZE I [GUt9].
+- Group statistics: arabic 36 (33 / 17, 25 at D1 >= 30, 0 at <= 12), latin scrims 4, realistic 25 (23 / 10), "1v1 to 4v4" 7
+  (38 / 27, 2.27), clutch 7 (16 / 6), meme words 4 (8 / 2), rank words 5 (33 / 19), gx2 / alvivb / prettyboy / FINEST family
+  numbers, TILTED variants 25 / 12, 25 / 12, 27 / 13.
+- platform-data.md agrees on the zone_wars row (59 large islands, 2 in the no-return band, 11.0 % of play time).
+
+**Corrected (what -> what).**
+- Last STORM 2v2 "61 s per round" -> 61 s only for rounds 07-10; round 10 -> 11 took 164 s; ROUND 07 -> 11 = 87 s per round; the
+  clip is cut, so use "1 to 1.5 min". The 5v5 video (64 s per round, equal video thirds) is the sturdier number. "About 14 rounds
+  per session" -> roughly 10-14. Section 0, Q7 point 2, rule 6 and the pitch (70 s marked guess) edited.
+- "Full kit in hand / gun in hand at spawn" -> guns sit in the quickbar, the pickaxe is the equipped item [uzn7 thumb]
+  (section 0 Q2, section 3, section 8, section 11, rule 5).
+- "Team size in the title of 8 of the 9 leaders" -> 7 of 9.
+- TILTED green clock "not established" -> native Round Timer per hud-native.md row 6; TILTED custom count = 1.
+- Word counts: "zone wars" 47 -> 48, "late game" 5 -> 6 (medians unchanged).
+- "Uneven teams collapse" -> weaker, not a wall: MARTOZ 1V2 CLUTCH has 42,879 players a day at 20 / 12 (rule 3 and section 11.2 reworded).
+- "Zero build is not a hook, n = 6, 25 / 12, 10,459 a day" -> that was a hand-picked subset; all 15 zero-build islands >= 1,000:
+  median 27 / 14, 84,942 a day, several at 33-43 D1. Claim narrowed (section 11.9).
+- GO GOATED gem / coin totals in the thumbnail (15,956 / 461,780) -> digits not legible; the readable f1 value is 15995 / 461230.
+- "REACH TOP 22 / 10" -> also "REACH TOP 13" seen in CKXMH f2; the mechanism holds.
+
+**Removed or marked unverified.**
+- "Reload n = 13, 32 / 14": not reproduced (cluster "infinite / respawn / reload" n = 16 is 31 / 15); marked unverified.
+- Version-age claims ("31 nine months ago, 48 five months ago", "1,341 -> 1,345 in about 8 days"): saved meta files contain only
+  HTTP 429 errors, no dates; marked unverified.
+- Not re-checked (no frame opened): VA19nyyGx5M, XQP1bbpOG90 and JOiiX9MM23M localisation claim ("RUNDE" / Arabic round counter),
+  pkYbeD72NjA, YTLPrmOAMk8 "20 seconds" caption, the web-search facts (games.gg 4-player 2v2 server, sportskeeda 4x4 teams,
+  3dh warning, redeem codes) and the "no German / Turkish / Spanish / French island >= 1,000 a day" claim. Treat as (unverified).
+- Frame-timing claims for PRO REALISTICS (44 s per round) and FINEST (62-186 s) rest on equal-thirds spacing of possibly cut
+  videos: keep as (calc, weak).
+
+**Conflicts with references.**
+- level-metrics-and-speed.md §3: zone-wars round "3-5 min (guess)", gap <= 15 s (guess). This report: scrims 1-1.5 min, cup / TILTED
+  ~3 min; noted at rule 6.
+- hud-budget.md counted "RUNDE x/100" as custom for TILTED; hud-native.md row 7 lists it as native, the report follows hud-native
+  (consistent); the green clock is hud-native row 6 (native).
+- platform-data.md lists SCRIMS 1V1 (1810-4078-2709) at 13,385 players a day; the live island call gives 8,270 (3 days with
+  players). Not resolved here; the report keeps the island-call number.
+- roblox-method.md P14 (PvP 1-5 versions a week): rule 14 "one patch per week" is inside it.
+
+**Trust: medium.** All numbers and the strongest frame claims check out; the weak points are round timing (cut clips, no
+stopwatch), unverified web and age claims, and a few over-strong "collapse / not a hook" generalisations now narrowed.

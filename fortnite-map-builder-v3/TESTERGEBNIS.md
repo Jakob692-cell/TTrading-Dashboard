@@ -1,6 +1,6 @@
 # Test v2 gegen v3 (2026-11-30)
 
-8 Fälle in deinem Stil, jede Version beantwortet jeden Fall; zwei Prüfer bewerten blind (A/B vertauscht): einer streng nach Kriterien mit Zahlen-Check, einer aus deiner Sicht (deine Nachrichten und Vorlieben). Punkte 0-10.
+8 Fälle in deinem Stil; jede Version beantwortet jeden Fall; zwei Prüfer bewerten blind (A/B vertauscht): einer streng nach Kriterien mit Zahlen-Check, einer aus deiner Sicht (deine Nachrichten und Vorlieben). Punkte 0-10. Antworten: Ordner nicht im Paket (Testumgebung).
 
 | Fall | Prüfer | v2 | v3 |
 |---|---|---:|---:|
@@ -14,5 +14,11 @@
 | hud_pvp | rubric | 2 | 5 |
 | map_krasser | owner | 4.5 | 8 |
 | map_krasser | rubric | 3.5 | 8 |
+| party_map | owner | 3.5 | 8 |
+| party_map | rubric | 3.5 | 8 |
+| roblox_sim | owner | 4 | 6.5 |
+| roblox_sim | rubric | 3 | 5.5 |
+| viral_map | owner | 3 | 8 |
+| viral_map | rubric | 3 | 8 |
 
-**Schnitt: v2 3.5, v3 7.7; v3 besser in 10 von 10 Bewertungen.**
+**Schnitt: v2 3.4, v3 7.5; v3 besser in 16 von 16 Bewertungen.**

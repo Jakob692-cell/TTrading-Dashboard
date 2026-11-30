@@ -2,15 +2,18 @@
 
 > **Read when:** gate 3 for this format - sections 11 (winners vs losers) and 12 (blueprint) first.
 >
-> Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). The skeptic pass has not run on this file yet: treat single numbers as research notes. Re-check numbers you
+> Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
 > build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
 > is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
 > research workspace; frames: `references/frames/social_rp/` (with `captions.md`); island list: `formats/islands/social_rp.md`.
 
 Snapshot 23-29 Nov 2026 [api]. 18 videos looked at (14 long or live, 4 Shorts), frames in `S/v3/frames/social_rp/`, picks
 with captions in `.../picks/`. Daily curves from `S/epic/metrics.jsonl` via `S/v3/work_social/daily.py`. Sub-group
-medians computed over the 84 islands >= 1,000 players a day that `S/v3/work_social/cluster_out.txt` splits into
-city_rp (40), party_hub (9), hangout_mic (3), fashion (8), other (24) [api, calc].
+medians below are computed over the 84 rows printed in `S/v3/work_social/cluster_out.txt`: city_rp (40), party_hub
+(9), hangout_mic (3), fashion (8), other (24) [api, calc]. **(Skeptic: the script prints only the 40 largest city_rp rows; there
+are 67 city_rp islands >= 1,000 players a day (111 in the whole cluster), so "city_rp 40" is the top 40 (>= 1,857 a day), not all.
+Header stats for all 67: D1 20.7 / D7 7, 1.31 sessions, 33.6 min, D1 >= 30 in 17, D1 <= 12 in 18. Rows marked "full" below were
+recomputed by the skeptic over all 111 islands, `S/v3/work_skeptic_social/full_out.txt`.)**
 
 **The cluster is three formats under one tag, and they behave oppositely:**
 
@@ -18,12 +21,12 @@ city_rp (40), party_hub (9), hangout_mic (3), fashion (8), other (24) [api, calc
 |---|---:|---|---:|---:|---:|---:|
 | Party hub ("<name> PARTY", Party Royale remakes) | 9 | 42 / 27 | 2.83 | 63 | 9 of 9 | 0 |
 | Proximity-voice hangout (MIC UP, MEET UP, FUN PARTY) | 3 | 38 / 24 | 2.44 | 50 | 3 of 3 | 0 |
-| Town / hood with a regular crowd ("Hood", "Town", Arabic-titled towns) | 5 hood/town; 4 Arabic | 43 / 30; 41.5 / 23.5 | 2.61; 2.46 | 65; 57 | 4 of 5; 4 of 4 | 1; 0 |
+| Town / hood with a regular crowd ("Hood", "Town", Arabic-titled towns) | 5 hood/town (set not named: unverified); 4 Arabic (BZM, RESPECT, Grand City, BANK CITY: verified) | 43 / 30 (unverified; Hood, Hood 2, BZM, RESPECT, Grand City give 43 / 27); 41.5 / 23.5 (verified) | 2.61; 2.46 | 65; 57 | 4 of 5; 4 of 4 | 1 (unverified: no named member is <= 12); 0 |
 | City RP titled with a trend word (Miami, GTA, Spider, Brookhaven, Palm, Lite, Los) | 10 | 8.5 / 2 | 1.19 | 20 | 0 of 10 | 9 of 10 |
-| All city RP | 40 | 21.5 / 7 | 1.34 | 33 | 9 | 13 |
+| All city RP (top 40 by players; all 67: 20.7 / 7, 1.31, 33.6 min, D1 >= 30 in 17, <= 12 in 18) | 40 | 21.5 / 7 | 1.34 | 33 | 9 | 13 |
 | Fashion show | 8 | 24 / 8 | 1.53 | 33 | 1 | 0 |
-| Any island in the cluster with >= 2.0 sessions/day | 24 | 42 / 27 | 2.90 | 65 | 24 of 24 | 0 |
-| Any island in the cluster with < 1.3 sessions/day | 27 | 11 / 2.5 | 1.21 | 23 | 0 of 27 | 17 |
+| Any island in the cluster with >= 2.0 sessions/day (84 rows; **full 111: 28 islands, 43 / 27, 2.84, 65 min, 28 of 28, 0**) | 24 | 42 / 27 | 2.90 | 65 | 24 of 24 | 0 |
+| Any island in the cluster with < 1.3 sessions/day (84 rows; **full 111: 42 islands, 12 / 3, 1.2, 25.5 min, 0 of 42, 22 <= 12**) | 27 | 11 / 2.5 | 1.21 | 23 | 0 of 27 | 17 |
 
 [api, calc over cluster_out.txt]
 
@@ -35,7 +38,7 @@ city_rp (40), party_hub (9), hangout_mic (3), fashion (8), other (24) [api, calc
    official listing of 7112-8777-0902 is "LYADOLL PARTY ROYALE" by lymt3: a no-weapons space to dance, chat and hang
    out, "a version of Party Royale", ~53-56K followers, posts about Christmas / New Year / Valentine live events and
    a "fan favorites return" update [web:fortnite.com/@lymt3/7112-8777-0902]. MELAAD's sister island is "Melaad Party
-   Royale 2.0" by vvm [web:fortnite.com/@vvm/9765-5646-4955]. Streamers do live in them (MegaGamerDude's "LyaDoll's
+   Royale 2.0" by vvm [web:fortnite.com/@vvm/9765-5646-4955] (skeptic: the API creator code of MELAAD PARTY is vvn, not vvm; web handle unverified). Streamers do live in them (MegaGamerDude's "LyaDoll's
    Party Royale LIVESTREAM Part 179", 5 h) [yt:7o-d-blLAAQ title], but the retention comes from a **status layer**:
    floating rank titles over heads (ELITE, POPULAR, OFFICIAL, CONFIRMED) with a % bar to the next title, a profile
    card with Score, Streaks, Playtime in minutes and Likes plus a LIKE button, two currencies [yt:7o-d-blLAAQ f1,f2],
@@ -45,12 +48,12 @@ city_rp (40), party_hub (9), hangout_mic (3), fashion (8), other (24) [api, calc
    no spike, a regular crowd. Epic's own Party Royale playlist does the same: 15,296 a day, 3.11 sessions, D1 39 / D7 25 [api].
 2. **What do players do in MIC UP?** Walk around a bright park and talk to strangers by proximity voice. Seen:
    dance floor under a "DANCE ZONE" sign, Ferris wheel, porta-potties, a playtime-points counter (3,516 -> 3,525),
-   level 190 "44,280 XP TO LVL 191" banner, 14-16 players on the server, players holding only melee [yt:mgrmpviiqDs
-   f1-f3]; donation stands ("DONATE", "EDIT STAND"), a floor-sized tic-tac-toe board ("Not your turn!") and
+   level 190 "44,280 XP TO LVL 191" banner, 14-16 players on the server, own quickbar = one hand/emote slot, no weapon [yt:mgrmpviiqDs
+   f1,f3]; (skeptic: "only melee" is not shown: another player in f3 appears to hold a rifle-like item; the clock-icon counter 3,516 -> 3,525 is called "playtime points" by inference (guess), the icon is a clock and the label is not readable); donation stands ("DONATE", "EDIT STAND"), a floor-sized tic-tac-toe board ("Not your turn!") and
    porta-potties as props for bits [yt:HU6KXLW7mJ4 f1-f3]. Short sessions (15.4 min) but **4.36 sessions a day**, 67 min a
    day, D1 42 / D7 25 [api]. The clips are voice-chat moments, not gameplay [yt:4Ic0srF3uSQ thumb, f1].
 3. **What do players do in The Hood (D1 40 / D7 27)?** A GTA-style hood where you buy properties, change outfits, form
-   a gang and race [web:sportskeeda the-hood]. In play: 16-18 players, weapons from vending machines ("500"), cash
+   a gang and race [web:sportskeeda the-hood]. In play: 18-19 players (session row: 19 in f1, 18 in f2), vending machines with a "500" price (what they sell is not readable: unverified), cash
    counter 171.4K, two **server event clocks** - "HUGE CASH REWARD IN 18m / 20m / 08m" and "NEXT BOUNTY IN 12m02s /
    01m35s" -, a "Playtime (mins) 251-261" counter and level 1/100, native elimination feed ("knocked out ... with a
    shotgun") [yt:89AWmucfTtY f1-f3, 6 months old]. The creator's own Shorts show an admin system: tagged ADMIN
@@ -286,7 +289,7 @@ robbery cooldowns per target; time from first wanted star to arrest; how many pl
 | The Hood | level 1/100, playtime minutes, cash, properties | not seen | vending machines (500) | cash reward and bounty clocks; versions ("The Hood V7 update") | MR clocks, BL panel, world machines [yt:89AWmucfTtY], [web:communities.epicgames.com the-hood-v7-update] |
 | Palm Crime City | level + REP per faction, money | mission panel | gun shop, phone | stars decay | MR, BC [yt:u9LfMCYwR4k] |
 | Miami Drive City | level + XP rank names ("MADE PLAYER"), money | heist list | phone | heist cooldowns | MR, BL [yt:SDregiSqO7M] |
-| Cash City | role (CRIMINAL / REBEL), power | not seen | phone SHOP, CAR, HOME, TELEPORT | not found | phone right [yt:XqnkINTREgo f1] |
+| Cash City | role (REBEL seen; CRIMINAL is the Miami label, not seen at Cash City), power | not seen | phone SHOP, CAR, HOME, TELEPORT | not found | phone right [yt:XqnkINTREgo f1] |
 | Aetheria | levels, tiers, merge, 100-slot bag, 4 currencies | quest log + markers | upgrade / merge menus | server boss events 28-60 min | full ring [yt:WLGmW47TxXo] |
 
 Monetization seen: The Hood's official rating lists in-game purchases [web:sportskeeda the-hood]; nothing else seen.
@@ -298,7 +301,7 @@ Update rhythm: version numbers in titles (Bus Driver RP **2.0**, The Hood **2**,
 | format | example | views | notes |
 |---|---|---:|---|
 | Hangout voice-chat Shorts | "Your duo never mutes" (20K), "Bro had no mic and tried to warn me💀" (18K), "did you know this about Mic Up!?" (6.1K) | 6-20K | word-by-word captions, island pill with code visible at top [yt:HU6KXLW7mJ4 f2,f3]; long videos "THESE MIC UP MOMENTS ARE CRAZY" (371) with SpongeBob + headset thumbnails [yt:4Ic0srF3uSQ] |
-| Creator's own Shorts about features | "He Got The Admin Remote in The Hood…" 14K, "We Added a NEW Admin System to The Hood" 12K | 12-14K | vertical crop of live play, code text visible top-centre, subtitles [yt:Vh2ioD0zohg], [yt:iIu7vkshym8] |
+| Creator's own Shorts about features | "He Got The Admin Remote in The Hood…" 14K, "We Added a NEW Admin System to The Hood" 12K | 12-14K | vertical crop of live play, code text visible top-right of the crop (iIu7 f1,f2) / top-centre (HU6K f2), subtitles [yt:Vh2ioD0zohg], [yt:iIu7vkshym8] |
 | Hub livestreams | MegaGamerDude "LyaDoll's Party Royale LIVESTREAM Part 179", 5 h | 371 | serial streams (part 154 two months earlier) [yt:7o-d-blLAAQ], [yt:I_ijx5Ti0Hk] |
 | Hub feature Shorts | "How To Become Big or Small In LyaDoll's Party Royale" | 369 | letterboxed landscape in a 9:16 frame [yt:Yx795HWg2hE] |
 | City "GTA 6 in Fortnite" | "All your friends are playing GTA 6..." 7.2K, "5 things to do in the GTA 6 map" 3.2K, long videos 25-210 | 0.03-7K | thumbnails promise GTA 6; small channels; code visible as a "MAP CODE" pill in Palm's HUD [yt:sw1jtyGmqx8], [yt:Q6LKBfztKO8], [yt:u9LfMCYwR4k] |
@@ -311,13 +314,13 @@ the pill sits top-centre. City maps are clipped as a **trend promise** (GTA 6) b
 ## 11 Winners vs losers inside the cluster
 
 1. **Sessions per day decides everything.** All 24 islands in the cluster with >= 2.0 sessions a day have D1 >= 30
-   (median 42 / 27); none of the 27 under 1.3 sessions does (median 11 / 2.5) [calc]. Hubs, hangouts and towns live at
+   (median 42 / 27); none of the 27 under 1.3 sessions does (median 11 / 2.5) [calc] (skeptic: over all 111 islands >= 1,000 players it is 28 of 28 and 0 of 42, medians 43 / 27 and 12 / 3 [api full_out]; this is a correlation: sessions per day is also a retention outcome, not only a design lever (guess on direction)). Hubs, hangouts and towns live at
    2.4-4.4; trend cities at 1.1-1.3. A hub is a place you drop into several times a day for 15-25 minutes.
 2. **A regular crowd beats a trend word.** Ten city maps with a trend word in the title (Miami, GTA, Spider, Brookhaven,
    Palm, Lite, Los): median D1 8.5, 9 of 10 in the no-return band. Five hood / town titles: median D1 43 / D7 30
-   [calc]. The four Arabic-titled towns (BZM TOWN 53/36, RESPECT TOWN 43/25, Grand City 40/22, BANK CITY 31/15)
+   [calc] (skeptic: set not named; Hood, Hood 2, BZM, RESPECT, Grand City give D7 27, and a further hood-titled island, CRIMINAL HOOD RP, sits at D1 46 with >= 2 sessions [api full_out]). The four Arabic-titled towns (BZM TOWN 53/36, RESPECT TOWN 43/25, Grand City 40/22, BANK CITY 31/15)
    [api] are community servers with the same crime-and-car verbs as Palm Crime City - (guess) the crowd knows each other.
-3. **Status visible to others is the retaining meta.** LYADOLL: titles over heads, likes, playtime minutes, streaks
+3. **Status visible to others is the retaining meta (skeptic: only partly supported; LYADOLL shows others' status, but MIC UP's level banner and points pill and The Hood's level / playtime panel are own-HUD only [yt:mgrmpviiqDs f1,f3], [yt:89AWmucfTtY f1,f2], so two of the three "retainers" have private counters like the losers; only ADMIN tags (Hood) and LYADOLL titles / cards are visible to others; causality is a guess).** LYADOLL: titles over heads, likes, playtime minutes, streaks
    [yt:7o-d-blLAAQ f1]; The Hood: ADMIN tags, jail, playtime minutes [yt:iIu7vkshym8], [yt:89AWmucfTtY]; MIC UP: level 190
    banner and playtime points [yt:mgrmpviiqDs]. The losers' progress (REP, XP rank "MADE PLAYER", money) is private:
    seen only on your own HUD [yt:uisoq7gYXQA], [yt:SDregiSqO7M].
@@ -348,26 +351,26 @@ the pill sits top-centre. City maps are clipped as a **trend promise** (GTA 6) b
 1. Build this format as a **hub with a status layer**, not as a city: target >= 2.5 sessions a day and 15-25 min
    sessions (winners 2.4-4.4 / 15-26 min [api]).
 2. One plaza where **>= 10 players are in view** from the spawn: main square 40-60 m across (guess), every landmark
-   within 30 s walk (guess).
+   within 30 s walk (guess). (Skeptic: evidence is LYADOLL f3 only (15-20 in view); the MIC UP frames, the 42K-a-day hangout, show 3-6 players in view at 14-16 on the server on a large open lawn [yt:mgrmpviiqDs f1,f3], so "compact" is not required for hangouts. 5.12 m tile: 8-12 tiles = 41-61 m [ref:level-metrics-and-speed.md 1.1].)
 3. Turn on proximity voice (Island Settings, Attenuate Voice, full volume to 5 m [ref:fortnite-fit.md 1.5]) and text chat;
    no weapons in the hub.
 4. **Playtime is the first currency**: a points / minutes counter that grows every minute online (MIC UP, LYADOLL,
-   The Hood all show one [yt]).
+   The Hood all show one [yt]). (Skeptic: the existence of a counter is seen (MIC UP 3,516 -> 3,525, Hood "Playtime (mins)" 249 -> 251 across two frames); that it pays out or drives return is a guess, and the MIC UP counter being playtime is an inference from a clock icon.)
 5. **Status must be visible to others**: one rank word over each player's head (3-5 tiers, % bar on the own card), plus a
-   profile card with playtime, likes and a LIKE button opened by interact.
-6. Players give each other something every minute: like, emote, gift or vote (LYADOLL likes [yt:7o-d-blLAAQ f1]).
-7. HUD: name + code pill top-centre <= 4 % H; own player card bottom-left <= 18 % H; nothing else persistent; hide health
+   profile card with playtime, likes and a LIKE button opened by interact. (Skeptic conflicts: [ref:hud-native.md] says Stat Creator levels are numbers and tier names are probably not native (Verse / User Widget needed); the ~55 % H centre card clashes with the owner's "no big centre popups" [ref:hud-native.md, owner-preferences §4], tolerable only because the player opens it; [ref:fortnite-fit.md 6.2] C3 = 0 for "player names / live text in the world", so a per-player overhead word needs a score check. Observed tiers: ELITE, POPULAR, OFFICIAL, CONFIRMED; their order and thresholds are not seen.)
+6. Players give each other something every minute: like, emote, gift or vote (LYADOLL likes [yt:7o-d-blLAAQ f1]). (guess: "every minute" is not measured; only the like button and card are seen)
+7. HUD (**conflict: [ref:hud-budget.md] pill <= 3 % H and <= 20 % W, hangout <= 3 persistent groups, logo only for sims; the report's 4 % / 10 % values are observed exceptions (MIC UP pill ~5 % H in f3, LYADOLL logo ~10 % H), the reference default stays 3 %**): name + code pill top-centre <= 4 % H; own player card bottom-left <= 18 % H; nothing else persistent; hide health
    and minimap (MIC UP 2 groups [yt]).
 8. Add 3-6 prop activities on the plaza edge that need 2 people (floor tic-tac-toe, dance floor, donate stand, photo spot)
    [yt:HU6KXLW7mJ4].
 9. One **server moment** on a clock every 15-20 min (cash drop, title raffle, dance-off), shown as one countdown
-   (The Hood ~8-20 min [yt:89AWmucfTtY]).
+   (The Hood ~8-20 min [yt:89AWmucfTtY]). (guess: the interval; the clocks read 20m/18m and 14m08s/12m02s two minutes apart (session clock 143:04 -> 145:10), so they tick in real time, but the reset interval is not seen. [ref:hud-native.md] puts one event timer top-centre via the Timer device; The Hood draws two at the right edge, ~17 % H.)
 10. Re-skin the hub for every holiday and say so in the title or logo (LYADOLL: Halloween, Christmas, New Year, Valentine
     [web]).
 11. If the brief insists on a city: keep it to a few blocks (guess <= 30 x 30 tiles), add playtime currency, a visible
     rank tag, an event clock and moderation (admin / jail) - The Hood pattern, D1 40.
 12. Title = brand + format word ("<NAME> PARTY", "<NAME> TOWN", "MIC UP 🎤 PROXIMITY CHAT"); 14 "party" hubs with >= 2
-    sessions: D1 >= 30 in all [calc].
+    sessions: D1 >= 30 in all [calc]. (Skeptic: the 14 are titles containing "party" with >= 2 sessions and include Epic's Party Royale, two murder-mystery islands (Party Murder 4Fun, EMP Party Murder) and PARTY SKYE 2 (tags fashion / tycoon); the creator-brand hubs are about 8 (LYADOLL, MELAAD, FLAKEZC x2, Vibe, CAS, MQ7, TeVo), all D1 >= 35. The title word is not shown to cause retention (guess).)
 13. Gadgets (size change, small powers, emotes) are rewards for rank, not the loop [yt:Yx795HWg2hE title].
 
 ### (b) NEVER
@@ -401,13 +404,13 @@ the pill sits top-centre. City maps are clipped as a **trend promise** (GTA 6) b
   Attenuate Voice [ref:fortnite-fit.md 1.5]), text chat, native vehicles for cities, native weapons and elim feed for hoods,
   matchmaking / backfill for a drop-in server, per-player persistence.
 - **Devices / Verse on top:** playtime counter and rank tiers (Verse + persistence, or Tracker / Accolades per
-  [ref:hud-native.md]); world text over heads (Verse, gap: which device draws per-player overhead text not established);
+  [ref:hud-native.md]); world text over heads (Verse; [ref:roblox-method.md P8] names Player Marker (Marker Text <= 24 chars) and name boards as candidates, [ref:hud-native.md] notes Billboard text as hidden / misplaced in the owner's tests; what LYADOLL uses is still not established);
   profile card + likes (Verse UI); event clock (Timer device or Verse); prop games (Trigger, Button, Conditional Button);
   admin jail (Verse + Teleporter + Barrier).
 - **Fit scores [ref:fortnite-fit.md 6.2]:**
   - Proximity hangout (MIC UP type): C1 2 (talk by proximity voice), C2 2, C3 2, C4 2, C5 1 = **FFS 9/10**.
   - Party hub with status layer (LYADOLL type): C1 2, C2 1 (one custom system: rank + likes), C3 2, C4 2, C5 1 =
-    **FFS 8/10** - cost: one Verse status system and a profile card.
+    **FFS 8/10** - cost: one Verse status system and a profile card. (Skeptic: C2 = 1 is generous: rank + likes + two currencies + gadgets + event is 2+ systems per the C2 text, which gives 0 and FFS 7; and C3 = 2 conflicts with the C3 = 0 clause on live text over players; treat 8 as an upper bound.)
   - Hood with clocks (The Hood type): C1 3 (native combat), C2 1 (cash + clocks package), C3 1 (persistent clocks / cash
     panel), C4 2, C5 1 = **FFS 8/10**.
   - Trend city RP (Palm / Miami type): C1 2 (drive + interact), C2 0 (economy, wanted system, phone, factions = 2+
@@ -422,3 +425,46 @@ the pill sits top-centre. City maps are clipped as a **trend promise** (GTA 6) b
   creator pages); server maximums not published.
 - Cause of Aetheria's 25-26 Nov spike and of Spider City RP's jump (Spider-Man skin release? creator video?) not established.
 - How hubs draw a rank word over each player's head (device or Verse) not established.
+
+## Verification (skeptic, 2026-11-30)
+
+**Checked.**
+- All 27 islands of the section 2 table plus the daily curves of 9 of them via `F island` and `metrics.jsonl`: players, min/player, min/session, sessions, D1, D7, growth factor (trend / 1.38), creator codes.
+- The cluster statistics against `cluster_out.txt` and a full rerun of `cluster.py` without its 40-row cap (`S/v3/work_skeptic_social/full_out.txt`).
+- 16 frames opened: 7o-d-blLAAQ f1, f2; v_fU1F8cDE4 f2; _pmSg-FXIzo f3; mgrmpviiqDs f1, f3; HU6KXLW7mJ4 f2; 89AWmucfTtY f1, f2; iIu7vkshym8 f1, f2; SDregiSqO7M f1, f2; u9LfMCYwR4k f1, f2; uisoq7gYXQA thumb; XqnkINTREgo f1; WLGmW47TxXo thumb; 4Ic0srF3uSQ f1.
+- The blueprint rules against hud-budget, hud-native, fortnite-fit (1.5, 6.2), roblox-method, level-metrics-and-speed.
+
+**Confirmed.**
+- Every [api] row in section 2 (no number differs from `F island`; Miami D1 11 and Spider D1 5 are the tool's values, `cluster_out` rounds to 10 and 6; platform-data.md says 10).
+- Daily curves: LYADOLL 18.6-24.7K, D1 44-52; MELAAD 11.7-13.6K; MIC UP 36-49K; Hood 16-21K; Palm 177K -> 43K -> 88K, D1 6-11; Miami 3K -> 159K -> 42K; Spider 70 -> 47K; Bus Driver 724 -> 88K; Aetheria 5.4K / 8.4K -> 230K / 314K on 25-26 Nov -> 26-44K.
+- Sub-group medians for party hub (42 / 27), hangout (38 / 24), 10 trend-titled cities (8.5 median D1, 1.19 sessions, 9 of 10 at D1 <= 12), the four Arabic towns (41.5 / 23.5, 2.46), 14 "party" titles with >= 2 sessions (44.5 / 28, all D1 >= 35).
+- Frames: LYADOLL profile card (Score 5,851, Streaks 3, Playtime 5,851 min, Likes 23, POPULAR, LIKE; note Score equals Playtime), logo pill ~10 % H, player card ~18 % H (OFFICIAL 80 %, 138,160 / 115,327), ELITE and POPULAR 3D words, CONFIRMED 34 % in the Halloween skin, 15-20 players in the plaza; MIC UP pill, 3,525 / 3,516, LVL 190 banner, DANCE ZONE, Ferris wheel, count 14 / 16, tic-tac-toe "Not your turn!"; Hood clocks, cash 171.4-171.5K, lvl 1/100, Playtime 249 -> 251, elim feed; Hood admin jail "You jailed MeMarcc for 5m 0s", ADMIN tag; Miami money, PHONE, heist list 6:21 / 3:19 / 1:56, ATM $1.2K-2.5K, 17 MADE PLAYER, ~30 % H card; Palm loading screen (3 rules, 5 stars, creator cre8tfun), 4 stars ~11 % H, mission "Escapa", MAP CODE pill, 22 on the minimap, $6,997, Lv 11 Flamingos 85/300; Cash City phone menu; Aetheria quest, 59:32 boss timer, 4 currencies, Lv 99; "you ugly." caption.
+
+**Corrected (what -> what).**
+- "Sub-group medians over the 84 islands >= 1,000 players" -> only the 40 largest of 67 city_rp islands were printed; city stats are top-40 (all 67: D1 20.7 / D7 7, 1.31 sessions, D1 >= 30 in 17, <= 12 in 18).
+- Winners / losers split "24 of 24 (>= 2.0 sessions) vs 0 of 27 (< 1.3)" -> over all 111: 28 of 28 with D1 >= 30 (median 43 / 27) and 0 of 42 (median 12 / 3, 22 at D1 <= 12). The conclusion holds and is stronger; it is still a correlation.
+- "Five hood / town titles: D7 30" -> set never named; the obvious five give D7 27; "D1 <= 12: 1" for that set is unverifiable (marked).
+- "players holding only melee" (MIC UP) -> own quickbar shows one hand slot; weapons are not shown, and another player in f3 appears to hold a rifle-like item.
+- "Hood 16-18 players" -> 19 (f1) and 18 (f2).
+- Hood vending machine "weapons from vending machines" -> price "500" is visible, what it sells is not.
+- Cash City "role (CRIMINAL / REBEL)" -> REBEL is seen, CRIMINAL is the Miami label.
+- Hood Shorts "code visible top-centre" -> top-right of the vertical crop in iIu7 f1/f2 (top-centre in HU6K f2).
+- "14 party hubs" (rule 12) -> includes Epic's Party Royale, two murder-mystery islands and PARTY SKYE 2; about 8 are creator-brand hubs.
+- MELAAD creator "vvm" in a web link vs API "vvn": the table's vvn is right; the web handle is unverified.
+- Rule 2 (">= 10 players in view") -> supported by LYADOLL only; MIC UP frames show 3-6 players in view at 14-16 on the server.
+- Section 11.3 "status visible to others is the retaining meta" -> MIC UP and The Hood counters are own-HUD only; only LYADOLL cards / titles and Hood ADMIN tags are visible to others.
+
+**Removed or marked unverified / (guess).**
+- Video titles, view counts and ages (section 10, "6 months old" Hood footage): every `_meta.json` is empty or HTTP 429; not re-verifiable here.
+- All [web] claims (followers, Party Royale description, Aetheria features, Sportskeeda text): not re-fetched.
+- Palette hex values and "% H" sizes: read by eye only for the HUD sizes, hex not re-computed.
+- "Playtime points" label for MIC UP's clock pill, the reward interval / 15-20 min server moment, "every minute" mutual giving, hub plaza size: tagged (guess).
+- First-minute timings, event intervals, rank-bar rates: still not measured (the report already says so).
+
+**Conflicts with references (noted beside the rules).**
+- [ref:hud-budget.md]: pill <= 3 % H, hangout <= 3 groups, logo only for sims; the report's 4 % pill and ~10 % logo are observed exceptions, default stays 3 %.
+- [ref:hud-native.md]: named rank tiers are not native; no big centre popups (the ~55 % H profile card); event timer top-centre via Timer device (Hood draws two at the right edge).
+- [ref:fortnite-fit.md 6.2]: C3 = 0 clause "player names / live text in the world" (rank word over heads); C2 for the hub with rank + likes + two currencies + gadgets is 0-1, so FFS 8 is an upper bound (7 possible).
+- [ref:roblox-method.md P8]: names Player Marker / name boards for overhead text, which resolves part of the report's gap 5; Epic's rule against the word "XP" applies to the copied MIC UP banner wording.
+
+**Trust: medium-high.** Numbers and HUD facts are solid; the retention causes (status layer, playtime currency, compactness) are correlations from 3-5 islands and remain guesses, and the video-metadata and web claims are unchecked.

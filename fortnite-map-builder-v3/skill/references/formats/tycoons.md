@@ -2,7 +2,7 @@
 
 > **Read when:** gate 3 for this format - sections 11 (winners vs losers) and 12 (blueprint) first.
 >
-> Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). The skeptic pass has not run on this file yet: treat single numbers as research notes. Re-check numbers you
+> Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
 > build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
 > is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
 > research workspace; frames: `references/frames/tycoons/` (with `captions.md`); island list: `formats/islands/tycoons.md`.
@@ -47,9 +47,9 @@ mansion, dance zone, recycler, plush toys, saved layouts, furniture stacking).
   day clock [yt:9ljEMH6cvIw f1-f3]; MY SNOW CABIN (8,988, D1 8 / D7 1) is a Winterfest spike, growth x59.7 [api].
 - **First purchase timing:** not measured (no first-seconds footage reachable). What is known: rebirth 1 needs 10,000
   credits + three Basic droids [web:igeeks]; the Rebirth Station itself costs 4,000 [web:destructoid]. Supermarket: a
-  tutorial quest card runs from the first second ("Stock the Soda on a shelf", step counter) [yt:9ljEMH6cvIw f2].
+  a quest card ("Stock the Soda on a shelf", step counter) is visible at store level 2 [yt:9ljEMH6cvIw f2]; the earlier frame at level 1 (XP 0/30) shows no quest card [yt:9ljEMH6cvIw f1], so "from the first second" is not shown (unverified).
 - **Buttons vs UI:** no clickable side buttons in any frame. Purchases and actions are world stations with Fortnite's
-  interact prompt: crafting station ("TOSS BLUEPRINT ON CRAFTING STATION") [yt:d9FxOyQe6WQ f1 lower-left of sheet],
+  interact prompt: crafting station ("TOSS BLUEPRINT ON CRAFTING STATION") [yt:d9FxOyQe6WQ f2 bottom-centre prompt; f1 is a cinematic; f2 and f3 have a streamer face-cam over the left third, HUD read from the right half only],
   fusion machine ("PLACE DROID", "DROIDS REQUIRED 2/3") [yt:JXXk9N7QaLk f2], order terminal ("ORDER") [yt:9ljEMH6cvIw f1],
   door "$5K TO UNLOCK" [yt:RsJU6eAB3n0 f3]. Menus open from key hints ("Open Menu", "Open Index", "Open Journal")
   [yt:wIWiZxJQys0 f1] [yt:RsJU6eAB3n0 f2] [yt:YN7S5_OWPGk f2].
@@ -62,7 +62,7 @@ mansion, dance zone, recycler, plush toys, saved layouts, furniture stacking).
 - **How long until the last upgrade:** Droid has no last upgrade: rebirth 20 = 2 trillion credits, rebirth 38->39 =
   8 quadrillion, cap 40, then Super Rebirth resets rank and pays Nova Crystals; paths cycle 1-5 [web:igeeks]
   [web:allthings40]. A Short titled "I Beat Fortnite Droid Tycoon" exists (35K views) [yt:PzkRkhoCeYI], so a felt end state
-  exists for top players. Chore sims end at 100 % per zone [yt:YN7S5_OWPGk f1]. Hours to cap: not found.
+  may exist for top players (guess: from a Short title; the frame only shows level 133 and rainbow droids [yt:PzkRkhoCeYI f1]). Chore sims end at 100 % per zone [yt:YN7S5_OWPGk f1]. Hours to cap: not found.
 - **Rebirth:** Droid yes (credits to 0, droids and collection kept, permanent multiplier, more base slots, offline-earnings
   bonus) [web:igeeks] [web:allthings40]. Build A House, Supermarket, Snow Cabin: not found / not seen.
 - **What brings a player back tomorrow:** in the retaining islands, things that keep running while away (offline earnings,
@@ -77,8 +77,8 @@ mansion, dance zone, recycler, plush toys, saved layouts, furniture stacking).
 
 Title pattern of the leaders [api]: `<IP or theme> + TYCOON` (Star Wars Droid Tycoon; Infinity Tower Tycoon; Brainrot
 Card Tycoon) or `BUILD A <thing>` (BUILD A SUPERMARKET, BUILD A HOUSE, BUILD A RIDE) or `MY <thing> [TYCOON]` (MY PRISON CELL,
-MY SNOW CABIN, My Giant Burger). Word check: "tycoon" 4,247 titles, 46 at >= 1,000 a day, median D1 16; "build a" 8 at
->= 1,000, median D1 18; "my " 11, median D1 9; "[tycoon]" 6, median D1 14; "clean the" 8, median D1 11 [api]. The word
+MY SNOW CABIN, My Giant Burger). Word check: "tycoon" 4,247 titles, 46 at >= 1,000 a day, median D1 16 (platform-data.md prints 17: different snapshot cut); "build a" 8 at
+>= 1,000, median D1 18; "my " 11, median D1 9; "clean the" 8, median D1 11 [api]. The earlier "[tycoon] 6, median D1 14" could not be reproduced (the words tool reads brackets as a regex class) (unverified). The word
 does not carry retention; the system behind it does.
 
 ## 2 Reference islands
@@ -120,7 +120,7 @@ Evidence is thin: no video showed the join. What the frames and guides establish
   10,000 credits with three Basic droids [web:igeeks]; droids come from the shared Sandcrawler belt [web:destructoid]; a
   blueprint is tossed on the crafting station to build a droid, with a progress bar and an XP pop [yt:d9FxOyQe6WQ f1, f3].
   Seconds to first real action: not measured (guess <= 20 s, the belt is the first thing to walk to).
-- **BUILD A SUPERMARKET:** a quest card from the start: "Stock the Soda on a shelf" with a step counter, store level 2 with
+- **BUILD A SUPERMARKET:** a quest card by level 2 (none in the level-1 frame f1): "Stock the Soda on a shelf" with a step counter, store level 2 with
   XP 3/90, "STORE CLOSED - TUE - DAY 2 - 9:00 AM" [yt:9ljEMH6cvIw f2]; order at a terminal, boxes appear, carry them to the
   shelves [yt:9ljEMH6cvIw f1, f3]. First action guess <= 10 s (the order terminal), first sale not seen.
 - **BUILD A HOUSE:** an older capture shows a tutorial quest card top-left ("Fancy Furniture" -> "Fancier Furniture")
@@ -137,7 +137,7 @@ weapon wall) [yt:q0EgfmnsDzM f1] [yt:9BN-tOl-qq4 f2]. Loop: belt spawns rarity-t
 lines "Beskar Droid (Common) spawned at the Sandcrawler", "Stellar Droid (Common)...") [yt:q0EgfmnsDzM f1]
 [yt:JXXk9N7QaLk f3] -> grab before others [web:destructoid] -> deploy in a bay -> it earns "$/s" shown above it -> upgrade
 with chips, fuse 3 into one [yt:JXXk9N7QaLk f2] [web:insider via search] -> missions on a timer -> rebirth when the kiosk's
-three droids + credits are met -> Super Rebirth at rebirth 12 for Nova Crystals [web:allthings40]. No rounds, no win; a
+three droids + credits are met -> Super Rebirth for Nova Crystals (at "rebirth 12" here vs "after cap 40" in sections 0 / 9: sources inconsistent, unresolved) [web:allthings40]. No rounds, no win; a
 rebirth is the "level end". Respawn: not seen. What keeps weak players in: income runs without skill, offline earnings,
 playtime rewards 0/3 [yt:WtMLlAadj6E f2]. How rules are learned: the rebirth kiosk lists the next requirement; a workshop
 perk flags required droids on the belt [web:allthings40]; tutorial not seen.
@@ -190,11 +190,11 @@ Star Wars Droid Tycoon, live play [yt:WtMLlAadj6E f2] [yt:q0EgfmnsDzM f1] [yt:d9
 
 Custom: ~9 groups, ~18 items. Native kept: quickbar, interact prompt, feed; hidden: minimap, build bar, materials, native
 health bars (moved into the player card). In the world instead: per-droid "$/s" and value labels, crafting progress panel,
-fusion requirement "2/3", the event countdown billboard (it moves with the camera between f2 and f3, so it is world space).
+fusion requirement "2/3", the event countdown "LIFE DAY EVENT 01:18:27": **corrected** - in [yt:WtMLlAadj6E f2] and [f3] it sits at the same screen position (centre) while the scene behind it changes, so it is more likely a screen-space overlay than a world billboard (unverified; the earlier "moves with the camera" claim is not shown). If it is HUD, the Droid leader does put a custom element in the centre box, which contradicts rule 8 below.
 
 Other islands:
 - **BUILD A HOUSE** [yt:wIWiZxJQys0 f1]: 4 groups / ~7 items - bottom-left stack (next event 3:46:45; tickets 56 + playtime
-  58:29; money 771,576,263 with "24,991/s +35 %", ~4 % H, ~20 % W), middle-left Fortnite key hints (5 lines), interact hand
+  58:29; money 771,576,263 with "24,991/s +35 %", ~4 % H, ~20 % W), middle-left Fortnite key hints (6 lines: Power Slide, Bullet Time, Nudge, Rotate, Open Menu, Confirm Placement), interact hand
   bottom-centre-right, 2-slot quickbar bottom-right; native player-name arrows and player count "8" top-right. World: name +
   Home Value + likes sign, CHALLENGES board.
 - **BUILD A SUPERMARKET** [yt:9ljEMH6cvIw f1-f3]: 5 groups - top-centre store level star + XP bar (~4.5 % H, 18 % W),
@@ -342,12 +342,12 @@ percentages, first-person job realism (Supermarket), a fail state (Prison Cell B
    of higher tiers (Droid: 10K + 3 Basic; rebirth 3 needs a Gold). Rebirth resets money only, never the collection.
 6. Numbers never stop: use short suffixes (K, M, B, T, Qa) and multipliers that reach 100x+ by the endgame.
 7. Show the plot's worth publicly: a sign at each plot with owner name, value and likes; 8 players per server, plots side
-   by side. (House 44/25 with 8 players.)
-8. HUD: start with 4 groups (money + rate bottom-left, one clock, key hints, quickbar) and add one group per running clock;
+   by side. (House 44/25 with 8 players; sign and 8 seen [yt:wIWiZxJQys0 f1], causal link to retention is a guess.)
+8. HUD (conflicts with hud-budget.md 7-9 groups / hidden quickbar, see section 6): start with 4 groups (money + rate bottom-left, one clock, key hints, quickbar) and add one group per running clock;
    cap 9 groups / 20 items; nothing custom in the centre box; event countdowns go on world billboards.
 9. Actions are world stations with Fortnite's interact prompt; requirements print on the machine ("DROIDS REQUIRED 2/3").
    No clickable side buttons, no full-screen panels in the loop.
-10. Give the pickaxe a job (hit to speed up crafting, "x18") and keep the native quickbar when the pickaxe or a weapon is a
+10. Give the pickaxe a job (guess: "SPEED UP DROID! x18" [yt:d9FxOyQe6WQ f3] shows a speed-up, not that the pickaxe causes it) and keep the native quickbar when the pickaxe or a weapon is a
     verb.
 11. Ship a version a week for the first 2 months, each with one new tier, unit set or timed event; put the event in the
     world (dome, billboard). (Droid ~1 version / week, v1.34.)
@@ -360,7 +360,7 @@ percentages, first-person job realism (Supermarket), a fail state (Prison Cell B
 - Never make the goal a percentage that reaches 100 (clean / wash / fix / peel / cut: median D1 9).
 - Never build a parallel solo plot with no shared source and no public comparison (Supermarket 15/3).
 - Never ship a seasonal skin as the whole idea (Snow Cabin x59.7 growth, D1 8 / D7 1).
-- Never punish on the plot (BUSTED-style fail screens) in an earning loop (Prison Cell D7 4).
+- Never punish on the plot (BUSTED-style fail screens) in an earning loop (guess: n = 1, Prison Cell 25 / 4 is mid, not worst; confounded).
 - Never count on IP or a trend word to retain: STAR WARS TYCOON 30/14 vs 59/41; job-tycoon ports 15/3 to 15/6.
 - Never put the event countdown or a shop in the centre of the HUD; never a second big money number.
 - Never require a tutorial longer than one quest card; never first-person for a tycoon unless the verb needs aim.
@@ -405,3 +405,24 @@ FFS [ref:fortnite-fit.md 6]:
   Mansion Pass unclear).
 - Droid Tycoon's real-time hours to rebirth 1 / 10 / 40; the exact crate and mission timer lengths (only upper bounds).
 - SUPER MERGE A NUKE (D1 48, new) and My Giant Burger (22/15, x2.68) were not filmed in this pass.
+
+## Verification (skeptic, 2026-11-30)
+
+**Checked.** All [api] rows of the section 2 table (18 islands) re-run with `fn_platform.py island`; growth = trend / 1.38 recomputed for each; the THROW FOOD FOR ANIMALS / CARD TYCOON / BOOM TYCOON 2 numbers, the 3,201 Star Wars category count, the 12 retainer / chore island figures and the word table; the section 11 split recomputed from the snapshot (77 islands >= 1,000 a day live 7 days; D1 >= 30: 12 islands, median 58 min, 36 min/session, 1.93 sessions, D1 40 / D7 20; D1 <= 12: 29 islands, 24 min, 20 min/session, 1.17, 9 / 1; >= 1.8 sessions: 7 islands, D1 49 / D7 39). Frames opened (15): WtMLlAadj6E f2 f3, q0EgfmnsDzM f1 f3, wIWiZxJQys0 f1, 9ljEMH6cvIw f1 f2, JXXk9N7QaLk f2, RsJU6eAB3n0 f1 f3, YN7S5_OWPGk f1 f2, d9FxOyQe6WQ f1 f2 f3, Z4aGV-bA7O8 f1, PzkRkhoCeYI f1, 9BN-tOl-qq4 f2.
+
+**Confirmed.** Every table row's players, minutes, sessions, D1 / D7, growth (all match; MANSION TYCOON 2 days). Droid HUD texts and positions (timers 01:27:41, 07:41, 27:41, 14:02 0/3, 48.09Qa 137.7x, 4 sub-currencies, leaderboard, companion cards, native quickbar with DL-44, level badge 175 10,806/20,536); per-droid "9.88M/s", "+25.80M/s", "387.82T" labels; feed line; "PLACE DROID" / "2/3" fusion; "BUILDING GUNRUNNER EPIC", "+1,205 XP"; House stack (3:46:45, 56, 58:29, 771,576,263, 24,991/s +35 %, sign with $1.4B and 132 likes, 8 players, 2-slot quickbar); Supermarket pills, hotbar, star 2 3/90, "STORE CLOSED TUE DAY 2"; Snow HUD (89 %, Buy a shovel 0/1, 35 / 13, 0/60, 01:12:21, 100 % card); Prison (Night ends 00:41, $5K TO UNLOCK, TOTAL CPS 7/sec, BUSTED, RESPAWNING IN 2, "version 9"); Z4aGV "Fancy Furniture" card; COMBAT POINTS wall.
+
+**Corrected (what -> what).**
+- Supermarket "quest card from the first second" -> no card in the level-1 frame f1; card appears by level 2 (f2).
+- Crafting prompt cited at d9FxOyQe6WQ f1 -> it is in f2; f1 is a cinematic. f2 and f3 carry a streamer face-cam (left third), now stated.
+- House key hints "5 lines" -> 6.
+- Life Day countdown "world billboard that moves with the camera" -> same screen position in f2 and f3, likely screen-space overlay (unverified); contradicts rule 8 if HUD.
+- "[tycoon] 6, median D1 14" word stat -> not reproducible, marked unverified; "tycoon" median D1 16 here vs 17 in platform-data.md.
+- Super Rebirth timing "rebirth 12" vs "after cap 40" -> flagged as inconsistent between sources.
+- "I Beat Fortnite Droid Tycoon" end state -> (guess).
+
+**Marked unverified / (guess).** All YouTube view counts and video titles (the meta files are empty after HTTP 429, so they could not be re-checked; they come from the search listing); all web-guide numbers (rebirth costs, 40 ranks, Nova Crystals) and the 1 May / 26 Jun 2026 launch dates (search snippets only; one search here could not confirm Rebirth 40 numbers); crate / mission / event cadences stay upper-bound guesses as the report says; pickaxe-speed-up rule; "never punish on the plot" (n = 1); public-sign causality.
+
+**Conflicts with references.** hud-budget.md (tycoon 7-9 groups; all sim/tycoon leaders hide the native quickbar; money up to 6.5 % H) vs this report (4-9 groups; Droid keeps the quickbar; House money ~4 % H): the report states the override in section 6, which the frames support (Droid f2 quickbar visible). hud-budget.md "centre empty for leaders" vs the Life Day overlay (see above). platform-data.md "tycoon" word median D1 17 vs 16 here. No conflict found with fortnite-fit.md, roblox-method.md (Card Tycoon 55/39, Snow Cabin 7/1 vs 8/1 here: use island row) or level-metrics.
+
+**Trust: medium-high.** Numbers and HUD readings are solid; weaker parts are web-sourced progression numbers, view counts and the "first 60 seconds" (not observed).

@@ -73,7 +73,9 @@ data cannot promise.
 **Gate 7 - Roblox worksheet** (sims, tycoons, collection, steal, "+1", evolution, or "Roblox" in the wish;
 `roblox-method.md` §2-3, §5-6). Output: the eight answers in order (toy, loop, number, visible status, friction with a
 shield, session-end hook, come-back clocks, weekly show), each with a Fortnite verb or device; the first-60-s beat
-sheet; the ten checks. Pass: all eight concrete, at least 8 of 10 checks including a native verb, others changing my
+sheet; the ten checks; players per server (4-8); the newcomer shield; one line on monetization (only group A). Write
+the worksheet out in the pitch, not only the result. Own theme and own creatures - never the trend's characters
+(brainrot memes) or a Roblox game's name, art or layout. Pass: all eight concrete, at least 8 of 10 checks including a native verb, others changing my
 outcome at 4-8 players per server, and two clocks (<= 1 h and >= 1 day); nothing from group B (pressure timers, paid
 random items without odds, paid steals or recovery). Fail: a one-verb novelty with nothing persistent (median D1 14,
 D7 2) -> add base, others and clocks, or drop it.

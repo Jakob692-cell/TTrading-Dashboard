@@ -2,7 +2,7 @@
 
 > **Read when:** gate 3 for this format - sections 11 (winners vs losers) and 12 (blueprint) first.
 >
-> Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). The skeptic pass has not run on this file yet: treat single numbers as research notes. Re-check numbers you
+> Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
 > build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
 > is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
 > research workspace; frames: `references/frames/party_arcade/` (with `captions.md`); island list: `formats/islands/party_arcade.md`.
@@ -20,7 +20,7 @@ The cluster is not one format. The lead's list mixes five different things, and 
 |---|---|---|
 | A. **Native PvP with a short round and instant re-queue** (3-team zero build, BR with team-up, sport with weapons) | Rapid 2V2V2, Community Frenzy, FORT LOCK soccer, Guards vs Players Squid Deathmatch | 34-43 / 18-32 |
 | B. **Hangout with a native melee weapon** (best guess for VIOLET 2.0) | VIOLET 2.0 | 60 / 47 |
-| C. **Party show: a sequence of short elimination games against other players** | GENESIS SQUID GAME, MINIGAME BOX PVP, Minigame Pillars, PARTY GOLF, [OCTO 2] | 13-22 / 4-8 |
+| C. **Party show: a sequence of short elimination games against other players** | GENESIS SQUID GAME, MINIGAME BOX PVP, Minigame Pillars, PARTY GOLF, [OCTO 2] | 13-22 / 3-8 (OCTO 2: 13 / 3) |
 | D. **PvE run with finite content** (rooms, heists, a lava course, escape) | The Floor Is LAVA, How To Rob A Bank, MECCHA ESCAPE, SQUID GAME ESCAPE, Zombie Raiders, ESCAPE FROM CREEPER | 4-17 / 1-6 |
 | E. **One-verb sim with a big verb in the title** (clean, nuke, merge) | CLEAN THE SNOW, CLEAN THE BALL HOUSE, NUKE YOUR CITY, SUPER MERGE A NUKE | 5-21 (48 new) / 1-2 |
 
@@ -45,7 +45,7 @@ without a menu. Retention ranks in exactly that order:
 
 **Q2. MECCHA ESCAPE [ROGUELIKE] (32K, D1 8)?** A 1-4 player co-op run through "25 ROOMS - constantly patrolled by guards"
 (loading screen) [yt:Rg3n36OG5yQ f1]. Between runs it is a sim lobby: an "INFINITE SLIDE" sign, a "SPECIAL WEAPON" kiosk,
-an "UPGRADE" stand, a right-hand column of multipliers (11.0 / 1.0x / 0.1/s / 2.0x), money 8.56K, a "FAVORITE CREATOR"
+an "UPGRADE" stand, a right-hand column of multipliers (6 rows: f2 reads 11.0 / 1.0x / 0.1/s / 0.1/s / 1.0x / 0, f3 reads 8.56K / 2.0x / 0.2/s / 0.2/s / 1.0x / 0; the top row 8.56K looks like money), a "FAVORITE CREATOR"
 button, and **three "Playtime Reward 2 / 5 / 10 minutes" panels top-left** [yt:Rg3n36OG5yQ f2, f3]. The creator account
 is named `rp-xp-og-map-1v1` [api]: an XP-map seller (guess). Players grew from 5,940 to 52,366 a day within the week
 [api], while D1 stayed at 8-9: it is title traffic, and nothing brings players back. **Does not fit as built:** a finite
@@ -53,7 +53,7 @@ PvE run plus a playtime-reward HUD.
 
 **Q3. How To Rob A Bank [HEIST]?** **A movie tie-in.** Amazon MGM Studios published "How To Rob A Bank | Fortnite
 Announcement Trailer" 4 weeks ago (851,666 views) with "Developed in Fortnite" and "This is not sponsored, endorsed, or
-administered by Epic Games" [yt:BWq8-1RITYI thumb]. Players jumped from 3,509 to 43,970 on 25 Nov and reached 68,950
+administered by Epic Games" [yt:BWq8-1RITYI thumb]. Players jumped from 3,509 to 43,970 on 25 Nov and reached 68,950 (the announcement trailer is 4 weeks old, so the cause of the 25 Nov jump is not shown (guess))
 [api]. Creator: `hazecoding` [api]. Loading screen: "complete 20 unique heists / secure the loot and escape / upgrade your
 damage, weapons and loot you can carry" [yt:8IuCHCwTVnA f1]. In play: a detection meter top-centre, "SECURED CASH $0 /
 YOUR BAG $593 / $800" top-left, "CURRENT OBJECTIVE!! Secure cash ... at least $391 in the extraction van (25 % of the
@@ -65,14 +65,14 @@ Works on the hand (shoot, carry, interact), not as a reason to come back.
 AUTO DROPPER $0 / $100", a "DOOMSDAY 0 / 1.00K TNT, LEVEL 1 / MAX 23" machine, a button bar REBIRTH / AUTO CLICK / PETS /
 SHOP / SETTINGS, a pet, a top-right leaderboard, a left currency column (money with "x99.7K" multiplier, gems 132)
 [yt:qnwDvGBftCU f1, f3]. The shop sells for V-Bucks inside the island: "VIP Nuke - x2 money forever - 300" and "Starter
-Pack - 100" [yt:qnwDvGBftCU f2]. Spike and collapse: 2,580 > 81,687 (27 Nov) > 3,325 a day; D1 16, D7 2 [api]. The verb
+Pack - 100" [yt:qnwDvGBftCU f2]. Spike and collapse: 2,580 (23 Nov) > 81,687 (27 Nov) > 16,517 (29 Nov) a day; D1 16, D7 2 [api] (skeptic: the 3,325 first written here is the partial 30 Nov day, not a full day). The verb
 "nuke" sells the title; the loop is auto-click and watch (C1 = 1).
 
 **Q5. CLEAN THE BALL HOUSE?** A one-verb clean sim: sweep a house full of coloured plastic balls with a tool, rooms with a
-% bar ("Bedroom 33.0 %", "Upstairs 95.3 %", "Back Yard 68.0 %"), a bag "8 / 15", money top-right, a hotbar of locked tools
-priced $200 to $150K [yt:FwiSOaB9lok f2, f3]. 499 > 55,378 a day in 7 days (x36.8 the platform), D1 21 but D7 2-5 [api].
+% bar ("Bedroom 33.0 %" (unverified, not in f2/f3), "Upstairs 95.3 %", "Back Yard 68.0 %"), a bag "8 / 15" (unverified; f2/f3 show 49 / 105 and 96 / 138), money top-right, a hotbar of locked tools
+priced $200 (unverified; the lowest price in f2/f3 is $1,500) to $150K [yt:FwiSOaB9lok f2, f3]. 499 > 55,378 a day in 7 days (x36.8 the platform), D1 21 but D7 2-5 [api].
 Its sister CLEAN THE SNOW shows what comes next: 53,415 > 4,334 a day in the same week, D1 5, D7 1 [api]
-[yt:YN7S5_OWPGk f2, f3]. A "CLEAN THE ..." title is a seven-day ride (10 such islands live, 9 with D7 <= 2) [api].
+[yt:YN7S5_OWPGk f2, f3]. A "CLEAN THE ..." title is a seven-day ride (skeptic: 50 islands carry the words, 8 are above 1,000 a day; the 5 of those with a D7 reading all show D7 <= 2, 3 are too new to have one) [api].
 
 **Q6. The Floor Is LAVA?** 51,308 a day but falling every day (60,449 > 27,134), D1 10, D7 3, tags "pve, deathrun"
 [api]. No gameplay video of this island found (14 searches); the format in video is a ranked creator tournament
@@ -94,14 +94,14 @@ locations, "First team to win 10 rounds wins the game", "Choose your team", "Vot
 loading screen [yt:ho7iFctZfWM f1]. The island page: "no wait between rounds", "41+ scenarios", an LTM "Mythic Goldfish",
 an automated anti-teaming check, nine shotguns to choose from [web:fortnite.com/@pharaohcm/7675-8305-9560, via search].
 In play: code text with **"versão 47"** (version 47) top-centre, native minimap + storm 0:45 + alive 5 + "RODADA 01/100",
-three team score rows "Team 1/2/3 Round Wins: x/10" right, a rank card "Bronze I 0 / 50" above health [yt:ho7iFctZfWM
+three team score rows "Team 1/2/3 Round Wins: x/10" right (skeptic: f2 shows Team 3 at 1/10 and f3 at 4/10 while both read "RODADA 01/100", so that counter is not the round number of the game; its meaning is unverified), a rank card "Bronze I 0 / 50" above health [yt:ho7iFctZfWM
 f2, f3]. 59.5 min a day, 23.2 min a session, 2.56 sessions [api]. **This is the model island of the cluster.**
 
 **Q9. VIOLET 2.0 (D1 60 / D7 47, 4.34 sessions a day) - what is it?** Partly established. Creator `s2y`, tags "funny,
 minigame", 14 players on the server in the clip [api; yt:1QQkAv16Qc0 f2]. Live play shows a park world under
 **purple-foliage trees**, giant wooden letters (an "...OP" sign, guess "SHOP"), a plaza with a pink crystal and a waterfall,
 a **native melee weapon** (key-hint list: "Attack | (Hold) Whirlwind Attack | (In-Air) Jump Attack; Block | (Hold) Lock
-On"), the native round timer at "116:54" (an endless ~2 h round), a gold-coin counter right-middle, the code as plain white
+On"), the native round timer at "116:54" (the reading "endless ~2 h round" is a guess), a gold-coin counter right-middle, the code as plain white
 text top-centre, and otherwise the native HUD [yt:1QQkAv16Qc0 f2, f3]. Thumbnail: "VIOLET" in white serif over a purple
 garden with two crossed swords [yt:1QQkAv16Qc0 thumb]. Best reading (guess): **a community hangout with sword fighting and
 small minigames**, the kind of place a friend group or a community returns to every day (96 min a day). No description,
@@ -122,7 +122,7 @@ players re-queue (calc, guess). Its Shorts sell betrayal ("This player betrayed 
    team / Vote for loadout / First team to win 10 rounds wins the game" [yt:ho7iFctZfWM f1]; Rob A Bank "complete 20 unique
    heists / secure the loot and escape / upgrade ..." [yt:8IuCHCwTVnA f1]; Party Golf "Hit the ball / Master the physics /
    Party with friends" [yt:0sN5_CzV6xo f1]; MECCHA "1-4 players / 25 ROOMS - constantly patrolled by guards"
-   [yt:Rg3n36OG5yQ f1]. 5-7 words per line, one emoji each.
+   [yt:Rg3n36OG5yQ f1]. Skeptic correction: measured lines are 3-10 words (Rapid 3 / 3 / 9, Party Golf 3 / 3 / 3, Rob A Bank 4 / 5 / 10); an emoji per line only on Party Golf and Rob A Bank, none on Rapid [yt:ho7iFctZfWM f1; yt:0sN5_CzV6xo f1; yt:8IuCHCwTVnA f1].
 2. **A title card with the game's name at round start** plus one announcer subtitle: "GAME ONE - RED LIGHT, GREEN LIGHT",
    "ANNOUNCER: Welcome to 'Red Light - Green Light.'" [yt:RpCk9xljqw8 f3].
 3. **One objective line, replaced as you go**: "CURRENT OBJECTIVE!! ENTER THE SUPERMARKET" > "SECURE CASH ..." > "Escape -
@@ -146,7 +146,7 @@ bracket tag: "The Floor Is LAVA🔥", "How To Rob A Bank [HEIST]", "MECCHA ESCAP
 BALL HOUSE", "GENESIS SQUID GAME", "MINIGAME BOX PVP 📦 100+ Minigames 👑" [api]. The retainers name a **format and a
 number**: "Rapid 2V2V2 Zero Build 💎", "VIOLET 2.0", "[FIXES] FORT LOCK: SOCCER/FOOTBALL" (the "[FIXES]" tag is a patch
 announcement in the title) [api]. "roguelike" in a title: 27 of 573 islands above 1,000 a day - a word with a high hit rate
-and weak D1 [ref:platform-data.md 7].
+and weak D1 [ref:platform-data.md 7] (skeptic: the median D1 of those 27 islands is 19 %, above this cluster's 16 %; "weak" holds for the leader MECCHA, 9).
 
 ---
 
@@ -232,8 +232,8 @@ your bag at a campfire", then a yard full of snow with the first task "Buy a sho
 **A. Native PvP short-round (Rapid 2V2V2)**
 - Verbs: shoot, run, take cover, heal (zero build, so no building). Loadout by team vote at round start [yt:ho7iFctZfWM f1].
 - Loop: round in one of 41+ locations > last duo standing wins the round > next location without waiting; game = first
-  team to 10 round wins; a game counter "RODADA 01/100" [yt:ho7iFctZfWM f2, f3; web:fortnite.com/@pharaohcm].
-- Round length: storm 0:52 then 0:45 in round 1 (calc: under 2 min per round, guess). Respawn: none inside a round
+  team to 10 round wins; a counter "RODADA 01/100" (meaning unverified, see Q8) [yt:ho7iFctZfWM f2, f3; web:fortnite.com/@pharaohcm].
+- Round length: storm 0:52 (f2, score total 1) and 0:45 (f3, score total 5) come from two different rounds, so no round length can be derived (unverified; skeptic correction of "round 1" and "under 2 min"). Respawn: none inside a round
   (guess); everyone is back next round.
 - Weak players stay because a round is short, a duo partner carries, and there are 3 teams (a third party can steal a fight).
 - Learning: loading screen, then the score rows explain themselves.
@@ -244,7 +244,7 @@ a stronger stranger can adopt them by emote; betrayal is the story [yt:KFRMzpDVy
 
 **C. Party show (GENESIS SQUID GAME)**
 - Verbs: run, stop, shove (R2 push), hide, carry a keycard to a door ("WRONG KEYCARD!") [yt:a-3F_7NpZP4 f2;
-  yt:FvWxHWVbyvo f1, f2]; first-person shooting in the "Rebellion" finale (shield 200, coins 6.13K, task "Eliminate Guards
+  yt:FvWxHWVbyvo f1, f2]; first-person shooting in the "Rebellion" finale (health 200 / shield 0 per the bars, coins 6.13K, task "Eliminate Guards
   to find the Managing Room Pass 2/50") [yt:1ZDSSvT7Oag f1-f3].
 - Loop: game 1 > 2 > ... > finale; a game has a big timer (01:20 seen); losers are eliminated; the winner of the show wins.
 - Session 11.3 min x 2.29 sessions [api]: about one show per session (guess).
@@ -299,7 +299,7 @@ Sizes read off 1280x720 frames, +-1 point.
 | health / shield | BL | native | native | 85 / 100, 50 |
 | quickbar + ammo | BR | native | native | 5 slots |
 Custom: 4 (code, round counter, team rows, rank). Native hidden: none visible (the minimap seems hidden; the native line under
-it stays). Budget: PvP 1v1/box <= 2, team modes <= 4 [ref:hud-budget.md f rule 1]. A 3-team mode at 4 is inside the
+it stays). Budget: PvP 1v1/box <= 2, RvB / Bed Wars team modes <= 4 [ref:hud-budget.md f rule 1]. A 3-team mode at 4 is inside the
 team-mode budget. The team rows are 17 % H tall together, which is large; one compact bar would do.
 
 **GENESIS SQUID GAME** [yt:a-3F_7NpZP4 f1-f3; yt:1ZDSSvT7Oag f1-f3]
@@ -307,13 +307,13 @@ team-mode budget. The team rows are 17 % H tall together, which is large; one co
 |---|---|---|---|---|
 | code pill (magnifier) | TC | 3.9 | custom | "🔍 5581-8600-6431" |
 | game timer | TC under the pill | ~5 | custom | "01:20" digital |
-| push counter with key glyph | ML | 4.7 (12.5 % W) | custom | "R2 Schubsen 0 / -1" |
+| push counter with key glyph | ML | 4.7 (12.5 % W) | custom | "R2 Schubsen -1" (the frame shows only "-1") |
 | distance markers | world | 1.5 | native markers | "351 m", "232 m" |
 | health (empty in shows) | BL | native | native | 0 / 0 |
 | quickbar (1 push item) | BC | ~6 per slot | native-style | - |
 | coin counter (Rebellion) | ML | 3.5 | custom | "6.13K" |
 | task tracker (Rebellion) | TL | 4 | custom / native quest | "Eliminate Guards to find the Managing Room Pass 2/50" |
-Custom in a show game: 3 (pill, timer, push). Minimap hidden, build bar hidden. Inside a pillars / party budget of <= 3
+Custom in a show game: 3 (pill, timer, push). Minimap hidden, build bar hidden. Inside the Pillars / piece control / parkour / hangout budget of <= 3 (hud-budget has no "party show" row; applying it is a guess)
 [ref:hud-budget.md f rule 1].
 
 **Community Frenzy** [yt:Wj0lRsASV2o f2, f3]: code pill TC 3 % H (purple); "EMOTE TO SQUAD UP" + 2 slot rows TL ~9 % H; the
@@ -337,7 +337,7 @@ widget, 2 lines); native timer / players / elims TR; native health and quickbar.
 Custom: 6 groups. Native combat HUD replaced. Over a PvE / horror budget of 5 groups [ref:hud-budget.md f rule 1].
 
 **MECCHA ESCAPE lobby** [yt:Rg3n36OG5yQ f2, f3]: 3 "Playtime Reward" panels TL (~25 % H together), multiplier column MR
-(7 rows, ~25 % H), "FAVORITE CREATOR" button + weapon counter ML, world signs everywhere. Custom: >= 4 groups, one of them
+(6 rows, ~30 % H), "FAVORITE CREATOR" button + weapon counter ML, world signs everywhere. Custom: >= 4 groups, one of them
 the playtime tracker that hud-budget rule 12 forbids (4 of 10 low-retention islands had it) [ref:hud-budget.md f rule 12].
 MECCHA (D1 9) confirms the rule.
 
@@ -347,7 +347,7 @@ Inside the sim budget (<= 8) [ref:hud-budget.md f rule 1].
 
 **CLEAN THE SNOW / BALL HOUSE** [yt:YN7S5_OWPGk f2, f3; yt:FwiSOaB9lok f2, f3]: room % panel TL, task line TL, logo TC (snow)
 or nothing (ball house), currency TR, bag counter BL, custom hotbar BC (2 to 12 slots incl. priced locked tools), timer BR
-("01:12:21", a playtime clock, snow). Custom: 5-6 groups.
+("01:12:21", a playtime clock (guess), snow). Custom: 5-6 groups.
 
 **Does the cluster stay inside the budget?** The retainers do (Rapid 4 in a 3-team mode, Frenzy 2, VIOLET 2, Squid 3).
 The heavy HUDs are on the no-return islands (Rob A Bank 6 groups, MECCHA >= 4 plus playtime panels), but the sims with 6
@@ -365,7 +365,7 @@ the PvP pill limit of 3 %; tolerate up to 4 %.
 | Item | Value | Evidence |
 |---|---|---|
 | Time to first action | not measured; guesses: Rapid <= 15 s, Frenzy <= 20 s after landing, Squid 20-40 s, Rob A Bank 15-30 s, clean sims <= 10 s | section 3 (guess) |
-| Round length | Rapid: storm 0:52 > 0:45 in round 1, a round < 2 min (guess); Squid game timer 01:20; Rob A Bank van timer 03:33-03:54 seen, a heist about 4-5 min (guess) | [yt:ho7iFctZfWM f2, f3; yt:a-3F_7NpZP4 f2; yt:_ofBpAuBxU8 f1, f3] |
+| Round length | Rapid: storm 0:52 and 0:45 seen in two different rounds, round length not derivable (unverified); Squid game timer 01:20; Rob A Bank van timer 03:33-03:54 seen, a heist about 4-5 min (guess) | [yt:ho7iFctZfWM f2, f3; yt:a-3F_7NpZP4 f2; yt:_ofBpAuBxU8 f1, f3] |
 | Between rounds | Rapid "no wait between rounds" (page); Squid not measured; Frenzy = re-queue | [web:fortnite.com/@pharaohcm] |
 | Respawn | none inside a round (Rapid, Squid, Frenzy) (guess) | - |
 | Reward cadence | Rob A Bank: cash pops per loot item ("+$153"); clean sims: bag fill per sweep, unload every 15-138 items | [yt:_ofBpAuBxU8 f1; yt:FwiSOaB9lok f2-f3] |
@@ -466,23 +466,23 @@ MECCHA ESCAPE over brick, RAPID 2v2v2 in pink chrome, HOW TO ROB A BANK in neon 
    at 1.09-1.18 sessions (Lava, Rob A Bank, MECCHA, Creeper) [api].
 3. **Finite content empties.** Rob A Bank sells "20 unique heists", MECCHA "25 rooms" [loading screens]; a run you finish
    is a run you do not repeat. CLEAN THE SNOW fell from 53,415 to 4,334 in 6 days, Zombie Raiders from 72,533 to 8,692,
-   NUKE YOUR CITY from 81,687 to 3,325 in 3 days [api daily]. Rising ones (CLEAN THE BALL HOUSE x36.8, MECCHA x2.1) carry
+   NUKE YOUR CITY from 81,687 to 16,517 in 2 days [api daily; the 3,325 first written here is the partial 30 Nov day]. Rising ones (CLEAN THE BALL HOUSE x36.8, MECCHA x2.1) carry
    the same D7 of 2 [api] and will follow (guess).
 4. **Traffic was bought or borrowed, not earned, on several no-return leaders.** Rob A Bank = Amazon MGM film tie-in
-   (851K-view trailer, jump on 25 Nov) [yt:BWq8-1RITYI; api]; Zombie Raiders sits in "The Walking Dead Universe" category
+   (851K-view trailer posted about 4 weeks ago, jump on 25 Nov: the timing link is a guess; the film's official trailer has 17.7M views [yt search row]) [yt:BWq8-1RITYI; api]; Zombie Raiders sits in "The Walking Dead Universe" category
    [api]; GENESIS SQUID uses Epic's licensed Squid Game assets [web:dev.epicgames.com working-with-squid-game-islands];
    PARTY GOLF jumped 4x in two days alongside a creator Shorts burst [api; search rows]. Paid reach brings visitors; it
    does not change D1.
 5. **What the failed variants added:** an NPC opponent (Rob A Bank, MECCHA, Creeper), a lobby economy with upgrades,
    multipliers and playtime panels (MECCHA), a V-Bucks pack shop and auto-click (NUKE), a one-verb sweep (CLEAN). **What
    they removed:** other players as the challenge, and the instant next round.
-6. **The minigame label halves retention when added to a clean PvP core.** Minigame Pillars 14 / 4 vs PILLARS 33 / 18;
-   MINIGAME BOX PVP 20 / 6 vs BOX PVP 33 / 18 [api; ref:trends-now.md 19]. A variety playlist is a weekend mode, not a
+6. **The minigame label cuts retention when added to a clean PvP core (D1 -33 to -58 %, D7 -63 to -78 %).** Minigame Pillars 14 / 4 vs PILLARS 33 / 18;
+   MINIGAME BOX PVP 20 / 6 vs BOX PVP 30 / 16 [api] (skeptic: 33 / 18 was wrong; Piece Control 2v2 is 33 / 19) [ref:trends-now.md 19, not re-checked]. A variety playlist is a weekend mode, not a
    core. Contradicts `viral-design.md` 4 ("100-minigame vote map fell to 1.0K"): it holds 50,826 a day, rising
    45,758 > 60,669 this week [api] - big, but D1 20.
 7. **A version number and "[FIXES]" in public = an island that is maintained.** Rapid shows "versão 47" in the HUD, FORT
    LOCK carries "[FIXES]" in the title, VIOLET "2.0" [yt:ho7iFctZfWM f2; api]. None of the no-return islands shows a
-   version.
+   version in the frames seen (GENESIS SQUID also carries a small "version 10" in its code line, read at low resolution [yt:RpCk9xljqw8 f3]).
 8. **HUD weight does not separate them.** Retainers 2-4 custom elements, the clean sims 5-6 groups, Rob A Bank 6; the
    sims with 6 groups fail like Rob A Bank. Only the playtime-reward panel (MECCHA) is a direct loser signal (section 6).
 9. **The best retainer is small.** VIOLET 2.0 (60 / 47) and Community Frenzy (43 / 25) have 5,610 and 6,919 players a day
@@ -494,27 +494,27 @@ MECCHA ESCAPE over brick, RAPID 2v2v2 in pink chrome, HOW TO ROB A BANK in neon 
 
 **(a) Rules**
 1. Make the opponent other players. A party / arcade map whose challenge is an NPC, a script or a course: expect D1 <= 12
-   (Rob A Bank 10, MECCHA 9, Lava 10, Creeper 4 [api]).
+   (Rob A Bank 10, MECCHA 9, Lava 10, Creeper 4 [api]); exceptions seen: SQUID GAME ESCAPE [ROGUELIKE] 17 / 6 and SQUID GAME TYCOON 22 / 8 (licensed hook, still no human opponent) [api].
 2. One unit of play (round, life, show) lasts 2-12 min; a session holds 2-10 of them. Target sessions a day >= 2
-   (Rapid 2.56, Squid 2.29, Frenzy 10.13 [api]).
-3. Next unit starts in <= 10 s without a menu: re-queue on death, next round on the spot ("no wait between rounds").
-4. Put exactly three rules of 5-8 words each on the loading screen (win condition, team, the one twist) - Rapid's three
+   (Rapid 2.56, Squid 2.29, Frenzy 10.13 [api]). The 2-12 min unit length is a guess: no round length was measured, only 6.8-11.3 min sessions [api] and Squid's 01:20 game timer; level-metrics-and-speed.md wants last-one-standing rounds <= 3 min.
+3. Next unit starts in <= 10 s (guess; rests on a web snippet "no wait between rounds", not seen in play; CONFLICT: level-metrics-and-speed.md puts the round gap at <= 15 s because a Verse round change alone costs about 11 s) without a menu: re-queue on death, next round on the spot ("no wait between rounds").
+4. Put exactly three rules of 3-10 words each (observed range, see Q11) on the loading screen (win condition, team, the one twist) - Rapid's three
    lines carry the whole game.
-5. Announce each game with a title card + one announcer line, visible 2-3 s, then play (Squid).
-6. Show one objective line at a time, top-left or right-middle, <= 4 % H, replaced when done.
+5. Announce each game with a title card + one announcer line, visible 2-3 s (guess: duration not measured), then play (Squid).
+6. Show one objective line at a time, top-left or right-middle, <= 4 % H (guess: observed objective panels are 13 % H on Rob A Bank; the Squid Rebellion task line is about 4 % H), replaced when done.
 7. Keep the native combat HUD in PvP variants; add <= 3 custom elements (pill, score, rank). Party shows: pill + one game
-   timer at <= 5 % H + <= 1 counter.
-8. Team score for 3 teams: 3 rows at <= 3 % H each, top-right under the native minimap row.
+   timer at <= 5 % H + <= 1 counter (guess; CONFLICT: hud-budget.md f rule 4 caps the pill at 3 % H and rule 5 allows a larger hero number only for sim money and the horror timer; also this rule says <= 3 custom while section 6 counts Rapid's 4 as inside the team-mode budget).
+8. Team score for 3 teams: 3 rows at <= 3 % H each, top-right under the native minimap row (guess; CONFLICT: hud-budget.md f rule 3 allows only <= 4.5 % H under the minimap, 3 rows of 3 % are 9 %; Rapid's own rows measure about 5.6 % H each).
 9. Use the native weapons and movement; a twist may change one thing (team-up by emote, zero build, rotating location,
    push item).
 10. Rotate the arena: 10+ locations or 6+ show games in one island (Rapid 41+ scenarios; Squid 9 games).
 11. Ship a visible version: a version tag in the code line or "2.0" / "[FIXES]" in the title, an LTM every 1-2 weeks
-    (Rapid "Mythic Goldfish", Frenzy LTM weekends).
+    (Rapid "Mythic Goldfish", Frenzy LTM weekends; the 1-2 week cadence is a guess, only the existence of LTMs is sourced, from web snippets).
 12. Use a hook players already know from TV or the playground (squid, lava, tag, golf) - it replaces the tutorial.
-13. Give a light, social meta: rank with a 0/50 bar above health, or redeem codes that unlock a cosmetic; no economy.
+13. Give a light, social meta: rank with a 0/50 bar above health, or redeem codes that unlock a cosmetic; no economy (guess that the rank persists; the code reward is seen only as a Short caption).
 14. If you use a finite PvE run, sell it as a one-evening event and plan a new title every 7 days (CLEAN THE ... pattern:
-    peak in 2-3 days, -90 % in 6 days [api daily]).
-15. Gate with `fn.py words` before adding "minigame", "roguelike", "clean the", "nuke": they pull visitors with D1 8-16 %.
+    SNOW peaked on day 1 and fell 92 % in 6 days, NUKE fell 80 % in 2 days after its day-5 peak, BALL HOUSE was still rising on day 7 [api daily]).
+15. Gate with `fn.py words` before adding "minigame", "roguelike", "clean the", "nuke": they pull visitors (skeptic: median D1 of their islands above 1,000 a day is 20 / 19 / 11 / 16 % [api words], not 8-16 %; the script is fn_platform.py).
 
 **(b) NEVER**
 1. Never build a party map whose challenge is only NPCs, a timer or a course and call it retention-first.
@@ -587,3 +587,31 @@ to the design gates: **"In 8 of 10 seconds, is the player beating another player
   f2-f3 partly covered by a stream overlay (HUD readable); one Short failed to download (-aSbTWgIsw0).
 - Island descriptions of Rob A Bank, MECCHA, NUKE and CLEAN not found (fortnite.com / fortnite.gg not reachable; web
   search did not index them).
+
+---
+
+## Verification (skeptic, 2026-11-30)
+
+**Checked.** All 22 islands of the section 2 table re-run with `fn_platform.py island` (batch), plus the daily series of 10 of them (`metrics.jsonl`), the title-word counts (`words`: roguelike, clean the, nuke, minigame), `find` for "clean the", "squid" and "floor is lava", and the PILLARS / BOX PVP comparison islands. 19 frames and thumbnails opened and compared with the claims made about them: ho7iFctZfWM f1-f3, a-3F_7NpZP4 f2, Rg3n36OG5yQ f2-f3, RpCk9xljqw8 f3, _ofBpAuBxU8 f1, 8IuCHCwTVnA f1, qnwDvGBftCU f2, 1QQkAv16Qc0 f2, Wj0lRsASV2o f3, YN7S5_OWPGk f2, FwiSOaB9lok f2-f3, 1ZDSSvT7Oag f1, 0sN5_CzV6xo f1, KFRMzpDVyXc f1, BWq8-1RITYI thumb. View counts re-read with `yt_search.py` (trailer 851,666; secret-code Shorts 211K / 101K; Frenzy Short 32K). The per-video `_meta.json` files are empty (HTTP 429), so ages and view counts rest on search rows only.
+
+**Confirmed.** Every row of the section 2 table (players, ccu, mpp, m/session, sessions, D1, D7, growth = trend / 1.38) matches the API. Confirmed in frames: Rapid loading screen (three lines), the Rapid HUD (code text with "versao 47", three team rows, "Bronze I 0 / 50" above health, "RODADA 01/100"); Squid timer 01:20, bibs, push counter ML, code pill TC, "GAME ONE" title card plus announcer line, the mask-code caption; MECCHA playtime panels, kiosk, "FAVORITE CREATOR", "UPGRADE"; Rob A Bank HUD (cash $0, bag $593 / $800, objective $391 / 25 %, van 03:54, +$153, 6-slot hotbar, player card); NUKE shop (VIP Nuke 300, Starter Pack 100, "Only valid in this island"); VIOLET key hints, 116:54 timer, plain-text code, coin counter; Frenzy "EMOTE TO SQUAD UP", pill, storm 0:45, vehicle prompt, Kinetic Blade hints, radio widget; CLEAN THE SNOW and BALL HOUSE HUDs (room % + task line, bag 0 / 60, 49 / 105, 96 / 138, money, locked tool prices); film trailer card "Developed in Fortnite"; the Frenzy Short caption. The Squid-Game-by-verb ladder (34/18, 22/8, 22/8, 17/6, 9/2, 6/1), the PILLARS 33/18 contrast, the roguelike count (27 of 573) and BOX PVP rising 45,758 > 60,669 all hold.
+
+**Corrected (what -> what).**
+- NUKE YOUR CITY "81,687 > 3,325 in 3 days" -> 81,687 (27 Nov) > 16,517 (29 Nov) in 2 days; 3,325 is the partial 30 Nov day (Q4 and section 11.3). The picks/captions.md still carries the old 3,325.
+- "10 CLEAN THE ... islands live, 9 with D7 <= 2" -> 50 islands carry the words, 8 above 1,000 a day, 5 of them with a D7 reading all <= 2, 3 too new.
+- Loading-screen rule lines "5-7 words, one emoji each" / rule 4 "5-8 words" -> 3-10 words (Rapid 3/3/9, Golf 3/3/3, Rob 4/5/10); emoji only on Golf and Rob.
+- Rapid "storm 0:52 then 0:45 in round 1, round < 2 min" -> two different rounds (Team 3 is at 1/10 in f2 and 4/10 in f3), round length not derivable; "RODADA 01/100" is not the round number of the game.
+- MECCHA multiplier column "7 rows, 11.0 / 1.0x / 0.1/s / 2.0x" -> 6 rows, two frames with different values (11.0 vs 8.56K top row).
+- Squid push counter "0 / -1" -> "-1". Rebellion "shield 200" -> health 200, shield 0.
+- "BOX PVP 33 / 18" -> 30 / 16 (33 / 19 is Piece Control 2v2); "minigame label halves retention" -> D1 -33 to -58 %, D7 -63 to -78 %.
+- Rule 15 "D1 8-16 %" for minigame / roguelike / clean the / nuke -> median D1 of their islands above 1,000 a day is 20 / 19 / 11 / 16 %.
+- Rule 14 "peak in 2-3 days, -90 % in 6 days" -> SNOW peak day 1, -92 % in 6 days; NUKE -80 % in 2 days; BALL HOUSE still rising.
+- Rule 1 "D1 <= 12" now lists the exceptions SQUID GAME ESCAPE 17 and SQUID GAME TYCOON 22.
+- Sub-format C D7 range 4-8 -> 3-8. Hud-budget names: "team modes <= 4" is RvB / Bed Wars; "pillars / party <= 3" has no party row.
+- Section 11.7 "none of the no-return islands shows a version": the frames show none, but GENESIS SQUID also has a small "version 10" in its code line.
+
+**Marked unverified or guess.** Ball House "Bedroom 33.0 %", bag "8 / 15" and the "$200" first tool price (not in f2/f3; the lowest price seen is $1,500); VIOLET "endless 2 h round"; the CLEAN THE SNOW "01:12:21" as a playtime clock; the causal link between the Rob A Bank trailer (4 weeks old) and the 25 Nov jump; blueprint rules 2 (unit length 2-12 min), 3 (<= 10 s), 5 (2-3 s title card), 6 (<= 4 % H line), 8, 11 (LTM cadence), 13 (rank persists). Not re-checked: the Q8 / Q10 web snippets (pharaohcm page, digg), the 40-player Frenzy size, the AeJyOmj9nFo "VICTORY +50 gold" frame, the MECCHA / Rob A Bank / Golf loading-screen frames other than those listed, all `[ref:trends-now.md]` citations (file not in the v3 reference list), FFS sub-scores C5.
+
+**Conflicts with v3 references (now flagged next to the rules).** Rule 3 (<= 10 s) vs level-metrics-and-speed.md (round gap <= 15 s, a Verse round change costs about 11 s). Rule 8 (3 rows at 3 % H under the minimap) vs hud-budget.md f rule 3 (<= 4.5 % H under the minimap). Rule 7 / section 6 corrections (pill up to 4 % H, 5 % H game timer) vs hud-budget.md rules 4 and 5 (pill <= 3 %, hero numbers only for sim money and horror timer); the report says so openly in section 6, but rule 7 also says "<= 3 custom" while Rapid is counted at 4. Rule 2 (rounds 2-12 min) vs level-metrics-and-speed.md (last-one-standing rounds <= 3 min). Section 1 "roguelike: weak D1" follows platform-data.md 7, but the median D1 of those 27 islands (19 %) is above this cluster's 16 %.
+
+**Trust: medium-high.** Numbers and HUD readings are solid after the corrections. The weak part is the blueprint timing rules (2, 3, 5), which rest on no stopwatch measurement, and the retention-by-opponent finding, which is a strong correlation across 20 islands with confounds (paid reach, licensed IP, community size) and not proof of cause.

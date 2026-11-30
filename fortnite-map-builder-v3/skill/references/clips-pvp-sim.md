@@ -185,7 +185,7 @@ not the box map); RUQP6e5FuG8 (title Pillars, frames chest grind); Wc7xQMB9fWk, 
     [yt:l7r4SFjhb1M f3, JEUX4RQmnXI f1].
 13. **Steal / horror: one readable antagonist** (guard boss, monster) lit, with a face, that reacts strongly
     (knock-back, chase) [yt:Fr-L3_YZTdI, IkOW5tUOl5U f2].
-14. **Social: big toy props that start interaction** (giant board games, toilets, donate stands) + proximity chat
+14. **Social: big toy props that start interaction** (giant tic-tac-toe floor seen; the porta-potty is normal size; donate area; skeptic correction) + proximity chat
     [yt:HU6KXLW7mJ4 f2]. MIC UP: 4.36 sessions per player per day, D7 25 [api].
 15. **Film mode:** one switch that hides the custom HUD for creators (same as clip-parkour rule 6).
 
