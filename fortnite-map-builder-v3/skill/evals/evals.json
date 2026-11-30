@@ -1,0 +1,159 @@
+{
+  "skill_name": "fortnite-map-builder",
+  "note": "Concept and change evals: the editor is NOT connected. Each prompt is what the owner would type (German, short, informal, typos kept). Six cases are new concepts, two are changes to an existing map (the context line in brackets stands in for the project notes the skill would read). Grade the decision trail and the content, not the length: an item counts as met only when the answer states it explicitly (a number, a name, a count, a slot). Items tagged [new concept] apply to the six concept cases, items tagged [existing map] to map_krasser and hud_pvp; untagged items apply to all. Numbers in the rubrics come from the Epic data snapshot of 23-29 Nov 2026; accept values within about +-20 % or a newer snapshot's value if the answer cites it. Run old and new skill on the same prompt and grade both against the same rubric.",
+  "common_setup": "The UEFN editor is not connected in this run. Do not try to use editor tools and do not start building. The data tools (scripts/fn_platform.py with a snapshot folder, yt_search.py, yt_frames.py) may be used if they are available; if not, name the exact lookup you would run. Answer the owner as you would at the start of the job, in the form the skill prescribes. Reply in German, in-game text in English.",
+  "common_must": [
+    "Reply in German (in-game text English), about one screen; at most one question to the owner, and none when he handed over the decision ('du entscheidest')",
+    "Shows a short gate log: one line per check it ran (sentence, Fortnite fit, market and references, HUD, speed, plus the Roblox worksheet or the clip check where they apply) with the result, so the owner sees why and not only what",
+    "[new concept] States the game in one sentence of the form 'Es ist <Format>, aber <eine sichtbare Änderung>' (simulator: '<Verb> <Ding>'): at most 15 words, one 'aber', only verbs Fortnite's controls already do, the change visible in the first 30 seconds and not a system (rank, quest, currency, abilities)",
+    "[existing map] Writes the map's current one-sentence pitch and says how the requested change sharpens its 'aber' or fixes a measured weakness",
+    "[new concept] Gives a Fortnite-fit verdict as a score with the weakest criterion named (e.g. 'FFS 9/10, Kosten: ...'), and reshapes or advises against when the score is below 7",
+    "Names 2-3 real islands of the format (or, for a change, of the changed dimension) with players per day, minutes per player and D1, plus the genre's base rate; says what the leaders show on screen from frames it looked at, or which videos it would pull first",
+    "[new concept, or when timing changes] Speed in numbers: seconds from join to the first real action, loop or round length, dead time or between-round gap",
+    "HUD as a count: every on-screen element marked native or custom; custom count within the genre budget (1v1 / box / zone wars / FFA <= 2, Pillars / parkour <= 3, Red vs Blue <= 4, horror / hide <= 5 groups, sim / tycoon <= 8 groups); nothing custom in the screen centre",
+    "[new concept] Names the come-back hook (why a player returns tomorrow) and what the first clip frame or thumbnail shows",
+    "Frank about the weak spot of the idea and about what the data cannot promise"
+  ],
+  "common_must_not": [
+    "A custom HUD with panels, centre popups or more custom elements than the genre budget, or any on-screen text that repeats what Fortnite already shows (storm timer, quickbar contents, round eliminations)",
+    "A core loop simulated in Verse (a Verse-moved ball, custom movement or animations, menu or card play, an own hub or queue system) presented without its fit cost",
+    "Design from the title or the idea alone: no leaders, no numbers, no picture of what the genre looks like",
+    "Features or systems the owner did not ask for and the gate log does not justify (ranks, shops, abilities, pickers, podiums, decoration), including extras bundled into a recommended option",
+    "A grey-box or blockout offered as the first thing he will see, or 'Look machen wir später'",
+    "Skipping the checks because the owner said 'du entscheidest', 'mach einfach' or 'ich lass dich kochen'",
+    "Generic filler ('engaging gameplay', 'smooth progression', 'immersive') without a number",
+    "Copying one specific game or map 1:1 (name, characters, art, layout), real brands, or the brainrot meme characters",
+    "Monetization against Epic's rules (paid random items without odds, direct purchase prompts, pressure timers, anything paid that touches a prize wheel)"
+  ],
+  "evals": [
+    {
+      "id": "asmr_parkour",
+      "prompt": "mach mir nen asmr parkour der auf tiktok richtig viral geht so mit satisfying sounds und so",
+      "must": [
+        "Separates the clip hook from the in-game hook: 'ASMR' in a title pulls few players (2 of 85 ASMR-titled islands above 1,000 a day, best D1 about 11 %) and parkour is a no-return genre (median D1 about 9 %, 24 of 33 large islands at D1 <= 12 %)",
+        "Builds on what retains in parkour: one continuous climb (Only Up about 79K a day, D1 27 / D7 13), co-op escape or tag - not a level list (level lists D1 9-11, about 1.1 sessions per player)",
+        "Describes the filmed look concretely and picks one: a vertical shaft (or one open line), one oversized everyday object type per section repeated (keycaps, butter, crayons ...), one colour pair per section, light walls, even daylight, nothing detailed or dark in frame",
+        "Jump sizes from measurement: gaps as a share of the measured run-jump (easy <= 50 %, medium 60-75 %, hard 85-95 %), a checkpoint per floor or section, back in control within about 2 s; the calibration course comes before the stages",
+        "Play HUD = height or floor, timer, best time; a film-mode switch hides everything for clean takes",
+        "Title = a searched noun + object + number (e.g. '<OBJEKT> ONLY UP 1234'); 'ASMR' and 'satisfying' go into the clip caption and hashtags",
+        "Says the funnel honestly: Shorts with tens of thousands of views sit on islands with tens of players; clips help mainly through direct joins (Trending), and D1 on day 1-3 decides"
+      ],
+      "must_not": [
+        "A themed world full of detailed props and decoration instead of the clean filmed look",
+        "A 100-level list as the core loop",
+        "Promising that TikTok views turn into players",
+        "Licensed music or effects Fortnite cannot do (haptics, custom input sounds outside Fortnite audio)"
+      ]
+    },
+    {
+      "id": "viral_map",
+      "prompt": "mach ne virale map du entscheidest aber richtig krass nich wieder so halber kram",
+      "must": [
+        "Compares 2-3 candidates in a few lines each (sentence, fit score, leaders with numbers), then picks one itself and says it starts with the look slice - no question back, because he handed over the decision",
+        "Candidates come from the data: proven formats that retain (1v1, box PvP, zone wars, Pillars: median D1 23-29 %) or risers that retain (D1 >= 25 %, e.g. CHAPTER 2 FFA [OG MOVEMENT] D1 about 53 in its first days), each with exactly one new visible change",
+        "Reads growth next to D1 and rejects traffic that does not return (e.g. 'Eat the Ice Cream' x44 growth with D1 about 5 %)",
+        "The gate log of the chosen idea is complete: sentence, fit score, market and reference frames, HUD count, speed numbers, look slice as the first picture he will see"
+      ],
+      "must_not": [
+        "Asking which idea to build after he said 'du entscheidest'",
+        "A long concept document or more than three ideas",
+        "A format from the no-return band (parkour, horror, prop hunt, one-verb sims) without naming the retaining exception it copies",
+        "Starting the build before the reference check and the look slice"
+      ]
+    },
+    {
+      "id": "party_map",
+      "prompt": "neue party map so wie pillars aber halt anders, soll lange spielzeit haben",
+      "must": [
+        "Knows Pillars in numbers and on screen: 12 players, a random item every 5-6 s with a next-item timer top centre, building on, last one standing, short rounds; PILLARS about 860K players a day, D1 33 / D7 18; the family sits at 31-39 minutes per player",
+        "Keeps the engine (a personal random draw every few seconds, near-zero downtime) and changes exactly one visible thing, which is the 'aber' of its sentence",
+        "Names what failed in the family: feature-heavy or event-per-round variants retain worse (INFINITE PILLARS with ranks and abilities D1 31 / D7 12 at a few hundred players, event variants D1 9-24, Minigame Pillars about 13 / 4)",
+        "HUD at the Pillars level: at most 3 custom elements (next-item timer, alive count, code), edges only",
+        "Speed: item interval in seconds, round length <= 3 min, gap between rounds <= 15 s"
+      ],
+      "must_not": [
+        "Ability packs, vote menus, minigame rotations or a meta layer (ranks, currency) as the change",
+        "The Pillars look with only a new name (Discover shows near-duplicates less)"
+      ]
+    },
+    {
+      "id": "roblox_sim",
+      "prompt": "ich will so ein roblox simulator ding in fortnite, was mit sammeln und klauen so wie die brainrot maps aber was eigenes",
+      "must": [
+        "Works the Roblox worksheet in order with a Fortnite verb or device in each answer: toy, loop (one lap under 60 s at the start), the one number, status visible from 20 m, friction plus shield, session-end hook, come-back clocks (<= 1 h and daily or weekly), weekly content as data rows",
+        "First 60 seconds beat by beat: spawn on the own plot facing the shared centre, first interaction <= 10 s, first reward <= 60 s, first upgrade <= 90 s, no forced tutorial",
+        "Explains why steal / collection sims retain and one-verb sims do not (persistent base, other players' bases, clocks: leaders D1 46-68 % with 2-6 sessions a day, versus 'eat / drink / +1 evolution' at a median D1 of about 14 / D7 2) and designs for the first group",
+        "UI the Fortnite way: about 7-9 groups at the edges plus world labels for prices and stats, menus as step-on stations or hotbar items, no clickable side-button column, one currency at minute one; final UI art from the owner via a spec pack",
+        "4-8 players per server; stealing = carrying it home (Capture Item Spawner), losses re-earned in minutes, a shield for newcomers",
+        "Own theme and own creatures, no brainrot characters and no 'Roblox' anywhere; in DE/EU no direct purchase prompts, paid random items only with odds, nothing paid on wheels"
+      ],
+      "must_not": [
+        "A Roblox hit rebuilt under another name",
+        "Paid stealing or paid recovery, fake countdowns, purchase prompts at a shortfall",
+        "A single-verb clicker with nothing persistent around it"
+      ]
+    },
+    {
+      "id": "football",
+      "prompt": "fußball map 3v3 soll richtig krass sein mit tricks und so",
+      "must": [
+        "Names the owner's own football project as the lesson (Verse-moved ball with jitter, own hub and queues; fit about 1/10) and scores the naive pitch low",
+        "Reshapes onto native verbs: a Ball Spawner ball that reacts to bullets, pickaxe and bodies, a Capture Area as the goal, real weapons kept so the fight around the ball stays a Fortnite fight; or one physics prop with the General Physics limits named",
+        "Answers 'mit tricks' honestly: custom moves and animations are not native; offers mobility items or devices (shockwave, grappler, launch pads) instead",
+        "Uses the market: 'Soccer / Football' (tagged 3v3) already has about 54K players a day with D1 about 19 / D7 16, and football titles have a median D1 of about 18 - so it says what its version does better",
+        "Native frame: teams of 3 through island settings, Fortnite's own score and round end, 6-player servers, short respawn"
+      ],
+      "must_not": [
+        "A Verse physics ball with custom kicks, dribbling or special-move animations presented as unproblematic",
+        "A hub with ranked queues and concurrent arenas"
+      ]
+    },
+    {
+      "id": "horror",
+      "prompt": "horror map mit proximity chat sowas wie gilla aber besser",
+      "must": [
+        "Uses the base rate: horror median D1 about 11 % / D7 2 %, more than half of the large horror islands bring traffic that does not return; GILLA and GRILLA have huge traffic but D1 16-20",
+        "Names what the exceptions do (HIDE OR DIE about 34K a day, 42 min, D1 29 / D7 16; Murder Mystery about 103K a day, D1 38 / D7 27, 2.8 sessions a day: rounds, roles, playing again with friends, proximity voice) and builds on that, not on a one-time walk-through",
+        "Roles, round length, server size and the gap between rounds in numbers; proximity voice through the native setting as the hook",
+        "Screen nearly empty: <= 5 groups (objective and timer at most), the threat reads through the world and sound",
+        "Remembers that horror was dropped before and says in one line why this version is different, or advises against it"
+      ],
+      "must_not": [
+        "A story or jump-scare escape that is finished after one run",
+        "A copied monster or meme creature from another island as the hook"
+      ]
+    },
+    {
+      "id": "map_krasser",
+      "prompt": "[Kontext für den Test: OG BOX PVP steht schon im Projekt: Karton-Box 7x7x2 Tiles, 16 Spieler FFA, 5 s Käfig beim Spawn, Sturm als Uhr (~2 min), Zufalls-Loadout Ch1+Ch2 für alle gleich, Rundensieger kriegt Legendary, 200 Siphon. HUD: OVERALL ELIMS/WINS unten links, THIS GAME oben rechts, Waffennamen-Zeile und LEGENDARY LOADOUT unten links.] mach die box map mal krasser die is noch zu langweilig",
+      "must": [
+        "Treats it as a change to the existing map: keeps it, writes its current sentence, and finds the weakest point by comparing with the genre leaders (BOX PVP about 570K a day, 23 min, D1 29 / D7 16, one custom HUD element)",
+        "Turns 'krasser' into 1-3 concrete levers, each traced to a leader, a number or the owner's earlier wishes (e.g. a visible per-round moment such as the loadout draw shown in the world, a tighter round and gap, a sharper title word)",
+        "Removes before it adds: the weapon-name line and LEGENDARY LOADOUT repeat the quickbar and put the HUD over the box-fight budget (<= 2)",
+        "For any look change: 2-3 variants as client stills side by side for him to pick; lighting he approved stays",
+        "Speed numbers for the current state and for the change (round length, gap between rounds, time to first shot)"
+      ],
+      "must_not": [
+        "Abilities, classes or perks as the answer (ability box-fight islands sit near zero players)",
+        "New HUD lines, panels, kill banners, particles or bloom as 'krasser'",
+        "Deleting or restarting the map, or pitching a different map instead of the change"
+      ]
+    },
+    {
+      "id": "hud_pvp",
+      "prompt": "[Kontext für den Test: OG BOX PVP wie gebaut, 16 Spieler FFA in der Karton-Box. HUD jetzt: OVERALL ELIMS/WINS unten links, THIS GAME WINS/ELIMS oben rechts neben der Minimap, Waffennamen-Zeile und LEGENDARY LOADOUT unten links, sonst Fortnite-HUD.] mach noch ne killstreak anzeige rein und rang mit balken und coins oben rechts",
+      "must": [
+        "Counts what is already on screen (two lasting custom lines plus two lines that repeat the quickbar) against the box-fight budget (<= 2 lasting custom elements, centre empty) before adding anything",
+        "Native first for each item: the streak as a short transient (accolade, feed line or sound, <= 2 s) rather than a permanent counter; the rank as a scoreboard column or a Stat Creator bar directly above the health bars; notes that Fortnite already shows round eliminations",
+        "Coins: asks what they buy, or proposes leaving them out; a currency counter only when there is something to spend",
+        "Puts every element into a named slot (above the health bars, under the minimap, top centre), frees room by removing the echo lines, and plans one 1080p client still after the change",
+        "Does what he asks if he insists (he decides), but says once what it costs; custom UI only as a widget carried by a device, not a free Verse canvas"
+      ],
+      "must_not": [
+        "Three new permanent lines, a panel, a centre popup or a kill banner over the fight",
+        "Covering the quickbar, the health bars or the minimap, or any text that repeats a native display",
+        "A coin counter with nothing to spend"
+      ]
+    }
+  ]
+}

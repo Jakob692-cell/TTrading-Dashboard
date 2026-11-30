@@ -1,0 +1,52 @@
+# fortnite-map-builder v3 - Übergabe (2026-11-30)
+
+## Was v3 ist
+Der Skill entscheidet jetzt erst, **was** gebaut wird, bevor gebaut wird. Jede Idee muss feste Prüfungen
+("Gates") bestehen, jede mit einem sichtbaren Ergebnis:
+1. **Ein Satz**: "Es ist <Format>, aber <eine Änderung, die man in 30 s sieht>."
+2. **Passt zu Fortnite** (Score 0-10; Verse-Simulationen wie eigener Ball oder eigene Bewegung fallen durch)
+3. **Realität des Formats**: Zahlen aller 286.156 Inseln (Spieler, D1/D7, wer bleibt, wer nicht) + Bilder der Leader
+4. **HUD**: erst Fortnite-eigene Anzeigen, dann pro Extra ein Formular; Budget je Genre (Box/1v1/FFA max. 2)
+5. **Tempo**: erste Aktion, Runde, Pause, Respawn als Zahlen; langsame Fortnite-Standards werden überschrieben
+6. **Clip**: was der 10-s-Clip und das erste Bild zeigen (der gefilmte Look für Parkour/ASMR ist genau beschrieben)
+7. **Roblox-Methode** für Sims: Spielzeug, Zahl, Status, Reibung, Uhren, wöchentliche Show
+8. **Look-Ausschnitt statt Blockout**: echtes Stück neben dem Vorbild-Bild, bevor der Rest gebaut wird
+Dazu: Wege für "neue Map", "mach krasser", "HUD-Wunsch", "Technik"; "du entscheidest" überspringt Fragen, nie die
+Gates; "fertig" heißt Look-Paar + HUD-Zählung + gemessene Zeiten, der Selbsttest kommt zuletzt.
+
+## Was im Paket ist (`skill/`)
+- `SKILL.md` (neu), `references/design-gates.md`, `platform-data.md`, `fortnite-fit.md`, `hud-native.md`,
+  `hud-budget.md`, `roblox-method.md`, `clip-parkour.md`, `level-metrics-and-speed.md`, `trends-now.md`
+- `references/formats/`: Blaupausen für Pillars, Box PvP, FFA/OG, Brainrot-Sims, Parkour, Horror/Hide +
+  Insel-Listen mit Zahlen für alle 13 Formate (`formats/islands/`)
+- `references/frames/`: die ausgewählten Gameplay-Bilder mit Beschreibung
+- nachgebessert: `owner-preferences.md`, `viral-design.md`, `genre-recipes.md`, `boxfight-abilities-performance.md`,
+  `roblox-look.md`, `simulator-design.md` (Zeilen, die ungefragtes HUD verlangt haben, sind raus)
+- `scripts/fn_platform.py` (neu: Daten der ganzen Plattform ohne fortnite.gg), `yt_search.py`, `yt_frames.py`
+- `evals/evals.json`: 8 Testfälle in deinem Stil (ASMR-Parkour, virale Map, Pillars-Variante, Roblox-Sim,
+  Fußball, Horror, "mach krasser", HUD-Wunsch)
+
+## Installieren (auf dem PC)
+Ordner `fortnite-map-builder-v3` herunterladen (Branch `claude/charming-keller-6c3j1u`), dann in PowerShell:
+`powershell -ExecutionPolicy Bypass -File .\install_v3.ps1`
+Das Skript sichert den alten Skill nach `C:\Users\roesl\UEFN_Backups\...` und kopiert v3 drüber. Dateien, die nur
+auf dem PC liegen (genre-playbooks, device-cookbook, roblox-hits, monetization, verse-gotchas, devices-and-assets,
+testing-and-publishing, library), bleiben unangetastet - v3 nutzt sie weiter.
+
+## Was noch offen ist (ehrlich)
+- 7 Format-Analysen fehlen (1v1, Zone Wars, Red vs Blue/Bed Wars, One-Verb-Sims, Tycoons, Roleplay, Party/Arcade),
+  ebenso Clip-Formate für PvP/Sims und aktuelle Roblox-Spiele: Die Agenten liefen ins Wochenlimit. Für diese Formate
+  gibt es die Insel-Listen mit Zahlen; die Workflows lassen sich fortsetzen (fertige Teile sind gespeichert).
+- Die Nachprüfung (zweiter Agent je Studie) lief nicht; die Blaupausen sind als Recherche-Notizen markiert.
+- Der Vergleichstest alt gegen neu mit den 8 Testfällen ist vorbereitet, aber nicht gelaufen.
+- Zeiten (Rundenlänge, Pausen) der Leader sind meist geschätzt: Die Video-Zeitleisten gingen nur auf dem PC.
+
+## Für die nächste PC-Sitzung (an Claude)
+1. `install_v3.ps1` ausführen lassen, danach die Memory-Notiz `fortnite-map-builder-skill.md` auf v3 aktualisieren.
+2. Prüfen, ob der alte PC-Workflow `wf_3e71037e-ec2` Berichte in `Konzepte\skill_v3\teardowns` / `research`
+   geschrieben hat; fortnite.gg-Fakten (Release, Versionen, Max Players) und Zeitmessungen daraus in
+   `references/formats/*.md` übernehmen.
+3. Zeitmessungen nachholen: `yt_frames.py <id> <ordner> --sb 0` funktioniert auf dem PC; was zu messen ist, steht in
+   jeder Blaupause in Abschnitt 7 und in `level-metrics-and-speed.md` Abschnitt 3.
+4. Datenstand alle ~2 Wochen auffrischen: `fn_platform.py pull-list` + `pull-metrics --prev` in einen neuen
+   Ordner `Konzepte\fn_data\snap_<datum>`.
