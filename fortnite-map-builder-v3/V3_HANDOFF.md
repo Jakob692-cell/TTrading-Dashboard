@@ -17,8 +17,10 @@ Gates; "fertig" heißt Look-Paar + HUD-Zählung + gemessene Zeiten, der Selbstte
 ## Was im Paket ist (`skill/`)
 - `SKILL.md` (neu), `references/design-gates.md`, `platform-data.md`, `fortnite-fit.md`, `hud-native.md`,
   `hud-budget.md`, `roblox-method.md`, `clip-parkour.md`, `level-metrics-and-speed.md`, `trends-now.md`
-- `references/formats/`: Blaupausen für Pillars, Box PvP, FFA/OG, Brainrot-Sims, Parkour, Horror/Hide +
-  Insel-Listen mit Zahlen für alle 13 Formate (`formats/islands/`)
+- `references/formats/`: Blaupausen für alle 13 Formate (Pillars, Box PvP, 1v1, Zone Wars, FFA/OG, Red vs Blue/Bed
+  Wars/Murder Mystery, Brainrot-Sims, +1/Evolution-Sims, Tycoons, Parkour, Horror/Hide, Roleplay, Party/Arcade) +
+  Insel-Listen mit Zahlen (`formats/islands/`)
+- `references/clips-pvp-sim.md` (Clip-Formate für PvP/Sims/Horror), `roblox-now.md` (aktuelle Roblox-Spiele)
 - `references/frames/`: die ausgewählten Gameplay-Bilder mit Beschreibung
 - nachgebessert: `owner-preferences.md`, `viral-design.md`, `genre-recipes.md`, `boxfight-abilities-performance.md`,
   `roblox-look.md`, `simulator-design.md` (Zeilen, die ungefragtes HUD verlangt haben, sind raus)
@@ -33,12 +35,12 @@ Das Skript sichert den alten Skill nach `C:\Users\roesl\UEFN_Backups\...` und ko
 auf dem PC liegen (genre-playbooks, device-cookbook, roblox-hits, monetization, verse-gotchas, devices-and-assets,
 testing-and-publishing, library), bleiben unangetastet - v3 nutzt sie weiter.
 
+## Test alt gegen neu
+Siehe `TESTERGEBNIS.md`: v3 schlägt v2 in allen blind bewerteten Fällen (Schnitt 7,7 gegen 3,5 von 10).
+
 ## Was noch offen ist (ehrlich)
-- 7 Format-Analysen fehlen (1v1, Zone Wars, Red vs Blue/Bed Wars, One-Verb-Sims, Tycoons, Roleplay, Party/Arcade),
-  ebenso Clip-Formate für PvP/Sims und aktuelle Roblox-Spiele: Die Agenten liefen ins Wochenlimit. Für diese Formate
-  gibt es die Insel-Listen mit Zahlen; die Workflows lassen sich fortsetzen (fertige Teile sind gespeichert).
-- Die Nachprüfung (zweiter Agent je Studie) lief nicht; die Blaupausen sind als Recherche-Notizen markiert.
-- Der Vergleichstest alt gegen neu mit den 8 Testfällen ist vorbereitet, aber nicht gelaufen.
+- Ein Teil der Blaupausen ist noch nicht vom zweiten Agenten nachgeprüft (steht oben in jeder Datei); die Prüfung
+  läuft und wird nachgeliefert.
 - Zeiten (Rundenlänge, Pausen) der Leader sind meist geschätzt: Die Video-Zeitleisten gingen nur auf dem PC.
 
 ## Für die nächste PC-Sitzung (an Claude)

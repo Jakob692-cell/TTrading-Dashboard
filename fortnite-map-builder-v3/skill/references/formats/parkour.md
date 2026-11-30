@@ -1,14 +1,11 @@
 # Format blueprint: Parkour / deathrun / only up / obby
 
-> **Read when:** for parkour, deathrun, obby, only up, trick shot and car parkour, together with `clip-parkour.md` (that file = the filmed look; this file = how the maps play). Sections 11 and 12 first.
+> **Read when:** gate 3 for this format - sections 11 (winners vs losers) and 12 (blueprint) first.
 >
-> Format blueprint of the v3 upgrade (research of 2026-11-30, data: Epic API snapshot 23-29 Nov 2026). It was
-> written from platform data, gameplay frames and web sources; the planned skeptic pass did not run (usage limit), so
-> treat single numbers as research notes and re-check the ones you build on with `F island`. D1 / D7 of islands live
-> under 7 days are inflated by a tiny first day in plain 7-day means: read daily values or the player-weighted value
-> the current `scripts/fn_platform.py` prints. `F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`; paths that
-> start with `S/` point into the research workspace and are not part of the skill; the picked frames are in
-> `references/frames/parkour/` with `captions.md`. The full island list of this format: `formats/islands/parkour.md`.
+> Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
+> build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
+> is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
+> research workspace; frames: `references/frames/parkour/` (with `captions.md`); island list: `formats/islands/parkour.md`.
 
 Snapshot 2026-11-30. Sources: `[api]` = Epic data API, 7 full days 23-29 Nov 2026 (`fn_platform.py island/find/top`, plus my
 own per-day and sub-format counts over `S/epic/metrics.jsonl`, marked `[api calc]`); `[yt:<id> fN]` = a frame I looked at
@@ -33,7 +30,7 @@ Rejected frames: [yt:2gP5CQ78qwE f1] (face cam only), [yt:2gP5CQ78qwE f3] (a dif
    [yt:OOK3N4hUjfE f2, f3]) x 100 = ~16 min (calc) vs 15.4 min/session [api]; CAR OBBY PARKOUR ~10.6 s per level
    (LEVEL 11/99 at 2:10, 19/99 at 3:35 [yt:Pp-Ashs6gdM f2, f3]) x 99 = ~17.5 min (calc) vs 17.8 [api]; HARD PARKOUR 2767
    (27 levels) finished by a YouTuber at 15:50 on the run timer [yt:rL6cog5H6Js f2] vs 19.5 [api]; ESCAPE PRISON PARKOUR
-   FALL GUYS ~7 s per level (70/108 at 6:04, 78/108 at 7:00 [yt:FyPzeY0N03A f2, f3]) x 108 = ~12.6 min (calc) vs its
+   FALL GUYS ~7 s per level (70/109 at 6:04, 78/109 at 7:00 [yt:FyPzeY0N03A f2, f3]) x 109 = ~12.7 min (calc) vs its
    sibling PARKOUR ESCAPE PRISON's 11.9 [api]. After the last level nothing is left: sessions per player per day
    1.09-1.20 on every list island [api].
 2. **The traffic is XP traffic.** Epic's own quest "Stage 1 of 20 - Earn XP in Deathrun & Platformer Creator-made
@@ -49,9 +46,9 @@ Rejected frames: [yt:2gP5CQ78qwE f1] (face cam only), [yt:2gP5CQ78qwE f3] (a dif
    their own islands every few weeks (question 2). D1 among the 24 four-digit-number islands >= 1,000/day (one of them a
    "1000 LEVEL" title): median 10.6, D7 2.4 [api calc].
 
-**The exceptions** (9 of the 33 islands >= 5,000/day have D1 > 12 [api]): one continuous climb (Only Up 27/13,
-Only Up Chapter 2 21/7, Cars Only Up 21/4), tag rounds (Hyper Freeze Tag 34/19, ZOMBIE ESCAPE TAG 27/13), a nostalgic
-remake (Cizzorz Deathrun 3.0 19/7; "nostalgic" is a guess from the name) and three number-series maps at 16-17 / 2-3
+**The exceptions** (9 of the 33 islands >= 5,000/day have D1 > 12 [api]): one continuous climb (Only Up 28/13,
+Only Up Chapter 2 21/7, Cars Only Up 22/4), tag rounds (Hyper Freeze Tag 34/19, ZOMBIE ESCAPE TAG 27/13), a nostalgic
+remake (Cizzorz Deathrun 3.0 19/7; "nostalgic" is a guess from the name) and three number-series maps at 15-16 / 2-3 (3013 not re-checked)
 (2233, 3013, 6788) [api]. Among the cluster islands >= 1,000/day live all week, the 16 with D1 >= 20 have a median of
 1.37 sessions/day and 20.4 min/session; the 57 with D1 <= 12 have 1.13 and 16.0 [api calc]. What the 16 share: a number that is never "done"
 (height, best time, jump distance) or other players as the content (tag). Details in section 11.
@@ -62,7 +59,7 @@ clip I could find shows wide red-yellow and rainbow ramps, half-pipes and thin z
 props (cherries with faces, watermelon slices) and a custom 5-slot hotbar (glove, toolbox, lightning bolt, car, house)
 next to the native vehicle gauge [yt:mfOE6jv2OcU f1-f3; island matched by title only]. No description or patch note
 found [web, 2 searches]. It is a course you drive once; the two small ramp islands that retain twice as well are
-scored by distance (guess, from the title) or secrets: XTREME RAMP JUMP 21/8, CARS RAMP (brogames) 22/7 [api]; the
+scored by distance (guess, from the title) or secrets: XTREME RAMP JUMP 20/8, CARS RAMP (brogames) 22/7 [api]; the
 brogames map and SUPER RAMP have "secret codes" that fill whole YouTube videos (14.6K-24.9K views, a 67K Short)
 [yt-search Bbo9ZIXX8BU, 3BTFXtIK4RM, Mxhk4_YZ1Hc].
 
@@ -80,7 +77,7 @@ impulse grenades, health fixed at 1, a timer, a 3D level digit, XP per level, an
 T[ikTok] tt: @rodriicreativo" [yt:E8_sex7FtwY f1-f3]. rodrii's profile has about 72.4K followers [web:fortnite.com/@rodrii,
 via search].
 
-**Only Up (4366-9611-6988, army, 78,813/day, D1 27 / D7 13, growth x1.1).** One continuous climb of about 2.7 km
+**Only Up (4366-9611-6988, army, 78,813/day, D1 28 / D7 13, growth x1.1).** One continuous climb of about 2.7 km
 (2,685 m read at 6:47 of a 6:50 world-record run [yt:fpPv0RETsD0 f3]); altitude meter and timer; "if you fall, you
 restart from the beginning" (no checkpoints) [web:ginx.tv, island description quoted via search]; a best-time line
 under the minimap [yt:fpPv0RETsD0 f2]; a speedrun scene (WR video 149,380 views [yt-search Gabor097oS0]); 1.42
@@ -88,12 +85,12 @@ sessions/day [api]. Chapters 2-4 are separate islands by the same maker (7,950 /
 [api]. Built in 150+ hours, 110,000+ CCU in July 2023, promoted with Matchmaking Portals [web:fortnite.com news
 2024-10-07, via search]; about 0.4 updates per week [skill:viral-design.md].
 
-**CAR OBBY PARKOUR (8176-5117-0074, daydate, new, 65,553/day over 5 days, D1 7).** 9,048 -> 11,784 -> 50,279 -> 180,121
+**CAR OBBY PARKOUR (8176-5117-0074, daydate, new, 65,553/day over 5 days, D1 8).** 9,048 -> 11,784 -> 50,279 -> 180,121
 -> 76,534 [api calc]. 99 levels in 10 colour tiers NOOB-EASY-MEDIUM-HARD-EXPERT-INSANE-EXTREME-ULTIMATE-UNREAL-GOD with
 player heads on the tier tiles; "SKIP LEVEL" and "BACK TO LOBBY" pads at each level start; run timer; two top-3
 boards (TIMES, CHECKPOINTS); coins, x1.25 multiplier, hourly themed events (CANDY ends 09:06, HONEY starts 54:06), a
 playtime gift, a candy lobby with vehicles for 52.5K-65K coins [yt:Pp-Ashs6gdM f1-f3]. The full Roblox-obby meta
-package on a list of ~17 minutes: D1 7.
+package on a list of ~17 minutes: D1 8.
 
 **TRICK SHOT PARKOUR 100+ (5452-8755-8383, onyxstudios, 41,378/day, D1 11 / D7 2, growth x1.7).** Each level: slide on
 ice or launch off a chevron ramp in a closed corridor and hit a small bullseye with a one-round sniper while
@@ -102,10 +99,10 @@ airborne; health 1, shield 1; "LEVEL 60" badge; "Play for 30 Minutes!" tracker; 
 adds a "FINISH ALL LEVELS FOR A GIFT 66/100" quest, coins, a "#1 VICTORY ROYALE" checkpoint sign with "+271 XP / NICE
 SHOT", a troll "DO NOT CLICK!" button and a world leaderboard board [yt:uu316C4ac-A f1-f3].
 
-**ESCAPE <X> FALL GUYS obbies (Barry 2: 25,122/day, D1 6 / D7 2).** Fall Guys bean avatars on a linear escape course
+**ESCAPE <X> FALL GUYS obbies (Barry 2: 25,122/day, D1 7 / D7 2).** Fall Guys bean avatars on a linear escape course
 (dungeon stairs, lava falls), "PROGRESS 48%" bar, timer "06:07:99", "BEST TIME" pill, "version 36" watermark
-[yt:2gP5CQ78qwE f2]. The sibling prison obby has 108 levels of ~7 s each and three lines of rules on the loading screen
-[yt:FyPzeY0N03A f1-f3]. The bottom of the cluster: PARKOUR ESCAPE PRISON 5/2, JAIL ESCAPE PARKOUR 5/3, ESCAPE MR PICKLE 7/2,
+[yt:2gP5CQ78qwE f2]. The sibling prison obby has 109 levels of ~7 s each and three lines of rules on the loading screen
+[yt:FyPzeY0N03A f1-f3]. The bottom of the cluster: PARKOUR ESCAPE PRISON 5/3, JAIL ESCAPE PARKOUR 5/3, ESCAPE MR PICKLE 7/2,
 POPPY PLAYTIME ESCAPE DEATHRUN 8/2, ESCAPE FROM CREEPER 4/1 [api]. 36 versions did not lift D1.
 
 **Level length, checkpoints, fall penalty, timer, HUD, co-op / race - summary.**
@@ -139,38 +136,38 @@ All [api], creator from `islands.jsonl`. "new" = under 7 days with players.
 
 | | Code | Title | Creator | Players/day | Min/player/day | Min/session | Sessions/day | D1 | D7 | Growth |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| **A** | 4366-9611-6988 | Only Up Fortnite! 🌄 | army | 78,813 | 22.8 | 16.2 | 1.42 | 27 | 13 | x1.1 |
+| **A** | 4366-9611-6988 | Only Up Fortnite! 🌄 | army | 78,813 | 22.8 | 16.2 | 1.42 | 28 | 13 | x1.1 |
 | | 1642-0360-3864 | Only Up Chapter 2! 🌌 | army | 7,950 | 18.8 | 14.9 | 1.26 | 21 | 7 | x1.5 |
-| | 2819-1063-6822 | Cars Only Up | iera | 56,772 | 24.4 | 18.8 | 1.25 | 21 | 4 | x2.2 |
-| | 2687-7558-1240 | ONLY UP 🚀CHECKPOINTS | beefpower | 970 | 22.3 | 18.3 | 1.23 | 17 | 4 | x1.1 |
+| | 2819-1063-6822 | Cars Only Up | iera | 56,772 | 24.4 | 18.8 | 1.25 | 22 | 4 | x2.2 |
+| | 2687-7558-1240 | ONLY UP 🚀CHECKPOINTS | beefpower | 970 | 22.3 | 18.3 | 1.23 | 18 | 4 | x1.1 |
 | | 1897-9963-4956 | CHAINED TOGETHER 🔗☀️ ONLY UP | gnagames | 7,600 | 18.2 | 15.5 | 1.17 | 11 | 2 | x1.2 |
 | | 3909-3021-1392 | CARS RAMP PARKOUR | aurastudio | 142,955 | 18.7 | 15.4 | 1.20 | 11 | 2 | x0.3 |
-| | 8176-5117-0074 | CAR OBBY PARKOUR | daydate | 65,553 | 19.6 | 17.8 | 1.13 | 7 | - | x24.6 (new, 5 d) |
+| | 8176-5117-0074 | CAR OBBY PARKOUR | daydate | 65,553 | 19.6 | 17.8 | 1.13 | 8 | - | x24.6 (new, 5 d) |
 | | 2678-5257-1845 | SUPER RAMP | pixelstudio | 30,422 | 17.8 | 14.8 | 1.20 | 10 | 2 | x0.7 |
-| | 9465-4421-6613 | XTREME RAMP JUMP 🚀 | nuva | 2,339 | 28.8 | 21.1 | 1.37 | 21 | 8 | x0.8 |
+| | 9465-4421-6613 | XTREME RAMP JUMP 🚀 | nuva | 2,339 | 28.8 | 21.1 | 1.37 | 20 | 8 | x0.8 |
 | | 4062-8004-2540 | 🔥CAR TAG🔥 | johnnyblueprint | 1,813 | 29.7 | 20.7 | 1.44 | 28 | 13 | x1.0 |
 | **C** | 7514-9726-3396 | HARD PARKOUR ⭐ 2767 DEATHRUN باركور | rodrii | 64,196 | 22.4 | 19.5 | 1.12 | 10 | 1 | x0.8 |
 | | 2070-5740-4889 | HARD PARKOUR 🎅🏻⭐ 3167 DEATHRUN باركور | rodrii | 8,685 | 24.2 | 20.1 | 1.09 | 8 | - | new (3 d) |
-| | 0174-5878-3294 | HARD PARKOUR 20 LEVELS ⭐ 9091 باركور صعب | 1v1v1v1-1v1v1 | 18,991 | 24.5 | 15.6 | 1.13 | 11 | 2 | x42.2 |
-| | 7144-1741-5304 | HARD PARKOUR 6767 ⭐ DEATHRUN باركور 🔥 | zyrostudio | 4,298 | 13.2 | 13.7 | 1.09 | 4 | - | x131.6 (6 d) |
-| | 5389-9648-9460 | 2233 ⭐ HARD PARKOUR DEATHRUN باركور | zenasd | 11,177 | 28.3 | 23.9 | 1.18 | 16 | 2 | x0.5 |
-| | 3416-9474-6952 | HARD 25 LEVEL (6788) | fiuur | 10,720 | 26.5 | 17.0 | 1.16 | 17 | 3 | x10.8 |
+| | 0174-5878-3294 | HARD PARKOUR 20 LEVELS ⭐ 9091 باركور صعب | 1v1v1v1-1v1v1 | 18,991 | 24.5 | 15.6 | 1.13 | 10 | 2 | x42.2 |
+| | 7144-1741-5304 | HARD PARKOUR 6767 ⭐ DEATHRUN باركور 🔥 | zyrostudio | 4,298 | 13.2 | 13.7 | 1.09 | 5 | - | x131.6 (6 d) |
+| | 5389-9648-9460 | 2233 ⭐ HARD PARKOUR DEATHRUN باركور | zenasd | 11,177 | 28.3 | 23.9 | 1.18 | 15 | 2 | x0.5 |
+| | 3416-9474-6952 | HARD 25 LEVEL (6788) | fiuur | 10,720 | 26.5 | 17.0 | 1.16 | 16 | 3 | x10.8 |
 | | 0454-5964-5848 | HARD PARKOUR 20 LEVELS باركور صعب | pxlarized7 | 1,537 | 22.7 | 16.5 | 1.38 | 30 | 14 | x0.7 |
-| | 2951-9636-0803 | HARD PARKOUR 15 LEVELS | pxlarized7 | 2,246 | 18.4 | 13.4 | 1.25 | 19 | 15 | x0.3 |
+| | 2951-9636-0803 | HARD PARKOUR 15 LEVELS | pxlarized7 | 2,246 | 18.4 | 13.4 | 1.25 | 21 | 16 | x0.3 |
 | | 6595-9027-4333 | Cizzorz Deathrun 3.0 Remake | cnoob (FNC) | 7,288 | 31.7 | 24.1 | 1.32 | 19 | 7 | x0.9 |
 | | 3981-9815-8837 | Bullseye Sweat Deathrun 2 | bullseye | 25,330 | 23.0 | 21.3 | 1.09 | 6 | 1 | x1.4 |
 | | 5452-8755-8383 | TRICK SHOT PARKOUR 100+ 🎯 | onyxstudios | 41,378 | 17.4 | 15.4 | 1.13 | 11 | 2 | x1.7 |
 | | 0466-4463-4358 | TRICK SHOT 100+ FUN 🎯(DEATHRUN PARKOUR) | sollyyy | 20,969 | 20.2 | 16.9 | 1.20 | 11 | 2 | x1.5 |
-| | 1798-2026-9632 | ESCAPE BARRY 2 FALL GUYS [Obby] | miniarcades | 25,122 | 15.9 | 14.2 | 1.12 | 6 | 2 | x1.3 |
-| | 3993-8270-5837 | PARKOUR ESCAPE PRISON | parkourgoat | 24,043 | 12.4 | 11.9 | 1.12 | 5 | 2 | x0.5 |
+| | 1798-2026-9632 | ESCAPE BARRY 2 FALL GUYS [Obby] | miniarcades | 25,122 | 15.9 | 14.2 | 1.12 | 7 | 2 | x1.3 |
+| | 3993-8270-5837 | PARKOUR ESCAPE PRISON | parkourgoat | 24,043 | 12.4 | 11.9 | 1.12 | 5 | 3 | x0.5 |
 | | 0970-4275-5735 | ASMR FALL GUYS OBBY WAX PARKOUR 🌈 | homestudio | 15,485 | 15.3 | 13.0 | 1.16 | 11 | 3 | x7.0 |
-| | 3234-8803-8095 | +1 Speed Keyboard Escape [Deathrun] | user056321 | 22,043 | 25.2 | 18.9 | 1.27 | 17 | 5 | x0.8 |
+| | 3234-8803-8095 | +1 Speed Keyboard Escape [Deathrun] | user056321 | 22,043 | 25.2 | 18.9 | 1.27 | 18 | 5 | x0.8 |
 | **B** | 9207-7848-7041 | Hyper Freeze Tag❄ハイパー凍り鬼 | lemorion1224 | 6,278 | 35.1 | 21.1 | 1.68 | 34 | 19 | x0.9 |
 | | 5263-9200-9917 | ZOMBIE ESCAPE TAG | bloomgg | 7,830 | 30.0 | 20.4 | 1.48 | 27 | 13 | x1.0 |
 | | 3516-3502-7404 | School Tag -学校鬼ごっこ- | irobuki | 3,565 | 36.5 | 24.1 | 1.52 | 26 | 14 | x1.0 |
 
 Study first:
-- **A - Only Up (4366-9611-6988).** The only parkour island that holds both scale and return (78.8K/day, 27/13,
+- **A - Only Up (4366-9611-6988).** The only parkour island that holds both scale and return (78.8K/day, 28/13,
   still growing three years in). It shows what replaces a level list: one height number, a timer to beat, a fall
   that costs real progress, and nothing else on screen [yt:fpPv0RETsD0 f2, Gabor097oS0 f1-f3].
 - **B - Hyper Freeze Tag (9207-7848-7041).** The best-retained island in the genre class (34/19, 1.68 sessions/day):
@@ -314,7 +311,7 @@ edges, BL/BC/BR = bottom.
 | | timer pill | TR | 5 % | custom | "06:07:99" |
 | | best-time pill | TR | 5 % | custom | "BEST TIME" |
 | | progress bar | BC | 5 % (32 % W) | custom | "PROGRESS 48%" |
-| ESCAPE PRISON PARKOUR FALL GUYS [yt:FyPzeY0N03A f2, f3] | level tracker | TL | 8 % | native tracker look | "EscapeLevel 70/108" |
+| ESCAPE PRISON PARKOUR FALL GUYS [yt:FyPzeY0N03A f2, f3] | level tracker | TL | 8 % | native tracker look | "EscapeLevel 70/109" |
 | | run timer | TC | 3 % | custom | "6:04" |
 | | score row | TR | 3.5 % | native | "1st MBT_IS_LOVI... 70" |
 | Hyper Freeze Tag [yt:P_Rf0s1fdV0 f1, f2] | phase banner + timer | TC | 8 % | custom | "開始まで/Until starts 04", "残り時間/Remaining time 1:10" |
@@ -330,9 +327,9 @@ Prison FG 1-2; Car Obby 9 groups / ~35 items; Hyper Freeze Tag 5-6.
 **Native parts hidden:** none in the foot-parkour maps (health, minimap in Only Up, quickbar all on); car maps keep the
 native vehicle gauge; Car Obby and Hyper Freeze Tag hide the minimap.
 **Budget check against [ref:hud-budget.md f rule 1] (parkour <= 3):** Only Up is at 4 if the best-time line counts; the
-hard-parkour leaders are at 2; Trick Shot 3; Escape Barry 4; Car Obby 9 groups (and D1 7).
+hard-parkour leaders are at 2; Trick Shot 3; Escape Barry 4; Car Obby 9 groups (and D1 8).
 **Corrections to the budget:**
-1. Raise parkour to **<= 4** when the 4th is the personal best (Only Up 27/13 shows it); every element must be one of:
+1. Raise parkour to **<= 4** when the 4th is the personal best (Only Up 28/13 shows it); every element must be one of:
    search key or code, run timer, progress number (height, %, level), best time.
 2. The parkour identity element is a **search keyword**, not the 12-digit code: a 4-digit number or the creator name
    between magnifier icons, 4-11 % H, top-centre ("SEARCH 6788 AND PLAY THE MAP!") [yt:lpVybxypYrA, bVEcGB7XcZg,
@@ -399,8 +396,8 @@ at which XP pops shrink; how long each rotating top-centre text stays.
 | ESCAPE BARRY 2 | best time | none seen | none seen | "version 36" [yt:2gP5CQ78qwE f2] | HUD |
 | Ramp maps (SUPER RAMP, CARS RAMP, MEGA RAMP SURVIVAL) | - | "secret codes" to find and enter [yt-search l7Pef_0qdu0, Bbo9ZIXX8BU, 6uJ7kY_H3zk] | not seen | not seen | world (guess: keypad) |
 
-Version counts do not track retention here: Escape Barry 2 at version 36 has D1 6; Only Up at ~0.4 updates/week has
-27/13. In-island purchases exist since January 2026 [web:respawn.outlookindia.com, via search]; no paid item was seen
+Version counts do not track retention here: Escape Barry 2 at version 36 has D1 7; Only Up at ~0.4 updates/week has
+28/13. In-island purchases exist since January 2026 [web:respawn.outlookindia.com, via search]; no paid item was seen
 in any parkour frame.
 
 ---
@@ -442,15 +439,15 @@ Sub-format medians, islands >= 1,000 players/day matched by title [api calc]:
 | Escape / Fall Guys obby | 13 | 143,542 | 6.7 | 2.1 | 1.1 |
 | Tag (genre class, not in the title regex) | 4 | 19,486 (calc) | 27.5 | 13.5 | 1.50 |
 
-1. **One run with a number you can lose beats a list you can finish.** Only Up 27/13 and its own chapters 19-21 / 5-7
-   vs every list leader at 6-11 / 1-2 (2767 10/1, Trick Shot 11/2, Car Obby 7, Barry 6/2) [api]. Lists end at the
+1. **One run with a number you can lose beats a list you can finish.** Only Up 28/13 and its own chapters 19-21 / 5-7
+   vs every list leader at 6-11 / 1-2 (2767 10/1, Trick Shot 11/2, Car Obby 8, Barry 7/2) [api]. Lists end at the
    session length (section 0); the climb does not: a speedrunner needs 6:50, a streamer 1 h 46 min
    [yt:fpPv0RETsD0; yt-search xXiTtewCUQQ].
-2. **Same vehicles, different structure.** Cars Only Up 21/4 (climb, fall to 0 m) vs CARS RAMP PARKOUR 11/2 and CAR
-   OBBY 7 (courses) vs CAR TAG 28/13 (tag) vs XTREME RAMP JUMP 21/8 and CARS RAMP by brogames 22/7 (small; secret codes
+2. **Same vehicles, different structure.** Cars Only Up 22/4 (climb, fall to 0 m) vs CARS RAMP PARKOUR 11/2 and CAR
+   OBBY 7 (courses) vs CAR TAG 28/13 (tag) vs XTREME RAMP JUMP 20/8 and CARS RAMP by brogames 22/7 (small; secret codes
    seen for brogames [yt-search Bbo9ZIXX8BU], a distance score assumed for XTREME RAMP JUMP (guess)) [api]. The car is not the problem; the finite course is.
-3. **Checkpoints do not help the climb.** The original Only Up has none and leads (27/13); the checkpoint copies sit at
-   ONLY UP CHECKPOINTS 17/4, ONLY UP! CHECKPOINTS 13/3, Only Up! Don't Fall! (Checkpoints) 13/4, Only Up Tower
+3. **Checkpoints do not help the climb.** The original Only Up has none and leads (28/13); the checkpoint copies sit at
+   ONLY UP CHECKPOINTS 18/4, ONLY UP! CHECKPOINTS 13/3, Only Up! Don't Fall! (Checkpoints) 13/4, Only Up Tower
    Checkpoints 14/1 [api]. Brand and age confound this (the original is from 2023), so: no evidence that checkpoints
    raise retention in a climb. This contradicts the checkpoint line of [ref:clip-parkour.md 2] (see Surprises).
 4. **Other players as content is the strongest lever.** Hyper Freeze Tag 34/19 at 1.68 sessions/day, ZOMBIE ESCAPE TAG
@@ -458,24 +455,24 @@ Sub-format medians, islands >= 1,000 players/day matched by title [api calc]:
    is not enough: CHAINED TOGETHER ONLY UP 11/2, CHAINED TOGETHER 2 11/2 [api].
 5. **Meta bolted onto a list does not rescue it.** CAR OBBY adds a 10-tier bar, two top-3 boards, coins, x1.25
    multiplier, hourly events, playtime gift, vehicle shop and skip pads (~35 HUD items) [yt:Pp-Ashs6gdM f1-f3] and
-   lands at D1 7 in week 1 [api]. TRICK SHOT 100+ adds a "Play for 30 Minutes!" quest and a level badge: 11/2
+   lands at D1 8 in week 1 [api]. TRICK SHOT 100+ adds a "Play for 30 Minutes!" quest and a level badge: 11/2
    [yt:OOK3N4hUjfE; api]. Same finding as [ref:hud-budget.md e] for the playtime tracker.
-6. **Update count does not rescue it either.** ESCAPE BARRY 2 at version 36: 6/2; TRICK SHOT 100+ at version 10: 11/2;
-   Only Up at ~0.4 updates/week: 27/13 [yt watermarks; skill:viral-design.md; api].
+6. **Update count does not rescue it either.** ESCAPE BARRY 2 at version 36: 7/2; TRICK SHOT 100+ at version 10: 11/2;
+   Only Up at ~0.4 updates/week: 28/13 [yt watermarks; skill:viral-design.md; api].
 7. **Level count is irrelevant.** Titles with <= 30 levels: median D1 11.0 (19 islands >= 300/day); 31-100: 8.9 (7);
    over 100: 9.9 (12) [api calc]. "1000 LEVEL OBBY PARKOUR" 16/5, "500+ LEVEL DEFAULT DEATHRUN" 9/2 [api].
-8. **Roblox-IP escape obbies are the floor.** Barry 6/2, PARKOUR ESCAPE PRISON 5/2, JAIL ESCAPE 5/3, Mr Pickle 7/2,
+8. **Roblox-IP escape obbies are the floor.** Barry 7/2, PARKOUR ESCAPE PRISON 5/3, JAIL ESCAPE 5/3, Mr Pickle 7/2,
    Poppy Playtime 8/2, Creeper 4/1 [api]: a known character face buys the click (Barry face-cam video 174K
    [yt-search]), the 7-second levels [yt:FyPzeY0N03A] give nothing to come back for. Epic's originality rule 1.6 also
    weighs against IP copies [ref:fortnite-fit.md 5].
 9. **The number series is a traffic machine with built-in decay.** Its makers reissue: rodrii 2767 -> 3167, 4567 fading
-   5,737 -> 563 [api calc]. D1 can reach 16-17 (2233, 3013, 6788) but D7 stays 2-3 [api] because the 15-27 levels are
-   done in one sitting. The two small pxlarized7 lists that do return (HARD PARKOUR 20 LEVELS 30/14, 15 LEVELS 19/15)
+   5,737 -> 563 [api calc]. D1 can reach 15-16 (2233, 6788; 3013 not re-checked) but D7 stays 2-3 [api] because the 15-27 levels are
+   done in one sitting. The two small pxlarized7 lists that do return (HARD PARKOUR 20 LEVELS 30/14, 15 LEVELS 21/16)
    carry no search number and have flat, slowly falling traffic (1,680 -> 1,139; 3,924 -> 1,009) [api calc]; what they
    do differently was not seen (no footage found).
-10. **What the failed variants added or removed.** Added a vehicle to a list (CAR OBBY 7, Car Trickshot 1888-9653-4316:
+10. **What the failed variants added or removed.** Added a vehicle to a list (CAR OBBY 8, Car Trickshot 1888-9653-4316:
     178/day, 9 [api; yt:kTnGPh4fazE]); added a sim economy (CAR OBBY); added an ASMR material skin (ASMR FALL GUYS OBBY
-    WAX 11/3 [api]); added checkpoints to a climb (13-17 / 1-4); added a co-op chain to a climb (11/2). Removed the
+    WAX 11/3 [api]); added checkpoints to a climb (13-18 / 1-4); added a co-op chain to a climb (11/2). Removed the
     climb's single number (CARS RAMP PARKOUR: a course instead of a height, 11/2). None added other players or a
     persistent number.
 
@@ -489,9 +486,9 @@ Sub-format medians, islands >= 1,000 players/day matched by title [api calc]:
 2. Make the first full clear take longer than one session for an average player (target 2+ sessions; lists that end
    in 12-20 min = their session length end at D1 5-11) [section 0].
 3. Give a time to beat: run timer with hundredths top-centre, personal best under the minimap, a speedrun board at
-   spawn (Only Up WR 6:50, WR video 149K views) [yt:fpPv0RETsD0 f2; yt-search].
-4. Let a fall cost real progress in a climb; do not add per-floor checkpoints by default (checkpoint copies 13-17 / 1-4
-   vs 27/13). Test both on day 1-3 before deciding.
+   spawn (guess: no board was seen in any frame) (Only Up WR 6:50, WR video 149K views) [yt:fpPv0RETsD0 f2; yt-search].
+4. Let a fall cost real progress in a climb; do not add per-floor checkpoints by default (checkpoint copies 13-18 / 1-4
+   vs 28/13). Test both on day 1-3 before deciding.
 5. If the format is a list anyway, put one checkpoint per level, 1 HP, and keep each level 10-35 s for a good player
    (measured 7-35 s); target the respawn at <= 2 s (stopwatch) [ref:level-metrics-and-speed.md 5 rule 9].
 6. Where the owner allows it, put other players into the loop: tag rounds of about 2 min, 100 rounds, roles re-drawn
@@ -501,10 +498,10 @@ Sub-format medians, islands >= 1,000 players/day matched by title [api calc]:
 8. Put a unique 4-digit search number in the title and in the top-centre HUD as "SEARCH NNNN" between magnifiers
    (90 islands use it, 185.8K players/day) [yt:lpVybxypYrA; api calc]; avoid "XP" and "AFK" in title and thumbnail
    [ref:clip-parkour.md 2].
-9. Pay a native XP accolade per section (7-35 s) - it brings quest traffic ("Earn XP in Deathrun & Platformer
+9. Pay a native XP accolade per section (7-35 s; award on actions only, no XP for time or standing around, and no "XP" in names or thumbnails, see rule 8 and [ref:fortnite-fit.md] XP row) - it brings quest traffic ("Earn XP in Deathrun & Platformer
    Creator-made Islands" [yt:uu316C4ac-A f3]) - but never count it as the reason to return.
-10. With vehicles, make it a climb (Cars Only Up 21/4), tag (CAR TAG 28/13) or a distance score (XTREME RAMP JUMP
-    21/8; the distance mechanic is a guess from its title), never a finite ramp course (CARS RAMP PARKOUR 11/2, CAR OBBY 7)
+10. With vehicles, make it a climb (Cars Only Up 22/4), tag (CAR TAG 28/13) or a distance score (XTREME RAMP JUMP
+    21/8; the distance mechanic is a guess from its title), never a finite ramp course (CARS RAMP PARKOUR 11/2, CAR OBBY 8)
     [api].
 11. Ship sequels as new chapters of the same name, not as replacement islands (Only Up Chapter 2-4: 7.9K / 4.0K / 2.8K,
     D1 19-21) [api].
@@ -519,7 +516,7 @@ Sub-format medians, islands >= 1,000 players/day matched by title [api calc]:
 **(b) NEVER**
 1. Never pitch "N LEVELS / 100+ / 1000 LEVEL" as the game: level count does not move D1 (11.0 / 8.9 / 9.9) [api calc].
 2. Never bolt a sim economy (shop, events, multipliers, skip pads, two leaderboards) onto a level list and expect
-   return (CAR OBBY: ~35 HUD items, D1 7).
+   return (CAR OBBY: ~35 HUD items, D1 8).
 3. Never show a "Play for N minutes" tracker (TRICK SHOT 100+ 11/2; 4 of 10 weak islands [ref:hud-budget.md e]).
 4. Never skin a Roblox escape IP or character (Barry, Mr Pickle, Poppy Playtime: D1 4-8; originality rule).
 5. Never more than 4 custom HUD elements while running.
@@ -536,7 +533,7 @@ Sub-format medians, islands >= 1,000 players/day matched by title [api calc]:
 
 **(d) Pitches**
 - Pass: "CARS ONLY UP 🔍6767 - drive a 2 km tower of giant toys; one miss drops you to the ground; beat your best
-  time." (climb + vehicle + time to beat; Cars Only Up 21/4, Only Up 27/13).
+  time." (climb + vehicle + time to beat; Cars Only Up 22/4, Only Up 28/13).
 - Pass: "PARKOUR TAG - two-minute rounds on a neon jump tower; taggers freeze runners, a teammate's touch unfreezes
   them." (other players as content; Hyper Freeze Tag 34/19).
 - Fail: "HARD PARKOUR 1000 LEVELS with a car shop, hourly events, coin multipliers and a skip-level pad." Reason: a
@@ -550,7 +547,7 @@ Sub-format medians, islands >= 1,000 players/day matched by title [api calc]:
 scramble, impulse grenades and launch pads, vehicle driving and jumping, sniper and pistol shots for trick shots, falling
 with fall damage [ref:fortnite-fit.md 1.1, 1.4, 1.6; frames above].
 **Native systems seen in the leaders:** native scoreboard row as level score ("1st NAME 60") [yt:OOK3N4hUjfE f2]; a
-native-looking tracker "EscapeLevel 70/108" [yt:FyPzeY0N03A f2]; native XP pops from accolades [yt:E8_sex7FtwY f1];
+native-looking tracker "EscapeLevel 70/109" [yt:FyPzeY0N03A f2]; native XP pops from accolades [yt:E8_sex7FtwY f1];
 health set to 1 (island setting, guess); island watermark with version [yt:OOK3N4hUjfE f2].
 **Devices:** Player Checkpoint + Damage Volume per level (v2 library: ~150 checkpoints, ~73 damage volumes for 150
 stages [skill:genre-recipes.md]); Signal Remote items in the quickbar ("SIGNAL REMOTE C / D") [yt:OOK3N4hUjfE f3,
@@ -577,7 +574,7 @@ progress in a persistable record, rotating identity text, a best-times board.
 - First seconds of any session, respawn delay after a fail, time to first jump: not seen (frame-tool limit).
 - CARS RAMP PARKOUR (the number 1): no clip verified by code; the car-ramp frames are title-matched only
   [yt:mfOE6jv2OcU]; no description found.
-- Why pxlarized7's two small lists return (30/14 and 19/15): no footage found in two searches.
+- Why pxlarized7's two small lists return (30/14 and 21/16): no footage found in two searches.
 - Average (non-speedrunner) Only Up clear time and how many players ever reach the top; whether Only Up saves height
   between sessions (descriptions say a fall restarts; a rejoin was not checked).
 - Skip-level price in CAR OBBY; whether any parkour leader sells anything; the exact XP per level and when it shrinks
@@ -585,3 +582,28 @@ progress in a persistable record, rotating identity text, a best-times board.
 - Island descriptions for most leaders (fortnite.com pages blocked; search found none for 3909, 8176, 5452, 2819).
 - Hyper Freeze Tag only from a 7-month-old video; School Tag and Zombie Escape Tag not looked at.
 - TikTok (where the Arabic number series may get its clips), audio, mobile vs PC share, server sizes.
+
+
+## Verification (skeptic, 2026-11-30)
+
+**Checked.** All [api] rows of the section 2 table (29 islands, one `fn_platform.py island` call), growth values (trend / 1.38), and 17 frame claims: E8_sex7FtwY f1; OOK3N4hUjfE f2, f3; Pp-Ashs6gdM f2, f3; P_Rf0s1fdV0 f1; 2gP5CQ78qwE f2; FyPzeY0N03A f2, f3; zJITN96_dYE f1, f3; fpPv0RETsD0 f2, f3; lpVybxypYrA f1; uu316C4ac-A f3. Also the clip-parkour.md, hud-budget.md and level-metrics-and-speed.md lines the report leans on.
+
+**Confirmed.** Players/day, min/player, min/session, sessions/day, D7 and growth for all islands except those listed below; Only Up 2,685 m at 6:47 and 3:45 / 1,038 m (f2, f3); 2767 frame (RODRII pill, 2:08, +5,898 XP, health 1, solution wall sign, quickbar); Trick Shot LEVEL 60 at 6:27 / LEVEL 78 at 9:19, health 1 + shield 1, "Play for 30 Minutes!" tracker, version 10 watermark; Car Obby tier bar, TIMES / CHECKPOINTS boards (60 / 51 / 50 cp, #7 YOU 10 cp), event pills (CANDY 09:06, HONEY 54:06), 27:10 gift, 6-slot hotbar, LEVEL 11/99 at 2:10 and 19/99 at 3:35; Barry 2 timer, BEST TIME, PROGRESS 48 %, version 36; Cars Only Up 0 % / +68,843 / ROAD COIN x2,559 and 912 m / 37 % / +59,235; 6788 search block with 0:57 timer; Hyper Freeze Tag ROUND 96/100, "Until starts 04", 7/7 and 4 counters; SOLLYY pill, "Stage 1 of 20" quest toast, minimap-free HUD. Pace calcs (9.6 s, 10.6 s, ~7 s per level) are correct arithmetic on the visible timers.
+
+**Corrected (what -> what, all in place).**
+- D1 values (API gives): Only Up 27 -> 28; Cars Only Up 21 -> 22 (so "21/4" -> "22/4"); ONLY UP CHECKPOINTS 17 -> 18 (copy range 13-17 -> 13-18); CAR OBBY PARKOUR 7 -> 8 (every "D1 7" / "CAR OBBY 7"); XTREME RAMP JUMP 21 -> 20; HARD PARKOUR 9091 11 -> 10; HARD PARKOUR 6767 4 -> 5; 2233 16 -> 15; 6788 17 -> 16 (series range "16-17" -> "15-16", 3013 not re-checked); ESCAPE BARRY 2 6 -> 7; +1 Speed Keyboard Escape 17 -> 18; pxlarized7 15 LEVELS 19/15 -> 21/16.
+- D7: PARKOUR ESCAPE PRISON 2 -> 3.
+- ESCAPE PRISON PARKOUR FALL GUYS level count: 108 -> 109 (frames show 70/109 and 78/109); full run 12.6 -> 12.7 min.
+- These are rounding-sized (1 point) except 2951 (19/15 -> 21/16); no conclusion changes. The old integer values (27 for Only Up, 7 for Car Obby) also appear in the v3 references; the live tool now returns the corrected ones.
+
+**Marked / softened.** Rule 3 "speedrun board at spawn" marked (guess): no frame shows one. Rule 9 now states the XP limits (action-based only, no "XP" in name or thumbnail). Frame [yt:2gP5CQ78qwE f2] has a face-cam over the left 40 % of the screen; the right-hand HUD it is used for is clean, but it is borderline under the "no face-cam covering the HUD" rule: treat the Barry HUD numbers as read from the right half only. Car Obby's own logo reads "CAR BOBBY PARKOUR" in f2 (the island title is CAR OBBY PARKOUR); harmless. [yt:uu316C4ac-A f3] shows the quest toast as "Quest Completed!", i.e. Epic's quest popped on completion, not as a prompt during play.
+
+**Not re-checked (unverified).** The `[api calc]` aggregates over metrics.jsonl: sub-format medians (section 11 table), "9 of 33 islands >= 5,000/day", "16 with D1 >= 20 median 1.37 / 20.4", level-count medians 11.0 / 8.9 / 9.9, the 23-of-90 "67" family count, daily curves; all [yt-search] view counts, all [web] claims, the 3013 island, the 4567 / 4067 / 3167 daily series. Colour hexes and HUD size percentages were not re-measured, only eyeballed as plausible against the frames. Frames not opened: mfOE6jv2OcU, rL6cog5H6Js, bVEcGB7XcZg, Gabor097oS0, ENvSfweiZgg, kTnGPh4fazE.
+
+**Conflicts with references.**
+- clip-parkour.md section 2 blueprint says "one checkpoint per floor"; this report (rule 4, section 11 point 3) disagrees. clip-parkour.md itself carries a lead note agreeing with this report, so the conflict is already flagged, but note that the evidence is confounded by brand and age (the original is from 2023), and the report's own "test both" wording is the right strength.
+- hud-budget.md f rule 1 (parkour <= 3): the report raises it to <= 4 and says so explicitly (Only Up's best-time line); consistent with hud-budget's own "Only Up shows 4 custom elements".
+- clip-parkour.md (title rule: avoid "XP"): rule 9 pays XP accolades; reconciled above, but a map whose whole pitch is XP (the SOLLYY island's giant XP signs, uu316C4ac-A f3) is exactly what Epic's naming rule targets.
+- Integer drift: references quote Only Up 27/13 and Car Obby 7; the current API says 28/13 and 8.
+
+**Trust: medium-high.** API numbers and the cited frame claims hold up; structural conclusions (climb beats list, tag beats list, meta does not rescue) stand because they rest on large D1 gaps (28 vs 5-11), not on the 1-point corrections. The weakest parts are the uncommitted aggregate medians and the reasoning about why pxlarized7's lists retain.

@@ -34,8 +34,10 @@ read (it returns an empty shell), so YouTube Shorts view counts are the stand-in
    - Clean The Ballpit!: 15 Nov → 25-26 Nov (10-11 days).
 
    This contradicts v2 `trend-radar.md` §4 ("a Fortnite version within ~2 months is the observed lag"). Two creator
-   accounts port in series: `dab` made Shoot Arrows For Animals and FISH FOR SECRET ANIMALS, and `forsgames` made
-   CLEAN THE BALLPIT and SURVIVE YOUR IDEAS [api].
+   accounts port in series: `dab` made Shoot Arrows For Animals and a FISH FOR SECRET ANIMALS 🎣 (7894-9836-5600), and
+   `forsgames` made CLEAN THE BALLPIT and SURVIVE YOUR IDEAS [api, creator codes checked]. Skeptic note: the Fish for
+   Secret Animals! numbers below (2,205 → 1,035 → 153) belong to a different creator's island (`biene`, 0425-2380-2913);
+   the `dab` copy is small but rising (533 → 822 on 28-29 Nov).
 2. **Most fast ports die within 48 hours.** The quick copies of the week:
    - Fish for Secret Animals!: 2,205 → 1,035 → 153 players a day.
    - CLEAN THE BALLPIT (one of the copies): 1,313 → 230 → 65.
@@ -55,7 +57,7 @@ read (it returns an empty shell), so YouTube Shorts view counts are the stand-in
    | Island | Mean D1 | Last two days |
    |---|---:|---:|
    | CHAPTER 2 FFA [OG MOVEMENT] | 53 | 28-31 |
-   | Relentless Battlegrounds | 62 | 41-58 |
+   | Relentless Battlegrounds | 62 (unweighted mean incl. a 100 on a 12-player day; `fn_platform island` prints 46) | **50, 41** (corrected from "41-58"; 58 was day 2, so it falls every day) |
    | Find Anomalies | 29 | **4** |
    | SCP EVOLUTION | 29 | 17-22 |
 
@@ -66,8 +68,9 @@ read (it returns an empty shell), so YouTube Shorts view counts are the stand-in
      pickaxe, build, shoot at night), the hitman game Silent Killer Simulator, and ability "battlegrounds" brawlers.
    - The rest need Verse simulation or gore: Draw Your Cart (drawing UI), the Hyper Realistic Ragdoll / Crash Engine
      physics sandboxes, and the lane-throw luck sims (an FFS of 5 as usually built).
-5. **Most "risers" are click traffic.** Of the 47 islands that were new this week and reached 3,000+ players a day,
-   the ones with a D1 value split:
+5. **Most "risers" are click traffic.** Of the 47 islands that were new this week (day 1 under 100 players) and had
+   3,000+ players on the last day, the ones with a D1 value split (skeptic re-run: reproduces with the 7-day mean D1, and
+   9 of the 47 have no D1; with the D1 of the last two days, which this report itself recommends, the split is 5 and 19):
 
    | D1 band | Islands |
    |---|---:|
@@ -144,7 +147,7 @@ How to read each item:
   | Shoot Arrows For Animals (Pirates Event) 8809-5211-4922 | 778 → 10,017 → **96,176** | 24-25 | rising |
   | SKI JUMP FOR ANIMALS | 2,829 → 37,532 → 30,536 | 21-22 | |
   | Score Goals To Animals | 36,223 → 10,547 | 18 | collapsing |
-  | Fortnite copies of "Throw a Seed" | best 172 a day | | 18 titles, none at 1,000+ |
+  | Fortnite copies of "Throw a Seed" | best about 170 a day as a 7-day mean (one day 650) | | 18 titles matching the loose regex /seed/ (not only exact copies), none at 1,000+ |
 
 - **Window:** late for "throw food". Peak for the new verbs ("shoot arrows", "ski jump").
 - **Title word:** a new verb in front of "for animals", for example "SNIPE ... FOR ANIMALS" (no Fortnite title yet).
@@ -183,7 +186,7 @@ How to read each item:
 
 - **Window:** late for egg; early for the next gimmick word.
 - **Title word:** the gimmick ("SPIDER ARMS", "PACK"), never "brainrot" again.
-- **FFS:** **7** (C1 2, C2 1, C3 1, C4 2, C5 1). Spider-arms climbing as custom movement drops C4 to 0-1 → **6**.
+- **FFS:** **7** (C1 2, C2 1, C3 1, C4 2, C5 1). Spider-arms climbing as custom movement drops C4 to 0-1 → **5-6** (7 minus 1 or 2; "6" was the upper end).
 - **Retention:** good when it is a real steal-and-defend sim (D1 40-56) [ref:platform-data §6]. The gimmick-only
   copies sit at D1 8-12.
 - **Verdict:** build only with the full sim package and daily updates [ref:roblox-method]. The gimmick alone is a
@@ -192,14 +195,16 @@ How to read each item:
 **3. "Battlegrounds" ability brawlers**
 - **What it is:** a free-for-all melee and ability fighter in the style of The Strongest Battlegrounds or Jujutsu
   Shenanigans. Characters with element moves, combos and knockback.
-  - The Fortnite short shows the island name in the top bar, a blocky character casting ice spikes, a pet companion,
-    a small health bar at the bottom centre and one item slot [yt:KPWcPsU-Ofw f1, f3].
+  - The Fortnite short shows the island name in the top bar, a blocky character casting ice spikes, a small health bar
+    at the bottom centre and one item slot [yt:KPWcPsU-Ofw f1, f3] (checked). A pet dog is visible only in f3. The one
+    item slot holds a gun with infinite ammo (shotgun in f1, rifle in f3), so the island is not gun-free: the picks
+    caption "ability fight, not gunplay" is too strong.
 - **Roblox (established genre):** Jujutsu Shenanigans 84,816 average (−35.5 %); The Strongest Battlegrounds 51,063;
   Kit PVP FFA +5,686 % in a week [web:rostats-11] [web:rblx-w47].
 - **Fortnite status** [api]:
   - **Relentless Battlegrounds 9481-9173-5194:** 2,283 → 135,189 → **139,574** a day; 45 min per player; 1.67
     sessions per player per day; peak CCU 8,554; daily D1 58 / 50 / 41.
-  - Jujutsu Shenanigans (Fortnite): climbing steadily, 547 → 2,294, D1 20-27.
+  - Jujutsu Shenanigans (Fortnite): climbing steadily, 547 → 2,294, D1 15-27 (corrected from 20-27).
   - "battlegrounds": 105 titles, only **1** island at 1,000+. Five new in the window.
 - **YouTube:** almost none for the Fortnite island: 2.1K on its Shorts [yt:KPWcPsU-Ofw]. The growth came from inside
   Discover (guess).
@@ -208,14 +213,17 @@ How to read each item:
 - **FFS:**
   - With a Verse ability system and own animations: **7** (C1 3, C2 1, C3 1, C4 1, C5 1).
   - With native melee, mythic-style ability items and granters only: **9**.
-- **Retention:** strong. D1 41-58, the best of all new risers.
+- **Retention:** strong but falling. Daily D1 58 → 50 → 41. "The best of all new risers" is (unverified): not ranked against the other new islands.
 - **Risks:** anime names and characters are IP. The 45-minute session hides a D1 that drops every day (58 → 41):
   re-measure next week.
 
 **4. One Block Horrors But Gun (one-block survival + night monsters + guns)**
 - **What it is:** each player stands on one block in the void and mines it. The block keeps dropping new materials by
   phase: "Progress 37 / 70" with an "Advancement" toast. At "Night falls in 0:03", horror creatures attack and you
-  shoot them.
+  shoot them. Skeptic note: the frames show the progress bar, the toast, a crafting table, saplings, a night timer and a
+  gun hotbar; no mining, no dropping and no creature is visible in f2/f3. The creature plus golden pistol comes from the
+  thumbnail only. In f3 the island is already wider than one block (trees, grass). "240 steps" as a total is
+  (unverified): f3 shows 146 / 240 once and the bar max may change by stage.
   - The HUD is Minecraft-style: hearts, hunger, hotbar and a Shop button [yt:5KX4pSIn6MI f2, f3].
   - Thumbnail: a player with a golden pistol against a tall black horror creature [yt:5KX4pSIn6MI thumb].
 - **Roblox:** listed as released **28 Nov**, but the same tracker shows 6,516 players three days earlier → 36,492
@@ -236,15 +244,17 @@ How to read each item:
 
 **5. Hitman / silent killer (and the party-murder retainers)**
 - **What it is:** sneak into a party or a house full of NPCs, eliminate the target, carry the body away and do not
-  get caught. I saw a player carrying a "BODY" at night [yt:O7j6QYsUJiU f1] and a pool party crowd of NPC guests
-  [yt:O7j6QYsUJiU f2].
+  get caught. I saw a player carrying a "BODY" at night [yt:O7j6QYsUJiU f1] (checked) and, in f2, a pool at night with three
+  characters in the background and one in the foreground: an "NPC guest crowd" is (unverified), they could be players,
+  and no target or kill is shown.
 - **Roblox:**
   - Silent Killer Simulator: released **24 Nov**, +4,038 % in a week [web:rblx-w48], 17,870 live [web:rblx-live]. A
     Short claims it passed Arsenal [yt:3my2UpkE0SE].
   - Murder Mystery 2 is falling: −49.4 % [web:rostats-11].
 - **YouTube:** small so far (4-14K long-form, Shorts up to 28K) [yt:O7j6QYsUJiU] [yt:v6QbJBOCJ1w] [yt:A4Lfi7AepF8].
-- **Fortnite status:** **open** for the hitman shape. "silent killer" has 0 titles; "hitman|assassin" has only
-  clickers (+1 Assassin Leveling 5,415 a day, D1 6). The hidden-killer verbs retain best on the platform [api]:
+- **Fortnite status:** **open** for the hitman shape. "silent killer|killer sim" has 2 titles, neither with players
+  (corrected from "0 titles"); "hitman|assassin|silent killer" has 55 titles, 17 with players, 1 at 1,000+, and the top 3 are
+  clickers (+1 Assassin Leveling 5,415 a day, D1 6). That no non-clicker hitman island exists below the top 3 is (unverified). The hidden-killer verbs retain best on the platform [api]:
 
   | Island | Players a day | D1 / D7 or daily D1 |
   |---|---:|---|
@@ -263,8 +273,9 @@ How to read each item:
 
 **6. River / raft journey co-op survival**
 - **What it is:** a squad travels a long river on a raft. Mile counter, "Reach camp before dark", hunger and health
-  bars, adding wood to go faster, a party gate ("ALL ABOARD! Leaving in 1"), and night creatures
-  [yt:eeGPWTFe9eM f2, f3]. Same family as Dead Rails and A Dusty Trip.
+  bars, a party gate ("ALL ABOARD! Leaving in 1") [yt:eeGPWTFe9eM f2, f3] (checked; both frames also carry a meme
+  face-cam overlay). "Adding wood to go faster" and "night creatures" are not visible in these frames: (unverified). Same
+  family as Dead Rails and A Dusty Trip (guess).
 - **Roblox:**
   - 100 Miles Down the River: released **17 Nov**, record 91,413 [web:rblx-w47], 28,592 live [web:rblx-live].
   - Relatives: 100 Days at Sea 15,560 and River Hunter 17,089 (released 23 Nov) [web:rblx-live] [web:newtoplay].
@@ -357,7 +368,8 @@ How to read each item:
   - Find Anomalies 0117-5302-6732: 24,862 → 28,356 a day, but **daily D1 4**.
   - Sell Pizza [Anomaly]: 4,376, D1 16 / 2, 28 min.
   - ANIMAL HOSPITAL: ANOMALY: 8,285, D1 14.
-- **Window:** late.
+- **Window:** late for the word; but Sell Pizza [Anomaly] rose 649 → 15,588 a day in 7 days with D1 16-18 (checked), so
+  the shift-job variant is still climbing.
 - **Title word:** "ANOMALY".
 - **FFS:** **8** (C1 2, C2 1, C3 2, C4 2, C5 1).
 - **Retention:** story content that is finished after one run. **Verdict:** skip.
@@ -386,12 +398,16 @@ How to read each item:
   - Only **2** tower-defence islands at 1,000+ a day:
     - Defend the Beach: 2,978, D1 15.
     - BRAINROT TOWER DEFENSE 5488-9032-1549: 2,160, **daily D1 38-52, 68 min per player, 2.03 sessions per day**,
-      growing 1,616 → 2,987.
+      growing 1,616 → 2,987. Skeptic note: the snapshot classifies it as steal_collect with tags simulator / tycoon /
+      casual, not as a defence shooter; what it plays like is not found, so using it as proof for build-and-defend is weak
+      (guess: its D1 may come from a steal / collect loop).
   - Related native shape: Bed Wars 132,866, D1 33 [ref:platform-data §3].
 - **Window:** early on Fortnite. Evergreen on Roblox, driven by updates.
 - **Title word:** "TOWER DEFENSE".
 - **FFS:** naive top-down **2**; reshaped (native building + turrets at fixed spots + 30 creatures or fewer) **9**
-  [ref:fortnite-fit §8.4].
+  [ref:fortnite-fit §8.4]. Conflict: fortnite-fit §7.2 says the best tower-defence island found has 8 players a day
+  (partial snapshot); the full snapshot shows Defend the Beach 2,978 and the island above, so that ref line is outdated,
+  but its proof for the 9 is the zombie co-op / Bed Wars relatives, not these two.
 
 **13. Physics sports parties (ragdoll soccer, volleyball, basketball)**
 - **Roblox** [web:rostats-11] [web:newtoplay]: Ragdoll Soccer 30,491 average (new); Volleyball Legends 43,294;
@@ -449,7 +465,7 @@ How to read each item:
 - **Window:** late (the first leader has halved).
 - **Title word:** "GILLA" is taken.
 - **FFS:** **8** (C1 3 run and hide, C2 1, C3 2, C4 1 own monster model, C5 1).
-- **Retention:** D1 14-19, the horror median [ref:platform-data §2]. **Verdict:** skip.
+- **Retention:** daily D1 14-19. Conflict with the old wording "the horror median": platform-data §2 gives the horror median as 11 / 2, so GRILLA / GILLA sit above it. **Verdict:** skip.
 
 **16. Pirate Token (Battle Royale event)**
 - **What it is:** a rare Battle Royale chest item (about 1 in 700,000) that unlocks Pirate Shop access. It can be
@@ -476,7 +492,8 @@ How to read each item:
 - **Fortnite status** [api]:
   - **CHAPTER 2 FFA [OG MOVEMENT] 6384-0743-5068:** 1,115 → 4,228 → 307,350 → **568,666** a day in 3 days; daily D1
     28-31, not 53.
-  - OG Movement [FFA] 56,793, D1 21 / 13. The OOGGHI FFA 22,335, D1 36 / 15.
+  - OG Movement [FFA] 56,793 (7-day mean), D1 24 / 16 (corrected from 21 / 13), but it falls 114,542 → 18,190 over the
+    week (trend 0.31): the older OG-movement islands lose players to the new one (guess). The OOGGHI FFA 22,335, D1 36 / 15 (checked), rising.
   - The words: "og movement" 114 titles, 15 at 1,000+; "chapter 2" 452 titles, 8 at 1,000+.
 - **YouTube:** little. The Fortnite clips are 1-5K. The jump came from Discover, not from video (guess).
 - **Window:** peak.
@@ -500,14 +517,14 @@ How to read each item:
 
 **19. Pillars + minigames**
 - **Fortnite status** [api]:
-  - Minigame Pillars 8583-3368-8506: 4,374 → 36,411 → **118,316** → 74,975; D1 13 / 4.
+  - Minigame Pillars 8583-3368-8506: 4,374 → 3,666 → 7,569 → 36,411 → **118,316** → 117,718 → 74,975; D1 14 / 4 as the tool prints it (platform-data §3 prints 13 / 4; daily 13-14).
   - Party Minigames [Pillars] (Katoo): 20,992, D1 21-23, steady.
   - PILLARS itself: D1 33 / 18 [ref:platform-data §3].
 - **YouTube:** "1vs1 MINIGAMES BATTLE" with Katoo, 25,957 views in 6 days (German) [yt:-a7GnHVwIE0].
 - **Window:** peak (spike).
 - **Title word:** "MINIGAME".
 - **FFS:** **9** (C2 1 for the custom rotation of rounds).
-- **Retention:** the minigame twist halves the D1 of plain Pillars (13 vs 33).
+- **Retention:** the minigame twist halves the D1 of plain Pillars (13-14 vs 33).
 - **Verdict:** keep the Pillars core clean. Use minigames as a weekend mode at most.
 
 **20. ASMR / "Fall Guys" obby escapes**
@@ -525,8 +542,8 @@ How to read each item:
 
 **21. "World PvP" open-world free-for-all (FORT WORLD)**
 - **Fortnite status:** FORT WORLD [WORLD PVP] 8861-0619-7858: 27 → 49,069 → 87,550 → 85,721 a day; 25 min per
-  player; **1.80 sessions per day**; daily D1 15-18. Tags: strategy, base building, board game [api]. 12 titles with
-  "world pvp"; 1 at 1,000+.
+  player; **1.80 sessions per day**; daily D1 15-18. Tags: strategy, base building, board game [api]. 11 titles with
+  "world pvp" (12 with "fort world"); 1 at 1,000+.
 - **What it plays like:** not found (no video, no web page). One Short exists at 925 views [yt:YM6odI8rtIE].
 - **Window:** early.
 - **Title word:** "WORLD PVP".
@@ -544,11 +561,11 @@ Roblox growth over several days); and the owner's strengths (PvP, native systems
 
 | # | Opportunity (one sentence) | Why now | Main risk | FFS |
 |---|---|---|---|---|
-| 1 | **"One block survival: mine your block, build up, shoot what comes at night"** | Roblox #11 by live players within about 3 days (6,516 three days earlier → 36,492 [web:newtoplay] → 73,843 live on 30 Nov [web:rblx-live]; the tracker's "released 28 Nov" conflicts with the earlier count, so treat 28 Nov as approximate); 0 Fortnite islands with the shape [api]; every core verb is native (pickaxe harvesting, building, shooting); ports now take 4-11 days | speed (ship a working loop within about 7 days or a port factory takes the word); no retention proof for the shape; avoid the Minecraft look; one block runs out (240 progress steps), so it needs phases or an endless night mode | 8 |
+| 1 | **"One block survival: mine your block, build up, shoot what comes at night"** | Roblox #11 by live players within about 3 days (web numbers not re-checked by the skeptic) (6,516 three days earlier → 36,492 [web:newtoplay] → 73,843 live on 30 Nov [web:rblx-live]; the tracker's "released 28 Nov" conflicts with the earlier count, so treat 28 Nov as approximate); 0 Fortnite islands with the shape [api]; every core verb is native (pickaxe harvesting, building, shooting); ports now take 4-11 days | speed (ship a working loop within about 7 days or a port factory takes the word); no retention proof for the shape; avoid the Minecraft look; one block runs out (240 progress steps), so it needs phases or an endless night mode | 8 |
 | 2 | **"Battlegrounds: an ability free-for-all, every player gets an element kit"** | Relentless Battlegrounds went 2,283 → 139,574 a day in 2 days with **D1 41-58 and 45 min** [api]; only 1 "battlegrounds" island at 1,000+; YouTube coverage close to zero, so a creator push would be alone in the space | the leader is ahead by a week; anime IP (no JJK / One Piece names); custom animations = engine risk; the leader's D1 falls every day (58 → 41): re-check on 7 Dec | 7 (9 with native items) |
 | 3 | **"Hitman: blend into the party, take out your target, don't get caught"** (or the PvP version: one hitman among look-alike NPCs) | Roblox Silent Killer Simulator +4,038 % in its first week [web:rblx-w48]; Fortnite has 0 hitman islands outside clickers; hidden-killer verbs are the platform's best retainers (Murder Mystery D1 38 / 27, Party Murder 4Fun D1 57-62) [api] | the age rating (party guests, carrying bodies; guess); 30 NPCs or fewer; the stealth must be readable without a big HUD | 8-9 |
 | 4 | **"It's zombie survival, but your squad sails a river and has to reach camp before dark"** | 100 Miles Down the River: 514K views in 2 days, record 91,413 [yt:eeGPWTFe9eM] [web:rblx-w47]; the Fortnite copies spiked and faded (7,419 → 1,468), which leaves a quality gap; the closest native proof is zombie co-op at 7.3-7.6K a day [ref:fortnite-fit §7.2] | a Verse-moved raft (use a native boat); finished-run content (needs unlocks and daily routes); co-op servers are small | 8 |
-| 5 | **"Build-and-defend tower defense: build your fort, buy turrets, hold 20 waves"** | Roblox TD rising (Toilet TD +468.7 %, Cameraman TD record 151,614) [web:rostats-11] [web:rblx-w47]; only 2 Fortnite TD islands at 1,000+, and one of them holds **D1 38-52, 68 min** [api]; the owner knows building combat | the naive TD (menus, top-down, 100 creeps) scores 2; it must stay native (building, turrets, 30 creatures or fewer) | 9 |
+| 5 | **"Build-and-defend tower defense: build your fort, buy turrets, hold 20 waves"** | Roblox TD rising (Toilet TD +468.7 %, Cameraman TD record 151,614) [web:rostats-11] [web:rblx-w47]; only 2 Fortnite TD islands at 1,000+, and one of them holds **D1 38-52, 68 min** [api] (that island is classed steal_collect, see section 1 item 12: weak proof for the shape); the owner knows building combat | the naive TD (menus, top-down, 100 creeps) scores 2; it must stay native (building, turrets, 30 creatures or fewer) | 9 |
 
 Close but not chosen:
 - A "CHAPTER 2" mode for the owner's own box PvP or Red vs Blue (FFS 10, D1 28-31). It is the cheapest win, but a
@@ -649,7 +666,7 @@ and rolimons render with JavaScript and are not readable here.
 **Minute 18-20: verdict and log**
 - Write one row per candidate: trend | Roblox evidence | Fortnite status | window | leader D1 (last two days) | FFS |
   verdict (build / title word / skip). Then add one recommendation.
-- Rules for the verdict:
+- Rules for the verdict (the thresholds 7 / 25 / 1.6 / 12 / 30 % are the author's own choices, no cited evidence: (guess)):
   - **build** only if all four hold: FFS 7 or more after reshaping; open or early; a loop signal (a D1 25+ relative,
     or 1.6+ sessions a day); the owner can ship within about 7 days.
   - **title word** when the leader's D1 is 12 or less, or the trend is a meme, event or season.
@@ -776,3 +793,63 @@ Surge, peak, then rotate out. Most have D1 of 12 or less, so the row hands out v
 - [web:og-pass] OG Pass ends 5 Dec 2026, next era late 2027 (search snippet):
   https://beebom.com/fortnite-og-pass-ends-this-december-next-era-planned-for-2027/amp/
 - YouTube rows and frames as tagged; frames and captions in `S/v3/frames/trends_now/` and `.../picks/captions.md`.
+
+## Verification (skeptic, 2026-11-30)
+
+**Checked.**
+- [api] numbers: every island code in the report (12 codes) through `fn_platform island`, plus the daily series (`daily.py`)
+  and about 45 more named islands by title through a one-pass title query (7-day means, daily series, daily D1). The word
+  counts (titles, 100+, 1,000+, new) were re-run with `multifind.py` for one block, one block horror, hitman, battlegrounds,
+  asmr, world pvp, og movement, chapter 2, tower defen and read back from the saved outputs for the rest. `d1check.py`
+  re-run (38 islands, 7 inflated: confirmed). Creator codes for dab, forsgames, biene checked in `islands.jsonl`.
+- Frames opened (14): KPWcPsU-Ofw f1, f3; aPJHzVvpxUc f1, f2, f3; pOXZ_6RQLdg f1, f2; eeGPWTFe9eM f2, f3; 5KX4pSIn6MI f2, f3
+  and thumb; O7j6QYsUJiU f1, f2; Dkrd28qU6C8 f2; 6woet8nCC-8 f1.
+- References read for conflicts: fortnite-fit §5-§8, platform-data §2-§3, v2 trend-radar lines 36, 84, 136, 140.
+
+**Confirmed.**
+- All daily series quoted for: THROW FOOD, Shoot Arrows (dab), Steal An Egg, Relentless, SCREAM AND RUN, CHAPTER 2 FFA, GRINCH,
+  Minigame Pillars, ASMR FALL GUYS, FORT WORLD, Find Anomalies (daily D1 4), BRAINROT TD, SKI JUMP, Score Goals, CLEAN THE BALLPIT
+  (both), 100 MILES (both), +1 Drill, +1 Spider Arms, Pack a Soccer Card, Party Murder 4Fun / EMP, Murder Mystery, GRILLA, GILLA,
+  GORILLA HIDE, CAR CRASH BATTLE, SUPERMARKET, My Giant Burger, STEAL THE BRAINROT EGG, ragdoll set, Bean League, Basketball
+  Genesis, OOGGHI, Eat the Ice Cream, HARD PARKOUR, BREAK THE MOUNTAIN, NUKE YOUR CITY, Home Alone, Party Minigames, token
+  islands, ANIMAL HOSPITAL, SURVIVE YOUR IDEAS, WOULD YOU RATHER, Defend the Beach, ZOMBIE TRAIN, 99 NIGHTS, SCP EVOLUTION,
+  Bus Driver RP, MANSION TYCOON, ESCAPE BARRY 2, Afterlight, MIAMI DRIVE CITY, Shrink Worm, Ragdoll Soccer. The Roblox-to-Fortnite
+  lag (4 / 8 / 10 / 10-11 days) is right on the Fortnite side (first day with players); the Roblox dates are web data, not re-checked.
+- Frame claims confirmed: aPJ f1 / f2 / f3 (x57.76 LUCK, Nuclear Wasteland, centre line, event timer, code pad, leaderboard, currency
+  stack, Forest x1.64); pOXZ f1 / f2 (gore log, 45 / 72 menu); eeGP f2 / f3 (miles counter, "Reach camp before dark", hunger /
+  health, "ALL ABOARD! Leaving in 1"); 5KX f2 / f3 (Progress 37 / 70, Advancement toast, hearts + hunger, Shop, Night timer);
+  O7j f1 (BODY); Dkrd f2 (native HUD: minimap, health, quickbar); 6woet f1 (AREA 1 FOREST, Shop / Gift); KPW f1 / f3 (island name,
+  ice spikes, small health bar, one slot).
+
+**Corrected (what -> what).**
+- Relentless last-two-days D1 "41-58" -> 50, 41 (58 was day 2); the "mean D1 62" is an unweighted mean with a 100 on a 12-player
+  day, the tool prints 46; "the best of all new risers" -> (unverified).
+- "silent killer: 0 titles" -> 2 titles, none with players; hitman word: 55 titles, 1 at 1,000+; "no non-clicker hitman island" -> (unverified).
+- OG Movement [FFA] D1 "21 / 13" -> 24 / 16, and it is falling 114,542 -> 18,190 (not mentioned before).
+- Minigame Pillars D1 "13 / 4" -> 14 / 4 (tool), full daily series added. Jujutsu D1 "20-27" -> 15-27.
+- "Retention D1 14-19, the horror median" -> the horror median is 11 / 2 [ref:platform-data §2].
+- "47 new risers: 7 with D1 25+, 21 with D1 12 or less" -> reproducible only with the inflated 7-day mean; by last two days 5 and 19.
+- Fish for Secret Animals! numbers belong to creator `biene`, not `dab` (dab's copy: 533 -> 822, rising).
+- "Throw a Seed best 172 a day / 18 titles" -> about 170 as a 7-day mean (one day 650); the 18 titles come from a loose /seed/ regex.
+- "world pvp 12 titles" -> 11 (12 with "fort world"). Spider-arms FFS "6" -> 5-6.
+- Battlegrounds frame: "pet companion" only in f3; the item slot holds an infinite-ammo gun, so "ability fight, not gunplay" is too strong.
+
+**Removed or marked (unverified).**
+- One block: creatures, mining and dropping are not in the frames (only thumbnail shows the monster); "240 steps" as the total.
+- Hitman: "NPC guest crowd" in O7j f2. River: "adding wood to go faster", "night creatures", "same family as Dead Rails / A Dusty Trip" (guess).
+- BRAINROT TOWER DEFENSE as proof for build-and-defend (classified steal_collect, gameplay not seen).
+- Section 4 verdict thresholds now tagged (guess). Sell Pizza [Anomaly] added against "late" (still climbing).
+- Not re-checked: all [web:...] numbers (Roblox trackers, Epic forum post) and all [yt:...] view counts (they drift daily; KPW
+  Short already 2.4K vs 2.1K); the "keyboard ASMR + 144 Hz" thumbnail text; the picks captions for 6NtjJtIjOQo f3 (not opened).
+
+**Conflicts with references.**
+- trend-radar (v2) §4 "Fortnite version within ~2 months" vs 4-11 days: the report states the conflict itself, and the Fortnite-side dates hold.
+- fortnite-fit §7.2: "best tower-defence island 8 players a day" is outdated (full snapshot: 2,978 and 2,160); noted next to the rule.
+- platform-data §2 horror median 11 / 2 vs the report's "14-19 the horror median": fixed.
+- platform-data §3 prints CHAPTER 2 FFA D1 53 and Minigame Pillars 13 / 4; the report's last-two-day D1 (28-31) is the better number.
+- FFS arithmetic re-added for every scored item (1-13, 17, 19, 20): consistent with fortnite-fit §6.2, no conflict.
+- No conflict found with hud-budget, hud-native, roblox-method, clip-parkour, level-metrics (the report makes no HUD or speed rules; the
+  fortnite-fit §5 thumbnail rule is quoted correctly).
+
+**Trust level: medium-high.** Island numbers are accurate to the snapshot; the weak spots are the frame-based descriptions of
+Roblox games (three of them overstated) and everything resting on web trackers, which I did not re-check.

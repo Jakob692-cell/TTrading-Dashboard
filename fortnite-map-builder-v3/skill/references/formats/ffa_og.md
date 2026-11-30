@@ -1,14 +1,11 @@
 # Format blueprint: FFA / pit / OG movement / gun game
 
-> **Read when:** for FFA, pit, gun game, one shot, OG movement / Chapter n and brawler maps. Sections 11 and 12 first.
+> **Read when:** gate 3 for this format - sections 11 (winners vs losers) and 12 (blueprint) first.
 >
-> Format blueprint of the v3 upgrade (research of 2026-11-30, data: Epic API snapshot 23-29 Nov 2026). It was
-> written from platform data, gameplay frames and web sources; the planned skeptic pass did not run (usage limit), so
-> treat single numbers as research notes and re-check the ones you build on with `F island`. D1 / D7 of islands live
-> under 7 days are inflated by a tiny first day in plain 7-day means: read daily values or the player-weighted value
-> the current `scripts/fn_platform.py` prints. `F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`; paths that
-> start with `S/` point into the research workspace and are not part of the skill; the picked frames are in
-> `references/frames/ffa_og/` with `captions.md`. The full island list of this format: `formats/islands/ffa_og.md`.
+> Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
+> build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
+> is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
+> research workspace; frames: `references/frames/ffa_og/` (with `captions.md`); island list: `formats/islands/ffa_og.md`.
 
 Research for `fortnite-map-builder` v3, 2026-11-30. Sources: Epic API snapshot 23-29 Nov 2026 `[api]` (plus the partial
 30 Nov value where it matters), 18 videos with 3 frames + thumbnail each `[yt:<id> fN]` (frames in
@@ -55,11 +52,11 @@ references `[ref:...]`, the owner's notes `[owner:...]`. `(calc)` = arithmetic o
 4. **Why does it retain like that?** D1c 45 (50 % then 41 %, falling to 29 % on the partial 30 Nov), 45 min/player/day,
    25.4 min/session, 1.67 sessions/day `[api]` - the most minutes and the best D1 in the cluster. Reasons seen: a new verb
    inside the FFA frame (combo melee + abilities instead of guns), a roster to unlock with a free trial at the death
-   screen, long fights (3,400 effective HP) with knockback ragdolls `[yt:lFWv_5SNf88 f2]`, small lobbies (3-8 players in
+   screen, long fights (bars of 1,000 + 2,400 in `[yt:pgDy f3]`, but 371 + 360 and 105 + 0 in `[yt:lFWv f2,f3]`: max is per fighter, unverified) with knockback ragdolls `[yt:lFWv_5SNf88 f2]`, small lobbies (3-8 players in
    the frames) `[yt:lFWv_5SNf88 thumb; pgDyb9EngP4 f3]`. The decay 58 -> 50 -> 41 -> 29 says the core is strong but the
    content is thin for a mass audience (guess). Every other "Battlegrounds" island is tiny: Sorcerer 668/day, Cursed
    Fruit 576 (D1 22), Anime 556 (D1 21), My Hero Academia 149, "THE STRONGEST BATTLEGROUNDS" copies 22-68/day with D1
-   2-7 `[api]`. The word does nothing; the execution does.
+3-5 `[api]`. The word does nothing; the execution does.
 5. **The Pit (226K, D1c 30 / D7 10)** is the format standard: a safe spawn zone with an all-weapons wall, then a drop
    down a chute into a deep walled pit with a checkerboard floor; unlimited respawns, automatic build resets
    `[yt:ljR-Y29QYUE f1 loading screen, f2, f3]`, `[yt:EEhv_Wi-k-s f1,f2]`. One custom HUD element (a gem pill); lifetime
@@ -67,9 +64,7 @@ references `[ref:...]`, the owner's notes `[owner:...]`. `(calc)` = arithmetic o
    Stable 164-297K a day, D7 rising 10 -> 16 % through the week `[api]`.
 6. **INFINITE ONE SHOT GUN GAME (112K, 16 / 4, fading)**: each kill gives the next weapon, everyone has 1 HP, a random
    item every ~20 s, ranked RP tiers, weekly quests, in a Tilted-style town `[yt:cVe4dCNpDyM f1-f3; S_wSkTsf79U f2,f3]`.
-   Players fell 150K (24 Nov) -> 58K (29 Nov) `[api]`. 28 gun-game / one-shot islands above 1,000 a day have a median D1c
-   16 / D7 4 `[api calc]`: the rule tweak brings visits, not regulars. Its HUD is the heaviest in the cluster (4-5 custom
-   elements) `[yt:S_wSkTsf79U f3]`.
+   Players fell 150K (24 Nov) -> 58K (29 Nov) `[api]`. 32 gun-game / one-shot islands above 1,000 a day (skeptic count: title regex `gun ?game|one ?shot`, class ffa_gungame; first pass 28) have a median D1 16 / D7 4 `[api calc]`: the rule tweak brings visits, not regulars. Its HUD is the heaviest in the cluster (4 persistent custom elements + a transient quest tracker) `[yt:S_wSkTsf79U f3]`.
 7. **OG movement feel**: not a setting. A replacement character (skeleton or default-style model) plays Chapter 1
    animations; the native HUD is replaced by a Chapter 1 replica (compass top-centre, health / shield bars bottom-centre,
    timer / players / elims top-right) and the sky gets the saturated "OG lighting" `[yt:taxRFbQ5ww0 f1, thumb]`,
@@ -101,7 +96,7 @@ Title pattern of the leaders: **[novelty word] + FFA / Free For All + [bracket h
 "The Pit - Free For All", "CHAPTER 2 FFA [OG MOVEMENT]", "OG Movement [FFA]", "INFINITE ONE SHOT GUN GAME FFA 🎯",
 "Martoz Turtle Fights FFA 📦", "Fortnite Finishers FFA", "Relentless Battlegrounds" (the only one without "FFA": it
 names a genre from Roblox instead) `[api titles]`. Creator brand in brackets is common in the OG niche ("[GIFU]",
-"(OOGGHI)") and a season label marks updates ("(☃️ UPDATE)"). "FFA" alone does nothing: 12,839 titles carry it, 63 are
+"(OOGGHI)") and a season label marks updates ("(☃️ UPDATE)"). "FFA" alone does nothing: 12,984 titles carry it (first pass: 12,839; `F words` today), 63 are
 above 1,000 a day [ref:platform-data 7].
 
 ## 2 Reference islands - table
@@ -112,26 +107,26 @@ Growth = players Fri-Sun / Mon-Wed divided by the platform's 1.38 `[api calc]`. 
 | code | title | creator | players/day | min/player/day | min/session | sessions/day | D1 (D1c) | D7 | growth vs platform |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
 | 6155-1398-4059 | 1V1 WITH EVERY GUN (1v1 genre, matched by "every gun") | hive | 627,498 | 36 | 23.4 | 1.57 | 32 (32) | 17 | x1.0 |
-| 4590-4493-7113 | **The Pit - Free For All - STUDY FIRST** | thepitland | 226,120 | 31 | 21.8 | 1.42 | 26 (30) | 10 | x1.1 |
-| 6384-0743-5068 | CHAPTER 2 FFA [OG MOVEMENT] | gifu | 220,340 (4 days) | 19 | 13.4 | 1.43 | 53 (30) | - | new |
-| 0245-2385-9880 | INFINITE ONE SHOT GUN GAME FFA 🎯 | ryzenchicken | 112,442 | 26 | 21.0 | 1.22 | 16 (16) | 4 | x0.5 |
-| 1491-0855-8283 | OG Movement [FFA] | isweaz | 56,793 | 16 | 11.8 | 1.46 | 21 (20) | 13 | x0.2 |
-| 9481-9173-5194 | **Relentless Battlegrounds - STUDY FIRST** | glowvector | 55,414 (5 days) | 45 | 25.4 | 1.67 | 62 (45) | - | new |
-| 8861-0619-7858 | FORT WORLD [WORLD PVP] | af-create | 55,165 | 25 | 15.4 | 1.80 | 20 (16) | 9 | x3.8 |
+| 4590-4493-7113 | **The Pit - Free For All - STUDY FIRST** | thepitland | 226,120 | 31 | 21.8 | 1.42 | 27 (30) | 11 | x1.1 |
+| 6384-0743-5068 | CHAPTER 2 FFA [OG MOVEMENT] | gifu | 220,340 (4 days) | 19 | 13.4 | 1.43 | 30 (30) (cluster file said 53; the tool now returns 30) | - | new |
+| 0245-2385-9880 | INFINITE ONE SHOT GUN GAME FFA 🎯 | ryzenchicken | 112,442 | 26 | 21.0 | 1.22 | 15 (16) | 4 | x0.5 |
+| 1491-0855-8283 | OG Movement [FFA] | isweaz | 56,793 | 16 | 11.8 | 1.46 | 24 (20) | 16 | x0.2 |
+| 9481-9173-5194 | **Relentless Battlegrounds - STUDY FIRST** | glowvector | 55,414 (5 days) | 45 | 25.4 | 1.67 | 46 (45) | - | new |
+| 8861-0619-7858 | FORT WORLD [WORLD PVP] | af-create | 55,165 | 25 | 15.4 | 1.80 | 16 (16) | 8 | x3.8 |
 | 8358-1562-3628 | SNIPER ARENA | nvq | 45,363 | 22 | 17.8 | 1.23 | 16 (17) | 3 | x1.0 |
-| 8068-9359-0183 | SUPER PIT UNC | unc | 24,097 | 30 | 20.4 | 1.49 | 30 | 14 | x1.2 |
+| 8068-9359-0183 | SUPER PIT UNC | unc | 24,097 | 30 | 20.4 | 1.49 | 31 | 14 | x1.2 |
 | 1513-6690-9481 | Martoz Turtle Fights FFA 📦 | martoz | 24,464 | 24 | 15.0 | 1.59 | 39 | 26 | x0.9 |
 | 1187-8591-3945 | OG MOVEMENT FFA (OOGGHI) (☃️ UPDATE) | oogghi | 22,335 | 25 | 14.9 | 1.70 | 36 | 15 | x0.9 |
-| 0238-6027-0639 | OG MOVEMENT FFA [GIFU] | gifu | 21,684 | 21 | 13.4 | 1.55 | 26 (27) | 8 | x1.2 |
+| 0238-6027-0639 | OG MOVEMENT FFA [GIFU] | gifu | 21,684 | 21 | 13.4 | 1.55 | 27 (27) | 9 | x1.2 |
 | 9883-5619-8599 | **Fortnite Finishers FFA - STUDY FIRST** | sun.pirate | 7,280 | 52 | 24.3 | 2.14 | 37 | 25 | x1.0 |
 | 0216-0521-8038 | The Circle - Free For All | hive | 3,824 | 32 | 20.9 | 1.53 | 35 | 20 | x0.9 |
 | 3256-2350-0756 | CRAZY 1V1 FFA - ALL GUNS & RIDES (owner's reference) | hozzy | 10,575 | 31 | 19.9 | 1.55 | 25 | 9 | x1.0 |
-| 6718-2788-9269 | BUILD 1V1 FFA - ALL GUNS & RIDES (new copy of that title) | playmaps | 1,637 | 24 | 20.3 | 1.37 | 10 | 4 | x34.6 |
-| 2623-0915-4217 | CHEST FREE FOR ALL STAR WARS FFA TOKEN (no return) | kazbestudio | 15,235 | 18 | 15.2 | 1.19 | 10 | 1 | x1.9 |
+| 6718-2788-9269 | BUILD 1V1 FFA - ALL GUNS & RIDES (new copy of that title) | playmaps | 1,637 | 24 | 20.3 | 1.37 | 11 | 3 | x34.5 |
+| 2623-0915-4217 | CHEST FREE FOR ALL STAR WARS FFA TOKEN (no return) | kazbestudio | 15,235 | 19 | 15.2 | 1.19 | 11 | 1 | x1.9 |
 | 0110-3210-3529 | Lets Play RBLX (no return) | gamergang | 10,959 | 16 | 14.5 | 1.14 | 7 | 2 | x1.3 |
-| 2712-8725-2692 | INFINITE CAR DRIVE PARKOUR FFA (no return, parkour) | flamexstudios | 10,562 | 22 | 19.7 | 1.11 | 7 | 0 | x1.5 |
+| 2712-8725-2692 | INFINITE CAR DRIVE PARKOUR FFA (no return, parkour) | flamexstudios | 10,562 | 22 | 19.7 | 1.11 | 8 | 0 | x1.5 |
 
-All `[api]`; creator codes from `S/epic/islands.jsonl`.
+All `[api]`; creator codes from `S/epic/islands.jsonl` (gifu, glowvector, thepitland, ryzenchicken, oogghi, sun.pirate re-checked). Skeptic re-run: D1 / D7 cells re-read from `F island`; the tool differs from the first-pass cluster file by 1-4 points on several islands, by 23 on Chapter 2 FFA (53 -> 30) and 16 on Relentless (62 -> 46); see Verification.
 
 Why these three first:
 - **The Pit**: the evergreen standard of the shooter FFA - safe spawn + pick wall + drop into a pit + auto build reset,
@@ -232,7 +227,7 @@ Sizes read on 1280 x 720 frames, % of screen height (H) / width (W), +-1 point. 
 | | trial countdown | BR bottom edge | 2.5 % H | custom | "Early Access Ending In: 1m 43s" |
 | | trial card on death | C | about 55 % H x 23 % W | custom, transient (death only) | "Early Access / Water Warrior / Use this character before unlocking / TEST CHARACTER" |
 | The Pit `[yt:EEhv f1,f2; ljR f2,f3]` | Fortnite watermark | TC | 2 % H, grey | native | "thepitland 4590-4493-7113 version 886" |
-| | gem pill | TL | 4-5 % H, 9-10 % W | custom | gem icon + "0" / "15" |
+| | gem pill | TL | 4-5 % H, 9-10 % W | custom | gem icon + "15" `[yt:ljR f2]` (number not readable in `[yt:EEhv f1]`) |
 | | minimap with painted capture | TR | 27 % H | native slot, custom capture | "SPAWN / SAFE ZONE" |
 | | players / elims / clock + scoreboard rows | TR under minimap | 1.8 % H per row | native | "1st TTV_4.K99 13,353" (lifetime elims) |
 | | resource feed | MR | 1.8 % H | native | "x 10K" x3 |
@@ -242,7 +237,7 @@ Sizes read on 1280 x 720 frames, % of screen height (H) / width (W), +-1 point. 
 | | TOP 5 BY RANK panel | TR | 26 % H, 23 % W | custom | rank icon, name, "6600 RP" |
 | | RANDOM ITEM countdown | MR | icon 11 % H + 2 lines 3 % H | custom | "RANDOM ITEM 20" |
 | | rank badge | BL above health | 7 % H, 13 % W | custom | "GOLD II 125/225 +10" |
-| | weekly quest panel | TL | 8 % H, 14 % W | custom (or native quest UI, unclear) | "Stage 1 of 5 - Complete Weekly Quests", "+20,000 XP" |
+| | weekly quest panel | TL | 8 % H, 14 % W | transient: only in `[yt:cVe4 f3]`, absent in cVe4 f1, f2 and S_wS f2, f3; looks like the native quest tracker (guess) | "Stage 1 of 5 - Complete Weekly Quests", "+20,000 XP" |
 | | XP accolade | TR-MR | 2.5 % H | native | "+703 XP ELIMINATION" |
 | | elimination banner | C-low (y 75 %) | 5 % H | custom, transient | "ELIMINATION! metroV8 tm" |
 | | player count | TL | 2 % H | native-style | "15" |
@@ -251,9 +246,9 @@ Sizes read on 1280 x 720 frames, % of screen height (H) / width (W), +-1 point. 
 | | location countdown | TC, y 15-28 % | label 1.5 % H, digit 5 % H | custom, (guess) transient | "NEXT LOCATION 9" |
 | | purple bar | TL | 3 % H, 14 % W | custom, unreadable | - |
 | | minimap with pink frame | TR | 18 % H | native slot, restyled frame | Chapter 2 island |
-| | points pill | BL-BC beside health | 2.4 % H | custom | flame icon + "1,050" |
+| | points pill | BL-BC beside health | 2.4 % H | custom | flame icon + "1,050" (blurred, may read "41,050" `[yt:Dkrd f3]`) |
 | | health bars, small numbers | BL | native-like | (guess) native or Chapter 2 replica | "100 / 100" |
-| OG FFA (OOGGHI) `[yt:taxR thumb, f1]` | compass bar | TC | 7 % H, 23 % W | custom replica of Chapter 1 | "NW 330 N 15 NE", "343" |
+| OG FFA (OOGGHI) `[yt:taxR thumb, f1]` | compass bar | TC | 7 % H, 23 % W | custom replica of Chapter 1 (thumb only: `[yt:taxR f1]` still shows small native-style counters and "Left Ctrl / M" top-right, so the replica is not proven for the whole video) | "NW 330 N 15 NE", "343" |
 | | clock / players / elims | TR | 3 % H | custom replica | "0:42 18 11" |
 | | points pill | BC left of health | 2.5-4 % H | custom | "32,576" |
 | | health / shield bars | BC | 3.5 % H, 13 % W | custom replica (Chapter 1 position) | "100 / 100" |
@@ -270,11 +265,9 @@ Sizes read on 1280 x 720 frames, % of screen height (H) / width (W), +-1 point. 
 
 **Persistent custom count per island**: The Pit 1 (gem pill); Martoz 2 (pill, board); OOGGHI 1 net (points pill; the
 replica HUD replaces native elements 1:1); Chapter 2 FFA about 3 (pill, points pill, bar); Relentless 4 (pill, dash
-label, ultimate meter, trial timer); Finishers 4 (streak, haki / parry, finisher label, clock); One Shot Gun Game 5 (pill,
-top-5 panel, random item, rank badge, quest panel).
+label, ultimate meter, trial timer); Finishers 4 (streak, haki / parry, finisher label, clock); One Shot Gun Game 4 persistent (pill, top-5 panel, random item, rank badge) + 1 transient quest tracker (skeptic: first pass counted 5).
 
-**Native parts hidden**: gun game hides the native minimap (player count moved TL) `[yt:S_wS f3]`; OOGGHI hides the whole
-modern HUD for the Chapter 1 replica `[yt:taxR f1]`; all others keep minimap, health, quickbar, materials. Nobody puts a
+**Native parts hidden**: gun game hides the native minimap (player count moved TL) `[yt:S_wS f3]`; OOGGHI swaps the bottom and top-centre modern HUD for a Chapter 1 replica `[yt:taxR thumb]`, but `[yt:taxR f1]` still shows native-style counters top-right (skeptic correction); all others keep minimap, health, quickbar, materials. Nobody puts a
 persistent custom element in the centre box; the only centre items are transients (elimination banner, death-screen
 trial card, pick prompt).
 
@@ -283,7 +276,7 @@ trial card, pick prompt).
   (ultimate, dash, haki / parry, streak) are the game's state, not decoration (Relentless D1c 45, Finishers D7 25).
 - **Replica HUDs** (OG Chapter 1 / Chapter 2 look) count 0 when they replace native elements 1:1 and stay in the native
   positions of that era; count only what is added (OOGGHI adds 1).
-- The heaviest HUD in the cluster belongs to the fading leader (gun game, 5, D7 4): consistent with the rule that over-
+- The heaviest HUD in the cluster belongs to the fading leader (gun game, 4 persistent + 1 transient, D7 4): consistent with the rule that over-
   budget HUDs show up in weak islands, not proof of cause [ref:hud-budget e].
 - A death screen may carry one offer card in the centre (Relentless); [ref:hud-budget f rule 10] allows a centre
   popup only on death - this is that case.
@@ -297,7 +290,7 @@ trial card, pick prompt).
 | between rounds | none seen | frames |
 | respawn | advertised as unlimited / instant (The Pit, isweaz); Relentless shows a RESPAWNING screen; seconds not measured | `[yt:ljR f1; qPwkg f2; pgDy f2]` |
 | item / reward cadence | gun game: random item, counters read 5, 8, 14, 19, 20 -> interval >= 20 s (guess 20-30 s); Chapter 2 FFA: location change countdown "9" (interval not measured); Finishers: "ONLY FINISHERS FOR 0:29" event | `[yt:cVe4 f1-f3; S_wS f2,f3; Dkrd f3; AkWg f2]` |
-| events per minute | Relentless, 3-player lobby: leader 10 -> 16 elims in 4:47 of video = about 1.25 / min; filmed player 6 -> 11 = about 1 / min (calc, assumes unedited video). The Pit: filmed player 18 -> 32 elims over 7.5 min of video = about 1.9 / min (calc), but the round clock jumps (11:47 -> 12:58 -> 20:31) so the video is cut: treat as an upper bound | `[yt:lFWv f2,f3; EEhv f1-f3]` |
+| events per minute | Relentless, 3-player lobby: leader 10 -> 16 elims (rows read 10 in `[yt:lFWv f2]`, 16 in f3: confirmed); the 4:47 video span could not be re-checked because the meta files hold no video length = about 1.25 / min (unverified); filmed player 6 -> 11 = about 1 / min (calc, assumes unedited video). The Pit: filmed player 18 -> 32 elims over 7.5 min of video = about 1.9 / min (calc), but the round clock jumps (11:47 -> 12:58 -> 20:31) so the video is cut: treat as an upper bound | `[yt:lFWv f2,f3; EEhv f1-f3]` |
 | min / session, sessions / day [api] | The Pit 21.8 / 1.42; Chapter 2 FFA 13.4 / 1.43; Relentless 25.4 / 1.67; gun game 21.0 / 1.22; OOGGHI 14.9 / 1.70; Martoz 15.0 / 1.59; Finishers 24.3 / 2.14; Fort World 15.4 / 1.80 | `[api]` |
 
 The short-session OG maps (13-15 min) still reach 1.4-1.7 sessions a day; the gun game has long sessions but the lowest
@@ -305,8 +298,7 @@ repeat rate (1.22). Repeat rate, not session length, separates them (consistent 
 
 **Stopwatch list for later** (storyboards on the PC): The Pit join -> weapon in hand -> landing in the pit; death ->
 control; build-reset interval; Chapter 2 FFA location interval and what happens at the switch (teleport or storm);
-Relentless spawn -> first hit, cooldown of each ability, ultimate charge time, respawn seconds, trial length (the timer
-read 1m 43s and 1m 23s); gun game random-item interval and weapons per ladder; OG FFAs respawn seconds and server size;
+Relentless spawn -> first hit, cooldown of each ability, ultimate charge time, respawn seconds, trial length (the timer read 1m 43s in one frame; a second value is unverified); gun game random-item interval and weapons per ladder; OG FFAs respawn seconds and server size;
 eliminations per player per 5 min in each.
 
 ## 8 Feedback and feel
@@ -327,14 +319,14 @@ eliminations per player per 5 min in each.
   consumed as a relaxing feel product. Nothing else on sound found.
 - **Camera**: third person everywhere; no camera tricks seen.
 - **Why fast or slow**: fast = no lobby between deaths, weapon in hand at once (gun game), drop straight into the pit
-  (The Pit); slow = 3,400-HP brawls in Relentless are long by design, and that is where its 45 min come from.
+  (The Pit); slow = the big HP pools of Relentless (1,000 + 2,400 in one frame) make fights long (guess), and that is where its 45 min come from.
 
 ## 9 Meta and come-back
 
 | island | saves / ranks | collection / quests | events and schedule | update rhythm | where it lives |
 |---|---|---|---|---|---|
 | The Pit | lifetime eliminations (shown in native scoreboard rows), gem currency | all weapons, a "NEW!" tag on the newest card | not seen | version 886 (2 weeks ago) -> 892 (1 day ago) `[yt:EEhv f2; ljR f2]` | HUD pill (gems), native rows (elims), world wall (items) |
-| Relentless | roster of element fighters with locks | fighters to unlock; timed trial "Early Access" (1m 23s-1m 43s left) | trial timer | live 5 days; label "Early Access" | death-screen card, BR timer, a menu icon TR `[yt:pgDy f2]`, "GO UP" world sign (purpose not seen) |
+| Relentless | roster of element fighters with locks | fighters to unlock; timed trial "Early Access" (1m 43s left in `[yt:pgDy f3]`; the 1m 23s value was not found in the frames the skeptic re-opened: unverified) | trial timer | live 5 days; label "Early Access" | death-screen card, BR timer, a menu icon TR `[yt:pgDy f2]`, "GO UP" world sign (purpose not seen) |
 | Chapter 2 FFA | points pill (meaning not established) | not seen | location rotation | 4 days old | HUD |
 | OG FFAs | rank "ZENITH 4,680" (isweaz), points | character / pickaxe wall, OG toggle (gifu); quests "Travel 1000 m / Eliminate 40 players / Play for 20 minutes" in one OG map `[yt:_wU8 f3]` | seasonal update label "(☃️ UPDATE)" (oogghi) | oogghi weekly-type label; gifu re-dress into Chapter 2 | lobby wall, phone menu (Outfit / Tools / Tag / Code / Stats) `[yt:qPwkg f3]` |
 | Gun game | ranked RP tiers BRONZE I ... GOLD II (100-225 RP per tier, +10 per kill) | weekly quests 5 stages, +20,000 XP | random item | creator ships seasonal copies (WINTER / TILTED / BLITZ versions) `[api titles]` | HUD (rank BL, board TR, quest TL) |
@@ -369,8 +361,8 @@ Numbers `[api]` unless tagged; D1c where the artefact matters.
 1. **A new verb inside the FFA frame beats a rule tweak.**
    - New verb: Relentless (melee combos + element abilities) D1c 45, 45 min/day, 1.67 sessions; Finishers (finisher
      collection + parry) D1c 37 / D7 25, 52 min, 2.14 sessions; Martoz (box fights in a 6-player FFA) 39 / 26.
-   - Rule tweak: 28 gun-game / one-shot islands >= 1,000/day, median D1c 16 / D7 4; the leader drops 150K -> 58K in five
-     days; 21 sniper islands median D1c 21 / D7 6 `[api calc]`.
+   - Rule tweak: 32 gun-game / one-shot islands >= 1,000/day (first pass 28), median D1 16 / D7 4 (confirmed); the leader drops 150K -> 58K in five
+     days; 25 sniper islands >= 1,000/day (skeptic count, first pass 21) median D1 18 / D7 6 `[api calc]`.
    - Failed variants removed fight length: one shot = 1 HP `[yt:S_wS f3]`, so building, healing and comebacks are gone.
 2. **The era word works only with the system behind it, and with a base that already retains.**
    - OG islands with a replacement-character system: OOGGHI 36 / 15, gifu 27 / 8, GON'S OG MOVEMENT 1V1 24 / 8, Chapter 2
@@ -389,16 +381,15 @@ Numbers `[api]` unless tagged; D1c where the artefact matters.
    eliminations and gems. The gun game has ranked RP and weekly quests but D7 4: rank is
    necessary, not sufficient - it measures, it does not give the player anything new to own.
 5. **Small lobbies in system-heavy variants.** Martoz max 6 `[web:fortnite.gg via search]`; Relentless lobbies of 3 and
-   8 seen; OG leaders 5-6 per server `[owner]`. The Pit has 11 in a server at the frame; the gun game 15-16. Small
+   8 seen; OG leaders 5-6 per server `[owner]`. The Pit had 11 players in `[yt:EEhv f1]` but 2 in `[yt:ljR f2]`, so server fill varies; the gun game 15-16. Small
    samples, no causal claim; but a replacement-character or VFX-ability system needs <= 8 (delay) `[owner]`.
-6. **HUD weight follows the loser.** Gun game 5 custom elements (D7 4); The Pit 1 (D7 10-16); Martoz 2 (D7 26). Brawlers
+6. **HUD weight follows the loser.** Gun game 4 persistent custom elements + 1 transient (D7 4); The Pit 1 (D7 10-16); Martoz 2 (D7 26). Brawlers
    need 4 because meters are the game (section 6).
-7. **Theme spin-offs of a hit die; the mode spin-off lives.** thepitland: The Pit 226K, Zero Build 12.2K (20 / 10), a
-   duplicate "The Pit™" 24.6K (15 / 8), Star Wars 59/day, Heroes 88/day, Red vs Blue 20/day. ryzenchicken: WINTER ONE SHOT
+7. **Theme spin-offs of a hit die; the mode spin-off lives.** thepitland: The Pit 226K, Zero Build 12.2K (20 / 10), a duplicate "The Pit™" 24.6K (16 / 8), Star Wars 59/day, Heroes 88/day, Red vs Blue 20/day. ryzenchicken: WINTER ONE SHOT
    3.7K (13 / 0), GUN GAME BLITZ 814, TILTED 514 `[api]`. A new rule (zero build) keeps an audience; a new skin does not.
 8. **Copying the leader's title without its content returns nothing.** "BUILD 1V1 FFA - ALL GUNS & RIDES" (playmaps, new)
    1,637/day, D1 10; the original "CRAZY 1V1 FFA - ALL GUNS & RIDES" (hozzy, v273 per the owner's notes) 10,575/day, 25 / 9
-   `[api]`, `[owner:og-rvb-build.md]`. "Battlegrounds" copies: 22-668/day, D1 2-22.
+   `[api]`, `[owner:og-rvb-build.md]`. "Battlegrounds" copies: 22-668/day, D1 0-22 (tool today).
 9. **Traffic without return = a borrowed word.** Seven token / chest titles riding the Pirate Shop token event (tokens
    drop from Battle Royale chests, Creative is not named as a source `[web:gamesradar.com/shacknews.com via search]`):
    median D1c 5 / D7 1, 10 min/day; "CHEST FREE FOR ALL STAR WARS FFA TOKEN" 15,235/day, 10 / 1. "Lets Play RBLX" (the
@@ -418,7 +409,7 @@ Numbers `[api]` unless tagged; D1c where the artefact matters.
 ### (a) Rules
 
 1. **Name the novelty before the arena.** An FFA pitch must change exactly one of: verb (brawler, finishers), era
-   (OG / Chapter n with a real system), weapon rule, place, collection. "FFA" alone: 12,839 islands, 63 above 1,000/day.
+   (OG / Chapter n with a real system), weapon rule, place, collection. "FFA" alone: 12,984 islands, 63 above 1,000/day.
 2. **Default to a 100 + 100 HP fight with building or a parry / block verb.** One-shot (1 HP) as the main mode: median
    D1c 16 / D7 4 over 28 islands. One shot only as a timed event or side mode.
 3. **Respawn setting 1 s, nothing lost on death, back in the fight <= 5 s** (human floor about 3.9 s with the elimination
@@ -427,26 +418,26 @@ Numbers `[api]` unless tagged; D1c where the artefact matters.
    the fight <= 20 s (guess bound from The Pit's layout), later visits <= 5 s.
 5. **Arena = one shape readable at 160 px**: a deep walled pit with a two-colour floor, a flat paved plaza with a grid
    wall, or a real chapter place. No props in the fight space; player builds or abilities are the cover.
-6. **Server size by system**: plain shooter FFA 12-16; OG replacement character or VFX ability kit <= 8 (5-6 on OG
+6. **Server size by system**: plain shooter FFA 12-16 (guess: frames show 11, 2 and 15-16 players, no source for a target); OG replacement character or VFX ability kit <= 8 (5-6 on OG
    leaders, 3-8 in Relentless lobbies, 6 on Martoz).
 7. **HUD**: shooter FFA <= 2 persistent custom elements (The Pit 1, Martoz 2); brawler / finisher FFA <= 4; OG replica
-   HUD replaces native 1:1 and counts only its additions. The heaviest HUD seen (5) belongs to the fading gun game.
+   HUD replaces native 1:1 and counts only its additions. The heaviest HUD seen (4 persistent + 1 transient) belongs to the fading gun game.
 8. **Show one saved number in the native scoreboard rows** (lifetime eliminations, The Pit: 528 lifetime next to 18 this
    session); rank tiers optional and never the hook (gun game RP: D7 4).
-9. **Give D7 a collection of >= 20 unlockables earned by play** (finishers, fighters, weapons, secrets); Finishers FFA has
+9. **Give D7 a collection of >= 20 unlockables earned by play** (the threshold 20 is a guess; Finishers shows "Finisher Equipped: 32" and 6 families, collection-D7 link is correlation over 4 islands) (finishers, fighters, weapons, secrets); Finishers FFA has
    6 finisher families and secret codes (D7 25, 2.14 sessions/day); the "14/29" counter is what Shorts clip.
 10. **Ship a visible update every week**: a version step plus a NEW! tag in the world (The Pit 886 -> 892 in 2 weeks,
     Finishers 111 -> 124, Martoz v338, oogghi "(☃️ UPDATE)").
-11. **Use the death screen for the one offer** (Relentless: locked fighter trial, timer about 2 min); never a popup during a
+11. **Use the death screen for the one offer** (Relentless: locked fighter trial; trial length not measured, "about 2 min" is a guess); never a popup during a
     fight.
-12. **A server-wide change every 30-60 s keeps an endless FFA moving** when it changes where or how you fight ("NEXT
+12. **(guess) A server-wide change every 30-60 s keeps an endless FFA moving** when it changes where or how you fight ("NEXT
     LOCATION 9", "ONLY FINISHERS FOR 0:29"); a random item every 20 s in the corner (gun game) did not hold players.
     Intervals are (guess) until stopwatched.
-13. **Era words only with the system**: "OG MOVEMENT" needs a replacement character with old animations, the era HUD
+13. **Era words only with the system** (CONFLICT with [ref:fortnite-fit 252]: the skill's owner decision is "start without real OG movement; claim OG rules, never OG movement"; this rule and the first Pass pitch assume the character kit is built, so they apply only if the owner overrides that decision): "OG MOVEMENT" needs a replacement character with old animations, the era HUD
     replica and the old lighting; without it the label scores as fake (D1 5-16 for label-heavy titles).
 14. **Title**: novelty word first, "FFA" as the format tag, second hook in brackets, <= 5 words, <= 1 emoji
     ("CHAPTER 2 FFA [OG MOVEMENT]"); run `fn_platform.py words` on every word [ref:platform-data 8].
-15. **Re-dress a retaining base, not a new one**: gifu's 27 / 8 OG FFA became the 220K Chapter 2 FFA; theme spin-offs
+15. **Re-dress a retaining base, not a new one** (guess for the Chapter 2 case: same creator `gifu` is verified in the API, but that Chapter 2 FFA is a re-dress of the OG FFA is inferred, no frame or text shows it): gifu's 27 / 8 OG FFA became the 220K Chapter 2 FFA; theme spin-offs
     of an unchanged mode get 20-90 players a day (The Pit Star Wars / Heroes / RvB).
 
 ### (b) NEVER
@@ -473,10 +464,10 @@ Numbers `[api]` unless tagged; D1c where the artefact matters.
 
 ### (d) Pitches
 
-- **Pass**: "OG Chapter 1 pit for 8: a real OG movement character, Chapter 1 HUD, every elimination fills a wall of 24 OG
+- **Pass** (conflicts with [ref:fortnite-fit 252] unless the owner allows the OG character kit): "OG Chapter 1 pit for 8: a real OG movement character, Chapter 1 HUD, every elimination fills a wall of 24 OG
   pickaxes you keep." (era + collection, small server, frame kept)
 - **Pass**: "Element brawler FFA for 8 on a paved plaza: punch combos, dash, block, an ultimate; after each death you may
-  test one locked fighter for two minutes." (new verb, death-screen offer)
+  test one locked fighter for a short timed trial (length: guess)." (new verb, death-screen offer)
 - **Fail**: "16-player winter FFA in a huge empty box with a Christmas tree, music panel, skin hall and every Chapter 1
   weapon, OG rules through island switches." Fails rules 1, 13 and NEVER 1, 5, 6: no claimable novelty (OG without a
   system), decoration in the fight space, a lobby before the fight, nothing to collect - it is The Pit minus its updates.
@@ -495,7 +486,7 @@ character with own animations (not a setting) [owner:uefn-og-movement-settings.m
 | variant | C1 verb | C2 frame | C3 screen | C4 engine | C5 proof | FFS | lowest |
 |---|---:|---:|---:|---:|---:|---:|---|
 | Pit-style shooter FFA (The Pit, owner's box FFA) | 3 | 2 | 2 | 2 | 1 | **10** | - |
-| Gun game / one shot | 3 | 2 | 1-2 (5 custom elements on the leader) | 2 | 1 | **9-10** | screen |
+| Gun game / one shot | 3 | 2 | 1-2 (4 persistent custom elements on the leader) | 2 | 1 | **9-10** | screen |
 | OG movement FFA with replacement character | 3 | 2 | 2 (replica HUD) | 0 (own character animations + one per-player object every tick = two level-1 items) | 1 | **8** | engine: name the cost "OG character kit, <= 8 players" |
 | Element brawler (Relentless) | 2 (custom melee / ability items stand in for weapons; damage and eliminations stay native) | 1 (one ability / class system) | 2 | 1 (VFX-heavy abilities; implementation not established) | 1 | **7** | frame + engine |
 | Finishers FFA | 2 | 1 | 2 | 1 (own finisher animations, guess) | 1 | **7** | frame |
@@ -517,3 +508,27 @@ not a predictor: the 10s (owner's FFA, gun game) are not where the retention is;
 - Monetization (in-island purchases) not seen in any frame.
 - Island descriptions of Chapter 2 FFA, Relentless, The Pit and the gun game: not found through web search
   (fortnite.gg / fortnite.com not reachable from here).
+
+## Verification (skeptic, 2026-11-30)
+
+**Checked.** All [api] rows of section 2 (19 codes, one `F island` call), plus `F words` for FFA / OG / chapter / battlegrounds, title searches for "battleground" and "pit", creator codes in `islands.jsonl`, and medians for gun-game / one-shot (title regex) and sniper islands. Frames opened (17): EEhv f1, f2; ljR f1, f2; pgDy f2, f3; lFWv f2, f3; S_wS f1, f2, f3; cVe4 f1, f2, f3; Dkrd f3; AkWg f1; taxR f1 + thumb; QiY thumb; _wU8 f2, f3; qPwkg f2.
+
+**Confirmed.** Pit: loading-screen three lines, version 886 / 892, SPAWN / SAFE ZONE capture, checkerboard + gold wall pit, down-arrow chute, 528 -> 529 row next to session elims 18 -> 19, resource feed "x 10K", gem pill "15" (ljR f2). Relentless: pill, 8 players, scoreboard 23 / 1 / 1, key hints, Dash Ready, ULTIMATE bar, 1,000 / 2,400 bars, cooldown digits, "Early Access Ending In: 1m 43s", Water Warrior TEST CHARACTER card on the RESPAWNING screen, 150 damage number, leader 10 -> 16 and filmed player 6 -> 11. Gun game: code pill, TOP 5 BY RANK, RANDOM ITEM counters 20 / 5 / 14 / 8 / 19, GOLD / BRONZE badge, elimination banner, +703 XP, no native minimap, health 1. Chapter 2: NEXT LOCATION 9, pink Chapter 2 minimap, purple TL bar, skeleton character, wood building. Finishers: 1 STREAK, Haki 7, Parry Count 0, finisher XP line. Martoz: leaderboard, MVP / streak block, ELIMINATION banner, +1,698 XP. gifu lobby wall with 3 characters and OG MOVEMENT ON/OFF card, "--" pill. isweaz loading screen (French list, code overlay). Gun-game median D1 16 / D7 4. Creator codes (gifu x2, glowvector, thepitland, ryzenchicken, oogghi, sun.pirate).
+
+**Corrected (what -> what).**
+- D1 / D7 (tool today): Chapter 2 FFA D1 53 -> 30; Relentless 62 -> 46; The Pit 26/10 -> 27/11; gun game 16/4 -> 15/4; OG Movement [FFA] 21/13 -> 24/16; Fort World 20/9 -> 16/8; Super Pit 30 -> 31; gifu 26/8 -> 27/9; BUILD 1V1 FFA 10/4 -> 11/3; chest token 10 -> 11; parkour FFA 7 -> 8; "The Pit(TM)" 15/8 -> 16/8; Battlegrounds copies D1 2-22 -> 0-22, TSB copies 2-7 -> 3-5.
+- Titles with "FFA": 12,839 -> 12,984 (63 above 1,000 confirmed).
+- Gun game persistent custom HUD elements 5 -> 4 (the weekly quest tracker is in only 1 of 6 frames, so transient, likely native); the heavy-HUD conclusion stands.
+- OOGGHI "hides the whole modern HUD / full Chapter 1 replica": only the thumb shows it; taxR f1 still shows native-style counters top-right.
+- Gun-game / one-shot island count 28 -> 32 (median unchanged); sniper 21 islands D1c 21 -> 25 islands D1 18 / D7 6.
+- "3,400 effective HP": only one frame shows 1,000 + 2,400; other frames show 371 + 360 and 105 + 0, so max HP is per fighter.
+- Gem pill text "0 / 15": only "15" is readable.
+
+**Removed or marked unverified.** Trial timer value 1m 23s (not found in any frame re-opened); trial length "about 2 min" now (guess); the 4:47 video span for events per minute (video lengths missing from the meta files, which all hold HTTP 429 errors); Chapter 2 points pill "1,050" (blurred, may be 41,050); "version 886 two weeks ago / 892 one day ago" (versions seen, video ages not re-checkable); rules 6 (server size 12-16), 9 (threshold 20), 12 (30-60 s cadence), 15 (re-dress claim for Chapter 2) now carry (guess). The Pit server fill varies (11 players in EEhv f1, 2 in ljR f2).
+
+**Conflicts with references.**
+- [ref:platform-data] still lists first-pass values (Chapter 2 53/-, Relentless 62, Pit 26/10, gun game 16/4, OG Movement [FFA] 21/13); the tool returns 30, 46, 27/11, 15/4, 24/16 today. Needs the same correction there.
+- [ref:hud-budget] says FFA / Pit typical 1, max 3; this report splits it (shooter <= 2, brawler <= 4) and says so in section 6.
+- [ref:fortnite-fit 252] says start without OG movement and claim only "OG rules"; report rule 13 and the first Pass pitch assume a real OG character kit. Conflict now noted next to both.
+
+**Trust: medium-high.** Numbers and HUD/frame claims are solid after correction. Weak spots: all timing claims (not measured), rules 6, 9, 12, 15 (guesses), and the retention-causation story (correlation over a handful of islands).

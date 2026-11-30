@@ -1,14 +1,11 @@
 # Format blueprint: Box PvP / box fights / piece control
 
-> **Read when:** for box fights, box PvP, piece control and the owner's OG BOX PVP. Sections 11 and 12 first.
+> **Read when:** gate 3 for this format - sections 11 (winners vs losers) and 12 (blueprint) first.
 >
-> Format blueprint of the v3 upgrade (research of 2026-11-30, data: Epic API snapshot 23-29 Nov 2026). It was
-> written from platform data, gameplay frames and web sources; the planned skeptic pass did not run (usage limit), so
-> treat single numbers as research notes and re-check the ones you build on with `F island`. D1 / D7 of islands live
-> under 7 days are inflated by a tiny first day in plain 7-day means: read daily values or the player-weighted value
-> the current `scripts/fn_platform.py` prints. `F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`; paths that
-> start with `S/` point into the research workspace and are not part of the skill; the picked frames are in
-> `references/frames/boxpvp/` with `captions.md`. The full island list of this format: `formats/islands/boxpvp.md`.
+> Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). The skeptic pass has not run on this file yet: treat single numbers as research notes. Re-check numbers you
+> build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
+> is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
+> research workspace; frames: `references/frames/boxpvp/` (with `captions.md`); island list: `formats/islands/boxpvp.md`.
 
 Written 2026-11-30 for the v3 upgrade of `fortnite-map-builder`. Metrics: Epic data API, 7 full days 23-29 Nov 2026
 [api]. Videos: 19 opened (16 long, 3 Shorts), 76 images looked at; frames in `S/v3/frames/boxpvp/`, 10 picks with

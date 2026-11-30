@@ -25,7 +25,7 @@ project's `SPEC.md`. `references/design-gates.md` has the reasons, procedures an
 |---|---|---|
 | **R1 New map** | "bau / mach mir eine ... Map", "virale Map", a new format or idea | gates 1, 2, 3 (+7 for sims, +6 for clip wishes) -> pitch -> gates 4, 5 + scope trace -> gate 8 look slice -> build -> verify |
 | **R2 Change a map** | "mach krasser", "mach X rein", "das gefällt mir nicht", corrections | read STATUS / notes; write the map's current sentence (gate 1) if missing; classify the wish (look, speed, HUD, feature); run only the gates it touches (8 look, 5 timing, 4 screen, 2 if Verse is added). "Krasser" without a target = 1-3 levers taken from the gap between his map and the gate-3 leaders, shown as small variants - never new HUD, decoration or a new system by default |
-| **R3 Screen wish** | "zeig ... an", "HUD", "Anzeige", "Rang", "Coins" | gate 4 for each item: native means first; if it breaks the budget, say the count once and offer a way to stay in it, then do what he decides |
+| **R3 Screen wish** | "zeig ... an", "HUD", "Anzeige", "Rang", "Coins" | gate 4 for each item: native means first; remove echo lines (texts that repeat a native display) before adding anything; a streak is a short notice (Accolade or feed line at 3 / 5 / 10), not a permanent counter; rank as a scoreboard column or Stat Creator bar; a currency only with something to spend - ask what it buys or propose leaving it out. If the result still breaks the budget, say the count once with a way to stay in it, then do what he decides |
 | **R4 Technical** | bug, import, publish, project setup, editor trouble | no design gates; preflight and the build references |
 
 "Du entscheidest" / "ich lass dich kochen" means: skip the questions, never the gates. Pick the best-scoring option,
@@ -79,7 +79,7 @@ random items without odds, paid steals or recovery). Fail: a one-verb novelty wi
 D7 2) -> add base, others and clocks, or drop it.
 
 **Gate 6 - The clip** (parkour, obby, deathrun, only up, "satisfying", "ASMR", "TikTok": `clip-parkour.md` §1-3;
-PvP, sims, horror, social: section 10 of the format file and `viral-design.md` §3, §8). Output: the filmed look chosen; the 10-second clip and the first
+PvP, sims, horror, social: `clips-pvp-sim.md`). Output: the filmed look chosen; the 10-second clip and the first
 frame in one line each; a film mode in the spec where clips matter. Pass: the clip shows the "aber" of gate 1; one
 colour identity a 160 px thumbnail reads; island code via the Island Setting; the map keeps players without the clip.
 After the build: the six-point clip test on three stills per section. Fail -> rebuild the section.
@@ -100,9 +100,11 @@ Pass: inside the format's row; first contact <= 27 m (5 tiles, 5 s); round gap <
 <= 3 min ended by a storm; party formats a beat every ~6 s; respawn formats one endless round. After the build the
 measured value stands next to each target. Fail -> change the layout or the timers, not the HUD.
 
-**Scope trace** (every spec). Every feature line ends with its source: [owner: his words], [genre sheet line n] or
+**Scope trace** (every spec and every pitch). Every feature line ends with its source: [owner: his words], [genre sheet line n] or
 [aber]. No line without a source. Library systems and extras appear only as a one-line offer, one named object each,
-never bundled into a "recommended" option.
+never bundled into a "recommended" option - this includes come-back hooks: name them, but a shop, currency or unlock system is an offer, not part of the recommendation, unless he asked for it.
+
+**Before any pitch:** check `owner-preferences.md` §8 (rejected things) for the format. If he dropped or rejected it before (zone wars "gibt es tausendfach", horror dropped once), say so in one line and why this version is different - or advise against it.
 
 **Gate 8 - Look slice, never a blockout** (`owner-preferences.md` §3; the gate-3 frames). Output: one representative
 slice built from real Fortnite pieces or his own asset family, a client still at eye height next to the gate-3
@@ -177,8 +179,8 @@ and ship the update rhythm (PvP 1-5 versions a week, sims 5-12).
 | Preflight | `mcp-tool-map.md` (first editor contact); the project's STATUS | `mcp-editor-workflow.md` for hangs, port, lock |
 | Gates 1-2 | `fortnite-fit.md` §10, §5, §6 | §8 when a gate fails; §1-4 for what devices carry |
 | Gate 3 | `platform-data.md` §2, §7, §8; `formats/README.md` -> `formats/<format>.md` §2, §5, §11, §12; `frames/<format>/captions.md` | `trends-now.md` when a riser is the idea; `genre-playbooks.md` (v2) for release dates, versions, server sizes |
-| Gate 7 | `roblox-method.md` §2, §3, §5, §6 | `simulator-design.md` for loop numbers; `trends-now.md` for Roblox hits being ported now; `roblox-look.md` when he wants that look |
-| Gate 6 | `clip-parkour.md` §1-3; for other formats the format file §10 and `viral-design.md` §3, §8 | `clip-parkour.md` §5 when he expects clip traffic |
+| Gate 7 | `roblox-method.md` §2, §3, §5, §6 | `simulator-design.md` for loop numbers; `roblox-now.md` and `trends-now.md` for Roblox hits being ported now; `roblox-look.md` when he wants that look |
+| Gate 6 | `clip-parkour.md` §1-3 (parkour / ASMR) or `clips-pvp-sim.md` (all other formats) | `clip-parkour.md` §5 when he expects clip traffic |
 | Pitch | `owner-preferences.md` §1-2, §7b | - |
 | Gate 4 | `hud-native.md` §6, §7 (§1 for every switch); `hud-budget.md` (b), (f) | `hud-native.md` §9 when custom UI is right |
 | Gate 5 | `level-metrics-and-speed.md` §3, §5 | §2 sizing when the layout is new; §1 metrics |

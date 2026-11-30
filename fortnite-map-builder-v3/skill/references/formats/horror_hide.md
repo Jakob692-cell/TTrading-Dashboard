@@ -1,14 +1,11 @@
 # Format blueprint: Horror / hide and seek / prop hunt
 
-> **Read when:** for horror, hide and seek, prop hunt, chase and anomaly maps. Sections 11 and 12 first.
+> **Read when:** gate 3 for this format - sections 11 (winners vs losers) and 12 (blueprint) first.
 >
-> Format blueprint of the v3 upgrade (research of 2026-11-30, data: Epic API snapshot 23-29 Nov 2026). It was
-> written from platform data, gameplay frames and web sources; the planned skeptic pass did not run (usage limit), so
-> treat single numbers as research notes and re-check the ones you build on with `F island`. D1 / D7 of islands live
-> under 7 days are inflated by a tiny first day in plain 7-day means: read daily values or the player-weighted value
-> the current `scripts/fn_platform.py` prints. `F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`; paths that
-> start with `S/` point into the research workspace and are not part of the skill; the picked frames are in
-> `references/frames/horror_hide/` with `captions.md`. The full island list of this format: `formats/islands/horror_hide.md`.
+> Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
+> build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
+> is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
+> research workspace; frames: `references/frames/horror_hide/` (with `captions.md`); island list: `formats/islands/horror_hide.md`.
 
 Written 2026-11-30 for the v3 upgrade of `fortnite-map-builder`. Metrics: Epic API, 7 full days 23-29 Nov 2026 [api]
 (`fn_platform.py island / top / find / words`, plus the daily values in `S/epic/metrics.jsonl`). "Growth" = players
@@ -22,12 +19,12 @@ Helper scripts: `S/v3/work_horror/` (daily values, sub-group medians, robust D1,
 ## 0 Answers to the lead's questions
 
 1. **Who retains best?** Not the traffic leaders. Among the 146 islands of the cluster above 1,000 players a day, only
-   **TEDDY** (D1 34 / D7 22, 2.70 sessions a day, 3,244 players) and **HIDE OR DIE** (D1 29 / D7 16, 26.5 min per
-   session, 33,858 players) hold D1 >= 25 on every day of the week; next come **SCREAM AND RUN** (23 / 10 at 47,505 a
-   day) and **FNAF - Night Shift Survival** (23 / 11) [api]. The leaders GRILLA (20 / -), GILLA (16 / -) and GRINCH
+   **TEDDY** (D1 35 / D7 22, 2.70 sessions a day, 3,244 players; daily D1 28-39) and **HIDE OR DIE** (D1 29 / D7 16, 26.5 min per
+   session, 33,858 players; daily D1 23-33, so it dips to 23 on 24 Nov - the first draft's "D1 >= 25 on every day" was wrong for it) are the only two above 1,000 a day with a 7-day D1 >= 25; next come **SCREAM AND RUN** (24 / 11 at 47,505 a
+   day) and **FNAF - Night Shift Survival** (23 / 11) [api]. The leaders GRILLA (21 / -), GILLA (16 / -) and GRINCH
    PROP HUNT (7 / -) are spikes that are already falling (GRILLA 236,710 players on 25 Nov, 96,960 on 29 Nov, while the
    platform rose 1.38x into the weekend) [api daily].
-2. **Correction: Find Anomalies [COOP] is not a retainer.** Its 7-day mean D1 of 29 % comes from a 100 % value on its
+2. **Correction: Find Anomalies [COOP] is not a retainer.** Its 7-day mean D1 of 29-30 % comes from a 100 % value on its
    second day with players; the daily values are 33, 100, 4, 4, 4, 4 % (median 4 %), D7 0, 9.7 min per session [api
    daily]. `platform-data.md` section 4 lists it with "D1 29" - read daily values before quoting a new island's D1.
 3. **Why do the two winners retain (rounds, roles, proximity chat, map size, HUD, camera)?**
@@ -56,14 +53,14 @@ Helper scripts: `S/v3/work_horror/` (daily values, sub-group medians, robust D1,
    day 1, not week 1. The only anomaly island with a role split, BE AN ANOMALY OR GUARD, has the group's best D7 (7)
    [api].
 5. **Should the skill ever pitch horror? Yes, but only in one form**, and only with the base rate stated: 2 of 146
-   cluster islands above 1,000 a day reach D1 >= 25 [api, calc]. The form: a round-based asymmetric chase (1 monster
+   cluster islands above 1,000 a day reach D1 >= 25 on a sound 7-day mean (3 if Find Anomalies' artefact is counted) [api, calc]. The form: a round-based asymmetric chase (1 monster
    vs 5-9 survivors, roles re-rolled each round, 5-step objective, 4-8 min rounds, third person in own skins, lobby
    shop with two currencies, at least 3 maps, a new map or monster every 1-2 weeks). Never the forms that fill the
    no-return band: first-person story escapes, seasonal / IP prop hunts, trend-name clones. The owner's own dropped
    idea ("sehr krasse Horror-Map") was never specified [owner:og-rvb-build.md]; the closest proven sibling outside the
    cluster is Murder Mystery (103,459 a day, D1 38 / D7 27, 2.81 sessions) [api], which is the same "hidden role,
    short round" shape with native verbs.
-6. Hunch "17 of 30 large horror islands in the no-return band": confirmed for the wider cluster - 81 of 146 (55 %)
+6. Hunch "17 of 30 large horror islands in the no-return band": confirmed for the wider cluster - 78 of 146 (53 %)
    islands above 1,000 a day have D1 <= 12 [api, calc].
 
 ---
@@ -95,29 +92,29 @@ Helper scripts: `S/v3/work_horror/` (daily values, sub-group medians, robust D1,
 | code | title | creator | players/day | min/player/day | min/session | sessions/day | D1 | D7 | growth vs platform |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
 | 6386-2237-2556 | **\* HIDE OR DIE [HORROR]** | baxiop | 33,858 | 41.6 | 26.5 | 1.58 | 29 | 16 | x0.8 |
-| 6890-1483-5306 | **\* TEDDY** | goodgamers | 3,244 | 51.9 | 19.2 | 2.70 | 34 | 22 | x1.0 |
-| 2522-4269-4932 | **\* SCREAM AND RUN [HORROR] [JUPITER]** | imthetruth | 47,505 | 22.3 | 15.8 | 1.39 | 23 | 10 | x1.3 |
+| 6890-1483-5306 | **\* TEDDY** | goodgamers | 3,244 | 51.9 | 19.2 | 2.70 | 35 | 22 | x1.0 |
+| 2522-4269-4932 | **\* SCREAM AND RUN [HORROR] [JUPITER]** | imthetruth | 47,505 | 22.3 | 15.8 | 1.39 | 24 | 11 | x1.3 |
 | 5382-8693-1539 | FNAF - Night Shift Survival | 3dlab | 7,885 | 29.9 | 20.3 | 1.47 | 23 | 11 | x0.9 |
 | 5991-1334-7948 | 🌈 RAINBOW HIDE AND SEEK 🌈 | hidehub | 20,729 | 34.5 | 24.8 | 1.40 | 22 | 6 | x1.3 |
 | 8198-8669-9805 | BE AN ANOMALY OR GUARD [HORROR] | bux | 1,126 | 33.8 | 25.9 | 1.30 | 21 | 7 | x0.7 |
 | 9217-3432-0162 | THE 13TH FRIDAY | dabros_sydney | 1,621 | 33.8 | 24.0 | 1.41 | 20 | 8 | x0.8 |
-| 7741-7841-9490 | GRILLA [HORROR] | creatorjamie | 165,300 | 19.1 | 13.5 | 1.42 | 20 | - (8 on 30 Nov) | x0.4 |
+| 7741-7841-9490 | GRILLA [HORROR] | creatorjamie | 165,300 | 19.1 | 13.5 | 1.42 | 21 | - (8 on 30 Nov) | x0.4 |
 | 2081-1655-4296 | GILLA [HORROR] | tameostudio | 131,254 | 14.7 | 12.5 | 1.22 | 16 | - | - (4 days) |
-| 8000-9173-4391 | GORILLA HIDE AND SEEK [HORROR] | elmonchito | 59,102 | 16.1 | 12.9 | 1.26 | 15 | - | launch spike |
+| 8000-9173-4391 | GORILLA HIDE AND SEEK [HORROR] | elmonchito | 59,102 | 16.1 | 12.9 | 1.26 | 17 | - | spike 131,819 on 26 Nov, 29,672 on 28 Nov, back to 59,795 on 29 Nov (D1 daily 19, 21, 12, 7) |
 | 9774-9427-4668 | GRINCH PROP HUNT | byorzd | 76,084 | 19.1 | 17.2 | 1.16 | 7 | - | - (3 days) |
-| 0117-5302-6732 | Find Anomalies [HORROR] [COOP] | shockmaps | 29,685 | 11.3 | 9.7 | 1.17 | 29 mean / **4 daily** | 0 | x2.6 |
-| 9139-2158-7208 | Sell Pizza [Anomaly] | fairgames | 4,376 | 28.2 | 19.1 | 1.47 | 16 | 2 | x7.5 |
+| 0117-5302-6732 | Find Anomalies [HORROR] [COOP] | shockmaps | 29,685 | 11.3 | 9.7 | 1.17 | 30 mean / **4 daily** | 0 | x2.6 |
+| 9139-2158-7208 | Sell Pizza [Anomaly] | fairgames | 4,376 | 28.2 | 19.1 | 1.47 | 17 | 2 | x7.5 |
 | 3902-3392-4913 | Clone Baby Care (Anomaly) | manzo | 6,732 | 17.5 | 11.6 | 1.36 | 13 | 2 | x7.2 |
 | 1873-9427-6933 | BOBBY'S DAYCARE [HORROR] | tismacreate | 39,392 | 15.1 | 11.8 | 1.24 | 11 | 2 | x0.4 |
-| 4105-3952-9096 | ESCAPE THE T-REX [HORROR] | isaac_ll | 27,623 | 19.8 | 16.2 | 1.20 | 10 | 4 | x0.6 |
+| 4105-3952-9096 | ESCAPE THE T-REX [HORROR] | isaac_ll | 27,623 | 19.8 | 16.2 | 1.20 | 10 | 5 | x0.6 |
 | 1245-9511-3686 | Supermarket Prop Hunt 🛒 Mall | jonessyfn | 27,551 | 28.0 | 24.0 | 1.17 | 12 | 2 | x1.2 |
 | 2686-6743-3697 | MOUSE [HORROR] | bigwahed | 19,930 | 14.6 | 12.1 | 1.20 | 8 | 1 | x0.5 |
-| 0956-3260-1901 | Backrooms Odyssey [HORROR] | backrooms | 18,566 | 12.2 | 9.7 | 1.13 | 2 | 2 | x0.1 |
+| 0956-3260-1901 | Backrooms Odyssey [HORROR] | backrooms | 18,566 | 12.2 | 9.7 | 1.13 | 2 | 3 | x0.1 |
 | 1394-0848-5702 | Mega Supermarket Prop Hunt | mrprophunt | 4,062 | 24.6 | 23.3 | 1.12 | - | - | - (2 days) |
 | 1258-6929-0079 | JUPITER 2011 [HORROR] | bigsups | 4,590 | 5.4 | 4.6 | 1.24 | 3 | - | - (3 days) |
 | 5253-8468-3364 | Murder Mystery (sibling, other cluster) | - | 103,459 | 51.6 | 18.3 | 2.81 | 38 | 27 | x0.9 |
 
-All rows [api]; creators from `islands.jsonl`. Daily curves that matter [api daily]: HIDE OR DIE 28-38K every day, D1
+All rows [api]; creators from `islands.jsonl`. (Skeptic: the live `island` call gave D1 / D7 1-2 points above the first draft for TEDDY, SCREAM AND RUN, GRILLA, GORILLA H&S, Sell Pizza, ESCAPE THE T-REX, Backrooms Odyssey; the rows are corrected to the live call; platform-data.md still carries the older values. Players, minutes, sessions and growth all matched.) Daily curves that matter [api daily]: HIDE OR DIE 28-38K every day, D1
 23-33, D7 13-19; TEDDY 2.4K -> 4.6K, D1 28-39; SCREAM AND RUN 31K -> 71K (28 Nov), D1 31 that day; GRILLA 237K -> 97K;
 GILLA 106K -> 231K -> 188K, D1 18 -> 14; GORILLA HIDE AND SEEK 132K (26 Nov) -> 30K (28 Nov), D1 19 -> 7; Backrooms
 Odyssey 51.7K -> 2.8K; Sell Pizza 649 -> 15.6K.
@@ -142,7 +139,7 @@ Timings: **not measured** (mid-video frames only). What the frames show, in orde
 |---|---|
 | Fortnite lobby with the island's lobby art (title + monster), "Finding Server 0:01" | [yt:ggawPC4g9X4 thumb] |
 | Loading screen = rule card: 3 icon lines (monster: "hunt the gorillas, grab them before time runs out"; survivors: "run, hide and fix the 5 generators to cut the timer. Fail a repair and the monster sees you!"; "Wall kick to escape, close doors in THE BASE and shove others") + "NEW UPDATE" banner | [yt:ggawPC4g9X4 f1] |
-| Hub / lobby, not the arena: HIDE OR DIE "NEW LOBBY" night street with billboards for the creator's islands (HIDE OR DIE, SMILY [HORROR]), coins + gems, 6-slot hotbar | [yt:sufYzcUMjE0 f2] |
+| Hub / lobby, not the arena: HIDE OR DIE "NEW LOBBY" (a night-time grass yard by a fence and a dark building, not a street) with billboards for the creator's islands (HIDE OR DIE, SMILY [HORROR]), coins + gems, 6-slot hotbar | [yt:sufYzcUMjE0 f2] |
 | GILLA: dusk town hub, "VOTE - MAP 0:06" countdown with "OPEN THE VOTE" prompt, skin shop, LIMITED shop, OBBY | [yt:tNwSvEaCOMc f3] |
 | SCREAM AND RUN: playroom lobby with a "PLAYGROUND" portal, mascot props, "+6,882 XP" pop, "Buy" on the hotbar | [yt:J7rgNzyQjAA f1] |
 | Rainbow H&S: lobby with a Changing Booth ("Change Outfit") in single-colour rooms, quest panel "Get Rewards Every 10 Minutes Of Playing" | [yt:GHLNlHm_rIM f2] |
@@ -171,11 +168,11 @@ reveal -> first chase; lobby time between rounds.
   via search]; TEDDY's hunter hits with a pickaxe-type weapon and the survivor lies in Fortnite's native downed pose
   [yt:y0TAivZAY78 f1].
 - Lives: 2 hearts per survivor [yt:Re5duDUbavk f2, ggawPC4g9X4 f2].
-- Win: monster catches all before time; survivors finish 5 repairs and escape. End card (monster view): "6 PLAYERS
+- Win: monster catches all before time; survivors finish 5 repairs and escape. End card (viewer's role not shown; first draft said "monster view" - unverified): "6 PLAYERS
   CAUGHT - 4:10 TIME PLAYED - 4 ELIMINATIONS - bananas 0707" [yt:ggawPC4g9X4 f3].
 - Round length: 4:10 for one full match [yt:ggawPC4g9X4 f3]; TEDDY "7:30 Game in Progress" [yt:y0TAivZAY78 f1];
   SCREAM AND RUN phase timer "Become the beast 4:54" [yt:eaamalahAZ0 f3]; HIDE OR DIE timer read 06:30:42 and 02:22:50
-  (direction not known) [yt:Re5duDUbavk f2, thumb]. So 4-8 min (calc from these reads).
+  (direction not known) [yt:Re5duDUbavk f2, thumb; read as MM:SS:centiseconds by analogy with GILLA's "2:12.16" and GORILLA H&S "01:41:89" (guess)]. So 4-8 min (calc from these reads).
 - Respawn: none inside a round (2 lives, then out; guess: spectate). Between rounds: lobby with shop and role roll.
 - What keeps weak players in: a second life; the chance to be the monster next round (15 %); SCREAM AND RUN's
   "Become the beast - Find the orb!" (a survivor can turn into the monster) [yt:eaamalahAZ0 thumb, f1]; prop hunts
@@ -229,7 +226,7 @@ frames). Spawn layout: not seen. Cover / hiding density: lockers, boxes, stage c
 **Palette** (approximate, median-cut on frames) [yt frames named]:
 - Backrooms (GRILLA): wall yellow #D2B34F, stain ochre #8D6624, carpet #3F2F24; accents gorilla blue #2E97B8, hand red
   #BC1F35 [VVd50nvbAWY f2 f3].
-- HIDE OR DIE: walls #151716-#1D1F1C (near black), white timer, monster neon pink #F363F0, red heart [Re5duDUbavk f2].
+- HIDE OR DIE: walls #151716-#1D1F1C (near black), white timer, monster neon pink #F363F0 (this is the player's view from behind a pink-black monster; whether it is the killer's or a survivor's own view is not shown), red heart [Re5duDUbavk f2].
 - GORILLA HIDE AND SEEK: navy #1A2042 / #070B24, cyan gorilla #1C92B0, heart pink #DB026D [ggawPC4g9X4 f2].
 - TEDDY: night purple #39146D / #070D4A, lavender #8F7FC5, objective colours #52FD12 / #1AC4FA / #FB8712
   [y0TAivZAY78 f3].
@@ -278,12 +275,12 @@ red (C); BC 3-4 slot hotbar 8 % H with "Buy" / "Use" prompt (C); ML 1 key hint "
 marker MR (N); XP pops in world (N accolade). Custom: 2 groups. (`hud-budget.md` counted 6 / ~14 on an older capture
 with an objective list; phase-dependent.)
 
-**GRILLA** [yt:VVd50nvbAWY f3]: TR LEADERBOARD 11 rows, 33 % H x 16 % W, rows 1.5 % H (C); BL gorilla icon + "4"
+**GRILLA** [yt:VVd50nvbAWY f3]: TR LEADERBOARD 10 rows (first draft said 11), 32 % H x 16 % W, row pitch ~2.9 % H, text ~1.5 % H (C); BL gorilla icon + "4"
 3 % H (C, meaning not established); BL "LEVEL 1 / 35 / 100 XP" 2 % + 1.1 % H (C); BC hunt timer panel 10 % H x 11 % W,
 digits 4 % H, red under 10 s, "LEFT IN THE HUNT" (C); ML "F Shop" (N widget). Custom: 4 groups.
 
-**GILLA** [yt:tNwSvEaCOMc f1 f2]: TC timer "2:12.16" white / "00:38.76 ESCAPE!" red, 5-7 % H (C); TR leaderboard 14 rows
-31 % H x 17 % W (C); BL coin "6" 3.5 % H + LEVEL 2 bar 5 % H (C); BR 3 ability squares 8 % H (hub); BC 3-slot hotbar
+**GILLA** [yt:tNwSvEaCOMc f1 f2]: TC timer "2:12.16" white / "00:38.76 ESCAPE!" red, 5-7 % H (C); TR leaderboard 12 rows (first draft said 14)
+40 % H x 17 % W (C; skeptic re-measured on tNwSvEaCOMc f1: box y 8-298 px of 720); BL monkey-head icon + "6" (not a coin; same icon-plus-number as GRILLA's gorilla "4", meaning still not established) 3.5 % H + LEVEL 2 bar 5 % H (C); BR 3 ability squares 8 % H (hub); BC 3-slot hotbar
 9 % H + backpack card 9.5 % H x 16 % W "2 / 4 $1,795 4 / 15 kg" (C, in round); ML 3-4 key hints (N). Custom: 5 groups.
 
 **GORILLA HIDE AND SEEK** [yt:ggawPC4g9X4 f2]: TL runner "8/9" + gear "4/5" 4 % H; TC timer 9 % H on dark panel
@@ -306,7 +303,7 @@ REMAINING 7/16" + coins; MR team logo ("TEAM PROP" / "TEAM HUNTERS", 9 % H); Gri
    quickbar, markers and party list; SCREAM AND RUN also runs on 2. The shared core of the winners is 3 elements:
    objective counter (x/5), phase timer, lives (or the role).
 2. The horror timer is the hero number at 7.5-9 % H (HIDE OR DIE, GORILLA H&S), above the 6 % H in hud-budget rule 5.
-3. The gorilla wave's leaderboard is a full server list (11-14 rows, 31-33 % H, 16-17 % W) - 4-5x the 7 % H in
+3. The gorilla wave's leaderboard is a full server list (10-12 rows, 32-40 % H, 16-17 % W) - 5-6x the 7 % H in
    hud-budget's leaderboard type; not proven to help (GRILLA falling, GILLA D1 16) - keep the 7 % H rule.
 4. "Hide or die / role" maps hide health and minimap; TEDDY keeps native HUD - both retain, so hiding the native
    HUD is optional in this format, not required.
@@ -403,25 +400,25 @@ role roll; lobby time; coins per round; how often a player becomes the monster i
 
 ## 11 Winners vs losers inside the cluster
 
-1. **Round-based roles beat a finished story.** Winners: TEDDY 34 / 22 (1 vs 6, rounds), HIDE OR DIE 29 / 16 (killer
-   chance 15 %), SCREAM AND RUN 23 / 10 (become the beast), FNAF Night Shift Survival 23 / 11, THE 13TH FRIDAY 20 / 8,
+1. **Round-based roles beat a finished story.** Winners: TEDDY 35 / 22 (1 vs 6, rounds), HIDE OR DIE 29 / 16 (killer
+   chance 15 %), SCREAM AND RUN 24 / 11 (become the beast), FNAF Night Shift Survival 23 / 11, THE 13TH FRIDAY 20 / 8,
    BE AN ANOMALY OR GUARD 21 / 7 [api]. Losers: islands tagged "first person" (n = 62): median D1 8 / D7 1, 0 reach
-   D1 25, 45 in the D1 <= 12 band [api, calc]. MOUSE ends on "YOU ESCAPED IN 20:01 - teleporting to the ending lobby"
+   D1 25, 44 in the D1 <= 12 band [api, calc]. MOUSE ends on "YOU ESCAPED IN 20:01 - teleporting to the ending lobby"
    [yt:rkNRwsxiiDc f3] and holds 8 / 1; Backrooms Odyssey fell from 51,677 to 2,782 players in 7 days with D1 2-3;
-   BOBBY'S DAYCARE peaked at 77,665 on 25 Nov and held 11 / 2; ESCAPE THE T-REX 10 / 4; Japanese Horror Boundary
+   BOBBY'S DAYCARE peaked at 77,665 on 25 Nov and held 11 / 2; ESCAPE THE T-REX 10 / 5; Japanese Horror Boundary
    Shrine (story tag) 5 / 1 [api daily].
 2. **The same rules with a trend skin got the traffic, not the return.** GORILLA HIDE AND SEEK uses HIDE OR DIE's
    loop and screen layout (5 generators, 2 hearts, distressed timer, survivors / generators counters top-left)
    [yt:ggawPC4g9X4 f1 f2 vs Re5duDUbavk f2]: 131,819 players on 26 Nov, 29,672 on 28 Nov, D1 19 -> 7 [api daily];
    the original holds 28-38K with D1 23-33. The trend word bought up to 4x the original's daily traffic at its peak
-   (131,819 vs about 34,000) and half the return (D1 15 vs 29 as 7-day means).
-3. **Trend-name clones fade inside a week.** Six gorilla-titled islands above 1,000 a day: median D1 10.5, D7 1.3
+   (131,819 vs about 34,000) and half the return (D1 17 vs 29 as 7-day means).
+3. **Trend-name clones fade inside a week.** Six gorilla-titled islands above 1,000 a day: median D1 11.2, D7 1.2
    [api, calc]; GRILLA -59 % from 25 to 29 Nov against a rising platform; GORILLA [HORROR] (katstudios) D1 6 -> 3;
    GILLA [LETHAL APE] D1 6. GRILLA and GILLA give every player a custom gorilla body in first person (C4 cost) and a
    full-server leaderboard, and neither shows a role roll [yt:VVd50nvbAWY, tNwSvEaCOMc]. GILLA's extra loot-escape
    systems (backpack, cash, weight, shop, map vote) did not add play time: 14.7 min per player per day vs GRILLA's
    19.1 [api].
-4. **A trend word on an existing retainer works.** SCREAM AND RUN added [JUPITER] (the "2011 Jupiter Incident"
+4. **A trend word on an existing retainer works (causality is a guess: the platform rose 1.38x that weekend, the island 2.1x, so about 1.5x above the platform; the weekend alone explains part).** SCREAM AND RUN added [JUPITER] (the "2011 Jupiter Incident"
    found-footage Short, 1.03M views) as an event map: 34,558 -> 71,371 players, D1 31 on 28 Nov, D7 rising 8 -> 14
    [api daily, yt:eaamalahAZ0]. The new single-purpose Jupiter islands: JUPITER 2011 [HORROR] D1 3, 5.4 min per
    day; 2011 JUPITER INCIDENT D1 9 [api]. Same word: event on a loop = growth; island around the word = one visit.
@@ -455,20 +452,20 @@ role roll; lobby time; coins per round; how often a player becomes the monster i
 
 ### (a) Rules
 1. **Pitch horror only as a round-based asymmetric chase:** 1 monster vs 5-9 survivors on an 8-10 player server
-   (TEDDY 7, HIDE OR DIE <= 10, GORILLA H&S 10).
+   (TEDDY 7 players on its stat row [yt:y0TAivZAY78 f3]; HIDE OR DIE <= 10 [web:destructoid via search, not re-checked]; GORILLA H&S "8/9" survivors left [yt:ggawPC4g9X4 f2] - its server cap of 10 is (guess)). Skeptic note: GORILLA H&S is first person with gorilla arms [yt:ggawPC4g9X4 f2], so it is a trend-skin sibling of this loop, not a proof of the third-person rule below.
 2. **Re-roll the monster every round** with a shown chance (HIDE OR DIE: "Killer Chance: 15%") and give out-of-luck
    players a path to the monster role inside the round (SCREAM AND RUN orb) or a side switch when caught.
 3. **Survivor objective = 5 repair points**, shown as "x/5" top-left next to "survivors left x/y"; finishing them
    opens the exits or cuts the timer; a failed skill check reveals the survivor.
 4. **Round 4-8 min, gap <= 10 s** (measured anchors 4:10, 7:30, ~5:00; prop hunt gap 7 s); no map vote longer than
    6 s; no pre-round over 15 s.
-5. **Third person, survivors in their own Fortnite skins;** only the monster gets a custom body; first person only as
-   a toggle (0 of 62 first-person-tagged islands reach D1 25).
+5. **Third person, survivors in their own Fortnite skins (seen for TEDDY and HIDE OR DIE only);** only the monster gets a custom body; first person only as
+   a toggle (0 of 62 first-person-tagged islands reach a 7-day D1 25). (guess for causality: the tag group also holds the story escapes, so camera is confounded with format. Counter-example inside the group: SCREAM AND RUN, tagged first person, D1 24 / D7 11 at 47,505 a day, and its own frame shows no avatar, i.e. first person [yt:eaamalahAZ0 f3]. Conflict with the reference: `fortnite-fit.md` 1.4 lists the First Person Camera device as Beta, and the report's rule makes no claim that first person is impossible - it is a preference, not a measured cause.)
 6. **Two lives per survivor;** a catch = native downed state or "GRABBED!" + carry, not instant removal; out = spectate
    with previous / next.
 7. **HUD core = 3 custom elements** (objective counter TL 4 % H, timer TC 7-9 % H, lives BL) + role items <= 4 slots;
    total <= 5 groups; centre empty except the pre-round role card and the catch text.
-8. **Pay every round:** a soft currency (~100 a minute in HIDE OR DIE (calc)) and a rare one (~1 a minute) spent in a
+8. **Pay every round:** a soft currency (~100 a minute in HIDE OR DIE (calc; video length not re-checkable, metadata fetch failed with 429, so treat as (guess))) and a rare one (~1 a minute) spent in a
    lobby shop on monster skins and survivor items; show the totals in the lobby and on the end card.
 9. **End every round on a stat card** (caught, time, eliminations, currency) and go straight to the next role roll.
 10. **Launch with >= 3 maps; add a map or a monster every 1-2 weeks, run a named event every 2 weeks** (SCREAM AND
@@ -476,22 +473,22 @@ role roll; lobby time; coins per round; how often a player becomes the monster i
 11. **Teach on the loading screen:** 3 lines with role icons (GORILLA H&S); in game only Fortnite's key-hint list.
 12. **Proximity voice on** (Attenuate Voice 5 m full / 35 m falloff [ref:fortnite-fit 1.5]) - the winners pitch
     "scare your friends" (effect not measured).
-13. **Title = imperative pair or monster name + [HORROR]**, 2-4 words; run `words` first: gorilla words median D1 10.5,
+13. **Title = imperative pair or monster name + [HORROR]**, 2-4 words; run `words` first: gorilla words median D1 11.2,
     "jupiter" 8, "anomal" 14, "hide or die" 29 (the original only).
 14. **Thumbnail = one monster face filling >= 50 % of the frame**, title <= 3 words, one reacting victim.
-15. **Judge D1 by the daily values**, not the 7-day mean (Find Anomalies: mean 29, daily 4).
+15. **Judge D1 by the daily values**, not the 7-day mean (Find Anomalies: mean 30, daily 4).
 
 ### (b) NEVER
 1. Never pitch a first-person linear story / escape / "chapter" horror (tag "first person": median D1 8 / D7 1, 0 of 62
    reach D1 25; MOUSE "The End" screen).
 2. Never pitch a seasonal or IP skin on prop hunt as the hook (16 prop-hunt titles: D1 8 / D7 2; GRINCH 7).
-3. Never build a new island around a trend monster or trend word (gorilla wave D1 10.5 / D7 1.3, GRILLA -59 % in 4
+3. Never build a new island around a trend monster or trend word (gorilla wave D1 11.2 / D7 1.2, GRILLA -59 % in 4
    days; Jupiter islands D1 3-9); never copy another island's loop and layout 1:1 (Epic rule 1.6 "Be Original"
    [ref:fortnite-fit 5]); never use brand mascot look-alikes (the clown and cat-in-hat monsters in SCREAM AND RUN are a
    takedown risk (guess)).
 4. Never give every player a custom first-person body (gorilla arms) - C4 cost on every player, no proof it holds.
 5. Never ship a one-run anomaly shift without a role split (anomaly titles D7 2; the role variant D7 7).
-6. Never put a permanent "play for N minutes" tracker or a full-server leaderboard (31-33 % H) on the HUD.
+6. Never put a permanent "play for N minutes" tracker or a full-server leaderboard (32-40 % H) on the HUD.
 7. Never rely on jumpscares and XP pops as the reason to return (Bobby's Daycare: +24,870 XP pops, D1 11 / D7 2).
 8. Never darken with blur or heavy post-process for mood; use interior lighting and the flashlight (owner rule
    [ref:level-metrics-and-speed 4]).
@@ -536,7 +533,7 @@ follower mesh - a C4 cost); end-card UI (small Verse UI).
 | concept | C1 verb (3) | C2 frame (2) | C3 screen (2) | C4 engine (2) | C5 proof (1) | FFS |
 |---|---:|---:|---:|---:|---:|---:|
 | Asymmetric chase as in rule set (a) | 2 (run, hide, interact; monster melee) | 1 (one custom system: role roll + currency / shop) | 2 (<= 4 small elements) | 1 (custom monster body) | 1 (HIDE OR DIE 33,858) | **7 / 10** - cost: the monster character |
-| Gorilla-wave clone (custom body for all, first person) | 2 | 1 | 1 (31-33 % H leaderboard) | 0 (custom body per player + first-person camera device) | 1 | **5 / 10** |
+| Gorilla-wave clone (custom body for all, first person) | 2 | 1 | 1 (32-40 % H leaderboard) | 0 (custom body per player + first-person camera device) | 1 | **5 / 10** |
 | First-person linear escape | 2 | 1 (scripted story flow) | 2 | 1 (First Person Camera device, Beta) | 1 | **7 / 10** |
 | Seasonal prop hunt | 2 (hide as a prop) | 2 | 2 | 2 | 1 | **9 / 10** |
 
@@ -563,3 +560,39 @@ not on fit**, exactly as `fortnite-fit.md` finding 2 warns ("fit is a gate, not 
 - fortnite.com island pages and Epic community posts were read only as search snippets (login wall on
   communities.epicgames.com); creator names differ between sources for HIDE OR DIE (baxiop / mc_corbac) and TEDDY
   (goodgamers / atomic).
+
+---
+
+## Verification (skeptic, 2026-11-30)
+
+**Checked.** All 22 [api] rows of section 2 re-run with `island` (one batch); group statistics re-run with `work_horror/groups.py` (146-island cluster); daily curves re-run with `daily.py` (9 islands); creator codes via `islands.jsonl`; BACKROOMS / FNAF MULTIVERSE [ROGUELIKE] via `find`. Frames opened (22): Re5duDUbavk f2; sufYzcUMjE0 f1, f2, f3; y0TAivZAY78 f1, f2, f3; ggawPC4g9X4 f1, f2, f3; eaamalahAZ0 f3; tNwSvEaCOMc f1, f2; GHLNlHm_rIM f1; VVd50nvbAWY f3; DgGa4Y1VErY f1, f2; 3Vm-JJesUcY f1, f2; rkNRwsxiiDc f1, f3; IFAFCEjXP2Y f2.
+
+**Confirmed.** Players, minutes, sessions and growth for all rows; HIDE OR DIE 6/6 + 0/5 + 2 hearts + 4 role items + 4 key hints, "Killer Chance: 15%", coins 508 / 1,374 / 1,623 and gems 10 / 17 / 23; TEDDY 7:30, 5 circles (3 filled in f3), version 205, voice icons, native quickbar and markers, 7 players on stat row; GORILLA H&S rule card (3 lines), 8/9, 4/5, 590 bananas, end card 6 / 4:10 / 4 / 0707; SCREAM AND RUN "Become the beast 4:54", version 43, 3-slot hotbar with Buy; GILLA 00:38 ESCAPE, backpack 2/4 $1,795 4/15 kg, First / Third Person toggle; Rainbow code on HUD, ROUND 02/10, hearts 11 / 1, coins 390; GRILLA 0:08 LEFT IN THE HUNT, LEVEL 1 35/100, F Shop; Supermarket 2:30 / 8 / 7 / 7/16 and 1:43 / 5 / 4 / 4/16 / 250; MOUSE "The End 20:01, teleporting in 6s"; the 5.5M Short layout (face-cam bubble, caption, TEDDY code in watermark); Short IFAFCEjXP2Y code under timer, +20,172 XP. Daily curves of GRILLA, GILLA, GORILLA H&S, SCREAM AND RUN, HIDE OR DIE, TEDDY, Backrooms Odyssey, Sell Pizza, Find Anomalies (33, 100, 4, 4, 4, 4). Cluster stats: first-person n 62 / D1 8 / D7 1 / 0 reach 25; prop hunt n 16 / 8 / 2; anomal n 11 / 14 / 2 and none in the D1 <= 12 band; ppl >= 1.45 n 10 / D1 18; ppl < 1.25 n 84 / D1 7; [HORROR] bracket n 70 / D1 9; BACKROOMS and FNAF MULTIVERSE [ROGUELIKE] 19/8 and 18/8; TEDDY shares creator `goodgamers` with Bed Wars.
+
+**Corrected (what -> what).**
+- TEDDY D1 34 -> 35; SCREAM AND RUN 23 / 10 -> 24 / 11; GRILLA D1 20 -> 21; GORILLA H&S D1 15 -> 17; Find Anomalies mean 29 -> 30; Sell Pizza D1 16 -> 17; ESCAPE THE T-REX D7 4 -> 5; Backrooms Odyssey D7 2 -> 3 (live call vs first draft; all in the table and text).
+- "TEDDY and HIDE OR DIE hold D1 >= 25 on every day" -> HIDE OR DIE dips to 23 on 24 Nov (daily 23-33); only TEDDY (28-39) holds 25+ daily.
+- "81 of 146 (55 %) in the D1 <= 12 band" -> 78 (53 %); first-person band 45 -> 44.
+- "D1 >= 25: 2 of 146" -> 2 on a sound mean (3 with the Find Anomalies artefact).
+- Gorilla-title group median D1 10.5 / D7 1.3 -> 11.2 / 1.2 (four places); GORILLA H&S 7-day D1 15 -> 17 in the "half the return" comparison.
+- GORILLA H&S "launch spike ... fading" -> also rebounded to 59,795 on 29 Nov (D1 still 7).
+- GRILLA leaderboard 11 rows -> 10, row height "1.5 % H" -> pitch about 2.9 % H (text 1.5); GILLA leaderboard 14 rows / 31 % H -> 12 rows / about 40 % H; the "4-5x" comparison to hud-budget's 7 % H -> 5-6x; the BL "coin 6" in GILLA -> a monkey-head icon with 6, not a coin.
+- HIDE OR DIE lobby "night street" -> night grass yard with billboards.
+
+**Removed or marked unverified.**
+- "4:10 monster wins" and "monster view" of the end card: the card shows no role or winner (unverified).
+- HIDE OR DIE timer direction and format (read as MM:SS:cs, guess); whether the pink-black figure in Re5duDUbavk f2 is the killer's own view is not shown.
+- Currency rate "~100 coins / 1.2 gems a minute": the 10.9 min video length could not be re-checked (video metadata files hold only HTTP 429 errors), so it is a (guess); the three frames also all sit in role-roll / lobby moments, and spending between frames is unknown.
+- GORILLA H&S server cap 10 (guess); HIDE OR DIE "up to 10 players" rests on a search snippet not re-checked.
+- Rule 5 (third person): causality is a guess; SCREAM AND RUN (first person, D1 24 / D7 11) is a near counter-example.
+- "[JUPITER] event pushed SCREAM AND RUN": causality is a guess (platform rose 1.38x, island 2.1x).
+- MOUSE's identity in rkNRwsxiiDc is not visible on any checked frame (no code or title); it rests on the search result. Frames of prop hunts come from a streamer video with a face-cam overlay, but the HUD stays fully visible, so counts are usable.
+- Not re-checked (web snippets, YouTube view counts, upload ages, Roblox comparisons, palettes, sizes of the other HUD elements): left as cited.
+
+**Conflicts with references.**
+- `platform-data.md` still lists Find Anomalies D1 29 (the report's correction stands: daily 4) and older D1 values for GRILLA / GILLA / GORILLA H&S / TEDDY (1-2 points lower).
+- `hud-budget.md` says both horror islands hide the native quickbar; TEDDY keeps it (already noted in section 6), and hud-budget gives HIDE OR DIE a 6 % H timer where the frame measures about 7.5-9 % H (noted in section 6).
+- `fortnite-fit.md` scores the First Person Camera device Beta (C4 1); the report's camera rule is a preference drawn from tag statistics, not a platform constraint.
+- `level-metrics-and-speed.md` gives hide / prop hunt round limits of 5 min plus 30-60 s hold; the report's 4-8 min and "pre-round <= 15 s" rule (rule 4) are partly beyond the measured anchors (7 s gap, 39 s pre-round observed) - treat the <= 15 s as a design target (guess).
+
+**Trust level: medium-high.** Numbers and HUD counts are sound after the corrections; the weak parts are causal statements (camera, trend word, currency rate) and timing, which the report already flags as not measured.

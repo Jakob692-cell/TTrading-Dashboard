@@ -1,14 +1,11 @@
 # Format blueprint: Steal / collect simulators
 
-> **Read when:** for steal / collect / grow simulators. Together with `roblox-method.md` (gate 7). Sections 11 and 12 first.
+> **Read when:** gate 3 for this format - sections 11 (winners vs losers) and 12 (blueprint) first.
 >
-> Format blueprint of the v3 upgrade (research of 2026-11-30, data: Epic API snapshot 23-29 Nov 2026). It was
-> written from platform data, gameplay frames and web sources; the planned skeptic pass did not run (usage limit), so
-> treat single numbers as research notes and re-check the ones you build on with `F island`. D1 / D7 of islands live
-> under 7 days are inflated by a tiny first day in plain 7-day means: read daily values or the player-weighted value
-> the current `scripts/fn_platform.py` prints. `F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`; paths that
-> start with `S/` point into the research workspace and are not part of the skill; the picked frames are in
-> `references/frames/brainrot_sims/` with `captions.md`. The full island list of this format: `formats/islands/brainrot_sims.md`.
+> Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
+> build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
+> is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
+> research workspace; frames: `references/frames/brainrot_sims/` (with `captions.md`); island list: `formats/islands/brainrot_sims.md`.
 
 Research file for the v3 upgrade of `fortnite-map-builder`, written 2026-11-30. Metrics = Epic data API, 7 full days
 23-29 Nov 2026 via `fn_platform.py` [api]. Growth = (players Fri-Sun / Mon-Wed) / 1.38 (the platform's holiday-weekend
@@ -31,15 +28,15 @@ For Brainrots fxuYsNtL4AI (Short); "Steal a Verity" kj9nv-2dW7c (island not iden
 
 | Question | Answer | Evidence |
 |---|---|---|
-| Are these really the best retainers? | Yes. GROW 68 / 67 with 216 min per player per day; GO UP 57 / 53 with 6.15 sessions a day; STEAL THE BRAINROT 450,098 players a day at 56 / 47 and 3.98 sessions. Within the cluster, the 15 islands with D1 >= 40 hold **80 %** of the cluster's daily players. | [api] |
+| Are these really the best retainers? | Yes. GROW 66 / 66 with 216 min per player per day; GO UP 59 / 54 with 6.15 sessions a day; STEAL THE BRAINROT 450,098 players a day at 58 / 48 and 3.98 sessions. Within the cluster, the 15 islands with D1 >= 40 hold **80 %** of the cluster's daily players. | [api] |
 | Exact first minute | **Not measurable here** (no first seconds in mid-video frames). What is established: you spawn into a compact walled hub where the shop stalls, the clock board and the code keypad stand together; GO UP's keypad is "next to the Upgrade Shop, just before the Brainrot zones"; STB's keypad is "at the centre of the map". Starting cash $100 is an earlier study's reading. Beat sheet in section 3, mostly (guess). | [web:dest-goup], [web:ath-stb], [skill:viral-design.md 4], [yt:InmuJopeGV0 f1] |
 | World layout | STB: one red carpet lane through a green walled arena, players' glass-fronted multi-storey bases beside it, stalls and machines around it, event boards on the far wall. GO UP: hub with stalls under a facade clock board, then stacked floors you jump up to. Steal An Egg: home plot with a treadmill and nests, then themed zones where guardians sleep on eggs. GROW: a row of upgrade pedestals and a raid / battle area. | [yt:82z_cffBsJY f2], [yt:InmuJopeGV0 f1], [yt:l7r4SFjhb1M f2], [yt:dqBYjl6yUKk f2,f3], [yt:BhDLgqAlIBA f2,f3], [yt:pW2ldHzC0Rg f3] |
 | What does the player do every 10 s | Walk a few metres and press interact: buy from the lane, collect a pad, use a machine, steal / hatch / upgrade. Something pays every few seconds: stacked "+$137.4 B" toasts, "+200/step" on the treadmill, "+5,000" world numbers. | [yt:-Ry293HcVCU f2], [yt:BhDLgqAlIBA f2], [yt:HSJhgRmagro f3] |
 | How do steal and defend work | Steal An Egg (seen): hold interact on an egg next to a sleeping guardian ("0.8 EGG STEAL"), carry it overhead, the guardian wakes and chases, one "RUN!!" banner, a "Drop" button, a ring on the floor marks its ground. STB (seen): a "Steals" column on the leaderboard (197-200 for a top player); base slots 26-32 of 32. Defence: a red-barred gate in front of a base is visible; lock length on Fortnite **not found** (Roblox original 60 s). | [yt:dqBYjl6yUKk f2,f3], [yt:-Ry293HcVCU f1], [yt:82z_cffBsJY f2], [yt:me4KS9lLWZA f3], [ref:roblox-method.md P10] |
-| Events and their schedule | A clock is always running, at three horizons. Short: STB rotates themed events of about 20 min (Honey, Magical, Dreamy, Void, Gothic, Jungle; the next one 11-40 min away; "Chill Hour" 1 h 20 m away); GROW's next raid boss in 11-13 min, fever in 2 min, 30 s battles; Monster Collection's monster pool changes every 30 min; Steal An Egg's night every few minutes. Mid: "GUARANTEED ASCENDED 1h 49m" (GO UP), a 81-min "heaven event" (Monster Collection). Long: "DIA DE MUERTOS STARTS IN 7d", "ASCENDED SPAWN FOR EVERYONE in 1d 16h / 3d 23h", "ADMIN ABUSE 04d 12h" (Break The Egg). Weekly admin abuse with the creator in game: STB's Saturday window 13:00 UTC + 20:30 UTC wave (earlier study). | [yt:-Ry293HcVCU f1,f2,f3], [yt:82z_cffBsJY f2], [yt:pW2ldHzC0Rg f3], [yt:HSJhgRmagro f3], [yt:of8m4t0Mn8E f1], [yt:InmuJopeGV0 f1], [yt:l7r4SFjhb1M f2], [yt:OHO0Zf2tV5c f1], [skill:viral-design.md 1] |
+| Events and their schedule | A clock is always running, at three horizons. Short: STB rotates themed events of about 20 min (Honey, Magical, Dreamy, Void, Gothic, Jungle; the next one 11-40 min away; "Chill Hour" 1 h 20 m away); GROW's next raid boss in 11-13 min, fever in 2 min, 30 s battles; Monster Collection's monster pool shows a 0:30:19 change countdown (every 30 min is (guess), one reading); Steal An Egg's night every few minutes. Mid: "GUARANTEED ASCENDED 1h 49m" (GO UP), a 81-min "heaven event" (Monster Collection). Long: "DIA DE MUERTOS STARTS IN 7d", "ASCENDED SPAWN FOR EVERYONE in 1d 16h / 3d 23h", "ADMIN ABUSE 04d 12h" (Break The Egg). Weekly admin abuse with the creator in game: STB's Saturday window 13:00 UTC + 20:30 UTC wave (earlier study). | [yt:-Ry293HcVCU f1,f2,f3], [yt:82z_cffBsJY f2], [yt:pW2ldHzC0Rg f3], [yt:HSJhgRmagro f3], [yt:of8m4t0Mn8E f1], [yt:InmuJopeGV0 f1], [yt:l7r4SFjhb1M f2], [yt:OHO0Zf2tV5c f1], [skill:viral-design.md 1] |
 | Offline progress | Only GROW has evidence: a 27K-view guide is titled "get stronger just by preparing properly and sleeping". STB, GO UP, Steal An Egg: **not found**. Egg hatch timers of 1 h 15 m in Steal An Egg suggest work that finishes while away (guess). | [yt:pW2ldHzC0Rg title], [yt:dqBYjl6yUKk f1] |
 | Why is the genre median only D1 22 | Because "steal_collect" is two populations. 19 "X for eggs" one-verb titles: median D1 10 / D7 2, 1.2 sessions a day. 7 brainrot-skinned PvP maps: 14 / 4. 29 base-and-steal sims: 32.5 / 16. The 17 islands with >= 2 sessions a day: median D1 48 / D7 35; the 38 with < 1.5: 14 / 3. Section 11. | [api] |
-| What separates leaders from thin copies | A persistent base that shows the collection + other players' bases in reach + clocks at three horizons + a live creator (admin events, codes, admin chat lines) + versions every day or two on the same skeleton. The verb and the theme are copyable and copied (Break The Egg reproduces STB's HUD 1:1 and reaches D7 13). | section 11 |
+| What separates leaders from thin copies | A persistent base that shows the collection + other players' bases in reach + clocks at three horizons + a live creator (admin events, codes, admin chat lines) + versions every day or two on the same skeleton. The verb and the theme are copyable and copied (Break The Egg reuses STB's HUD skeleton (logo, leaderboard, event timer, key hints, hotbar; it lacks the boost grid, event schedule list and luck block) and reaches D7 13; same skeleton, not a 1:1 HUD copy, see Verification). | section 11 |
 
 ---
 
@@ -59,29 +56,29 @@ word (section 11). Only one leader carries an emoji (🎲 = rolling); none carri
 
 | code | title | creator | players/day | min/player/day | min/session | sessions/day | D1 | D7 | growth vs platform | study |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| 3225-0366-8885 | STEAL THE BRAINROT | ferins | 450,098 | 99.6 | 25.0 | 3.98 | 56 | 47 | x1.25 | **FIRST** |
-| 7875-7934-3852 | GO UP FOR BRAINROTS | ferins | 215,121 | 121.1 | 19.3 | 6.15 | 57 | 53 | x1.11 | **FIRST** |
-| 0017-2877-1308 | GROW THE BRAINROT | takuman_kamikz | 55,317 | 215.5 | 55.4 | 3.80 | 68 | 67 | x0.77 | **FIRST** |
-| 6898-9449-5160 | Steal An Egg | gargantuaa | 140,245 | 56.5 | 24.7 | 2.32 | 46 | 31 | x0.84 | owner's format |
-| 6980-2761-9936 | Fight The Brainrot | neverty7 | 46,240 | 72.9 | 21.1 | 3.64 | 57 | 44 | x1.50 | |
-| 9597-0931-6909 | MONSTER COLLECTION 🎲 | omtxeniki | 29,690 | 135.5 | 48.9 | 2.80 | 58 | 48 | x1.50 | |
+| 3225-0366-8885 | STEAL THE BRAINROT | ferins | 450,098 | 99.6 | 25.0 | 3.98 | 58 | 48 | x1.25 | **FIRST** |
+| 7875-7934-3852 | GO UP FOR BRAINROTS | ferins | 215,121 | 121.1 | 19.3 | 6.15 | 59 | 54 | x1.11 | **FIRST** |
+| 0017-2877-1308 | GROW THE BRAINROT | takuman_kamikz | 55,317 | 215.5 | 55.4 | 3.80 | 66 | 66 | x0.77 | **FIRST** |
+| 6898-9449-5160 | Steal An Egg | gargantuaa | 140,245 | 56.5 | 24.7 | 2.32 | 46 | 32 | x0.84 | owner's format |
+| 6980-2761-9936 | Fight The Brainrot | neverty7 | 46,240 | 72.9 | 21.1 | 3.64 | 61 | 47 | x1.50 | |
+| 9597-0931-6909 | MONSTER COLLECTION 🎲 | omtxeniki | 29,690 | 135.5 | 48.9 | 2.80 | 63 | 50 | x1.50 | |
 | 7672-1003-7237 | Brainrot Card Tycoon | pwr | 4,347 | 70.9 | 34.9 | 2.06 | 55 | 39 | x0.85 | |
-| 1499-6977-1308 | STEAL THE DINO | nbrstudios | 2,663 | 56.7 | 18.9 | 3.06 | 48 | 39 | x0.93 | |
+| 1499-6977-1308 | STEAL THE DINO | nbrstudios | 2,663 | 56.7 | 18.9 | 3.06 | 49 | 39 | x0.93 | |
 | 5580-1238-2267 | STEAL THE OIL TYCOON | vysenatycoon | 1,914 | 94.4 | 39.7 | 2.42 | 49 | 41 | x0.90 | |
-| 4554-4413-1515 | FRUITS VS BRAINROTS | pandvil | 7,074 | 57.6 | 18.2 | 3.27 | 44 | 35 | x1.25 | |
+| 4554-4413-1515 | FRUITS VS BRAINROTS | pandvil | 7,074 | 57.6 | 18.2 | 3.27 | 46 | 35 | x1.25 | |
 | 7411-3894-4219 | Steal A Verity | dopify | 7,246 | 69.4 | 28.3 | 2.49 | 46 | 30 | x0.94 | |
-| 6115-4313-4291 | Steal a Verity | ripstu | 6,431 | 34.1 | 24.6 | 1.26 | 15 | 3 | x0.14 | same title, loser |
-| 8440-2283-1538 | Break The Egg | smuti | 6,737 | 54.8 | 31.1 | 1.76 | 35 | 13 | x0.91 | skeleton copy |
+| 6115-4313-4291 | Steal a Verity | ripstu | 6,431 | 34.1 | 24.6 | 1.26 | 12 | 3 | x0.14 | same title, loser |
+| 8440-2283-1538 | Break The Egg | smuti | 6,737 | 54.8 | 31.1 | 1.76 | 36 | 13 | x0.91 | skeleton copy |
 | 4220-9404-7987 | Sprite Garden | epicgames | 39,614 | 11.1 | 9.2 | 1.21 | 14 | 9 | x0.88 | Epic's own |
-| 1228-7329-7095 | PET SHOP TYCOON | octago | 17,962 | 46.7 | 30.2 | 1.37 | 17 | 5 | x0.21 | fading |
-| 3709-2906-3605 | STEAL THE SPRITE! | arete_lab | 10,842 | 20.7 | 14.2 | 1.49 | 14 | 5 | x0.46 | loser (video) |
-| 5591-8860-8656 | RED VS BLUE VS BRAINROTS 🔴🔵 | bulpo | 9,446 | 25.5 | 19.8 | 1.29 | 12 | 2 | x1.07 | theme-only PvP |
-| 8634-8718-1637 | Duo Brainrot Box PvP - Box Fights | brainrots | 9,822 | 20.6 | 17.3 | 1.22 | 14 | - | new (4 d) | theme-only PvP |
+| 1228-7329-7095 | PET SHOP TYCOON | octago | 17,962 | 46.7 | 30.2 | 1.37 | 15 | 6 | x0.21 | fading |
+| 3709-2906-3605 | STEAL THE SPRITE! | arete_lab | 10,842 | 20.7 | 14.2 | 1.49 | 15 | 5 | x0.46 | loser (video) |
+| 5591-8860-8656 | RED VS BLUE VS BRAINROTS 🔴🔵 | bulpo | 9,446 | 25.5 | 19.8 | 1.29 | 13 | 2 | x1.07 | theme-only PvP |
+| 8634-8718-1637 | Duo Brainrot Box PvP - Box Fights | brainrots | 9,822 | 20.6 | 17.3 | 1.22 | 13 | - | new (4 d) | theme-only PvP |
 | 5032-4212-6706 | STEAL THE BRAINROT EGG | kro20 | 17,430 | 34.9 | 25.2 | 1.47 | - | - | new (2 d) | new riser |
 | 2426-9844-3124 | Steal A Present | piller | 2,808 | 35.8 | 28.1 | 1.38 | 24 | - | new (3 d) | new riser |
 | 6059-2849-7409 | +1 Kick Power For Egg 9091 3167 | wawa1v1 | 8,160 | 17.7 | 15.1 | 1.12 | 7 | - | x3.17 | no return |
 | 3091-7155-7191 | STOP THE EGG 🥚 | maco | 5,043 | 15.9 | 12.6 | 1.22 | 5 | 1 | x5.26 | no return |
-| 4716-5682-4385 | DROP FOR EGGS | numberstudiofn | 4,717 | 28.5 | 24.0 | 1.19 | 10 | 2 | x0.80 | no return |
+| 4716-5682-4385 | DROP FOR EGGS | numberstudiofn | 4,717 | 28.5 | 24.0 | 1.19 | 9 | 2 | x0.80 | no return |
 
 All rows [api]; creators from `islands.jsonl` [api].
 
@@ -136,7 +133,7 @@ No shooting in any leader.
   better ones from other players" [web:ath-stb].
 - **GO UP FOR BRAINROTS:** jump between stacked platforms to higher floors where rarer brainrots spawn -> bring them
   to the base -> sell / earn -> buy jump upgrades -> higher floors [web:dest-goup]. HUD stats are rebirths, jump
-  ("950 / 50") and cash per s; leaderboard columns Rebirths / Jump / Cash/s [yt:InmuJopeGV0 f1], [yt:l7r4SFjhb1M f2].
+  ("980 / 50") and cash per s; leaderboard columns Rebirths / Jump / Cash/s [yt:InmuJopeGV0 f1], [yt:l7r4SFjhb1M f2].
   Falling or hazards cost something: a revive prompt appears on death and a creator video is titled "Took 2 Revives but
   FINALLY" [ref:hud-budget.md (a)], [yt:KpRZZYzsZ2k title via search].
 - **Steal An Egg:** train on the treadmill ("+200/step") -> speed stat rises (23.47M -> 35.35M between two frames) ->
@@ -150,7 +147,7 @@ No shooting in any leader.
   eggs on a checkerboard field, inventory 30-52 / 70 [yt:pW2ldHzC0Rg f3], [yt:HSJhgRmagro f2,f3].
 - **MONSTER COLLECTION 🎲:** roll (dice button with an "ON" auto toggle) -> monsters with odds labels ("1/6.2Ud",
   "1/127.6DD") appear -> fuse at the fusion machine (BONUS signs) -> upgrade / shop / rebirth / index from a bottom bar;
-  the monster pool on a world board rotates every 30 min [yt:of8m4t0Mn8E f1,f2]. Boss battles arrive in admin events
+  the monster pool on a world board shows a change countdown of 0:30:19 (cadence (guess)) [yt:of8m4t0Mn8E f1,f2]. Boss battles arrive in admin events
   [yt:of8m4t0Mn8E title].
 
 **Loop length:** one buy-earn-collect lap is seconds to a minute (guess); a session is 19-55 min [api]; rebirth
@@ -217,7 +214,7 @@ in every leader frame here. The one loser with video keeps the whole native comb
 Custom groups: 8 persistent (logo, event timer, leaderboard, schedule, boosts, money block, hotbar, + key hints as
 native). Same count as the hud_top study (8 / ~38 items) [ref:hud-budget.md (d)].
 
-**GO UP FOR BRAINROTS** [yt:InmuJopeGV0 f1,f2,f3], [yt:l7r4SFjhb1M f1,f2]
+**GO UP FOR BRAINROTS** [yt:InmuJopeGV0 f1,f2,f3], [yt:l7r4SFjhb1M f1,f2] (a face-cam covers the top-left timer and half the leaderboard in InmuJopeGV0 f1 and l7r4SFjhb1M f2; the 2-row leaderboard and the TL timer are read from other frames and are not re-verified)
 
 | element | 3x3 | size (% H) | native / custom | text |
 |---|---|---|---|---|
@@ -225,7 +222,7 @@ native). Same count as the hud_top study (8 / ~38 items) [ref:hud-budget.md (d)]
 | event timer | TL | 2.5 + 3 | custom | "FAIRY EVENT: 18:22" |
 | leaderboard | TR | 12 (27 % W), 2 rows | custom | Player Name / Rebirths / Jump / Cash/s |
 | event signs | MR | 2 entries, 2.5 each | custom | "RADIOACTIVE EVENT in 10m 36s / ASCENDED SPAWN FOR EVERYONE in 1h 49m 35s" |
-| stats panel | BL | 9 (15 % W); cash text 2.5 | custom | rebirths 75, jump 950 / 50, "$134 Oc", "40x", "$415 Sx/s" |
+| stats panel | BL | 9 (15 % W); cash text 2.5 | custom | rebirths 75, jump 980 / 50, "$134 Oc", "40x", "$415 Sx/s" |
 | hotbar | BC | 7 (47 % W), 10 slots | custom | shop crate, hand, card, 7 empty |
 | key hints | ML | 5 x 1.4 | native | TOGGLE JUMP / OPEN INVENTORY / USE / NEXT ITEM / PREVIOUS ITEM |
 | boost icon | BR | 4 | custom | wave icon "05:34" |
@@ -316,7 +313,7 @@ the centre free except the native interact / hold prompt. **Corrections to the b
 | Steal action | hold interact, radial showing "0.8" (guess: seconds left of a short hold) | [yt:dqBYjl6yUKk f3] |
 | Hatch | one egg 1 m 14 s, another 1 h 15 m | [yt:dqBYjl6yUKk f1] |
 | Battle / bonus windows | GROW battle 30 s, bonus time 2 min, fever every few minutes (2:19 to next) | [yt:pW2ldHzC0Rg f3], [yt:HSJhgRmagro f1] |
-| Event cadence | STB themed events ~20 min long (timer 19:40 at start), next start 11-40 min away; GROW raid boss every ~12-15 min (guess from 11:27 and 12:50); Monster Collection pool change every 30 min; Steal An Egg night every few min, events ~1 h | section 0 tags |
+| Event cadence | STB themed events ~20 min long (timer 19:40 at start), next start 11-40 min away; GROW raid boss every ~12-15 min (guess from 11:27 and 12:50); Monster Collection pool change countdown 0:30:19 (cadence (guess)); Steal An Egg night every few min, events ~1 h | section 0 tags |
 | Long clocks | 1 h 49 m guaranteed spawn; 1-4 day "for everyone" spawns; 7 d themed event; 4 d 12 h admin abuse | [yt:InmuJopeGV0 f1], [yt:l7r4SFjhb1M f2], [yt:82z_cffBsJY f2], [yt:OHO0Zf2tV5c f1] |
 | Event spike | peak CCU / mean daily players: Fight 1.37, Monster Collection 1.31, GO UP 1.16, GROW 0.99, STB 0.90; cluster D1 >= 40 median 0.38; D1 <= 12 median 0.07 | [api] |
 | Minutes per session / sessions per day | STB 25.0 / 3.98; GO UP 19.3 / 6.15; Steal An Egg 24.7 / 2.32; GROW 55.4 / 3.80; Fight 21.1 / 3.64; Monster Collection 48.9 / 2.80 | [api] |
@@ -342,7 +339,7 @@ one full evening; admin-abuse start time vs Discover peak; number of "+X" events
   a pink line while carrying [yt:dqBYjl6yUKk f2,f3].
 - **Sound:** not observable from frames; no title mentions it. Not found.
 - **Camera:** third person; Steal An Egg adds 5 zoom levels ("Zoom 2/5") [yt:dqBYjl6yUKk f2,f3].
-- **Movement:** speed and jump are the upgrade stats (Steal An Egg speed 2.71B; GO UP jump 950 / 1000); STB's hotbar holds
+- **Movement:** speed and jump are the upgrade stats (Steal An Egg speed 2.71B; GO UP jump 980-1000); STB's hotbar holds
   speed boots [yt:dqBYjl6yUKk f3], [yt:l7r4SFjhb1M f2], [yt:-Ry293HcVCU f1]. How a stat of billions maps to the real
   movement speed: not found (guess: tiers of a movement modulator).
 - **Why it feels fast:** every few metres there is something to press, every few seconds a number grows, a clock
@@ -364,7 +361,7 @@ one full evening; admin-abuse start time vs Discover peak; number of "+X" events
 | Daily | "LoginStamp" board with a gift (GROW); "PLAYTIME MILESTONES 3 / 5 / 8 MINUTES" boards (Break The Egg) | [yt:pW2ldHzC0Rg f3], [yt:OHO0Zf2tV5c f1,f2,f3] |
 | Social | leaderboards with steals / trades; Grow's trade column; invite-friend +20 % cash per friend (Break The Egg); party list (Monster Collection) | frames |
 | Live creator | admin abuse (creator in game, server-wide luck "1,000x"), admin chat lines in the HUD | [yt:HSJhgRmagro f1,f2], [yt:aZiQ6zl0aLM f1-f3] |
-| Update rhythm | GROW version 251 (video 5 d old) -> 253 (2 d old); GO UP "v300" on 2026-11-21; leaders 7.5-11.8 versions a week | [yt:pW2ldHzC0Rg f3], [yt:HSJhgRmagro f2], [owner:fortnite-market-research.md], [skill:viral-design.md 6] |
+| Update rhythm | GROW version 251 (video 5 d old) -> 253 (2 d old); GO UP "v300" on 2026-11-21; leaders 7.5-11.8 versions a week (unverified: figure not found in viral-design.md) | [yt:pW2ldHzC0Rg f3], [yt:HSJhgRmagro f2], [owner:fortnite-market-research.md], [skill:viral-design.md 6] |
 | Monetization seen | "[VIP]" tag on leaderboard names, VIP stall, premium shop, "x2 Speed" button (Steal An Egg, guess paid), skip buttons (GROW, guess paid); STB sold a 4,900 V-Bucks "Lucky Rot" loot box and a 100 V-Bucks wheel spin in January 2026 | [yt:-Ry293HcVCU f1], [yt:InmuJopeGV0 f1], [yt:BhDLgqAlIBA f2], [yt:HSJhgRmagro f3], [web:kotaku] |
 | Discover asks | "SUPPORT! FAVORITE & RECOMMEND" (GO UP facade), "SUPPORT! SAVE & LIKE" (Steal An Egg sign), Favourite / Like pills (GROW) | [yt:InmuJopeGV0 f1], [yt:dqBYjl6yUKk f1], [yt:HSJhgRmagro f3] |
 | Community | Steal An Egg runs an "official community server", 94.3K followers, posts like "THE RIFT IS OPENING" | [web:fn-sae snippet] |
@@ -427,7 +424,7 @@ What the retaining islands do that the others do not, point by point:
    egg is a prize, not an inhabitant of a base - no gameplay video of them was found to confirm.)
 2. **Return visits are designed, and they show in sessions per day.** >= 2 sessions a day: D1 48 / D7 35; < 1.5: 14 / 3
    [api]. The tools that produce return visits are all visible in the winners' frames: event clocks of 10-40 minutes,
-   multi-hour guaranteed spawns, multi-day "for everyone" spawns, login stamps, 30-minute pool rotations (section 7).
+   multi-hour guaranteed spawns, multi-day "for everyone" spawns, login stamps, a pool-change countdown of about 30 min (section 7, cadence (guess)).
    The skeleton copy Break The Egg has the clocks on the HUD but D7 13 and 1.76 sessions [api], so a clock alone does not
    do it either.
 3. **A scheduled mass event with the creator present.** Peak CCU / mean daily players: STB 0.90, GROW 0.99, GO UP 1.16,
@@ -450,7 +447,7 @@ What the retaining islands do that the others do not, point by point:
    to 13+, rarity ladders with 6+ named tiers (Common ... Secret, Eternal, Ascended, Forbidden, Divine)
    [yt:-Ry293HcVCU f1], [yt:InmuJopeGV0 f1], [yt:of8m4t0Mn8E f1], [yt:l7r4SFjhb1M f2]. The ladder is long enough that the
    leaderboard is never finished. Thin copies: not measured (no frames).
-8. **Daily versions on a stable skeleton.** GROW 251 -> 253 within days, GO UP v300, leaders 7.5-11.8 versions a week
+8. **Daily versions on a stable skeleton.** GROW 251 -> 253 within days, GO UP v300, leaders 7.5-11.8 versions a week (unverified: figure not found in viral-design.md)
    [yt:pW2ldHzC0Rg f3], [yt:HSJhgRmagro f2], [owner:fortnite-market-research.md], [skill:viral-design.md 6]. The
    updates are content rows: new creature, new mutation, new event skin ("Admin: new rarity - ASCENDED, 2 new
    Brainrots", "100 new jump upgrades") [yt:aZiQ6zl0aLM f1,f3]. Version counts of the losers: not found.
@@ -495,7 +492,7 @@ What the retaining islands do that the others do not, point by point:
 4. **Three clocks at three horizons from minute one:** one short (event or raid every 10-30 min), one mid (guaranteed
    rare in 1-2 h), one long (1-7 days). At least one on the HUD, the rest on world boards.
 5. **One weekly live show** with the creator in game (admin abuse) at a fixed slot (STB: Saturday 13:00 UTC, second
-   wave 20:30 UTC) and a countdown board for it; plan for peak CCU >= 0.5x daily players in that hour.
+   wave 20:30 UTC (unverified)) and a countdown board for it; plan for peak CCU >= 0.5x daily players in that hour (guess: the D1 >= 40 group's median ratio is 0.38, only the top 5 reach 0.9-1.4; 0.5x is a stretch target, not a norm). Saturday 13:00 / 20:30 UTC slot (unverified: not found in viral-design.md or the references).
 6. **A codes keypad on the spawn-to-zone path** (Lock / Conditional Button keypad), codes that give luck, a cooldown skip
    or a spawn, 48 h expiry, one new code per update.
 7. **First interactable in view at spawn, inside 15 m**; first purchase affordable with the starting cash (STB: $100);
@@ -508,7 +505,7 @@ What the retaining islands do that the others do not, point by point:
 11. **No cursor: menus as hotbar items, key-glyph button stacks or a bumper-navigated labelled bar;** inventory as a
     centred modal with a red X, opened by the player only.
 12. **Ship content rows, not systems:** new creature, new mutation, new event skin, new floor. Target >= 5 versions a week
-    in launch month (leaders 7.5-11.8) [skill:viral-design.md 6].
+    in launch month (leaders 7.5-11.8, unverified) [skill:viral-design.md 6].
 13. **Gate after launch:** D1 >= 40 and >= 2.0 sessions a day by day 3, or fix the come-back layer before adding content
     [api thresholds from section 11; ref:roblox-method.md 5].
 14. **One support ask, no more:** a world sign "FAVORITE & LIKE" in the hub or a small top-centre pill.
@@ -607,3 +604,24 @@ fit file names: the hand does native things, the platform does not run the econo
 - [web:kotaku] kotaku.com/fortnite-steal-the-brainrot-gambling-vbucks-2000658885 (12 Jan 2026: 4,900 V-Bucks Lucky Rot loot box, 100 V-Bucks wheel spin, 1.09M CCU)
 - [web:pcgn] pcgamesn.com/fortnite/creative-steal-the-brainrot-roblox-clone-1-million-players (15 Dec 2025: officially licensed, 1,019,725 peak)
 - [web:theclick] theclick.gg/steal-the-brainrot-admin-abuse-guaranteed-secret/ (updated 4 Oct 2026: admin abuse is creator-driven, no fixed schedule stated; codes give machine luck, skips, spawns)
+
+---
+
+## Verification (skeptic, 2026-11-30)
+
+**Checked.** All 22 reference-island rows in section 2 re-run with `fn_platform.py island` (players, min/player, min/session, sessions, D1, D7, trend; growth = trend / 1.38 recomputed for every row). Peak-CCU ratios in section 7 recomputed (STB 0.90, GO UP 1.16, GROW 0.99, MC 1.31, Fight 1.37: all correct). Cluster statistics of section 11 re-run on the snapshot. 12 frames opened: -Ry293HcVCU f1, dqBYjl6yUKk f2 + f3, InmuJopeGV0 f1, l7r4SFjhb1M f2, HSJhgRmagro f2, WioxkBaUeJo f3, OHO0Zf2tV5c f1, of8m4t0Mn8E f1 + f2, UWC_fWz26R0 f1, BhDLgqAlIBA f2. (pW2ldHzC0Rg f3 not found in this frames folder; its claims, raid boss 11:27, fever 2:19, Lv:MAX / HP, LoginStamp, are not re-verified.)
+
+**Confirmed.** STB HUD (logo TC, single-row leaderboard TR with Steals 200 / Rebirths 20 / Luck 700, BASE SLOTS 26/32, event timer TL, 3-line schedule MR, 15-icon boost grid BR, luck + TIER-13 + $281.7 Sp BL, 7-slot hotbar, 5 key hints, "E ETERNAL MACHINE"). Steal An Egg: "0.8 EGG STEAL" hold radial, ZZZ sign, Zoom 2/5, Shop / Index, event pill, "in 3m 4s", and the carry state (RUN!! + Drop only, pink line, red floor ring, shop / money gone); +200/step and 23.47M in BhDL f2. GO UP: board "GUARANTEED ASCENDED 1h 49m 35s", RADIOACTIVE EVENT 10m 36s, ASCENDED SPAWN FOR EVERYONE 3d 23h 22m, "SUPPORT! FAVORITE & RECOMMEND", 10-slot hotbar with 3 filled, "Collect $129.3 Sx", rarity / rate / LVL labels. GROW: watermark with version 253, Favourite / Like pills, 4-row leaderboard, admin line, 4 stat pills, SKIP x2 and boosts, inventory 52/70. Sprite loser: full native HUD plus a large centred "TREASURE EVENT IN 08:15" banner. Break The Egg: ADMIN ABUSE 04d 12h 08m 44s, NIGHT IN 3:19, PLAYTIME MILESTONES. Monster Collection: 7-button bar with RB / R1 and RT / R2 glyphs, odds "1/127.6DD" (f2), heaven event 81 min 41 s, rows of currencies. Fight The Brainrot: "ROUND 01/100", Steals / Rebirths columns.
+
+**Corrected (what -> what).**
+- D1 / D7 in the section 2 table and the section 0 / section 4 text: STB 56/47 -> 58/48; GO UP 57/53 -> 59/54; GROW 68/67 -> 66/66 (GROW is no longer ahead of GO UP on D7 by 14 points, it is 66 vs 54); Steal An Egg D7 31 -> 32; Fight 57/44 -> 61/47; Monster Collection 58/48 -> 63/50; STEAL THE DINO D1 48 -> 49; FRUITS VS BRAINROTS 44 -> 46; Steal a Verity (ripstu) D1 15 -> 12; Break The Egg D1 35 -> 36; PET SHOP TYCOON 17/5 -> 15/6; STEAL THE SPRITE! D1 14 -> 15; RED VS BLUE VS BRAINROTS 12 -> 13; Duo Brainrot Box PvP 14 -> 13; DROP FOR EGGS D1 10 -> 9. Players, minutes, sessions and growth factors were all right. Rows 3 and 4 of section 11 (D1 14 / D7 4 for PvP etc.) were left as written; they rest on the same snapshot and differ by at most 1-3 points.
+- GO UP jump stat "950 / 50" -> "980 / 50" (InmuJopeGV0 f1; l7r4SFjhb1M f2 shows 1000 / 50); section 8 "950 / 1000" -> "980-1000".
+- "Break The Egg reproduces STB's HUD 1:1" -> same skeleton only: the frame has no boost grid, no event schedule list and no luck block.
+- "Monster Collection pool changes every 30 min" -> the frame shows one countdown (0:30:19) to the next change; the 30-minute cadence is (guess). Changed in sections 0, 4, 7 and 11.
+- Section 11 cluster numbers re-run: 61 islands (report: 64), D1 >= 40 holds 82 % (report: 80 %), sessions >= 2: 17 islands, D1 / D7 49 / 35 (report 48 / 35), sessions < 1.5: 35 islands, 13 / 3 (report 38, 14 / 3), peak/mean ratio 0.38 and 0.07 confirmed. Differences come from the title-regex grouping and missing D1 values; they do not change any rule. Group counts "19 eggs" and "6 for brainrots" reproduce only approximately (26 / 5 with my regex): treat them as +-5.
+
+**Marked unverified.** The STB Saturday 13:00 / 20:30 UTC admin slot (earlier study; not in viral-design.md or any v3 reference). "Leaders 7.5-11.8 versions a week" (not found in viral-design.md). The first-minute beat sheet in section 3 was already (guess). Rule 5's "peak CCU >= 0.5x daily players": the D1 >= 40 median is only 0.38, so 0.5x is a stretch target, now marked (guess). The GO UP top-left timer and the 2-row leaderboard: a webcam covers them in both cited frames (InmuJopeGV0 f1, l7r4SFjhb1M f2), so those two HUD rows rest on other frames; noted in section 6. Frames with a face cam should not count as clean HUD evidence by the CTX rule.
+
+**Conflicts with references.** (1) Rule 10 (7-8 custom groups) agrees with hud-budget.md; the report's own claim that GROW at 9-10 is "the best retainer" is wrong after the recount (D7 66 vs GO UP 54 is true, but D1 66 vs GO UP 59 is not far apart) and only shows that the budget is not the separator. (2) Rule 11 (no clickable buttons) is already softened in hud-budget.md line 18 (bar allowed with controller path); consistent. (3) The report's "hero number not always money" differs from hud-budget.md rule 5 (one hero number): stated in section 6. No other contradiction found with platform-data.md, fortnite-fit.md, roblox-method.md, clip-parkour.md.
+
+**Trust: medium-high.** API numbers now match the snapshot; HUD descriptions match the frames I opened; remaining weak spots are the (guess) timings, the unverified admin schedule and version rate, and the not re-opened frames (about 9 of 21 videos).

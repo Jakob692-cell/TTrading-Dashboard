@@ -6,24 +6,24 @@ islands, the first 60 seconds, loop, layout and look, HUD, speed, meta, how it g
 word, pitches that pass and fail), plus the fit score. Every format also has its complete island list with numbers
 in `islands/<key>.md` (leaders, best retainers, new this week, traffic without return; snapshot 23-29 Nov 2026).
 
-Seven formats have no teardown yet (the research hit a usage limit); for them use the island list, the v2 genre
-tables in `genre-playbooks.md` and pull frames of the leaders yourself (`scripts/yt_search.py`, `yt_frames.py`).
+All 13 formats have a blueprint (`<key>.md`). For release dates, version counts and server sizes the v2 genre tables
+in `genre-playbooks.md` complement them.
 
 | Key | Format | Genre class (`platform-data.md` §2) | Genre median D1 / D7 | Leaders (players/day, D1/D7) | Blueprint |
 |---|---|---|---|---|---|
-| `pillars` | Pillars / party last-one-standing | pillars | 23 / 10 | PILLARS 861K/d 33/18; SUPER PILLARS 35/21 | pillars.md |
-| `boxpvp` | Box PvP / box fights / piece control | box_pvp | 23 / 9 | Piece Control 2v2 723K/d 33/19; BOX PVP 572K 29/16; SQUAD BOX PVP 40/31 | boxpvp.md |
-| `onevone` | 1v1 / build fights / mechanics | 1v1_build | 27 / 11 | 1V1 WITH EVERY GUN 627K/d 32/17; 1v1 Build Fights! [4.6.4] 41/27 | pending - islands list + genre-playbooks.md (v2) §4 |
-| `zonewars` | Zone wars / scrims / realistics | zone_wars | 26 / 13 | GO GOATED! Zone Wars 319K/d 31/17; the Last STORM 2v2 40/26 | pending - islands list + genre-playbooks.md §6 |
-| `ffa_og` | FFA / pit / OG movement / gun game / brawler | ffa_gungame | 18 / 5 | The Pit 226K/d; CHAPTER 2 FFA [OG MOVEMENT] new, ~30 (weighted); Relentless Battlegrounds new | ffa_og.md |
-| `teams` | Red vs Blue / Bed Wars / Murder Mystery | team_modes, bedwars, deduction | 16 / 4 (RvB), 29 / 14 (Bed Wars) | MEGA RED VS BLUE 444K/d 34/19; Bed Wars 133K 33/16; Murder Mystery 103K 38/27 | pending - islands list + genre-playbooks.md §9 |
-| `brainrot_sims` | Steal / collect simulators | steal_collect | 22 / 9 (leaders 46-68 / 31-67) | STEAL THE BRAINROT 450K/d 56/47; GO UP 215K 57/53; GROW 55K 68/67 | brainrot_sims.md |
-| `animals_evolution` | One-verb novelty sims (for animals, +1 evolution, eat / drink the X) | clicker_evo | 14 / 2 | THROW FOOD FOR ANIMALS 120K/d 31/9; Eat the Ice Cream 42K 5/1 | pending - islands list + roblox-method.md §4 |
-| `tycoons` | Tycoons / build-a-X | tycoon | 15 / 2 | Star Wars Droid Tycoon 97K/d 59/41; BUILD A SUPERMARKET 64K 15/3 | pending - islands list + simulator-design.md |
-| `parkour` | Parkour / deathrun / only up / obby | parkour | 9 / 2 | Only Up 79K/d 27/13; CARS RAMP PARKOUR 143K 11/2 | parkour.md (+ clip-parkour.md) |
-| `horror_hide` | Horror / hide and seek / prop hunt | horror, hide_prop | 11 / 2, 10 / 2 | HIDE OR DIE 34K/d 29/16; TEDDY 34/22; GRILLA 165K 20/- | horror_hide.md |
-| `social_rp` | Roleplay / hangout / party hubs / city | roleplay | 25 / 11 | LYADOLL PARTY 22K/d 48/35; The Hood 40/27; PALM CRIME CITY 81K 9/1 | pending - islands list |
-| `party_arcade` | Party minigames / roguelike / heist / arcade | party_mini, pve | 16 / 5, 17 / 5 | Rapid 2V2V2 Zero Build 43/31; VIOLET 2.0 60/47; The Floor Is LAVA 51K 10/3 | pending - islands list + fortnite-fit.md §8 |
+| [`pillars`](pillars.md) | Pillars / party last-one-standing | pillars | 23 / 10 | PILLARS 861K/d 33/18; SUPER PILLARS 35/21 | pillars.md |
+| [`boxpvp`](boxpvp.md) | Box PvP / box fights / piece control | box_pvp | 23 / 9 | Piece Control 2v2 723K/d 33/19; BOX PVP 572K 29/16; SQUAD BOX PVP 40/31 | boxpvp.md |
+| [`onevone`](onevone.md) | 1v1 / build fights / mechanics | 1v1_build | 27 / 11 | 1V1 WITH EVERY GUN 627K/d 32/17; 1v1 Build Fights! [4.6.4] 41/27 | see file |
+| [`zonewars`](zonewars.md) | Zone wars / scrims / realistics | zone_wars | 26 / 13 | GO GOATED! Zone Wars 319K/d 31/17; the Last STORM 2v2 40/26 | see file |
+| [`ffa_og`](ffa_og.md) | FFA / pit / OG movement / gun game / brawler | ffa_gungame | 18 / 5 | The Pit 226K/d; CHAPTER 2 FFA [OG MOVEMENT] new, ~30 (weighted); Relentless Battlegrounds new | ffa_og.md |
+| [`teams`](teams.md) | Red vs Blue / Bed Wars / Murder Mystery | team_modes, bedwars, deduction | 16 / 4 (RvB), 29 / 14 (Bed Wars) | MEGA RED VS BLUE 444K/d 34/19; Bed Wars 133K 33/16; Murder Mystery 103K 38/27 | see file |
+| [`brainrot_sims`](brainrot_sims.md) | Steal / collect simulators | steal_collect | 22 / 9 (leaders 46-68 / 31-67) | STEAL THE BRAINROT 450K/d 56/47; GO UP 215K 57/53; GROW 55K 68/67 | brainrot_sims.md |
+| [`animals_evolution`](animals_evolution.md) | One-verb novelty sims (for animals, +1 evolution, eat / drink the X) | clicker_evo | 14 / 2 | THROW FOOD FOR ANIMALS 120K/d 31/9; Eat the Ice Cream 42K 5/1 | see file |
+| [`tycoons`](tycoons.md) | Tycoons / build-a-X | tycoon | 15 / 2 | Star Wars Droid Tycoon 97K/d 59/41; BUILD A SUPERMARKET 64K 15/3 | see file |
+| [`parkour`](parkour.md) | Parkour / deathrun / only up / obby | parkour | 9 / 2 | Only Up 79K/d 27/13; CARS RAMP PARKOUR 143K 11/2 | parkour.md (+ clip-parkour.md) |
+| [`horror_hide`](horror_hide.md) | Horror / hide and seek / prop hunt | horror, hide_prop | 11 / 2, 10 / 2 | HIDE OR DIE 34K/d 29/16; TEDDY 34/22; GRILLA 165K 20/- | horror_hide.md |
+| [`social_rp`](social_rp.md) | Roleplay / hangout / party hubs / city | roleplay | 25 / 11 | LYADOLL PARTY 22K/d 48/35; The Hood 40/27; PALM CRIME CITY 81K 9/1 | see file |
+| [`party_arcade`](party_arcade.md) | Party minigames / roguelike / heist / arcade | party_mini, pve | 16 / 5, 17 / 5 | Rapid 2V2V2 Zero Build 43/31; VIOLET 2.0 60/47; The Floor Is LAVA 51K 10/3 | see file |
 
 ## The finding of each blueprint in one line (research notes, not yet skeptic-checked)
 
