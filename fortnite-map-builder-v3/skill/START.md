@@ -34,6 +34,7 @@ Graph-Farben: rot = Ablauf, orange = Formate, grün = Systeme, grau = Bilder.
 - Extra: [[systems/social-hub|Social-Hub]] · [[systems/party-arcade|Party/Arcade]]
 
 ## Wissen
+- [[game-feel-rules]] - Spielgefühl für alle Formate: jede Eingabe belohnt, Thumbnail-Versprechen in 5 s, keine langen Wartezeiten, Test-Checkliste
 - [[design-gates]] - Die 8 Gates + Pitch-Vorlage
 - [[platform-data]] - Alle 286.156 Inseln in Zahlen
 - [[fortnite-fit]] - Passt es zu Fortnite? (Score, Umbau-Regeln)

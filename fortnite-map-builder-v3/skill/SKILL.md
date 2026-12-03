@@ -165,10 +165,11 @@ restarting his sessions is fine (say that you did). `SessionToolset_StartSession
 
 A green self-test says the wiring works; none of his rejections were about wiring. Report in this order:
 1. the look pair again (our still next to the reference frame), and the look on Low quality;
-2. the HUD: the 10-line checklist of [[hud-budget]] (f) on a 1080p still, every native part showing a real value;
-3. the measured speed numbers next to the gate-5 targets (from the AutoTest log or a stopwatch);
-4. the clip test where gate 6 applies;
-5. what you could not check; the self-test line last.
+2. the feel: the playtest checklist of [[game-feel-rules]] (thumbnail promise in 5 s, no silent input, wait limits);
+3. the HUD: the 10-line checklist of [[hud-budget]] (f) on a 1080p still, every native part showing a real value;
+4. the measured speed numbers next to the gate-5 targets (from the AutoTest log or a stopwatch);
+5. the clip test where gate 6 applies;
+6. what you could not check; the self-test line last.
 
 ## 7. Publish and after launch
 
@@ -190,6 +191,7 @@ and ship the update rhythm (PvP 1-5 versions a week, sims 5-12).
 | Pitch | [[owner-preferences]] §1-2, §7b | - |
 | Gate 4 | [[hud-native]] §6, §7 (§1 for every switch); [[hud-budget]] (b), (f) | [[hud-native]] §9 when custom UI is right |
 | Gate 5 | [[level-metrics-and-speed]] §3, §5 | §2 sizing when the layout is new; §1 metrics |
+| Gate 5, 6, 9 (feel) | [[game-feel-rules]] - every input rewards, thumbnail promise in 5 s, no long waits, pacing ladder, playtest checklist (all formats) | - |
 | Gate 8 | [[owner-preferences]] §3, §8; the gate-3 frames | [[roblox-look]] §1-2 for the Roblox look |
 | Build | [[device-cookbook]]; [[boxfight-abilities-performance]] (round PvP); [[t3d-prefabs]]; [[library]]; [[devices-and-assets]]; [[verse-gotchas]] | [[genre-recipes]] as an inventory of library maps (not a to-do list) |
 | Verify | [[testing-and-publishing]]; [[hud-budget]] (f); the format's clip test | - |
