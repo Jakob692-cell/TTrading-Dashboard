@@ -301,7 +301,7 @@ World first: pad prices, earner labels, rebirth requirement, plot sign, mission 
 6. **HUD pass** (gate 4) and the screenshot review (gate 9).
 7. **Launch** with 30+ unit rows, stage 1-2 build lists, the first weekly show scheduled. **Gate after launch (days 1-3):**
    D1 >= 30 % and >= 1.5 sessions per player per day ([ref:formats/tycoons.md §12 rule 12]; target 40 % / 1.8, the
-   leaders' 1.92-1.95; CONFLICT: collection-sim §8 sets D1 >= 40 % / 2.0 for sims - the tycoon file keeps 30 % / 1.5 as the fail line because tycoon medians are lower, but gate 7 should say which one applies), or fix the come-back layer (source, clocks, offline, sign) before adding content. Then about one
+   leaders' 1.92-1.95; the tycoon row of the launch bar in [[design-gates]] gate 10; a tycoon built on the collection skeleton uses the persistent-sim row), or fix the come-back layer (source, clocks, offline, sign) before adding content. Then about one
    version a week (Droid reached v1.34 in ~7 months [ref:formats/tycoons.md §9]).
 
 ---
@@ -366,6 +366,6 @@ Billboard 150 vs 512 characters; SpawnProp 100 / 200 vs forum (was already open)
 
 **Consistency:** HUD (8 groups / 20 items, logo <= 7 %, empty centre) fits SKILL gate 4 and hud-budget (f); tycoons.md says cap 9, SKILL says 8, kept 8.
 First pad <= 10 s fits gate 5. Conflicts noted in the lines: gate-after-launch 30 % / 1.5 here vs 40 % / 2.0 in collection-sim; server 8 vs 4-8;
-launch extras (likes, index, mutations, codes, layouts, monetization) are offers under the scope trace; three `[[...]]` links point to files not in `references/`.
+launch extras (likes, index, mutations, codes, layouts, monetization) are offers under the scope trace; three links (`monetization`, `testing-and-publishing`, `verse-gotchas`) point to PC-only files not in this package (SKILL.md §10).
 
 **Trust: medium.** Numbers are solid; the Verse / device method names are unverified against the Verse digest; all pad, tier and clock values stay (default).

@@ -4,13 +4,13 @@
 > re-materials **any** object of a sim, tycoon or collection map (creature, egg, pedestal, base, lane, stall, machine,
 > board, pad, pickup, boss, hazard, decoration, guardian); and before **every** art brief that goes to the owner or to
 > a generator (§9 is the copy-paste spec pack). Systems live in [[systems/collection-sim]], [[systems/pet-egg-hatch]],
-> [[systems/tycoon]]; the leaders' numbers in [[brainrot_sims]] and [[tycoons]]; the opt-in bright look in
+> [[systems/tycoon]]; the leaders' numbers in [[formats/brainrot_sims]] and [[formats/tycoons]]; the opt-in bright look in
 > [[roblox-look]]; his taste in [[owner-preferences]] §3 and §8.
 >
 > Status: draft 2026-12-03 for v3. Built from three research notes (`_design_notes/fortnite-sims.md`, `roblox-sims.md`,
 > `rules.md`; 28 picked frames in `frames/design_fortnite-sims/picks/` and `frames/design_roblox-sims/picks/`).
 > Sizes from frames are estimates against the player; hex values sampled from compressed video (+-10 %); **every idle
-> or reveal timing is (guess)** - frames are stills. Tags: [yt:id fN] frame, [ref:file] skill reference, [web:key]
+> or reveal timing is (guess)** - frames are stills. `_design_notes/` is a research folder not shipped with the skill: `[ref:_design_notes/...]` tags are provenance only. Tags: [yt:id fN] frame, [ref:file] skill reference, [web:key]
 > source (key -> URL in `rules.md`: epic-ready w13, epic-lod w17, epic-tex w36, epic-mem w14, epic-lumen w18,
 > epic-coll w35, epic-mobile w37, epic-fab w19, epic-model w29, epic-thumb w27, verse-rarity w11, rarity-guides w12,
 > riot w1, riot-vfx w3, habrador w9, supercell w21, baby-schema w23, ue-emissive w40, hunyuan w25, meshy-tripo w20,
@@ -97,8 +97,10 @@ Rim = Fresnel exponent 3.5, strength 0.22 into emissive: the bright Fortnite-lik
 Player = 192 cm, grid 512 cm, polys = Epic LOD0 maxima by class [web:epic-ready]; build order library -> Fab -> own (§8).
 
 ### 2.1 Collectible creature / unit (the product)
-- **Size tiers:** follower 45-90 cm [yt:3Pv5FuHogmg f1] [ref:_design_notes/roblox-sims.md §2.5]; common 100-160 cm;
-  rare 160-240; legendary 240-320; top tier 350-500 cm (est from STB / GOUP / FISH). Footprint <= 240 x 240 cm
+- **Size tiers (design rule = the §3 multipliers on a 120 cm Common):** Uncommon 120, Rare 140, Epic 155, Legendary
+  180, Mythic 240, Exotic 300 cm (calc). Followers 45-90 cm [yt:3Pv5FuHogmg f1] [ref:_design_notes/roblox-sims.md
+  §2.5]. The leaders run larger steps - common 100-160 cm, rare 160-240, legendary 240-320, top tier 350-500 cm (est
+  from STB / GOUP / FISH); use those only for a landmark creature he asks for. Footprint <= 240 x 240 cm
   (tiers 1-4), <= 400 x 400 cm (top two) (est).
 - **Proportions:** head:body 1:1 mascots, 1:1.5-1:2 animals, 1:3 robots / kaiju (seen MC, STB, GOUP); eyes about 1/3
   of face width, set low, no neck for "cute" [web:baby-schema]; push one defining feature 1.5-2x (guess).
@@ -284,18 +286,23 @@ World-space, parked VFX Spawner + Audio Player per stand, no full-screen cutscen
 
 **Egg hatch (per stand), times in s from the press:**
 
-| step | Common / Uncommon | Rare / Epic | Legendary | Mythic / Exotic |
+Compressed 2026-12-03 (round 3) to the one reveal rule of [[game-feel-rules]] §3, measured from the press to the end
+of step 5: Common / Uncommon <= 1.0 s, Rare / Epic <= 1.5 s, Legendary / Mythic <= 1.5 s, 1-in-10K+ 2.5-3 s. Step 7
+runs after the cap with control back. The longer first draft (Rare / Epic 2.0, Legendary 2.4, Mythic 3.0 s) is
+superseded.
+
+| step | Common / Uncommon | Rare / Epic | Legendary / Mythic | Exotic / secret (1-in-10K+) |
 |---|---|---|---|---|
-| 1 lift 20 cm, turn to player | 0.0-0.2 | 0.0-0.2 | 0.0-0.2 | 0.0-0.3 |
-| 2 shakes (5 / 8 / 12 deg), one click each | 2 shakes to 0.6 | 3 shakes to 1.0 | 3 + pause 0.3 to 1.3 | 3 + pause 0.5, stand light strip on in tier colour, to 1.8 |
-| 3 tier ring pulse on plinth (emissive 2-3) | - | 1.0 | 1.3 | 1.8 |
-| 4 shell splits into 4-6 pieces, drop and fade 0.4 s | 0.6 | 1.0 | 1.3 | 1.8 |
-| 5 creature scales 0 -> 110 -> 100 %, one 360 deg turn | 0.7-1.3 | 1.1-2.0 | 1.4-2.4 | 1.9-3.0 |
-| 6 HUD Message: name in tier colour | 0.9 | 1.4 | 1.7 + server line | 2.2 + server line |
-| 7 walk / fly to slot | 1.6 | 2.4 | 3.2 | 4.0 |
+| 1 lift 20 cm, turn to player | 0.0-0.1 | 0.0-0.15 | 0.0-0.15 | 0.0-0.3 |
+| 2 shakes (5 / 8 / 12 deg), one click each | 2 shakes to 0.35 | 3 shakes to 0.7 | 3 shakes to 0.7 + silent hold 0.2 to 0.9 | 3 shakes + 0.3 silent hold, stand light strip steps through the tiers, to 1.5 |
+| 3 tier ring pulse on plinth (emissive 2-3) | - | 0.7 | 0.9 | 1.5 |
+| 4 shell splits into 4-6 pieces, drop and fade 0.4 s | 0.35 | 0.7 | 0.9 | 1.5 |
+| 5 creature scales 0 -> 110 -> 100 % (Legendary+ pops to 1.3x of its tier size, then settles), one 360 deg turn | 0.4-0.9 | 0.75-1.4 | 0.95-1.5 | 1.6-2.8 |
+| 6 HUD Message: name in tier colour | 0.6 | 1.0 | 1.2 + server line | 2.0 + server line |
+| 7 walk / fly to slot (after the cap, control back) | 1.2 | 1.8 | 2.2 | 3.4 |
 
 Second press skips to step 6 after the first hatch of the session (guess); multi-hatch plays stands in parallel, the
-highest tier last (guess). Legendary+ adds a sound sting, a server HUD line and an object-level light step (emissive 2 -> 4 for 0.5 s), never screen light. Fit to [ref:game-feel-rules.md §9]: Rare+ reveal = tier 2 (sound + one emissive change + 2 s line), Legendary+ = tier 3 (<= 3 s peak; the Mythic walk to slot at 4.0 s is after the peak); no particles per pickup (tier 1), so the currency flight in §2.10 stays a mesh move.
+highest tier last (guess). Legendary+ adds a sound sting, a server HUD line and an object-level light step (emissive 2 -> 4 for 0.5 s), never screen light. Fit to [ref:game-feel-rules.md §3, §9]: reveal lengths are the one rule of game-feel §3 (above); Rare / Epic reveal = tier 2 (sound + one emissive change + a <= 2 s name line), Legendary / Mythic = tier 3 (own stinger after a 200 ms hold, object pop, server line, still <= 1.5 s; only 1-in-10K+ gets 2.5-3 s; the walk to slot is after the cap); no particles per pickup (tier 1), so the currency flight in §2.10 stays a mesh move.
 
 **Pack unbox:** pack tilts 15 deg (0.2 s), foil top peels (0.3 s), card rises 60 cm and flips 180 deg (0.5 s), tier
 frame colour shows on the flip, card shrinks into the collection wall (0.4 s): 1.4 s total, +0.6 s hold for
@@ -509,8 +516,9 @@ FILES:         SM_Glow_Slot_Pedestal_01.fbx ; MI_Glow_Pedestal_Strip_<Tier>
 
 ## 11. Open points
 
-1. **Rarity ladder conflict:** [[systems/collection-sim]] §5 lists Legendary gold / Mythic red (Roblox convention);
-   this file uses Fortnite's ladder for family (a); decide once, align both files; sample the hexes from a client.
+1. **Rarity ladder (decided 2026-12-03, round 3):** family (a) = Fortnite's ladder (Legendary orange, Mythic gold +
+   galaxy); family (b) [[roblox-look]] = Legendary gold, Mythic red (the Roblox convention); [[systems/collection-sim]]
+   §5 now points here. Still open: sample the hexes from a client.
 2. **All timings and the cap-height rule** (§4, §6) are guesses: pull storyboards of [yt:82z_cffBsJY],
    [yt:3Pv5FuHogmg], [yt:q0EgfmnsDzM], time one hatch and read one label at 10 / 20 / 30 m on a phone.
 3. **Billboard text in game:** test one Billboard device on a client; until then text = meshes, light boxes, glyph atlas.

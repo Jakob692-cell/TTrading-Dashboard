@@ -5,7 +5,7 @@
 > architecture in [[systems/collection-sim]] (profile, economy tick, clocks, codes, HUD ring, live show) and from
 > [[systems/pet-egg-hatch]] (egg tables, hatch reveal, fuse, index). What it adds: **the roll as the main verb, the
 > 1-in-N ladder, luck stacking, bonus rolls, auto-roll, storage pressure, weather events and crafting from rolls**.
-> The why and the leader numbers are in [[brainrot_sims]]; Fortnite fit in [[fortnite-fit]].
+> The why and the leader numbers are in [[formats/brainrot_sims]]; Fortnite fit in [[fortnite-fit]].
 >
 > Status: written 2026-12-03 from the Epic API snapshot of 23-29 Nov 2026 [api], the v3 references, 6 frames
 > (MONSTER COLLECTION, Gacha PvP Battle) and Roblox guides on Sol's RNG (sources at the end). Numbers tagged

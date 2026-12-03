@@ -303,7 +303,7 @@ Drop DTI's side-button column and pink panels: no cursor in play [ref:roblox-met
 5. **Look slice** (gate 8): one plot + the hall with a themed stage next to a leader frame.
 6. **HUD pass** (gate 4) and screenshot review (gate 9).
 7. **Launch** with 60+ pieces and 12+ themes. **Gate after launch (days 1-3): D1 >= 30 and >= 1.8 sessions per player
-   per day** (CONFLICT: collection-sim §8 uses D1 >= 40 / 2.0 and social-hub 35 / 2.5; this file takes SKILL.md §7's 30 and the show cluster's best, because the borrowed sim bar is untested for shows; pick one before build) (the bar only AEXO passes in this cluster); else fix the show clock, the rank visibility and the offline
+   per day** (the one-verb / show-sim row of the launch bar in [[design-gates]] gate 10; inside the collection skeleton the persistent-sim row applies) (the bar only AEXO passes in this cluster); else fix the show clock, the rank visibility and the offline
    fame first. If D1 stays <= 24 (the show band), move the show into a hub as form 2 and keep the pieces as hub
    status. Then new pieces and themes as content rows, 5+ versions a week (50 FASHION SHOW went from version 278 to 478
    between the two videos [yt:6CUWNBPTEbs f1], [yt:4uAlfyONNAM f2]).

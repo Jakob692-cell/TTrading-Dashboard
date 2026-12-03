@@ -59,8 +59,8 @@ All [api]. Genre "racing" (32 islands >= 1,000 players/day): median D1 17, D7 4,
 **Three forms, one rule:**
 - **(b) Lasting map - build this:** *buy speed -> reach a farther zone on the lane before the wave -> carry a rarer
   creature home -> it earns -> buy more speed and carry space.* Race every few minutes as the short clock. Targets as
-  [[systems/collection-sim]] §8 (D1 >= 40, >= 2.0 sessions; this file's retain line is 30 / 1.8 - CONFLICT noted in
-  [[systems/training-plus1]] §0, pick one before quoting).
+  [[systems/collection-sim]] §8 (D1 >= 40, >= 2.0 sessions = the persistent-sim row of the launch bar,
+  [[design-gates]] gate 10; this file's 30 / 1.8 is the market sorting line only).
 - **(a) Spike - owner's call only:** a pure "+1 speed race" riding a Roblox trend. Expect D1 10-18, 1.2-1.3 sessions.
 - **(c) Event mode inside another sim:** the scheduled race of §5 alone, as the 8-10 min clock of any collection sim.
 

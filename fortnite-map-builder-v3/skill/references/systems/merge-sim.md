@@ -351,7 +351,7 @@ Title: `MERGE <OWN NOUN>` or `<OWN NOUN> MERGE TYCOON`; "merge" pulls (2 islands
   setter, `SpawnProp` / `Dispose`, Cinematic Sequence or Prop Mover raid flight (already flagged in the draft, not in
   any reference); ~12,700 CCU / 5.4M visits snippet [web:earnaldo-cmp] (low trust, unchanged); "Consequential to
   Gameplay" flag use for auto-merge (flag name is in references, applicability is a guess); all **(default)** numbers.
-- **not re-checked:** [web:earnaldo-cmp] page (410); platform-data 58 / 48 for MONSTER COLLECTION in older tables vs 63 / 50
+- **not re-checked:** [web:earnaldo-cmp] page (410); platform-data 58 / 48 for MONSTER COLLECTION in older tables vs 63 / 50 (resolved 2026-12-03: 63 / 50 is the players-weighted value; platform-data §6 now carries it)
   from the live API (the draft uses the API value).
 - **trust:** medium-high. Every island number now matches the API snapshot; the design numbers are defaults by label;
   the Verse and device lines stay structure, not compiled code.

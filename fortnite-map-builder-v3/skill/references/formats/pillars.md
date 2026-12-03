@@ -5,7 +5,7 @@
 > Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
 > build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
 > is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
-> research workspace; frames: `references/frames/pillars/` (with [[captions]]); island list: [[pillars]].
+> research workspace; frames: `references/frames/pillars/` (with [[frames/pillars/captions|captions]]); island list: [[formats/islands/pillars]].
 
 Cluster key `pillars`. Snapshot: Epic API, 7 full days 23-29 Nov 2026 [api]. 1,021 islands with "pillar" in the title had
 players that week (skeptic recount; the draft said 1,062). 69 of them had at least 1,000 players a day; together they had 1.86 M players a day, and PILLARS
@@ -336,7 +336,7 @@ losers by itself. This confirms [[hud-budget]] (e).
 | Between rounds | not measured | - |
 | Respawn | none in rounds; instant in INFINITE variants | [yt:7_NeRC_L9tQ f1] |
 | Max dead time | rest of the round, ≤ about 3 min (guess); spectating is native | [yt:LSc7MDB4Cuo f2] |
-| Reward / item cadence | one item + one XP toast every 5-6 s = 10 personal beats a minute | calc |
+| Reward / item cadence | one item every 5-6 s = 10 personal beats a minute (the leaders add an XP toast each time; we do not copy it - XP stays an Accolade on eliminations / round wins, [[game-feel-rules]] §5) | calc |
 | Events per minute | 10 item grants per player; eliminations about 11 per 3-min round per server (12 players, 1 winner) = about 3.7 a minute per server | calc |
 | Minutes per session [api] | PILLARS 24.6, SUPER 23.8, DUO 2V2 21.7, THE PILLARS (nexiph) 28.3 | [api] |
 | Sessions per day [api] | 1.51 / 1.57 / 1.62; D1 ≥ 28 group 1.50 against D1 ≤ 15 group 1.22 | [api] |

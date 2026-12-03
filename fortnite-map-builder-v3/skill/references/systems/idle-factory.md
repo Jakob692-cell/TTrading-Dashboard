@@ -34,7 +34,7 @@ tiered units* does. Same machines, same belts in a thumbnail; opposite numbers:
 | While away | offline earnings, mission timers, 3-4 clocks | nothing; the line stops when you leave |
 
 Numbers [api, 23-29 Nov 2026]: Droid 97,382/day, 59/41, 1.92; Miner Tycoon 2 58/42, 2.39; STEAL THE OIL 49/41, 2.42;
-Card Tycoon 55/39, 2.06; SUPER MERGE A NUKE 6,312/day, D1 48, 1.84 (6 days live); GROW THE BRAINROT 66/66, 3.80 (note: [[formats/brainrot_sims]] lists 68 / 67 for the same island; the snapshot row gives 66 / 66 - use the snapshot). Losers:
+Card Tycoon 55/39, 2.06; SUPER MERGE A NUKE 6,312/day, D1 48, 1.84 (6 days live); GROW THE BRAINROT 66/66, 3.80 (players-weighted snapshot value; the 68 / 67 in older tables was the plain mean - [[platform-data]] quote rule). Losers:
 CHRISTMAS FACTORY TYCOON 9/3, 1.15; Pizza Factory 9/0, 1.18; CRUSH FACTORY 13/6, 1.13; ZOMBIE TYCOON 15/3, 1.21; CHARGE
 YOUR PHONE 7/-, 1.10; +1 Kick Power 7/-, 1.12; Be The Biggest Streamer 3/-, 1.25 (144/day). Platform: tycoon genre median D1 14 / D7 2, 1.26 sessions; title word
 "factory" 272 islands, 1 above 1,000/day, D1 9; "idle" 26 islands, none above 100/day; "clicker" none above 100/day;

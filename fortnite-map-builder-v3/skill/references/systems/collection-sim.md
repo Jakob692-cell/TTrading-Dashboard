@@ -4,7 +4,7 @@
 > (`SKILL.md`), together with gate 7 ([[roblox-method]]). This file is the **build architecture**: which systems the
 > game has, how they connect, where the data lives, which device or Verse module carries each part, the start
 > numbers, the build order and the tests. The **why** (what the leaders do, numbers per island) is in
-> [[brainrot_sims]]; the look in [[roblox-look]]; loop field data in [[simulator-design]].
+> [[formats/brainrot_sims]]; the look in [[roblox-look]]; loop field data in [[simulator-design]].
 >
 > Status: written 2026-12-03 from the verified research of 2026-11-30. Numbers tagged **(default)** are design starting
 > values to tune on a private code, not measured facts. Verse in this file is structure, not compiled code: check every
@@ -23,7 +23,7 @@ The platform has two kinds of "sims", and they look alike in a thumbnail:
 | Sessions per player per day | 2.3-6.2 | 1.1-1.3 |
 | What exists | a base that stores and shows the collection and earns per second; other players' bases in reach; clocks at three horizons; a weekly live show; content every few days | one verb and a number |
 
-Source: [[brainrot_sims]] §11, [[animals_evolution]], [[platform-data]] §2 [api, 23-29 Nov 2026].
+Source: [[formats/brainrot_sims]] §11, [[formats/animals_evolution]], [[platform-data]] §2 [api, 23-29 Nov 2026].
 Copying the leaders' skeleton is not enough either ("Break The Egg": same HUD and clocks, D7 13): the **rhythm of the
 clocks and the weekly show** and **daily content rows** are the product. The verb is only the entry ticket.
 
@@ -195,8 +195,8 @@ code with a stopwatch.
 | Uncommon | 25 % | 3x | green |
 | Rare | 10 % | 10x | blue |
 | Epic | 4 % | 35x | purple |
-| Legendary | 0.9 % | 150x | gold |
-| Mythic | 0.1 % | 800x | red / animated |
+| Legendary | 0.9 % | 150x | per [[object-design]] §3 of the map's family: (a) Fortnite orange, (b) Roblox look gold |
+| Mythic | 0.1 % | 800x | (a) gold + galaxy, (b) red; animated in both |
 | Secret / event tiers | event-only | 3,000x+ | rainbow / galaxy (owner's rule: common normal, rare glowing, rarest galaxy) |
 
 Shown odds must equal the real odds and sum to 100 %. Pity: a guaranteed Legendary after N rolls without one
@@ -268,7 +268,7 @@ quickbar, build bar, resources) [ref:hud-budget.md]. In action states (carrying,
 
 | Slot | Element |
 |---|---|
-| top-centre | island logo (<= 7 % H), never the code pill in a sim |
+| top-centre | the native Island Code Display (owner: logo only on the loading screen and small in the lobby, [[owner-preferences]] §4; the leaders' logo <= 7 % H is their choice, not ours) |
 | top-left | current event + mm:ss |
 | top-right | leaderboard (header + 2-3 rows) |
 | middle-left | Fortnite's key-hint list (<= 6 custom actions) |

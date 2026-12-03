@@ -30,9 +30,11 @@ villager traders, no Minecraft block textures, no name, art or layout of the Rob
 - Vorbilder: MINE FOR BRAINROTS (1.587/Tag, D1 49 %), Miner Tycoon 2 (1.557/Tag, D1 58 %). Fällt durch: LUCKY BLOCK SKYBLOCK [SURVIVAL] (D1 11 %), weil es die One-Block-Form als Lauf ist - keine Basis, die verdient, keine Uhren, niemand, der dir etwas wegschnappt.
 - Passt zu Fortnite: 7/10 - Verse-Ökonomie, Treffer-Erkennung ungetestet
 - Tempo: erste Aktion nach 5 s, Runde: keine (Endlos-Session, nächster Kauf immer <= 60 s), Pause 0 s
+- Gefühl: alle <= 10 s eine Belohnung; erste 10 s: die ersten Hiebe auf den Block, jeder Treffer mit Ton und Riss; Kauf: die Insel wächst Ring um Ring
 - HUD: Fortnite-eigen + 4 eigene Elemente (Logo, nächste Uhr, Bestenliste, Coins-Block; Boosts nur wenn aktiv)
 - Clip: Ein Block allein im Himmel, drei Pickaxe-Schläge, er wird zu Eis und ein Insel-Ring springt raus - dann schlägt eine Sternschnuppe im Zentrum ein und vier Spieler sprinten über die Brücken.
-- Wiederkommen: Sternschnuppe alle 5 Min - wer sie knackt und heimträgt, kriegt sie; Nacht-Angriff alle 15 Min / Insel verdient offline (8 h), Aurora jede Stunde, Samstag Meteorschauer
+- Wiederkommen: Sternschnuppe alle 5 Min - wer sie knackt und heimträgt, kriegt sie; Nacht-Angriff alle 15 Min / Insel verdient offline (8 h), Aurora jede Stunde, Samstag Meteorschauer; fair: Neulinge 15 Min. nicht abschlagbar beim Tragen, Gewinner-Pause, Stardust für alle, die mitgemacht haben, nichts Bezahltes an der Sternschnuppe
+  (Das Verb allein hält niemanden - es halten die Basis, die verdient, andere Spieler in Reichweite und die Uhren.)
 - Schwachstelle: Kein One-Block-Spiel auf Fortnite hält Spieler (alle 15 Inseln D1 0-17 %, die großen 2-13 %), also muss das Halten komplett aus dem Sim-Gerüst kommen - und die Mining-Sims, die halten, sind klein (~1.550/Tag).
 ```
 
@@ -303,8 +305,8 @@ every 20 steps; a guaranteed geode (Uncommon or better) at each phase-up. After 
 | Uncommon | 25 % | 3.5x | green rim |
 | Rare | 10 % | 12x | blue glow |
 | Epic | 4 % | 43x | purple glow |
-| Legendary | 0.9 % | 150x | gold glow, 2 s reveal, server line |
-| Mythic | 0.1 % | 525x | red animated, 3 s reveal |
+| Legendary | 0.9 % | 150x | gold glow, <= 1.5 s reveal, server line |
+| Mythic | 0.1 % | 525x | red animated, <= 1.5 s reveal (2.5-3 s only for 1-in-10K+ tiers, [[game-feel-rules]] §3) |
 | Starborn | Star Core 0.5 % / Aurora never / show only | 3,000x | galaxy surface (owner's "rarest galaxy") |
 
 Star Core roll: Epic 70 / Legendary 25 / Mythic 4.5 / Starborn 0.5 %. Aurora: Legendary 100 %. Pity: Legendary

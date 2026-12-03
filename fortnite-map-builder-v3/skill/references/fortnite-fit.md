@@ -11,10 +11,10 @@
 > Research file of the v3 upgrade (2026-11-30), kept close to the original report so that every rule keeps its
 > evidence tag. `fn.py` in the tags is `scripts/fn_platform.py` (same data, the commands take a snapshot folder).
 > Paths that start with `S/` point into the research workspace of that day and are not part of the skill; the
-> frames named as picks are in `references/frames/fit_capabilities/` with a [[captions]]. Corrections that the full platform
+> frames named as picks are in `references/frames/fit_capabilities/` with a `captions.md` (research folder, not shipped). Corrections that the full platform
 > snapshot made necessary are marked **[lead]**.
 >
-> **[lead] Correction from [[boxpvp]]:** the good example "It's box fights, but every round you flip three
+> **[lead] Correction from [[formats/boxpvp]]:** the good example "It's box fights, but every round you flip three
 > cards and that's your loadout" passes the sentence and fit tests, but its closest live version (MEME BOX PVP's
 > per-round 3-card power draft) has the worst retention of the box leaders: D1 15 / D7 5, 1.23 sessions a day. Fit and
 > sentence are necessary, not sufficient - gate 3 (winners vs losers of the format) decides.
@@ -49,8 +49,8 @@ named by code were fetched live and are exact.
    not for platform reasons [owner:og-rvb-build.md, owner:fortnite-market-research.md]. **Fit is a gate, not a
    promise.**
 3. **Collection sims are the honest exception, with a price.** They are Verse-heavy and still lead the platform on
-   playtime and retention (STEAL THE BRAINROT 99.6 min per player per day, D1 56 / D7 47; GROW THE BRAINROT 215.5 min,
-   68 / 67; Steal An Egg 56.5 min, 46 / 31 [api]) because the hand does only native things: walk, press interact,
+   playtime and retention (STEAL THE BRAINROT 99.6 min per player per day, D1 58 / D7 48; GROW THE BRAINROT 215.5 min,
+   66 / 66; Steal An Egg 56.5 min, 46 / 32 [api], players-weighted) because the hand does only native things: walk, press interact,
    carry, swing. The price is custom UI art, an economy in Verse and daily updates; on the rubric they land at 6-7,
    never 9-10.
 4. **The same hook lives or dies by its verb.** "Hidden killer among us": with native verbs (run, hide, knife, one
@@ -262,7 +262,7 @@ texts [S/fn_skill/other_files/.../BOX_Source/verse/]. Nothing in it moves an obj
 | **Followers and carried objects** (pets, carried egg) | `SetOrigin` to a character looked right on the server but was not drawn on clients | BSE: pets follow by `SetGlobalTransform` every tick; never re-parent a live entity tree (client froze) | few followers per player, small servers (the sim leaders run 4-8 players per server) [owner:MEMORY.md "Scene-graph re-parent", S/fn_skill/raw/full_tool_log.md #580] [S/fn_skill/data/subagent_reports/16_*] |
 | **Per-player worlds** (own instance, own dungeon, own version of the map) | one server = one shared world; there is no instancing. Per-player is available only for UI, a few devices (day sequence, barrier, timer, audio) and physically separate plots | BSE / tycoons: one physical plot per player; this is why sim servers are small | separate plots or arenas in the same level; teleport, do not instantiate [owner:MEMORY.md "UEFN zone skies", "UEFN timer + barrier devices"] |
 | **Per-tick Verse** | server target 33.3 ms per frame (30 FPS); a vector / struct build costs about 25 microseconds, a native call about 2 | a big module-level array indexed in a loop froze the server (no movement acknowledgements) | event-driven code, at most one slow loop (>= 0.5 s) in the core; "park, don't spawn" [web:rn-43.00] [owner:MEMORY.md "Verse perf costs", "Verse module array cost"] [skill:boxfight-abilities-performance.md] |
-| **Own character animations** | authoring on the Fortnite skeleton works but is a pipeline (ref pose -> Blender -> import) | owner reverted a hand pose ("vorher war es besser") | only when the animation IS the hook [owner:MEMORY.md "UEFN character animation"] |
+| **Own character animations** | authoring on the Fortnite skeleton works but is a pipeline (ref pose -> Blender -> import) | owner reverted a hand pose ("vorher war es besser") | only when the animation IS the hook [owner:MEMORY.md "UEFN character animation"]; `play_animation_controller` (v41.10) plays an imported one-shot on the character, still a pipeline; celebration poses are an offer, never a default, and it is no dribble / trick system [ref:juice-and-animation §1] |
 | **Large own worlds** | publishing budget **300 MiB**; imported meshes get a Low / Medium LOD trap; low-memory clients did not load spatial cells | FRONTLINE: "auf Low Quality extrem verbuggt", houses closed from inside, 10-minute autosaves at 12-16 thousand actors | small arenas from real Fortnite pieces; always-loaded only what gameplay needs [web:memory] [owner:uefn-low-quality-lods.md] [skill:mcp-editor-workflow.md] |
 | **Own art for the level** | a first render that looks like a blockout is judged as the result | "nimm doch meine Map, deins ist scheiße" | build from real Fortnite pieces and the genre's standard look [owner:og-rvb-build.md] |
 | **Scene Graph** (Beta) | "use caution when shipping"; no Fortnite or Fab assets in entities by default; components start before devices exist; Scene Graph cameras did not activate on play servers in 43.00 | re-parenting froze a client | entities only for small things devices cannot do (a digit, a held mesh) [web:scenegraph-issues] [web:rn-43.00] |
@@ -633,7 +633,7 @@ For a sim the title itself is the sentence: *"`<verb>` `<thing>` (to `<get what>
 `uefn-low-quality-lods.md`, `bse-roblox-references.md`; `S/fn_skill/other_files/.../BOX_Source/BX_NOTES.md`,
 `SPEC.md`, `verse/*.verse`, `OG_Source/OGRVB_SPEC.md`, `OG_Source/systems/SYSTEMS_NOTES.md.PARTIAL`,
 `V1_Source/SPEC.md`; skill references [[owner-preferences]], [[genre-recipes]],
-[[boxfight-abilities-performance]], [[simulator-design]], [[mcp-editor-workflow]], the fragments of
+[[boxfight-abilities-performance]], [[simulator-design]], `mcp-editor-workflow` (PC-only), the fragments of
 [[verse-gotchas]], [[devices-and-assets]], [[device-cookbook]], `library/own_projects.md`; agent summaries
 `S/fn_skill/data/subagent_reports/05_*, 07_*, 13_*, 15_*, 16_*, 17_*`; `S/fn_skill/timeline.md`,
 `user_messages.md`, `assistant_messages.md`, `raw/full_tool_log.md` (#580: excerpts of three notes that otherwise

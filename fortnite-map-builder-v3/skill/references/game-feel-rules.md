@@ -12,10 +12,10 @@
 > stopwatch and client stills and write the results into the gate-9 log. Engine defaults, speed per format, sizing
 > and the owner-safe feedback table are in [[level-metrics-and-speed]] §1.7, §3, §4, §5 (linked, never repeated).
 > Related: [[hud-budget]], [[hud-native]], [[owner-preferences]], [[viral-design]], [[roblox-method]],
-> [[collection-sim]], [[clip-parkour]]; formats [[boxpvp]], [[onevone]], [[zonewars]], [[pillars]], [[ffa_og]],
-> [[teams]], [[party_arcade]], [[parkour]], [[horror_hide]], [[social_rp]], [[brainrot_sims]], [[tycoons]].
+> [[collection-sim]], [[clip-parkour]]; formats [[formats/boxpvp]], [[formats/onevone]], [[formats/zonewars]], [[formats/pillars]], [[formats/ffa_og]],
+> [[formats/teams]], [[formats/party_arcade]], [[formats/parkour]], [[formats/horror_hide]], [[formats/social_rp]], [[formats/brainrot_sims]], [[formats/tycoons]].
 
-Tags: `[web:key]` web source (keys below), `[ref:file §n]` a file of this skill, `[api]` Epic data API 23-29 Nov 2026,
+Tags (provenance:The research notes (`_juice_notes/`, `_design_notes/`, `_feel_notes/`) are not shipped with the skill: tags that point to them are provenance only, not something to open.): `[web:key]` web source (keys below), `[ref:file §n]` a file of this skill, `[api]` Epic data API 23-29 Nov 2026,
 `[owner]` the owner's brief of 2026-12-03, `(default)` design starting value to tune, `(guess)` inference.
 Web keys: **rowatcher** Roblox retention note (secondary); **nng-resp** NN/g response-time limits; **nng-anim** NN/g animation duration; **itu** ITU-R BT.1359-1 (A/V
 sync); **epic-rules** Fortnite developer rules 1.13 + moderation FAQ; **epic-disc** "How Discover works"; **epic-mode**
@@ -34,7 +34,7 @@ Game Developer, "Exploitative game design"; **hunt** PC Gamer, Hunt: Showdown ro
 1. **Promise:** what the thumbnail shows is seen within 5 s of control and done within 10 s [owner].
 2. **Answer:** every input answers within 100 ms in at least two channels (sound + sight), sized to how much it matters.
 3. **Short:** no wait is longer than its cap (section 3); every wait over 3 s has something to do and a visible end.
-4. **Rhythm:** something happens *to me* every 6-30 s, something bigger every few minutes, and a reason to return is
+4. **Rhythm:** something happens *to me* at least every N s of [[juice-and-animation]] §0 (5-10 s in PvP and sims, 20 s horror), something bigger every few minutes, and a reason to return is
    on screen when I leave.
 5. **Crisp, rewarding and honest:** native verbs stay native; everything custom moves, sounds and counts; the
 world changes with every upgrade; intensity grows with importance through length, amplitude, pitch and audience,
@@ -118,7 +118,7 @@ jump keep their **native** answer, and Verse results (buy, hatch, collect) land 
 | Buy / upgrade | dip + 2-note chime + price flips, "-$X" red | the bought thing drops or pops in (squash, Dust Poof) | it starts working, "+X/s" delta, next price pulses | hidden prop + animation_controller, parked VFX Spawner, Audio Player | no dialog; changes the world within 1 s |
 | Cannot afford / locked | error sound + price red | - | - | Audio Player, Verse UI | no dialog, no shop popup |
 | Collect pad | collect sound | "+$16.2K" roll-up | cash counter lands with a tick | Trigger, Verse UI | one line |
-| Hatch / roll / reveal | open sound | crack / beam 1-1.5 s, tier colour | tier name + world label; Legendary+ goes to L4 | VFX Spawner (placed, burst), Audio Player, HUD Message | low tiers <= 1 s, top tiers 2-3 s, skip setting [ref:rng-roll.md §3] |
+| Hatch / roll / reveal | open sound | crack / beam 1-1.5 s, tier colour | tier name + world label; Legendary+ goes to L4 | VFX Spawner (placed, burst), Audio Player, HUD Message | see §3 (Common / Uncommon <= 1 s, Rare-Mythic <= 1.5 s, 2.5-3 s only 1-in-10K+), skip setting [ref:rng-roll.md §3] |
 | Item granted (Pillars) | icon flips to the item | auto-equip in quickbar | countdown restarts | Item Granter, Timer, HUD widget | no VFX [ref:pillars.md §8] |
 | Round won | native slow motion + victory | accolade (Large) | winner 2 s + score 1.5 s | island settings, Accolades | ~5 s in total; own win sting; placement line for everyone; one placed burst by default, ask only about strong or continuous effects |
 | Round lost | native screen | stat or "+score" of the match | next countdown | Score Manager, HUD Message | a consolation number every round (section 5) |
@@ -144,7 +144,7 @@ jump keep their **native** answer, and Verse results (buy, hatch, collect) land 
 | Title card / cutscene | <= 2-3 s, skippable from the second time | none in PvP | HUD Message 2 s; no Cinematic Sequence in the loop |
 | HUD message on screen | <= 2 s | event start banner 3 s | HUD Message display time (default 5 s) |
 | Victory presentation | ~5 s total | - | native round end [ref:owner-preferences.md §6] |
-| Hatch / roll / catch reveal | <= 1.5 s | 2-3 s only for 1/10,000+ tiers; auto / multi-open once learned | VFX Spawner + Audio Player |
+| Hatch / roll / catch reveal (**the one reveal rule**; every other file links here) | Common / Uncommon <= 1.0 s; Rare / Epic <= 1.5 s; Legendary / Mythic <= 1.5 s | 2.5-3 s only for 1-in-10,000+ tiers; measured from the press to the creature at full size; the walk to its slot comes after, with control back; auto / multi-open once learned | VFX Spawner + Audio Player |
 | Grow / craft / cook timer (first 10 min) | <= 8-60 s per item | longer timers only after 10 min and always in parallel | Timer device |
 | Purchase gap (sims, first 10 min) | <= 60-90 s | - | price curve [ref:collection-sim.md §5] |
 | Forced wait (warm-up, energy, freeze) | 0 in the first 10 min | "BRAIN FREEZE" (Eat the Ice Cream): 12.3 min per session, D1 5, the weakest of its cluster [ref:animals_evolution.md §2; api] | - |
@@ -189,12 +189,16 @@ next-day line is gate 7: winners in every format are separated by sessions per d
 - **Variable layer (the spice):** random item, loot pile, crit, rarity roll on top of the fixed floor. Variable beats
   fixed at the same mean only while its spread stays bounded [web:lewis]; bound it with pity.
 - **Reveal moments:** >= 3 visibly different tiers; common normal, rare glowing, rarest galaxy [ref:owner-preferences.md §3];
-  the top tier gets its own sound, a 2-3 s reveal and a server line (section 7); everything below stays <= 1 s.
+  the top tier gets its own sound and a server line (section 7); reveal lengths per §3: Common / Uncommon <= 1 s,
+Rare / Epic and Legendary / Mythic <= 1.5 s, 2.5-3 s only for 1-in-10K+.
 - **Near-miss:** allowed only where it is true and skill-made - the enemy left at 1 HP, a jump missed by a hand's width,
   "2nd place by 0.4 s". **Never** a staged near-miss on a random or paid outcome ("one slot away" that the roll did
   not produce): near-misses fire the reward system like wins but carry no information in chance games [web:clark09].
 - **Pity:** every random source has a visible counter that guarantees the tier after N tries; worst case <= 3x the
   expected tries (guess); default 120 rolls for a Legendary [ref:collection-sim.md §5]. Counters never reset silently.
+  This is a build rule for a map that has random sources, not a feature to add to an answer: when he asks how an egg
+  or a hatch should look or feel, a pity counter the map does not have yet is a one-line offer (scope trace,
+  [[design-gates]]), unless he asked for it or the source is paid / long-odds.
 - **Surprise gifts:** rare, at most one per 5-10 min (guess); frequent surprises stop being surprises [web:lewis].
 - **Big numbers:** <= 4 significant characters + suffix (K, M, B, T, Qa ...); every upgrade lifts the shown rate by
   >= 10-20 % (guess); numbers never stop [ref:tycoons.md §12]. Sum pops to one "+X" per second.
@@ -208,7 +212,7 @@ next-day line is gate 7: winners in every format are separated by sessions per d
   teaser), never on a bare loss screen [web:gutwin16].
 - **Anticipation, world change, idle life, pitch chains, reward interval:** every random or timed reward has a 0.3-1.5 s
   honest build-up; every purchase changes something visible from 10 m within 1 s; >= 3 slow material motions in every
-  still; repeated gains step up in pitch and reset when the chain breaks; something rewarding every N s per format and
+  still (sims, tycoons, hubs, parkour - not added to PvP arenas); repeated gains step up in pitch and reset when the chain breaks; something rewarding every N s per format and
   no dead run > 3 s in the first 5 min ([[juice-and-animation]] §0, §4, §6).
 
 ---
@@ -239,8 +243,8 @@ next-day line is gate 7: winners in every format are separated by sessions per d
 - **Kill feed and elimination alerts on** in every PvP map (`Show Elimination Feed`); they are the cheapest social
   proof Fortnite has [ref:hud-native.md §1].
 - **Broadcast the rare, not the common:** Legendary+ hatches, record times, first-to-rebirth, a 5-streak - one line
-  to all via HUD Message (Message Feed device: (verify) not in the references) ("{Player Name} hatched a MYTHIC!"), <= 3 s, at most one per
-  ~30 s per server (default) [ref:pet-egg-hatch.md; ref:sim-live-ops.md §5; web:lewis].
+  to all via HUD Message (Message Feed device: (verify) not in the references) ("{Player Name} hatched a MYTHIC!"), <= 3 s, top-centre (never the centre box), at most one per
+  ~30 s per server (default) - event warnings (T-60 lines), event banners and admin lines count against the same cap [ref:pet-egg-hatch.md; ref:sim-live-ops.md §5; web:lewis].
 - **Make others' rares visible in the world:** bases, pedestals and creatures of other players in view from the own
   plot; galaxy material on the rarest; a rare on the belt is announced server-wide [ref:idle-factory.md; ref:collection-sim.md §6].
 - **Leaderboard moments:** a world board or a 2-3 row top-right list (cash/s, rebirths, steals, best time); the change
@@ -299,8 +303,8 @@ when intensity scales with importance; juice dosage follows an inverted U - none
 |---|---|---|---|---|
 | 0 native verbs | shoot, hit, build, edit, jump | native answer untouched | own kill sting (tier 1) | anything over native hit / build feedback |
 | 1 every custom input, frequent result | press, pickup, collect, buy, place, rep, checkpoint, item grant | motion of the touched thing (60-200 ms) + sound (variants, pitch chain) + a number that rolls or pops; gains fly to their counter (1-8 meshes / icons <= 700 ms) | element flash <= 150 ms | particles per pickup, continuous particles, centre popups, screen effects |
-| 2 milestone | upgrade, level / rank up, zone, Rare / Epic reveal, steal delivered, round win, final 2 | 1-2 s sequence: anticipation, impact, number, world change, one top-centre line <= 2 s (HUD Message Zoom / Bounce) | one placed object-shaped burst; object light step; character pose | screen flash, shake, blur, bloom, rays |
-| 3 peak | Legendary+, rebirth, record, #1, victory | 2.5-3 s: ramped anticipation, 200-300 ms hold, object pop to 1.3x, own stinger, world change others see, accolade, server line | one placed burst; native slow motion; camera push (verify) | rays, vignette, bloom, flash; shake off by default (taste, guess); no time dilation beyond the native round end |
+| 2 milestone | upgrade, level / rank up, zone, Rare / Epic reveal, steal delivered, round win, final 2 | 1-2 s sequence: anticipation, impact, number, world change, one top-centre line <= 2 s (HUD Message Zoom / Bounce) | one placed object-shaped burst; object light step; character pose (offer only) | screen flash, shake, blur, bloom, rays |
+| 3 peak | Legendary+, rebirth, record, #1, victory | <= 1.5 s for Legendary / Mythic reveals; 2.5-3 s for 1-in-10K+ reveals, rebirth, record, victory: ramped anticipation, 200-300 ms hold, object pop to 1.3x, own stinger, world change others see, accolade, server line | one placed burst; native slow motion; camera push (verify) | rays, vignette, bloom, flash; shake off by default (taste, guess); no time dilation beyond the native round end |
 
 - **Sound first, it is the cheapest juice:** short (<= 0.5 s), in a band distinct from gunfire, "apparent but not
   distracting"; 2-3 variants for any sound heard every few seconds (guess); a rising pitch for chains (5-8 steps by Audio Player Playback Speed or pre-pitched files; ladder in [[juice-and-animation]] §7); in parkour one step sound per material, changed with object and colour every 8-30 steps
@@ -317,7 +321,8 @@ when intensity scales with importance; juice dosage follows an inverted U - none
 Verse juice starts with a motion that hides the ping); per-hit hit-stop and per-player time dilation; Verse control of
 VFX size or Niagara parameters; one-player VFX on the Spawner; per-player prop visibility or animation outside
 Instigator-Only sequences; tweens in Verse UI (use UMG widget animations); restyled native damage numbers (verify).
-**Possible, though this file said no before:** own animation on the real character (v41.10); prop scale with easing
+**Possible, though this file said no before:** own one-shot animation on the real character (v41.10; a pipeline, an
+offer only - [[fortnite-fit]] §4); prop scale with easing
 (animation_controller keyframes: squash, pop-in, bounce); camera shake through a Cinematic Sequence (off by taste, not
 an owner rule); global slow motion through a sequence (fragile).
 
@@ -396,7 +401,7 @@ frame of control. "Still" = a client screenshot at 1280 x 720. Pass values diffe
 | 19 | Next goal visible | 10 of 10 random stills show a next goal | 10 stills at random times |
 | 20 | Goal distance | next goal <= 1-3 min away in the first 10 min; sim purchase gap <= 60-90 s | list of goal / purchase times, first 15 min |
 | 21 | Accolades | <= 1 per s, typically 2-10 min apart, none for time or idle | count accolades in a 10-min log; idle 5 min |
-| 22 | Reveal tiers | >= 3 distinct; low <= 1 s, top 2-3 s; skip or auto once learned | stopwatch 10 reveals; still of each tier |
+| 22 | Reveal tiers | >= 3 distinct; low <= 1 s, Legendary / Mythic <= 1.5 s, 2.5-3 s only 1-in-10K+ (§3); skip or auto once learned | stopwatch 10 reveals; still of each tier |
 | 23 | Odds and pity | shown odds = real, sum 100 %; pity counter visible | read the data rows; still of the counter |
 | 24 | Broadcasts | Legendary+ / records only, one line <= 3 s, <= 1 per ~30 s | 20-min log of server lines |
 | 25 | Centre and layers | centre box empty except prompt and transients; one message layer | 10 stills incl. a fight and a reveal |
@@ -412,7 +417,7 @@ frame of control. "Still" = a client screenshot at 1280 x 720. Pass values diffe
 | 35 | Silent motion | every custom interactable moves when touched (dip / pop / squash) | capture, touch each one |
 | 36 | Gains travel | 10 / 10 gains fly to their counter and the counter rolls | capture 10 pickups / collects |
 | 37 | World change | every purchase is visible at 10 m without the HUD | before / after stills per purchase |
-| 38 | Idle alive | 10 s capture without input shows motion in every third of the screen | 10 s idle capture |
+| 38 | Idle alive | sims, tycoons, hubs, parkour: 10 s capture without input shows motion in every third of the screen; PvP: players, native storm and existing lit elements only, never props added for it | 10 s idle capture |
 | 39 | Dead seconds | 0 runs > 3 s without a reward or motion in the first 5 min | 5 min capture with sound, [[juice-and-animation]] §9 |
 
 ---
@@ -424,7 +429,7 @@ frame of control. "Still" = a client screenshot at 1280 x 720. Pass values diffe
   the 5 s rule asks for a sight (sound, silhouette, monster in a lobby cage), not the chase.
 - **Leader timings are unmeasured:** join -> control, round gaps, respawn seconds, beats per minute in minute 1 / 5 / 20
   of a sim; [ref:level-metrics-and-speed.md §3] lists what to stopwatch.
-- **Conflicts to settle by test:** party round gap <= 10 s ([[party_arcade]]) vs <= 15 s ([[level-metrics-and-speed]]);
+- **Conflicts to settle by test:** party round gap <= 10 s ([[formats/party_arcade]]) vs <= 15 s ([[level-metrics-and-speed]]);
   the 1 s respawn setting still gives ~3.9 s real for a human because of the elimination camera.
 - **Unverified Fortnite details:** whether the Button / Trigger device can carry its own press sound (else the L0 sound
   arrives one ping late via Verse); sound randomisation or pitch control in the Audio Player; input-based pools for

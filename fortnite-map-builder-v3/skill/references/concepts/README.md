@@ -16,8 +16,10 @@
 
 ## Fixes the judges ask for before any build
 
-- **All:** pitch short (sentence, 3 bullets, first frame). No custom "next clock" HUD element or server line - the
-  world carries the clocks (a 3D board); HUD = native + one cash block ([[hud-native]], [[hud-budget]]).
+- **All:** pitch short (the SKILL.md §5 template, one screen: sentence, leaders with numbers, feel line, fair rule
+  for the contested spawn, the line that the verb alone does not retain, first frame). HUD = native + cash block + at
+  most one next-clock line (top-left) + server lines only for Legendary+ / events (<= 3 s, <= 1 per 30 s); every
+  other clock on a world board ([[hud-native]], [[hud-budget]], [[retention-hooks]] §0 rule 2).
 - **Combine 1 and 2:** steal-collect keeps the geode crack and the steal; grow-hatch gives the weather / lightning
   mutation as the clip. Keep the two themes clearly apart (stone / gem vs storm / garden) if both are built.
 - **steal-collect:** day-1 test whether a Prop Manipulator or Damage device reports each pickaxe hit with the hitter;

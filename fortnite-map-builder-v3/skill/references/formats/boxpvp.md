@@ -5,7 +5,7 @@
 > Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
 > build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
 > is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
-> research workspace; frames: `references/frames/boxpvp/` (with [[captions]]); island list: [[boxpvp]].
+> research workspace; frames: `references/frames/boxpvp/` (with [[frames/boxpvp/captions|captions]]); island list: [[formats/islands/boxpvp]].
 
 Written 2026-11-30 for the v3 upgrade of `fortnite-map-builder`. Metrics: Epic data API, 7 full days 23-29 Nov 2026
 [api]. Videos: 19 opened (16 long, 3 Shorts), 76 images looked at; frames in `S/v3/frames/boxpvp/`, 10 picks with

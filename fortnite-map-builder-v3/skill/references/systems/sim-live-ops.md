@@ -120,13 +120,13 @@ under ~50 ints. Budget: the additions cost < 1 KB per player of 256 KB [ref:fort
 | Time | Verse time call (verify in digest); Real Time Clock device as backup (CONFLICT: collection-sim §3 names the Real Time Clock first for scheduled events and native first applies; its options were not read, so the Verse source stays a fallback to test, not a given) for fixed daily moments (doc page empty) [ref:fortnite-fit.md §2] | UTC slot maths | never trust a per-server Timer for schedules: servers start at different times |
 | Short events | Verse event runner; **Timer device** only as the visible mm:ss on a board; Day Sequence device for the event sky (verify) [ref:formats/brainrot_sims.md §13] | effects on / off | park event props and VFX, toggle visibility; no spawn at runtime |
 | Guaranteed rare | the source pool of collection-sim with a forced row at the slot; VFX Spawner + Audio Player at the spawn point | claim once per slot | "for everyone" = every player present gets one; absent players miss it (no paid catch-up) |
-| Daily | Pop-Up Dialog on join (device name and options not in the references: verify) + world board | day number | collection-sim §3 |
+| Daily | 3 s toast on join (HUD Message) + world board | day number | collection-sim §3 |
 | Weekly show | the same event runner reading `show_rows`; HUD Message device or Verse UI for the admin line (verify) | timeline (waves, reveals, lines) | runs in every server; the creator is a guest in one |
 | Admin room (EXTRA: not in collection-sim; per SKILL "no unasked extras" offer it in one line, do not build it by default) | sealed room reached through a teleporter behind a secret keypad sequence that changes every show (guess: no creator-identity API was seen; verify in digest) | extra spawns, extra lines in that server only | never a power that harms players; log every use |
 | Codes keypad | 6-9 Buttons in a frame + floor text, Lock / Conditional Button pattern [ref:fortnite-fit.md §3 #44] | sequence buffer, validity, one redemption | no text input exists [ref:fortnite-fit.md §5] |
 | Content rows | props per creature (parked pool, re-skinned) | catalogue lookup | publishing budget 300 MiB [ref:fortnite-fit.md §5] - count megabytes per row |
 | Update board | billboard / textured sign: "v253 - NEW: 2 creatures, Frost event" | text from the row table | world text only; no patch-notes popup |
-| Welcome-back | Pop-Up Dialog on join | diff `SeenContentVersion` -> now | one dialog with offline earnings + news, never two |
+| Welcome-back | 3 s toast on join (HUD Message, bottom-centre) | diff `SeenContentVersion` -> now | one toast with offline earnings + news; the rest on the update board; never a dialog [ref:owner-preferences §4] |
 | Show countdown | world board from Monday; island thumbnail swapped by the owner | days-hh-mm from `show_rows` | Epic: in-game countdown, socials, "LIVE NOW / ADMIN IN-GAME" thumbnail [ref:viral-design.md §1] |
 
 ---
@@ -209,7 +209,7 @@ The new player's first 10 minutes are in [[systems/collection-sim]] §6. Live-op
 
 | Time | Beat |
 |---|---|
-| 0-3 s | one Pop-Up Dialog: "Welcome back: +$X while away (8 h cap) - NEW: Frost event, 2 creatures, code on the board" |
+| 0-3 s | one 3 s toast: "Welcome back: +$X while away (8 h cap) - NEW: Frost event, 2 creatures, code on the board" |
 | 3-15 s | the new creature walks the lane in view (the row is the advert) |
 | 15-60 s | the next event < 15 min on the TL timer; the update board names the version |
 
@@ -227,7 +227,7 @@ Budget of [[systems/collection-sim]] §7 holds (<= 8 groups). Live ops adds **no
 |---|---|---|
 | current event + mm:ss | HUD top-left (already in the budget) | only the soonest relevant clock |
 | event start banner | top-centre, <= 8 % H, 3 s, transient (CONFLICT: collection-sim §7 gives top-centre to the logo <= 7 % H; place the banner directly under the logo and count it as the one transient group) | never in the centre box (the loser's 12.5 % H banner near centre [ref:formats/brainrot_sims.md §6]) |
-| admin line | top-centre under the logo, 2 lines, <= 8 s | 13th element type, transient [ref:formats/brainrot_sims.md §6] |
+| admin line | top-centre, 1-2 lines, <= 3 s (event-banner cap, [[game-feel-rules]] §3); counts against the one-line-per-30 s server cap, so admin waves space their lines | 13th element type, transient [ref:formats/brainrot_sims.md §6] |
 | schedule (3 rows) | **world** clock wall in the hub; on HUD only if a test shows players miss events | STB shows it MR on HUD; collection-sim keeps the rest on boards |
 | show countdown | world board from Monday | days-hh-mm |
 | update board | world sign beside the keypad: version + 1-3 lines of news | no patch-notes panel |

@@ -5,13 +5,13 @@
 > Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
 > build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
 > is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
-> research workspace; frames: `references/frames/horror_hide/` (with [[captions]]); island list: [[horror_hide]].
+> research workspace; frames: `references/frames/horror_hide/` (with [[frames/horror_hide/captions|captions]]); island list: [[formats/islands/horror_hide]].
 
 Written 2026-11-30 for the v3 upgrade of `fortnite-map-builder`. Metrics: Epic API, 7 full days 23-29 Nov 2026 [api]
 (`fn_platform.py island / top / find / words`, plus the daily values in `S/epic/metrics.jsonl`). "Growth" = players
 Fri-Sun / Mon-Wed divided by the platform's 1.38. Frames: 16 long videos and 4 Shorts pulled, 3 frames + thumbnail each,
 all looked at (contact sheets in `S/v3/frames/horror_hide/sheets/`, picks with captions in `.../picks/`). Sizes are read
-off 1280x720 frames as % of screen height (H) / width (W), +-1 point. Rejected frames are listed in [[captions]].
+off 1280x720 frames as % of screen height (H) / width (W), +-1 point. Rejected frames are listed in [[frames/horror_hide/captions|captions]].
 Helper scripts: `S/v3/work_horror/` (daily values, sub-group medians, robust D1, palettes).
 
 ---

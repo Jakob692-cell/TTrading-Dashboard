@@ -6,7 +6,7 @@
 > Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
 > build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
 > is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
-> research workspace; frames: `references/frames/brainrot_sims/` (with [[captions]]); island list: [[brainrot_sims]].
+> research workspace; frames: `references/frames/brainrot_sims/` (with [[frames/brainrot_sims/captions|captions]]); island list: [[formats/islands/brainrot_sims]].
 
 Research file for the v3 upgrade of `fortnite-map-builder`, written 2026-11-30. Metrics = Epic data API, 7 full days
 23-29 Nov 2026 via `fn_platform.py` [api]. Growth = (players Fri-Sun / Mon-Wed) / 1.38 (the platform's holiday-weekend
@@ -21,7 +21,7 @@ GO UP FOR BRAINROTS l7r4SFjhb1M, InmuJopeGV0, aZiQ6zl0aLM (Short); Steal An Egg 
 (Short, island = guess); GROW THE BRAINROT HSJhgRmagro, re-read pW2ldHzC0Rg; MONSTER COLLECTION vUOXXNM36C0, of8m4t0Mn8E;
 Fight The Brainrot UWC_fWz26R0 (5 months old); Break The Egg OHO0Zf2tV5c; STEAL THE SPRITE! WioxkBaUeJo; Score Goals
 For Brainrots fxuYsNtL4AI (Short); "Steal a Verity" kj9nv-2dW7c (island not identifiable). Rejected frames are listed in
-[[captions]]. YouTube metadata (titles, views) came from the search tool; the watch pages were blocked.
+[[frames/brainrot_sims/captions|captions]]. YouTube metadata (titles, views) came from the search tool; the watch pages were blocked.
 
 ---
 

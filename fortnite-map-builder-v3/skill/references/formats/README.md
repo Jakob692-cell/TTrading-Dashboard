@@ -17,7 +17,7 @@ in [[genre-playbooks]] complement them.
 | [`zonewars`](zonewars.md) | Zone wars / scrims / realistics | zone_wars | 26 / 13 | GO GOATED! Zone Wars 319K/d 31/17; the Last STORM 2v2 40/26 | see file |
 | [`ffa_og`](ffa_og.md) | FFA / pit / OG movement / gun game / brawler | ffa_gungame | 18 / 5 | The Pit 226K/d; CHAPTER 2 FFA [OG MOVEMENT] new, ~30 (weighted); Relentless Battlegrounds new | ffa_og.md |
 | [`teams`](teams.md) | Red vs Blue / Bed Wars / Murder Mystery | team_modes, bedwars, deduction | 16 / 4 (RvB), 29 / 14 (Bed Wars) | MEGA RED VS BLUE 444K/d 34/19; Bed Wars 133K 33/16; Murder Mystery 103K 38/27 | see file |
-| [`brainrot_sims`](brainrot_sims.md) | Steal / collect simulators | steal_collect | 22 / 9 (leaders 46-68 / 31-67) | STEAL THE BRAINROT 450K/d 56/47; GO UP 215K 57/53; GROW 55K 68/67 | brainrot_sims.md |
+| [`brainrot_sims`](brainrot_sims.md) | Steal / collect simulators | steal_collect | 22 / 9 (leaders 46-66 / 32-66, players-weighted) | STEAL THE BRAINROT 450K/d 58/48; GO UP 215K 59/54; GROW 55K 66/66 | brainrot_sims.md |
 | [`animals_evolution`](animals_evolution.md) | One-verb novelty sims (for animals, +1 evolution, eat / drink the X) | clicker_evo | 14 / 2 | THROW FOOD FOR ANIMALS 120K/d 31/9; Eat the Ice Cream 42K 5/1 | see file |
 | [`tycoons`](tycoons.md) | Tycoons / build-a-X | tycoon | 15 / 2 | Star Wars Droid Tycoon 97K/d 59/41; BUILD A SUPERMARKET 64K 15/3 | see file |
 | [`parkour`](parkour.md) | Parkour / deathrun / only up / obby | parkour | 9 / 2 | Only Up 79K/d 27/13; CARS RAMP PARKOUR 143K 11/2 | parkour.md (+ clip-parkour.md) |

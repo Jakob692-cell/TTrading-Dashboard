@@ -8,7 +8,7 @@
 >
 
 Research file for `fortnite-map-builder` v3, key `trends_now`. Written 2026-11-30. It is a trend sheet a map maker
-can act on this week, plus the routine that rebuilds it every Monday. It extends [[trend-radar]] (v2) and
+can act on this week, plus the routine that rebuilds it every Monday. It extends `trend-radar` (PC-only) (v2) and
 [[platform-data]] sections 4 and 7. It does not repeat them.
 
 **Tags.** `[api]` = Epic data API snapshot in `S/epic` (all 286,156 islands, full days 23-29 Nov 2026; the
@@ -19,7 +19,7 @@ Daily numbers are 23 → 29 Nov. `[web:<key>]` keys are listed in section 7. `[y
 references. `[skill:trend-radar]` = v2. `(guess)` = my inference. FFS = the Fortnite-fit score from
 [[fortnite-fit]] §6, written as `FFS n (C1 a, C2 b, C3 c, C4 d, C5 e)`.
 
-**Frames:** 9 videos, 17 picks with captions in [[captions]]. No TikTok page could be
+**Frames:** 9 videos, 17 picks with captions in [[frames/trends_now/captions|captions]]. No TikTok page could be
 read (it returns an empty shell), so YouTube Shorts view counts are the stand-in for TikTok here.
 
 ---
@@ -33,7 +33,7 @@ read (it returns an empty shell), so YouTube Shorts view counts are the stand-in
    - 100 Miles Down the River: 17 Nov → 27 Nov (10 days).
    - Clean The Ballpit!: 15 Nov → 25-26 Nov (10-11 days).
 
-   This contradicts v2 [[trend-radar]] §4 ("a Fortnite version within ~2 months is the observed lag"). Two creator
+   This contradicts v2 `trend-radar` (PC-only) §4 ("a Fortnite version within ~2 months is the observed lag"). Two creator
    accounts port in series: `dab` made Shoot Arrows For Animals and a FISH FOR SECRET ANIMALS 🎣 (7894-9836-5600), and
    `forsgames` made CLEAN THE BALLPIT and SURVIVE YOUR IDEAS [api, creator codes checked]. Skeptic note: the Fish for
    Secret Animals! numbers below (2,205 → 1,035 → 153) belong to a different creator's island (`biene`, 0425-2380-2913);

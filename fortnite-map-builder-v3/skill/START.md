@@ -39,7 +39,7 @@ Graph-Farben: rot = Ablauf, orange = Formate, grün = Systeme, grau = Bilder.
 - [[object-design]] - Objekt-Design: wie Wesen, Eier, Podeste, Stände, Maschinen, Schilder und Seltenheiten aussehen (Größen, Farben, Material, Labels, Hatch-Animation, Brief-Vorlage)
 - [[juice-and-animation]] - Premium-Gefühl: Feedback auf alles, Animations-Baukasten, Upgrade-Gefühl, die ersten 10 s / 60 s / 5 min, Sound-Kit, Premium-Check
 - [[game-feel-rules]] - Spielgefühl für alle Formate: jede Eingabe belohnt, Thumbnail-Versprechen in 5 s, keine langen Wartezeiten, Test-Checkliste
-- [[design-gates]] - Die 8 Gates + Pitch-Vorlage
+- [[design-gates]] - Die 10 Gates (1-8 vor dem Bau, 9 Prüfen, 10 nach Release), Launch-Latte, kurzer Gate-Log + Pitch-Vorlage
 - [[platform-data]] - Alle 286.156 Inseln in Zahlen
 - [[fortnite-fit]] - Passt es zu Fortnite? (Score, Umbau-Regeln)
 - [[hud-native]] - HUD: Fortnite-eigene Anzeigen
@@ -58,7 +58,7 @@ Graph-Farben: rot = Ablauf, orange = Formate, grün = Systeme, grau = Bilder.
 - [[boxfight-abilities-performance]] - Box Fights & Performance
 
 ## Nur auf dem PC (v2, unverändert)
-`genre-playbooks`, `device-cookbook`, `roblox-hits`, `monetization`, `verse-gotchas`, `devices-and-assets`, `testing-and-publishing`, `library/` - erscheinen hier, sobald v3 über deinen Skill-Ordner installiert ist.
+`genre-playbooks`, `device-cookbook`, `roblox-hits`, `monetization`, `verse-gotchas`, `devices-and-assets`, `testing-and-publishing`, `library/`, `mcp-tool-map`, `mcp-editor-workflow`, `t3d-prefabs`, `trend-radar`; Skripte außer `fn_platform` / `yt_search` / `yt_frames` - erscheinen hier, sobald v3 über deinen Skill-Ordner installiert ist.
 
 ## Skripte
 `scripts/fn_platform.py` (Daten aller Inseln), `yt_search.py`, `yt_frames.py` - im Terminal, nicht in Obsidian.

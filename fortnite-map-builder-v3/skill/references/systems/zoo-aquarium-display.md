@@ -46,7 +46,7 @@ What differs between the retaining three and the rest:
 3. **Peak hour = the creator's show** (MONSTER COLLECTION peak CCU / daily players 1.31) [ref:formats/brainrot_sims.md §11 point 3].
 
 Roblox shows the same split. **Build a Zoo** (Century Farmers) is the zoo-themed hit: buy eggs off a conveyor that
-upgrades by tier, hatch them on your land tiles, animals earn while offline (24 h stored), mutations up to x12,
+upgrades by tier, hatch them on your land tiles, animals earn while offline (24 h stored - Build a Zoo's value; ours: 8 h cap, [[systems/collection-sim]] §2), mutations up to x12,
 "big animal" showcase platforms, a meteor shower every ~25-30 min [web:ozc-baz-money]; ~10,134 concurrent at one
 snapshot, ~456M visits [web:rowatcher-baz] (re-fetched: the same page also shows 584 online / 534M in a sidebar, so it mixes dates; shape only). Its zoo is the base; the loop is [[systems/pet-egg-hatch]] with a conveyor.
 "Steal A Zoo!" peaked at 976 concurrent [web:rowatcher-saz]. Classic museum / zoo tycoons (Museum Tycoon: build rooms,

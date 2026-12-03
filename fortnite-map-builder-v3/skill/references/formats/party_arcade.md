@@ -5,7 +5,7 @@
 > Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
 > build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
 > is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
-> research workspace; frames: `references/frames/party_arcade/` (with [[captions]]); island list: [[party_arcade]].
+> research workspace; frames: `references/frames/party_arcade/` (with [[frames/party_arcade/captions|captions]]); island list: [[formats/islands/party_arcade]].
 
 Cluster key `party_arcade`. Snapshot: Epic API, 7 full days 23-29 Nov 2026 [api]. 3,339 islands match the cluster rule, 134
 of them above 1,000 players a day; cluster medians 28 min/player/day, 21 min/session, 1.26 sessions/day, D1 16 %, D7 5 %

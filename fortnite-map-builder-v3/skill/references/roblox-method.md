@@ -8,7 +8,7 @@
 > Research file of the v3 upgrade (2026-11-30), kept close to the original report so that every rule keeps its
 > evidence tag. `fn.py` in the tags is `scripts/fn_platform.py` (same data, the commands take a snapshot folder).
 > Paths that start with `S/` point into the research workspace of that day and are not part of the skill; the
-> frames named as picks are in `references/frames/roblox_method/` with a [[captions]]. Corrections that the full platform
+> frames named as picks are in `references/frames/roblox_method/` with a [[frames/roblox_method/captions|captions]]. Corrections that the full platform
 > snapshot made necessary are marked **[lead]**.
 
 Adds the missing *approach* to [[roblox-hits]] (games), [[simulator-design]] (loop numbers) and
@@ -77,7 +77,7 @@ API 23-29 Nov 2026 via `fn.py`, `[list]` = fortnite.gg list file, `[yt:<id> fN]`
 | Session end | "2 elims to Gold II" under the rank bar, best streak saved. | "Vault earns while you are away (cap 8 h)", next rare drop on a board. |
 | Come back | 3 daily trackers [E-TRACK], weekly leaderboard reset on a fixed day, Saturday "double bounty hour" with a wall countdown (Real Time Clock) [E-EVENT]. | Offline earnings on join [E-LEGO pattern], restock every 5 min, hourly rare-chest event, weekly show. |
 | Live ops | Weapon pool follows Fortnite's season; one weekly modifier. | Each Fortnite season's weapons = a new collection set; event chests. |
-| Check | Sessions per player/day target >= 2.0 (1v1 Build Fights 2.24, Murder Mystery 2.81 [api]). | Target the sim band: D1 >= 44, D7 >= 30, >= 2 sessions/day [api]. |
+| Check | Sessions per player/day target >= 2.0 (1v1 Build Fights 2.24, Murder Mystery 2.81 [api]). | Launch bar: D1 >= 40 % and >= 2.0 sessions/day ([[design-gates]] gate 10); the retaining sim band sits at D1 44, D7 30 [api]. |
 Unverified build detail: showing a real weapon on a pedestal (item spawner or prop) and per-player streak ladders need the device cookbook; an Item Granter's cycle index is per device [skill: report 15].
 
 ## 3. (c) The first 60 seconds of a Roblox hit (beat sheet)
@@ -98,7 +98,7 @@ Platform clocks behind it: Roblox counts a first-play bounce under 60 s and at 6
 What actually worked on Fortnite, 23-29 Nov 2026 [api]:
 | Group | Islands (D1 / D7, sessions per player per day) |
 |---|---|
-| Persistent social collection sims (plots, steal or trade, event boards) | GROW THE BRAINROT 68/67, 3.80 - MONSTER COLLECTION 58/48, 2.80 - GO UP FOR BRAINROTS 57/53, 6.15 - Fight The Brainrot 57/44, 3.64 - STEAL THE BRAINROT 56/47, 3.98 - Brainrot Card Tycoon 55/39 - STEAL THE OIL TYCOON 49/41 - Steal An Egg 46/31, 2.32 |
+| Persistent social collection sims (plots, steal or trade, event boards) | GROW THE BRAINROT 66/66, 3.80 - MONSTER COLLECTION 63/50, 2.80 - GO UP FOR BRAINROTS 59/54, 6.15 - Fight The Brainrot 61/47, 3.64 - STEAL THE BRAINROT 58/48, 3.98 (players-weighted, re-run 2026-12-03) - Brainrot Card Tycoon 55/39 - STEAL THE OIL TYCOON 49/41 - Steal An Egg 46/32, 2.32 |
 | One-verb novelty sims and plot tycoons | Eat the Ice Cream 5/1, 1.14 - Drink The Ocean 6/2, 1.14 - +1 MECH EVOLUTION 6/-, 1.10 - MY SNOW CABIN 7/1 - BREAK THE MOUNTAIN 12/2, 1.13 - BUILD A SUPERMARKET 15/3 - NUKE YOUR CITY 16/2 - Ski Jump / Shoot Arrows For Animals 19/3, 19/0 - THROW FOOD FOR ANIMALS 31/9, 1.70 (120K players/day, trend 0.59) |
 | PvP and social classics | 1v1 Build Fights 41/27, 2.24 - Murder Mystery 38/27, 2.81 - MIC UP 42/25, 4.36 - PILLARS 33/18, 1.51 - Bed Wars 33/16 - BOX PVP 29/16 |
 | Roblox genres ported thinly | 50 FASHION SHOW 24/8 - ZOMBIE TRAIN [DEAD RAILS] 20/- (3 days) - Aetheria (RPG) 18/17, trend 0.43; "doors", tower defence and devil-fruit titles in the snapshot: under 120 players/day (snapshot covers 6,046 of 286K islands) |

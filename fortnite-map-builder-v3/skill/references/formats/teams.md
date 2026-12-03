@@ -5,7 +5,7 @@
 > Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
 > build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
 > is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
-> research workspace; frames: `references/frames/teams/` (with [[captions]]); island list: [[teams]].
+> research workspace; frames: `references/frames/teams/` (with [[frames/teams/captions|captions]]); island list: [[formats/islands/teams]].
 
 Snapshot 23-29 Nov 2026 (Epic API, [api]); 20 videos pulled, frames of 17 looked at (list in section 14). Frames live in
 `S/v3/frames/teams/` (contact sheets in `sheets/`), picks with captions in `references/frames/teams/`.

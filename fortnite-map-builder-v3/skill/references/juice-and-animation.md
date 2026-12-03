@@ -10,13 +10,24 @@
 > and `_juice_notes/` `uefn-tools.md` (UEFN up to v43.10), `juice-craft.md` (the leaders), `audit.md` (our gaps).
 > **No leader publishes timings and frames are silent:** every millisecond is a (default) to tune on a 60 fps capture.
 >
+>
+> **Three limits to say in every feel answer.** (1) **Feel alone does not retain:** on a live map, put his D1 and
+> sessions next to the launch bar of [[design-gates]] gate 10 (persistent sims D1 >= 40 % and >= 2.0 sessions; PvP
+> D1 >= 30 % / D7 >= 15 %) - under it, name the missing hooks ([[retention-hooks]] §5) next to the feel pass, never
+> call the numbers fine. (2) **What Fortnite cannot do** (§1, end): no hit-stop, no controller haptics, no per-player
+> time dilation, Verse reacts one round trip late (so Verse juice starts with a motion that hides the ping), no Verse
+> control of VFX size. (3) **Scope:** a feel pass works on things that already exist - motion, sound, number roll-ups,
+> a material step on the touched object. A new object, sign, light or light change, colour rim, world text or HUD
+> transient is scope ([[design-gates]] scope trace): it needs his words or the genre's frames, otherwise it is a
+> one-line offer. Native verbs (shoot, hit, build) stay native.
+>
 > **How it relates:** [[game-feel-rules]] = the rules and caps (what must happen, what is never allowed);
 > **this file** = the concrete recipes, the animation kit and the build path for each. [[object-design]] = what an
 > object looks like (size, material, rarity ladder, reveal steps); this file = how it moves and sounds. Verse here is
 > structure, not compiled code: names from Epic's docs are written plain, the rest is marked (verify in digest) -
 > check every name against the project's Verse digest first ([[verse-gotchas]]).
 
-Tags: `[web:key]` source (key lists in `_juice_notes/uefn-tools.md` and `juice-craft.md`), `[yt:id fN]` frame seen,
+Tags (provenance:The research notes (`_juice_notes/`, `_design_notes/`, `_feel_notes/`) are not shipped with the skill: tags that point to them are provenance only, not something to open.): `[web:key]` source (key lists in `_juice_notes/uefn-tools.md` and `juice-craft.md`), `[yt:id fN]` frame seen,
 `[ref:file §n]` this skill (`[ref:juice-craft §n]` = the note `_juice_notes/juice-craft.md`), `[audit n]` gap n of
 `_juice_notes/audit.md`, `[owner]` his brief, `(calc)` arithmetic, `(default)` start value, `(guess)` inference.
 
@@ -70,14 +81,15 @@ it, through motion, sound, numbers and visible world change, scaled by importanc
 | T0 native verbs | shoot, hit, build, edit, jump | native | native | native | native |
 | T1 every custom input, frequent result | press, pickup, collect, buy, place, rep, checkpoint, item grant | <= 1 s | 5-15 % scale, 3-5 cm (default) | 1 short cue, 2-3 variants, pitch chain | me (+ nearby at the source) |
 | T2 milestone | upgrade, level / rank up, zone, Rare / Epic reveal, steal delivered, round win | 1-2 s | 15-30 %, drop-ins 1.5-3 m (default) | 2-3 note cue | me + players in view |
-| T3 peak | Legendary+, rebirth, record, #1, victory | 2-3 s; a hatch / roll reveal 2-3 s only for 1-in-10K+ tiers, other Legendary / Mythic reveals <= 1.5 s [ref:game-feel-rules §3] | 30 %+, size step 1.3x (default) | own stinger after a 200-300 ms hold | server line |
+| T3 peak | Legendary+, rebirth, record, #1, victory | 2.5-3 s for rebirth, record, victory; a hatch / roll reveal 2.5-3 s only for 1-in-10K+ tiers, Legendary / Mythic reveals <= 1.5 s [ref:game-feel-rules §3] | 30 %+, pop to 1.3x, held, then settles to its tier size ([[object-design]] §3) (default) | own stinger after a 200-300 ms hold | server line |
 
 Lengths [ref:juice-craft §0]. **Sequence, don't stack:** one thing moving per screen region; the centre box (30-70 %)
 stays empty except the core verb, the prompt and a T3 reveal on its object [ref:hud-budget (f) rule 2].
 
 **What the leaders do.** Their *constant* layer is crisp and we copy it fully: label stacks over every creature
 [yt:82z_cffBsJY f2], red spend deltas "-$906 B" over the money [yt:RF_HLqNWwPg f2], "+$/s" deltas and coins popping
-toward the camera [yt:q0EgfmnsDzM f1], the Pillars icon flipping to a gift with "+XX XP" every 6 s [yt:k1QRo8s8XBA f3],
+toward the camera [yt:q0EgfmnsDzM f1], the Pillars icon flipping to a gift with "+XX XP" every 6 s [yt:k1QRo8s8XBA f3] (the item is copied, the XP toast is not:
+XP stays an Accolade on eliminations / round wins, [[game-feel-rules]] §5),
 every resource flying to its container [web:funovus]. Their *peaks* add the cheap layer (rays, rainbow vignette, cloud
 puff [yt:J3FMWcgqyhk f1; yt:KiJ1jkt3T7A f2]): we keep **size and hold** and rebuild the rest crisp [ref:juice-craft §2].
 
@@ -242,7 +254,7 @@ values (default) from [ref:juice-craft §4] unless tagged.
 | Cannot afford / locked (T1) | dip still happens; soft "nope", 2 descending notes <= 200 ms | price shakes ±6 px x 3 / 300 ms, red; money text red once | 300-1300 "Need $1.2K more" or mini bar; nearest earn source pulses | - | recipe 14; never a dialog or offer [ref:game-feel-rules §8] |
 | Stat up / "+1" rep (T1) | rep sound, pitch climbs with the streak, reset after 1 s idle | "+1" at the body, summed per 0.5 s [ref:training-plus1 §3]; stat rolls | stat pops 1.2 in 150 ms with the delta | the proxy object changes (treadmill stripe, backpack size) | recipes 4, 11, 12 |
 | Level up (T2) | 3-note rising stinger | level number 1.0 -> 1.35 Back out, colour step; XP bar swipes empty in 200 ms and refills the overflow | 600-2000 "LEVEL 12 - +10 % SPEED" HUD Message Zoom 2 s; Small accolade at most every few min | the unlock appears (door opens, pad lights) | recipes 15, 25; [web:hudmsg] |
-| Rebirth (T3) | -10 s: bar pulses every 2 s, machine light on; t 0 whoosh rising 600 ms | 0-600 base objects sink in a wave, 40 ms per item, 200 ms EaseIn each; 600-900 silence and stillness | 900-1300 deep chord, "x2.5 CASH" world text 0 -> 1.3 -> 1.0, HUD multiplier rolls; 1300-3000 first slot drops back in with the new trim; celebration pose; server line for notable counts | base trim material = rebirth tier | recipes 4, 20, 24; first buys of the new run land in 2-3 s |
+| Rebirth (T3) | -10 s: bar pulses every 2 s, machine light on; t 0 whoosh rising 600 ms | 0-600 base objects sink in a wave, 40 ms per item, 200 ms EaseIn each; 600-900 silence and stillness | 900-1300 deep chord, "x2.5 CASH" world text 0 -> 1.3 -> 1.0, HUD multiplier rolls; 1300-3000 first slot drops back in with the new trim; celebration pose (offer only, [[fortnite-fit]] §4); server line for notable counts | base trim material = rebirth tier | recipes 4, 20, 24; first buys of the new run land in 2-3 s |
 | Hatch Common / Uncommon (T1) | dip + click | wobble 300 ms; crack, shell pops off 150 ms | pet pops 200 ms, label pops; index "+1 / 171" | pet hops to its pedestal | recipes 18, 19; total <= 1 s |
 | Hatch Rare / Epic (T2) | same | wobble ramp 600 ms; crack light in tier colour at the end; tier stinger | label in tier colour, one spin | pedestal strip in tier colour | total ~1.5 s |
 | Hatch Legendary / Mythic (T3) | same | ramp 600 ms + 200 ms hold; crack light steps through the tiers up to the true one, 100 ms and +1 pitch per step | pet at 1.3x, held 0.5 s, "NEW!"; Small accolade | pedestal + server line | total <= 1.5 s (cap of [ref:game-feel-rules §3] unless the tier is 1-in-10K+); never show a higher tier and retract [web:clark09] |
@@ -253,7 +265,7 @@ values (default) from [ref:juice-craft §4] unless tagged.
 | Hit / defeat creature (T0-T2) | native hit sound + damage number [ref:hud-native §4]; defeat: deeper sound, hold 150 ms (boss 500 ms) [web:ssb-hitlag] | idle pause 60-80 ms, squash 10 %, white 50 ms, knockback 30-60 cm; defeat: pop 1.2 -> 0 in 200 ms, 3-5 coins hop out (300 ms arc) and fly to me | HP lag bar trails 300 ms; "+X" green; boss: server line | drop pile, then respawn pop | recipes 9, 23; 2-3 defeat variants [web:nijman-gd] |
 | Elimination, PvP (T1) | native alert + feed | own kill sting to the killer, +1 semitone per elim this round [audit 5] | "+200" siphon number pops over the health bar; stat line pulses 115 -> 100 % with accent colour 300 ms [audit 5, 6] | - | Audio Player instigator only; Score Manager |
 | Round start / cage open, PvP (T2) | tick per second, pitch up for 3-2-1, digit pops 120 -> 100 % in 150 ms [audit 1] | at 0: "GO" sting to all; barrier dissolves 200 ms or drops | "FIGHT" 1 s top-centre, HUD Message Zoom [audit 2] | cages open | §5b |
-| Round win, PvP (T3) | own win sting + native slow motion [audit 7] | "#1 of 16 - 4 ELIMS"; everyone else "#5 of 16" | winner's cage gets a gold rim next round; Medium accolade | gold rim seen by the lobby [audit 4] | ~5 s total [ref:owner-preferences §6] |
+| Round win, PvP (T3) | own win sting + native slow motion [audit 7] | "#1 of 16 - 4 ELIMS"; everyone else "#5 of 16" | Medium accolade; offer: the winner's cage gets a gold rim next round (a new visible element - only with his yes) | (offer) gold rim seen by the lobby [audit 4] | ~5 s total [ref:owner-preferences §6] |
 | Checkpoint (T1) | bright 2-note chime, a step higher on each consecutive stage; pad sinks 4 cm and lights in the zone colour | stage number rolls 11 -> 12 with bounce | "STAGE 12 / 40" 2 s [ref:game-feel-rules §2] | pad stays lit | recipe 8 |
 | New zone (T2) | music layer crossfades over 1.5 s; sky switches exactly at the border [ref:owner-preferences §3] | title card "ZONE 2 - CANDY CLIFFS" slides in, 2 s | Small accolade; first entry only a 1.5 s camera reveal (verify cost) | zone's best item in view from the entry | Patchwork layer; HUD Message Slide |
 | Daily / offline (T2) | join: bottom-centre toast 3 s "Welcome back - +$4.2M" (event-banner cap [ref:game-feel-rules §3]) | money rolls old -> new over 1.5 s with icons from the base | stamp board: gift box shakes 400 ms, lid pops, reward flies; today's stamp punches in | tomorrow's stamp shows the next reward [yt:pW2ldHzC0Rg f3] | recipes 10, 11, 15 |
@@ -273,13 +285,13 @@ itself ("$1/S shack" vs "$6,357,104/S mansion") [yt:Z4aGV-bA7O8 thumb].
 |---|---|---|
 | Base / plot | next module (floor, wing, slot row) drops in; trim material steps a tier; slot count sign rolls "8/8" -> "8/12" | recipe 20, then new empty slots breathe |
 | Machine / earner | tier mesh swap or a stacked module; MI one tier up (Basic / Gold / Diamond / Rainbow [yt:StAW64k0HIY f1]); one more moving part; its "$/s" sign rolls up | pop-out old 0.9, pop-in new 1.1 -> 1.0 [audit 28]; rising two-note sound |
-| Pet / creature | size step x1.0 -> 1.15 -> 1.3 by tier, material swap, idle gains a turn or hover [ref:object-design §3] | reveal turntable (recipe 19) |
+| Pet / creature | size step per [[object-design]] §3 (x1.15 Rare ... x2.5 Exotic), material swap, idle gains a turn or hover [ref:object-design §3] | reveal turntable (recipe 19) |
 | Stat (speed, luck, capacity) | a proxy object: treadmill stripe colour, backpack grows, pickaxe tier material, luck dial segment lights | stat pops 1.2 in 150 ms; the effect felt in the next 5 s (faster run, bigger haul) |
 | Collect pad / storage | pad grows one size step or gains a rim colour; floor text cap rises | pad drop-in |
 | Rebirth | base trim and pedestal rims in the rebirth colour; multiplier sign on the machine | §3 rebirth row |
-| PvP rank / winner kit | rank badge tier colour; winner's cage gold rim; weapons flip in rarity colour [audit 3-4] | round-start reveal |
+| PvP rank / winner kit | rank badge tier colour (only where he asked for ranks); the winner's Legendary pops into the quickbar with its sound; offer only: winner's cage gold rim [audit 3-4] | round-start reveal |
 
-**Shown level, always:** level in the world (sign, pip row of 3-5 lights, material tier) (default); the next price on
+**Shown level, always** (sims, tycoons, hubs; in PvP only what he asked for): level in the world (sign, pip row of 3-5 lights, material tier) (default); the next price on
 the object, breathing when affordable (recipe 3). **Before / after:** two stills at 10 m; a tester names the change
 without the HUD; every shown rate rises >= 10-20 % (guess) [ref:game-feel-rules §5].
 
@@ -319,21 +331,26 @@ horizons on screen: next buy <= 1 min, floor 3 / zone 2 <= 5 min, rebirth 15-25 
 | s | Sees (motion) | Hears | Gets |
 |---|---|---|---|
 | 0 | spawn in my cell, enemy cells 1-2 tiles away [ref:game-feel-rules §1]; cage rim breathing | spawn whoosh + low cage hum | control, building allowed |
-| 1.0 / 1.3 / 1.6 | loadout reveal: three weapon names flip in top-centre under the pill (one transient, outside the centre box [ref:hud-budget (f) rules 2, 10]), rarity colour, 0.3 s apart, weapons appear in the quickbar in the same rhythm [audit 3] | one tick per flip, rising | the round's random kit |
+| 1.0 / 1.3 / 1.6 | loadout reveal **in the quickbar itself**: the weapons appear one by one, 0.3 s apart, each with its rarity sound; no weapon-name text line - the quickbar already names them and he had kit names next to it removed [ref:owner-preferences §8] [audit 3] | one tick per weapon, rising | the round's random kit |
 | 2 / 3 / 4 | "3", "2", "1" top-centre, each pops 120 -> 100 % in 150 ms, last 3 s larger | tick per second, pitch up | - |
 | 5 | "GO": barrier dissolves 200 ms or drops; "FIGHT" 1 s, Zoom intro [audit 2] | GO sting to all | the fight |
 | 5-8 | first shots; first native damage number by 8 s [audit 31] | native weapon + hit sounds | damage numbers |
-| 8-10 | first trade; winner of last round visible by the gold rim on his cell [audit 4] | - | status seen |
+| 8-10 | first trade; (only if he approved the rim) winner of last round visible by the gold rim on his cell [audit 4] | - | status seen |
 
 **First 60 s:** a feedback event every <= 5 s alive [audit 32] (guess); first elimination by 60 s
 [ref:game-feel-rules §4]: native alert + own sting + "+200" siphon pop + stat pulse; eliminated = "#n of 16 · +1 game"
-+ "NEXT ROUND IN ~1:40", then spectate [audit 8]; phase start = rising cue; "FINAL 2" transient + music sting; ceiling
-lights warm -> red over the last phase by a material parameter [audit 9]. **First 5 min:** 1-2 rounds of <= 3 min
++ "NEXT ROUND IN ~1:40" as one line, then spectate [audit 8]; phase start = rising cue; "FINAL 2" transient + music
+sting; offer only (a light change): ceiling lights warm -> red over the last phase by a material parameter [audit 9].
+**Transient budget box / 1v1:** one transient at a time [ref:hud-budget (f)] - the countdown digits, "FIGHT", one
+round-end line; a streak = sound + Accolade at 3 / 5 / 10, a pill only if he asked; nothing persistent beyond his
+budget of 2. **First 5 min:** 1-2 rounds of <= 3 min
 ended by the storm [ref:level-metrics-and-speed §5 rule 4], gap <= 15 s [ref:game-feel-rules §3], each ending with win
 sting + native slow motion + placement for all [audit 7]; streak pills at 3 / 5 / 10, <= 1 s [audit 23]; a new player
 kills by minute 2 [web:hunt].
 **Pillars variant:** spawn on my pillar; the next-item icon counts 3-2-1 with ticks and flips to a gift at 0 with a
-pop; the item auto-equips with a grant sound; "+XX XP" pops; repeat every 6 s [ref:pillars §; yt:k1QRo8s8XBA f3].
+pop; the item pops into the quickbar with its rarity sound and auto-equips; repeat every 6 s. XP stays an Accolade on
+eliminations / round wins (every 2-10 min) - the leaders' 6 s XP toast is not copied [ref:formats/pillars §4;
+ref:game-feel-rules §5; yt:k1QRo8s8XBA f3].
 Rarity of the granted item = sound step (common tick, epic chime, legendary sting) (default).
 
 ### 5c. Parkour
@@ -354,11 +371,13 @@ best ("-0.4 s" green), a visible later section from a high point (next goal), a 
 ## 6. World idle life and anticipation
 
 **Idle life** - the world moves when nobody acts (the "alive" he means, at no particle cost):
-- In any still the player sees >= 3 slow motions: creatures bob / walk, belts run, rotors turn, lamps breathe, labels
+- Sims, tycoons, hubs, parkour: in any still the player sees >= 3 slow motions: creatures bob / walk, belts run, rotors turn, lamps breathe, labels
   and pads tick every 1 s, other players act [audit 29; ref:juice-craft §6]. Slow (>= 1.5 s cycles), small (<= 5 % of
   the object or <= 10 cm / 15 deg), out of sync, out of the centre band, paused during carry and reveals;
   material-driven, never a Verse loop per object (§8).
-- PvP premium: lights, logos, screens and spectator boards only, never on the fight floor; the logo flashes once on
+- PvP (box, 1v1, zone wars, FFA - the genre look is an empty arena [ref:owner-preferences §3]): players, the native
+  storm and lit elements that already exist count as motion; never add props, lights or boards to reach a count.
+  Where a logo, screen or spectator board already exists: never on the fight floor; the logo flashes once on
   every round win (element flash) [audit 10, 29].
 
 **Anticipation** - the half of juice we forgot [audit 39]:
@@ -453,7 +472,8 @@ Every build before showing it: private code, fresh account, 60 fps capture **wit
 | 8 | Every upgradable object shows its level in the world; every level / rank up unlocks something visible | walk the base; list levels 1-5 |
 | 9 | Nothing appears or disappears instantly | watch 10 appearances |
 | 10 | Reveals: >= 3 tiers distinct in length, sound and size; low <= 1 s, Legendary / Mythic <= 1.5 s, 2-3 s only for 1-in-10K+ tiers; honest anticipation | stopwatch 10 reveals [ref:game-feel-rules §3] |
-| 11 | Idle: a 10 s no-input capture shows motion in every third of the screen; slow (>= 1.5 s), small, not in sync | capture [ref:juice-craft §8] |
+| 11 | Idle (sims, tycoons, hubs, parkour; PvP: §6 PvP line): a 10 s no-input capture shows motion in every third of the screen; slow (>= 1.5 s), small, not in sync | capture [ref:juice-craft §8] |
+| 11b | Scope: nothing new visible (object, sign, light change, rim, world text, HUD transient) without his words or the genre's frames | list new visible things against the spec's sources |
 | 12 | Next goal visible in 10 of 10 random stills | [ref:game-feel-rules §12 #19] |
 | 13 | Dead seconds: no run > 3 s without sound, motion or number reacting to me in the first 5 min | count on the capture (guess) [audit 40] |
 | 14 | Reward interval N of §0 holds in minutes 1, 5 and 20; sims >= 12 rewarded events in minute 1 | count per minute (guess) [audit 32] |
@@ -481,7 +501,8 @@ Every build before showing it: private code, fresh account, 60 fps capture **wit
 | 3-5 min | free play | a T2 moment of his own; three horizons visible; dead runs > 3 s: 0 |
 | 5 min | asked: "what did you get, what's next?" | names >= 2 rewards and the next goal unprompted; would keep playing (yes / no) |
 
-Write the counts into the gate-9 log next to the speed numbers. A fail on 1-17 or 20 blocks showing the build.
+Write the counts into the gate-9 log next to the speed numbers. A fail on 1-9, 11b, 13, 17 or 20 blocks showing the
+build; the others (their pass values are partly (guess)) are reported with the measured value.
 
 ---
 

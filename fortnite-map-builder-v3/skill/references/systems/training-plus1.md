@@ -18,7 +18,7 @@
 ## 0. The one thing to understand first
 
 **No - the "+1 stat" sim as its own game does not retain on Fortnite.** Not one "+1"-titled island passes the gate
-(D1 >= 30 and >= 1.8 sessions per player per day; CONFLICT: section 8 and [[systems/collection-sim]] §8 use D1 >= 40 / 2.0, design-gates.md §233 says sims D1 >= 44 - pick one before quoting). Training retains only as **the key that opens a collection
+(D1 >= 30 and >= 1.8 sessions per player per day - the market sorting line; the launch pass for a training map is the one-verb row and, inside the collection skeleton, the persistent-sim row of the launch bar in [[design-gates]] gate 10). Training retains only as **the key that opens a collection
 sim**: the stat you train decides which zone you can enter, which guardian you outrun, which egg you can lift. The
 egg or creature then lives in your base and earns. The stat is the ticket, never the product.
 

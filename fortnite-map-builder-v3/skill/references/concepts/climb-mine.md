@@ -26,9 +26,11 @@ verb is native movement (C1 = 3) where the pickaxe-on-props verb scores 2, and t
 - Vorbilder: GO UP FOR BRAINROTS (215.121/Tag, D1 59 %), Only Up Fortnite! (78.813/Tag, D1 28 %). Fällt durch: Jump For Eggs (D1 25 %), weil der Sprungwert vom Trainings-Pad kommt statt vom Klettern und keine Uhr unter einer Stunde läuft; Climb Scary Worm Tower (D1 11 %) ist nur ein Lauf ohne Basis.
 - Passt zu Fortnite: 8/10 - eigene Verse-Ökonomie plus Stats-Block
 - Tempo: erste Aktion nach ~3 s (Etage 1 ist ein Sprung vom Spawn), erstes Wesen daheim <= 30 s, keine Runden (Endlos-Session), Pause 0 s, Sturz zurück ins Spiel <= 10 s
+- Gefühl: alle <= 10 s eine Belohnung (Etage, Fund, Kauf); erste 10 s: Sprung auf Etage 1 mit Lande-Ton, die Höhenzahl rollt; Kauf: das Nest wächst sichtbar
 - HUD: Fortnite-eigen + 3 eigene Elemente (Stats-Block unten links, nächste Uhr oben links, aktive Boosts unten rechts nur während eines Boosts) + 1 kurze Server-Zeile
 - Clip: Ring glüht auf Etage 6, Blitz schlägt ein, ein Mythic-Sparkit springt raus, zwei Spieler hechten hin - der Gewinner springt ins Sturmauge und fällt 45 m bis vor sein eigenes Nest
-- Wiederkommen: Donnerschlag alle 5 Min. auf einer Blitzstange - wer zuerst dran ist, kriegt das Charged-Sparkit / Aurora-Legendary für alle alle 2 h, Nest verdient offline (8 h), Tagescode, Samstag 21:30 MEZ „THE BIG ONE"
+- Wiederkommen: Donnerschlag alle 5 Min. auf einer Blitzstange - wer zuerst dran ist, kriegt das Charged-Sparkit / Aurora-Legendary für alle alle 2 h, Nest verdient offline (8 h), Tagescode, Samstag 21:30 MEZ „THE BIG ONE"; fair: Neulinge 15 Min. nicht vom Turm zu stoßen beim Tragen, Gewinner setzt den nächsten Schlag aus, kein PvP, nichts Bezahltes am Blitz
+  (Das Verb allein hält niemanden - es halten die Basis, die verdient, andere Spieler in Reichweite und die Uhren.)
 - Schwachstelle: GO UP ist der einzige Kletter-Sim, der hält - alle anderen (auch Jump For Eggs mit Basis, Index und Codes) liegen bei D1 <= 27 %; „Sparkits" zieht null Klicks, und ob der Sprung pro Spieler per Gerät stufbar ist, zeigt erst der Test am Tag 1.
 ```
 
@@ -338,7 +340,7 @@ floors, nothing paid near Thunderstrike, Aurora or a spawn.
 | 16 | waits occupied | Thunderstrike warning is 60 s of climbing toward the rod, never standing; the swim back is <= 10 s with the Spire in view |
 | 17 | fixed beat | income +$ every 1 s, a bolt somewhere in view every few seconds, a landing every 2-4 s while climbing |
 | 19 / 20 | next goal visible, <= 1-3 min away | "next floor at 140" in the stats block + the floor sign; purchase gap <= 90 s (sim p90 91 s - tune the jump curve if the stopwatch says more) |
-| 22 | >= 3 reveal tiers | bolt colour by tier: white (Common-Rare), purple-white (Epic), gold-white (Legendary), red-cyan double strike + 2 s reveal (Mythic+) |
+| 22 | >= 3 reveal tiers | bolt colour by tier: white (Common-Rare), purple-white (Epic), gold-white (Legendary), red-cyan double strike + <= 1.5 s reveal (Mythic+; 2.5-3 s only 1-in-10K+, [[game-feel-rules]] §3) |
 | 24 | broadcasts Legendary+ only | "LEO GRABBED A CHARGED MYTHIC" <= 3 s, <= 1 per ~30 s per server |
 | 27 | fair deaths | every bolt ring glows 1 s + crackle sound before it strikes; vanes have a 2-3 s safe window; no instant death while in the air - the fall ends in the sea |
 | 28 | lost progress | a fall costs the carried Sparkits and <= ~1 min; Roost, jump and cash never; rejoin keeps all but the carry |
@@ -400,7 +402,7 @@ carry loss < 1 trip in 5 below floor 5, ~1 in 3 on floors 7-8 (sim inputs 12 / 2
 Surge 15-min grid, 5 min long; Aurora every 2 h at hh:40 (even hours), 3-min window; daily code 00:00 UTC; show Sat
 20:30 UTC. Static: 5 = one Charged Sparkit.
 
-**Server: 6 players** (leaders 4-8; GO UP's board shows 4 rows [g9]). Newcomer shield 15 min. Offline cap 8 h.
+**Server: 6 players** (leaders 4-8; GO UP's board shows 4 rows [g9]). Newcomer carry shield 15 min ([[retention-hooks]] §3; no base can be stolen from here, so no base shield). Offline cap 8 h.
 
 ---
 

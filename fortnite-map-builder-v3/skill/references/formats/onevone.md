@@ -5,7 +5,7 @@
 > Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
 > build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
 > is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
-> research workspace; frames: `references/frames/onevone/` (with [[captions]]); island list: [[onevone]].
+> research workspace; frames: `references/frames/onevone/` (with [[frames/onevone/captions|captions]]); island list: [[formats/islands/onevone]].
 
 Snapshot 23-29 Nov 2026 (Epic API, 286,156 islands) [api]. Cluster: 315 islands with >= 1,000 players a day, together
 4.38 M players a day; medians 24 min/player/day, 15.3 min/session, 1.52 sessions/day, D1 27 / D7 11 [api]. 308 of the 315

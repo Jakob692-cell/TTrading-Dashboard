@@ -4,7 +4,12 @@
 > or built - after gates 1-3 (`SKILL.md`), together with gate 7 ([[roblox-method]]). This file covers only what
 > differs from the base architecture in [[systems/collection-sim]] (profile, economy tick, clocks, codes, HUD ring,
 > live show): **eggs as the source, hatch odds, pets that boost, fuse / variants, the index**. The why and the leader
-> numbers are in [[brainrot_sims]]; Fortnite fit in [[fortnite-fit]].
+> numbers are in [[formats/brainrot_sims]]; Fortnite fit in [[fortnite-fit]]. How an egg and its reveal look:
+> [[object-design]] §2.2, §3, §4; reveal lengths: the one rule of [[game-feel-rules]] §3.
+>
+> **Every egg or hatch answer states the money line once** (§9, [[systems/sim-monetization]] §9): a paid egg is a
+> paid random item - odds shown at the stand before purchase, `PaidRandomItem`, blocked for restricted players,
+> nothing paid near a luck spin or wheel (rule 4.4.15); better sell passes, not eggs.
 >
 > Status: written 2026-12-03 from the Epic API snapshot of 23-29 Nov 2026 [api], the v3 references, 6 frames of
 > MONSTER COLLECTION and Roblox guides (sources at the end). Numbers tagged **(default)** are starting values to tune
@@ -25,7 +30,7 @@ one-off prize at the end of a run do not. The split, with D1 >= 30 and >= 1.8 se
 | Steal An Egg 6898-9449-5160 | 140,245 | 56.5 | **2.32** | **46 / 32** | stolen egg hatches on a timer (1 m 14 s to 1 h 15 m) into a pet that earns in the base |
 | Be an Egg 5493-3346-9368 | 5,302 | 62.3 | 2.43 | 38 / **8** | passes the bar on day 1, collapses by day 7 (gameplay not seen) |
 | Ride A Pet 1534-2630-5203 | 4,298 | 43.9 | 1.86 | 32 / 12 | borderline (gameplay not seen) |
-| Break The Egg 8440-2283-1538 | 6,737 | 54.8 | 1.76 | 36 / 13 | leaders' HUD skeleton without their rhythm [[brainrot_sims]] §11 |
+| Break The Egg 8440-2283-1538 | 6,737 | 54.8 | 1.76 | 36 / 13 | leaders' HUD skeleton without their rhythm [[formats/brainrot_sims]] §11 |
 | 🐶 PET HEROES ADVENTURE 8039-8238-9814 | 11,172 | 63.5 | 1.29 | 29 / 37 | adventure with pets and a coin hunt (D7 > D1: small returning cohort, trend x3.65) |
 | PET SHOP TYCOON 1228-7329-7095 | 17,962 | 46.7 | 1.37 | 15 / 6 | tycoon skin, fading (trend x0.29) |
 | Sprite Garden ("Epic" unverified: the API row gives no creator) 4220-9404-7987 | 39,614 | 11.1 | 1.21 | 14 / 9 | collect sprites, no economy behind it |
@@ -71,7 +76,7 @@ COLLECTION or Steal An Egg 1:1 (rule 1.6, and the owner's BSE port ended at FFS 
 |---|---|---|---|
 | 1-2 | Profile, currency, income | as [[systems/collection-sim]] §1 rows 1-2 | yes |
 | 3 | Egg stands + egg tables | where pets come from; price, odds list per egg | yes (3 eggs in zone 1, 2 per later zone) |
-| 4 | Hatch moment | the 2 s reveal in rarity colour | yes (it is the toy) |
+| 4 | Hatch moment | the <= 1.5 s reveal in rarity colour (2.5-3 s only for 1-in-10K+, [[game-feel-rules]] §3) | yes (it is the toy) |
 | 5 | Pet catalogue + rarity | species, tier, boost values | yes (6+ tiers, 24+ species) |
 | 6 | Inventory + storage cap | own, sort, delete / sell for coins | yes (cap visible: "37/50") |
 | 7 | Equip team + boosts | the best N pets multiply coins / luck | yes (auto-equip best) |

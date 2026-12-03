@@ -1,7 +1,10 @@
 # Retention hooks - the mechanics that keep players in the game
 
-> **Read when:** every concept at gate 7 ([[design-gates]], come-back) and every "mach krasser" request on a map that
-> already has its loop. Pick hooks for the format, **never all of them**: 3-5 per map, at different horizons (§0, §2).
+> **Read when:** every concept at gate 7 ([[design-gates]], come-back), every single-mechanic request ("bau so ein
+> secret Ei", an event, a steal), and when a launched map misses its D1 / sessions bar ([[design-gates]] gate 10). On
+> "mach krasser" offer at most one hook, as a one-line offer (SKILL.md R2: 1-3 levers, no new system unless asked).
+> Pick hooks for the format, **never all of them**: 3-5 per sim, at most 2 for PvP / party (one "next round", one
+> "tomorrow"), at different horizons (§0, §2).
 > The build of each hook lives in the system blueprints; this file says **which** hook, **why**, **how often**, and
 > **where the line is**. Sims first ([[systems/collection-sim]], [[systems/sim-live-ops]]), then PvP, party, parkour,
 > horror and social.
@@ -32,7 +35,7 @@ it is that I do not want someone else to get it." Four levers stack in that one 
 |---|---|---|
 | Visible clock | "It's 2:40 away - not worth leaving now." The next tick is always closer than the cost of leaving | Grow a Garden seeds every 5 min, eggs every 30 min [web:gag-stock]; Steal a Brainrot Legendary ~5 min, Mythic ~15 min, guides tell players to "camp" the belt [web:sab-steal] |
 | Scarcity on a shared server | "There is one. Six of us." | Steal a Brainrot rare spawns only in public servers, none in private [web:sab-steal] |
-| Rivalry | "If I go, *Mia* gets it." Loss to a named player hurts more than a missed reward | Droid Tycoon (one belt, rare spawns announced, grab first) 59 / 41 vs solo-plot tycoons 15 / 3 and 15 / 6 [api], [ref:formats/tycoons §11] (confounded: never seen alone) |
+| Rivalry | "If I go, *the girl next to me* gets it." Loss to a named player hurts more than a missed reward | Droid Tycoon (one belt, rare spawns announced, grab first) 59 / 41 vs solo-plot tycoons 15 / 3 and 15 / 6 [api], [ref:formats/tycoons §11] (confounded: never seen alone) |
 | Broadcast | "Everyone saw her get it - next one is mine." Status for the winner, envy for the rest | Pet Simulator global hatch lines [web:psx-global]; Droid server feed [ref:formats/tycoons §6] |
 
 So players wait **in the game** for the next egg, and come back because the clock keeps running while they are away.
@@ -50,7 +53,10 @@ someone else or miss by being away [ref:formats/brainrot_sims §11].
    sessions a day) [ref:systems/climb-height-sim §0], [api].
 2. **Every hook is visible in the world** - a board, a beacon, a sky change, a number over a head; at most one HUD
    timer (top-left, the soonest clock) [ref:systems/sim-live-ops §7], [ref:hud-budget]. A hook in a menu or a login
-   popup does not count at gate 7 [ref:design-gates gate 7].
+   popup does not count at gate 7 [ref:design-gates gate 7]. **Announcements** (warnings, grabs, hatches, event
+   starts) are one top-centre line of <= 3 s ([[game-feel-rules]] §3, §7), **never text in the centre box** (x / y
+   30-70 %) and never a dialog; all of them share one cap of about one line per 30 s per server, so offset them; the
+   clock itself lives on the world board.
 3. **Never cross the dark-pattern line** (§4): real clocks only, won by speed or skill and never by a draw, nothing
    paid touches the contest, the loss is small and recoverable, no reward for time alone. Group B of
    [[roblox-method]] §6 gets islands rejected and targets children.
@@ -79,7 +85,7 @@ Module names are from [[systems/collection-sim]] §4 and [[systems/sim-live-ops]
 
 | # | Hook | Player experiences | Numbers | Who uses it | Fortnite build | Holds | Line |
 |---|---|---|---|---|---|---|---|
-| 8 | Broadcast of a rare grab | "MIA GOT THE SECRET EGG" top-centre | <= 8 s, transient [ref:systems/sim-live-ops §7] | Pet Sim global line [web:psx-global]; Droid feed [ref:formats/tycoons §6] | HUD Message device or Verse UI (verify); names only via Player Reference / UI [ref:systems/collection-sim §3] | S | celebrate the winner, never mock the loser |
+| 8 | Broadcast of a rare grab | "{NAME} GOT THE SECRET EGG" top-centre | <= 3 s, transient, <= 1 per ~30 s per server [ref:game-feel-rules §7] | Pet Sim global line [web:psx-global]; Droid feed [ref:formats/tycoons §6] | HUD Message device or Verse UI (verify); names only via Player Reference / UI [ref:systems/collection-sim §3] | S | celebrate the winner, never mock the loser |
 | 9 | Announced-ahead raid | "Raid in 15 min" - players delay logging off | Blox Fruits: Pirate Raid 15-30 min after Full Moon; Factory 90 min after the last [web:bf-raid] | Blox Fruits | `sim_events` row with a 15-min lead on the board | S | the raid must actually come |
 | 10 | World changes when the event starts | red sky, flooded hub - everyone sees it begin | ~30 event types [web:sab-events] | Steal a Brainrot; STB themed events [ref:formats/brainrot_sims §7] | Day Sequence sky + parked props toggled [ref:systems/sim-live-ops §3] | S | park props; never spawn at runtime (hitch) |
 | 11 | Hourly "biggest pull" board | "Top hatch this hour: Leo - 52 min left" | 60-min window [web:ps99-hourly] | Pet Simulator 99 (every server) | Verse per-server board via Player Reference (no cross-server messaging found) [ref:systems/sim-live-ops §0] | S | no prize by random draw; the board resets on the clock |
@@ -96,7 +102,7 @@ Module names are from [[systems/collection-sim]] §4 and [[systems/sim-live-ops]
 | 17 | Rare-in-stock roll | "Legendary Egg is in stock!" | Common Egg ~99 % of restocks, Legendary 9-12 % (conflict) [web:gag-eggs] | Grow a Garden | stock roll in `sim_source`, stock odds on the shop sign | S | show stock odds |
 | 18 | Private crate timer | "PROTOCOL CRATE READY!" | <= 8 min seen [ref:formats/tycoons §6] | Droid Tycoon | per-player Timer / Verse; world crate on the plot | S | never restarts to push a purchase [ref:simulator-design §5] |
 | 19 | Pool / banner change | "Pool changes in 0:30:19" | 30 min [ref:formats/brainrot_sims §7] | Monster Collection 63 / 50 [api] | `sim_content` pool id on the clock [ref:systems/rng-roll §5] | S | no paid roll near the change (4.4.15 if it is a spin) |
-| 20 | Daily rotating shop + free reroll | "Today: Archer class - one free reroll" | daily [web:99n-classes] | 99 Nights in the Forest | daily slot at 00:00 UTC, Pop-Up on join | R | the reroll stays free |
+| 20 | Daily rotating shop + free reroll | "Today: Archer class - one free reroll" | daily [web:99n-classes] | 99 Nights in the Forest | daily slot at 00:00 UTC, 3 s toast on join (HUD Message) | R | the reroll stays free |
 
 ### 1.4 Events and weather
 
@@ -128,9 +134,9 @@ Module names are from [[systems/collection-sim]] §4 and [[systems/sim-live-ops]
 
 | # | Hook | Player experiences | Numbers | Who uses it | Fortnite build | Holds | Line |
 |---|---|---|---|---|---|---|---|
-| 32 | Offline earnings with cap | "+$2.4M while away (8 h cap)" | 8 h cap (default) [ref:systems/collection-sim §2]; idle games 8-12 h (guess) | Droid, THROW FOOD, GROW [ref:formats/tycoons §9] | `LastSeenUnix` + Pop-Up on join [ref:systems/sim-progression-save §3] | R | THROW FOOD has it and no clocks: 30 / 9 [api] - never the only hook |
+| 32 | Offline earnings with cap | "+$2.4M while away (8 h cap)" | 8 h cap (default) [ref:systems/collection-sim §2]; idle games 8-12 h (guess) | Droid, THROW FOOD, GROW [ref:formats/tycoons §9] | `LastSeenUnix` + 3 s toast on join (HUD Message) [ref:systems/sim-progression-save §3] | R | THROW FOOD has it and no clocks: 30 / 9 [api] - never the only hook |
 | 33 | Slot full | "8 / 8 - upgrade base" | slots 8 -> 32 (default) [ref:systems/collection-sim §5]; Clash Royale 4 chest slots, wins wasted when full (removed 2025) [web:cr-chests] | STB 26-32 / 32 | world sign on the base | R | a full base never destroys a reward (queue it) |
-| 34 | Welcome-back diff | "NEW: Frost event, 2 creatures, code on the board" | one dialog, never two [ref:systems/sim-live-ops §3] | leaders' update boards | `sim_news`, Pop-Up Dialog | R | - |
+| 34 | Welcome-back diff | "NEW: Frost event, 2 creatures, code on the board" | one toast, never a dialog [ref:systems/sim-live-ops §3] | leaders' update boards | `sim_news`, 3 s toast + the update board in the hub [ref:systems/sim-ui-no-cursor] | R | no dialog, no centre popup [ref:owner-preferences §4] |
 | 35 | Energy / lives | "Out of lives - 30 min" | 5 lives, +1 per 30 min [web:candy-lives] | Candy Crush, Coin Master | - | R only | **usually skip**: cuts sessions [web:energy-caveat]; never sell refills to minors |
 
 ### 1.8 Loss aversion done fairly
@@ -146,7 +152,7 @@ Module names are from [[systems/collection-sim]] §4 and [[systems/sim-live-ops]
 | # | Hook | Player experiences | Numbers | Who uses it | Fortnite build | Holds | Line |
 |---|---|---|---|---|---|---|---|
 | 39 | Revenge marker | "Leo stole from you - 20 s marker on him" | 20 s (default) [ref:roblox-method §2]; Clash of Clans revenge 12 h [web:coc-shield]; Coin Master revenge list [web:coinmaster] | Coin Master, CoC | Verse marker + Beacon over the thief (verify) | S | marker expires; no paid revenge |
-| 40 | Leaderboard neighbour | "+$2K/s to pass Mia" | (guess) | design from ranked ladders | top-right board 2-3 rows + "next above you" line, Player Reference | S | - |
+| 40 | Leaderboard neighbour | "+$2K/s to pass {name}" | (guess) | design from ranked ladders | top-right board 2-3 rows + "next above you" line, Player Reference | S | - |
 | 41 | Status others can see | titles over heads, glass base, lot sign | LYADOLL 48 / 36, BUILD A HOUSE 44 / 25 [api], [ref:formats/social_rp §11] | social hubs, STB | world sign + Player Reference; [[systems/social-hub]] §5 | R | status from play, not purchase only |
 
 ### 1.10 Streaks and daily ladders
@@ -164,7 +170,7 @@ Module names are from [[systems/collection-sim]] §4 and [[systems/sim-live-ops]
 
 | # | Hook | Player experiences | Numbers | Who uses it | Fortnite build | Holds | Line |
 |---|---|---|---|---|---|---|---|
-| 48 | Newcomer shield | "Protected 9:12" over your base | first 10 min, or base < 10 % of server median (default) [ref:systems/collection-sim §4] | STB-style sims | `sim_steal` | S | shows its timer; cannot be bought |
+| 48 | Newcomer shield | "Protected 9:12" over your base | base shield first 10 min, or base < 10 % of server median (default) [ref:systems/collection-sim §4]; carry shield for contested spawns first 15 min (§3) | STB-style sims | `sim_steal` | S | shows its timer; cannot be bought |
 | 49 | Show creature returns | "Missed Saturday? It's in the machine next week" | [ref:systems/sim-live-ops §5] | Roblox SAB event creatures leave the pool [ref:systems/sim-live-ops §5] | `sim_content` row back on a date | R | event-only play hollows the loop [ref:roblox-method §6] |
 | 50 | Weekly catch-up quests | "Missed week 1? Still open" | weekly batches stay open [web:dof-pass] | battle passes | Tracker rows that never expire inside the season | R | no "XP" / "Battle Pass" wording [ref:systems/sim-monetization §9] |
 | 51 | Bounty on the leader | "Kill the leader = their streak as bounty" | (default) [ref:roblox-method §2] | Mario Kart rubber-band (guess); The Hood bounty clock [api] | Elimination Manager + Verse bounty | S | - |
@@ -192,8 +198,8 @@ Module names are from [[systems/collection-sim]] §4 and [[systems/sim-live-ops]
 
 | # | Hook | Player experiences | Numbers | Who uses it | Fortnite build | Holds | Line |
 |---|---|---|---|---|---|---|---|
-| 61 | Instant rematch pad | first to 10, step on pad, go again | 9.4 min sessions, 2.38 a day [api] | Piece Control 2v2 33 / 19 | Trigger pad + Round Settings; [[boxpvp]] | S | no lobby menu between rounds |
-| 62 | Item clock | "NEXT ITEM IN: 3s" | 1-5 s [ref:formats/pillars §0] | PILLARS 33 / 18 [api] | Timer + Item Granter, Verse random pool | S | - |
+| 61 | Instant rematch pad | first to 10, step on pad, go again | 9.4 min sessions, 2.38 a day [api] | Piece Control 2v2 33 / 19 | Trigger pad + Round Settings; [[formats/boxpvp]] | S | no lobby menu between rounds |
+| 62 | Item clock | "NEXT ITEM IN: 3s" (the on-screen countdown, not the interval) | item every 6 s (5-6 s) [ref:formats/pillars §4] | PILLARS 33 / 18 [api] | Timer + Item Granter, Verse random pool | S | - |
 | 63 | Streak + MVP | current / best streak, MVP of the round; a streak shown over the head makes you the target | Martoz 39 / 26 [api]; Rivals overhead streak [web:rivals-streak] | Martoz Turtle Fights FFA, Rivals | Elimination Manager + Stat Creator | S | stacked meta in PvP fails (SNIPER 21 / 8) [ref:formats/pillars §11] |
 | 64 | Timed rule window | "ONLY FINISHERS FOR 0:29" | 30 s [ref:formats/ffa_og §4] | Fortnite Finishers FFA 37 / 25 [api] | Verse rule toggle + HUD line | S | one at a time |
 | 65 | Persistent skill level / season board | "SKILL LEVEL 41", season boards | MECHANICS TRAINING V5 48 / 33 [api], [ref:formats/onevone §6] | 1v1 training, Piece Control | persistence map + native stats where possible | R | XP only on real actions |
@@ -260,27 +266,30 @@ Times below are **(default)** start values.
 | 2-3 h | mega-crate mini event (#9 lead 15 min) | every 2.5 h at hh:40 |
 | day | offline earnings (#32) + welcome-back (#34) | 8 h cap |
 
-**2.5 Pillars / box PvP** ([[pillars]], [[boxpvp]])
+**2.5 Pillars / box PvP** ([[formats/pillars]], [[formats/boxpvp]]). PvP takes **at most two** of these (one "next
+round", one "tomorrow"); bounty, ranked shield and rule windows are one-line offers - "more meta" did not beat the
+simple loop for him [ref:owner-preferences §2]. The same limit holds for 2.6-2.8.
 
 | Horizon | Hook | Interval and offset |
 |---|---|---|
-| 0-60 s | item clock (#62) / rematch pad (#61) | 3 s items; round reset < 10 s |
+| 0-60 s | item clock (#62) / rematch pad (#61) | item every 6 s (5-6 s) [ref:formats/pillars §4]; round reset < 10 s |
 | 5 min | streak + bounty on leader (#63, #51) | per kill |
 | 15 min | timed rule window (#64) | 30 s every 15 min at mm:07:30 |
 | day | daily first win (#45) + ranked shield (#47) | 00:00 UTC |
 | week | weekly LTM (#66) | Thursday 18:00 UTC (guess: his audience peak) |
 
-**2.6 Parkour climb** ([[parkour]], [[systems/climb-height-sim]])
+**2.6 Parkour climb** ([[formats/parkour]], [[systems/climb-height-sim]])
 
 | Horizon | Hook | Interval and offset |
 |---|---|---|
-| 0-60 s | height you can lose (#67) | no checkpoints on the main route |
+| 0-60 s | height you can lose (#67) | only in a declared Only-Up climb; otherwise a checkpoint every stage ([[level-metrics-and-speed]] rule 9, [[game-feel-rules]] §8) |
 | 5-10 min | floor spawn on a high floor (#1, GO UP form, 20 s despawn) | every 10 min at mm:05 |
 | 1-2 h | guaranteed spawn for everyone at the top (#2) | odd UTC hours |
 | day | daily fixed-seed route (#43) | 00:00 UTC |
 | week | best-height board reset + new section (#70 form) | Monday |
 
-**2.7 Horror rounds** ([[horror_hide]])
+**2.7 Horror rounds** ([[formats/horror_hide]]). The owner dropped horror once ([[owner-preferences]] §8): offer this
+only when he asks for horror.
 
 | Horizon | Hook | Interval and offset |
 |---|---|---|
@@ -290,7 +299,7 @@ Times below are **(default)** start values.
 | day | daily first escape (#45) + codes on doors (#46) | 00:00 UTC |
 | week | event map (#70) | every 1-2 weeks, Friday |
 
-**2.8 Social hub** ([[systems/social-hub]], [[social_rp]])
+**2.8 Social hub** ([[systems/social-hub]], [[formats/social_rp]])
 
 | Horizon | Hook | Interval and offset |
 |---|---|---|
@@ -313,7 +322,8 @@ replaces it with its own waves. If playtests show the hub crowded and the base e
 
 **Warning countdown.**
 - Always: hub Billboard "SECRET EGG IN 3:12" + the soonest clock in the HUD top-left (one timer) [ref:systems/collection-sim §7].
-- T-60 s: HUD line top-centre "SECRET EGG IN 60 s - SKY GARDEN" (names the spawn point), <= 8 s.
+- T-60 s: HUD line top-centre "SECRET EGG IN 60 s - SKY GARDEN" (names the spawn point), <= 3 s, outside the centre
+  box; it counts against the server's one-line-per-30 s cap (rule 2 of §0).
 - T-10 s: soft light pillar (white / rarity colour, never golden) on the spawn point + audio cue; floor ring glows. The owner rejected golden beacon beams and ticking markers [ref:owner-preferences §8].
 
 **Spawn place.** One of 4-6 fixed points in the shared zone, never inside a base; within ~15 m of the hub path
@@ -332,8 +342,9 @@ same point twice in a row. Each point is equally far from the 6 base plots (+-10
 6. **Winner cooldown:** the last winner shows a "WON" ring and cannot grab the next egg (one spawn) - stops one strong
    player from farming every egg.
 
-**Server announcement.** On grab: "MIA GOT THE SECRET EGG - steal it before she's home!" On delivery: "Mia's Secret Egg
-hatches in 2:00." On hatch: reveal + "MIA HATCHED A SECRET <name>". Names only via Player Reference / UI
+**Server announcement** (top-centre, <= 3 s each, never the centre box). On grab: "{NAME} GOT THE SECRET EGG - steal
+it before they're home!" On delivery: "{Name}'s Secret Egg hatches in 2:00." On hatch: reveal + "{NAME} HATCHED A
+SECRET <creature>". Names only via Player Reference / UI
 [ref:systems/collection-sim §3]; never a loser line.
 
 **What late or losing players get (catch-up).**
@@ -342,8 +353,9 @@ hatches in 2:00." On hatch: reveal + "MIA HATCHED A SECRET <name>". Names only v
 - The 2-h guaranteed rare for everyone (#2) on the board beside it.
 - A player who joins mid-countdown sees the full timer at once; nothing is lost by joining late.
 
-**Fairness for newcomers.** First 15 min: a newcomer carrying the egg cannot be stolen from on the way home (newcomer
-shield #48 extended to the carry); a newcomer's first shard counts double. The egg's content is rolled on grab, not
+**Fairness for newcomers.** Two shields, two numbers (used the same way in every concept): the **base shield**
+(#48) protects a newcomer's base for 10 min; the **carry shield** protects a newcomer carrying a contested spawn for
+the first 15 min of play - he cannot be tagged or stolen from on the way home; a newcomer's first shard counts double. The egg's content is rolled on grab, not
 before, so nobody can "see" a better egg.
 
 **Devices and Verse**
@@ -423,8 +435,8 @@ OnSecond(Now:int):void =
 12. No XP for time; no "must stay" wording; playtime gifts (if any) on a board.
 13. Every odds number shown equals the real one and sums to 100 %.
 14. Leave at minute 20 and rejoin: countdowns continue on UTC, offline earnings and welcome-back appear once.
-15. After launch (days 1-3): D1 >= 40 % and >= 2.0 sessions per player per day, else fix the hooks before content
-    [ref:systems/collection-sim §8].
+15. After launch (days 1-3): the launch bar of [[design-gates]] gate 10 (persistent sims D1 >= 40 % and >= 2.0
+    sessions per player per day), else fix the hooks before content [ref:systems/collection-sim §8].
 
 ---
 
@@ -478,6 +490,6 @@ OnSecond(Now:int):void =
 - **Web claims:** 4 URLs opened. Gamezebo (5 min seeds / gear, 30 min eggs, 4 h cosmetics, Super Seeds from dailies: ok, page does not say "only source"; soften #44 if quoted); allthings.how (Legendary ~5 min, Mythic ~15, lock 30 s / 60 s / +10 s, none in private, +0.5x index: ok); PocketGamer (hourly, 45 min weekends, notifier 2,700 R: ok, but the page gives **no 20-min despawn** - that comes from the fandom wiki, keep that cite); Duolingo (2.4x ok; the 2-freeze +200k figure is **not** on that page, only on the Mobbin cite - (verify)). Other web.md claims match their rows.
 - **Fortnite devices / references:** GO UP "20 s" despawn is a design default taken from a label ([ref:systems/climb-height-sim §5]), not a measured timer. Droid crate "<= 8 min" is (guess) in its source. Real Time Clock details (verify). Beacon, HUD Message, Map Indicator, Movement Modulator, Day Sequence, Tracker stay (verify).
 - **Epic rules:** 4.4.15 (from 2026-01-20), no paid steals, paid random item odds, no raffles are consistently applied. **Risk:** #2 "guaranteed rare for everyone present" and #57 / #13 update-day gift reward presence; Epic's AFK rule is stated for XP only and read from the owner's notes. Keep them items-only and require an action (walk to the spawn point, touch it) - (verify). Playtime wording is clean (no "must stay"; "gift at 10:00" board only).
-- **Owner limits:** beacon beams and ticking markers rejected [ref:owner-preferences §8] - draft now uses a soft pillar; keep the Welcome-back Pop-Up to one small dialog (no big centre popups); announcements <= 8 s, no custom text over native counters; reveals <= 3 s and skippable. Horror recipe 2.7 exists although the owner dropped horror earlier - offer only if he asks.
+- **Owner limits:** beacon beams and ticking markers rejected [ref:owner-preferences §8] - draft now uses a soft pillar; welcome-back is a 3 s toast, never a dialog (no big centre popups); announcements <= 3 s top-centre, one per ~30 s per server, no custom text over native counters; reveals per [[game-feel-rules]] §3 (<= 1 / 1.5 s, 2.5-3 s only 1-in-10K+) and skippable (fixed 2026-12-03 round 3). Horror recipe 2.7 exists although the owner dropped horror earlier - offer only if he asks.
 - **Consistency:** matches collection-sim / sim-live-ops on lock 60 s, shield 10 min, 8 h offline cap, codes 48 h, admin lines 3-5 min / 12 per wave, show Sat 20:30 UTC. Divergences to reconcile: (1) themed event 5 min on a +2:30 offset grid here vs sim-live-ops 15-min grid with 10-min theme slots (itself marked CONFLICT there); (2) guaranteed rare "even UTC hours at hh:30" here vs "even hours, 3-min window" there, and recipe 2.6 uses odd hours; (3) egg ticks at mm:00 / :30 collide with grid starts and the guaranteed window - handled by the pause rule, test with the stopwatch.
 - **Still unbacked (guess / verify):** #12 bounty interval, #40 neighbour board, #58 friends-present boost rule, #59 team week on Fortnite, car-wash 34 % vs 19 %, Jailbreak airdrops, Mario Kart rubber-band, idle 8-12 h caps.

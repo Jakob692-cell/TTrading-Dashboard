@@ -41,6 +41,11 @@ Gates; "fertig" heißt Look-Paar + HUD-Zählung + gemessene Zeiten, der Selbstte
 - **23 Sim-Baupläne** in `references/systems/` (neu: Merge, Tsunami/Lava-Flucht, Kämpfer/Power, Pet-Pflege/Trade,
   Speed/Rennen, Größer werden, Zoo/Aquarium, Slap, Mode/Dress-up).
 - **5 fertige Sim-Konzepte mit Ranking** in `references/concepts/`.
+- **Runde 2 (3.12.2026):** 6 neue Testanfragen (Sim „du entscheidest“, „mach premium“, Ei/Hatch-Design, D1 18 % nach
+  Launch, Secret-Ei, Box-PvP-Feel), streng bewertet, dazu eine Prüfung aller Dateien (50 Funde: Widersprüche, kaputte
+  Links, Routing). Alles behoben: SKILL.md neu geordnet (6 Routen, Antwort-Formen, Gate-Log in jeder Antwort), eine
+  Tabelle für die Launch-Ziele, eine Regel für Reveal-Längen, Feel-Grenzen geklärt, 0 kaputte Links. Nachtest der zwei
+  schwächsten Fälle: D1-Diagnose 6 -> 9 von 10, Sim auf Knopfdruck 7 -> 9 von 10.
 - **Retention-Hooks** (`retention-hooks.md`) und Feel-Regeln für alle Formate (`game-feel-rules.md`).
 
 ## Installieren (auf dem PC)

@@ -5,7 +5,7 @@
 > Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
 > build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
 > is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
-> research workspace; frames: `references/frames/zonewars/` (with [[captions]]); island list: [[zonewars]].
+> research workspace; frames: `references/frames/zonewars/` (with [[frames/zonewars/captions|captions]]); island list: [[formats/islands/zonewars]].
 
 Cluster key `zonewars`. Snapshot: Epic API, 7 full days 23-29 Nov 2026 [api]. 3,258 islands matched the cluster rule;
 123 had at least 1,000 players a day, 2.49 M players a day together. Cluster medians over those 123: 28 min per player per

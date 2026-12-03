@@ -8,7 +8,7 @@
 > Research file of the v3 upgrade (2026-11-30), kept close to the original report so that every rule keeps its
 > evidence tag. `fn.py` in the tags is `scripts/fn_platform.py` (same data, the commands take a snapshot folder).
 > Paths that start with `S/` point into the research workspace of that day and are not part of the skill; the
-> frames named as picks are in `references/frames/fortnite_metrics/` with a [[captions]]. Corrections that the full platform
+> frames named as picks are in `references/frames/fortnite_metrics/` with a [[frames/fortnite_metrics/captions|captions]]. Corrections that the full platform
 > snapshot made necessary are marked **[lead]**.
 
 Every number is tagged: `[web:…]` read on the web today, `[owner:…]` measured or set in the owner's projects,
@@ -105,7 +105,7 @@ pump 2 hits = 1.4 s, tac 3 hits = 1.3 s; a legendary pump headshot (cap 205) is 
 |---|---|---|---|
 | Respawn Time / Spawn Immunity | 5 s / 5 s | 1 s / 1 s | [web:epic/island-settings], [owner:V1_Source/SPEC.md, OGRVB_SPEC.md] |
 | Game Start Countdown | 3 s (Epic FFA sample 5 s) | 5 s in own cell | [web:epic/island-settings], [skill:boxfight-abilities-performance] |
-| Auto Start | Epic FFA sample 60 s; 0 means a 90 s pre-game | 15 s, force start at max players + 5 s | [web:epic/create-a-free-for-all-game], [owner:MEMORY.md frontline-teams], [owner:subagent report 11] |
+| Auto Start | Epic FFA sample 60 s; Off = a 90 s countdown on public islands | 15 s, force start at max players + 5 s | [web:epic/create-a-free-for-all-game], [owner:MEMORY.md frontline-teams], [owner:subagent report 11] |
 | Matchmaking queue | 5 s main + 5 s overtime | 5 s, from 1 player | [web:epic/island-settings], [owner:subagent report 11] |
 | Round Winner / Round Score display | 3 s / 15 s (prop hunt sample 3 / 7) | 2 s / 1.5 s | [web:epic FFA + prop hunt samples], [owner:BX_NOTES.md] |
 | Round change | restarts Verse, about 11 s | avoid in respawn formats | [owner:V1_Source/SPEC.md] |
@@ -174,7 +174,7 @@ Honest state: **no leading island publishes its timings** (confirmed again; same
 | **FFA / pit** (The Pit 21.8 / 1.42; CH2 FFA 13.4 / 1.43; 1V1 WITH EVERY GUN 23.4 / 1.57) | armed in the arena <= 10 s [skill:viral-design 4] | endless; owner 10-min rounds only to reset builds [owner:OGRVB_SPEC] | one ~11 s restart per 10 min | 1 s [owner]; Epic sample 5 s is too slow | 1-3 s | see RvB (guess) | join -> weapon in hand; death -> control; spawn -> first damage dealt or taken; elims per 5 min |
 | **Red vs Blue** (MEGA 22.7 / 1.60; CRAZY 20.5 / 1.48) | base spawn, wall, out <= 15 s (guess) | >= 14.5 min: timer 3:22 at score 7:10, later ~14:3x at 96:47 [yt:dP5lLRg5Ko4 f1,f3; counting up assumed] | not found | 1 s [owner] | <= 3 s | server 5-10 elims per min with 16-18 players = 0.3-0.6 kills and as many deaths each (calc from [yt]) | join -> first shot; round timer direction and length; elims per min at 5 / 10 / 15 min; death -> back in fight |
 | **Bed Wars** (22.0 / 2.01, trios) | first resource pickup <= 10 s (guess) | match 8-15 min (guess) | not found | 3-5 s while the bed stands (guess) | rest of match after bed loss | not found | generator tick; first bed break; match length; respawn; time spectating after bed loss |
-| **Steal / collect simulator** (STEAL THE BRAINROT 25.0 / 3.98; GO UP 19.3 / 6.15; Steal An Egg 24.7 / 2.32; GROW 55.4 / 3.80) | own base, first purchase <= 30 s (guess); first interaction <= 10 s [skill:simulator-design] | no rounds; Roblox original: base locked 30 s on join, lock 60 s, +10 s per rebirth [web:guides via search]; restock 3-5 min, boosts 15 min, events hourly [skill:simulator-design]; event countdown "STARTS IN 25m 57s" on screen [yt:me4KS9lLWZA f2] | - | instant (guess) | 0 | >= 4 (income tick, collect pad, purchase, new creature) (guess) | spawn -> first purchase; lane spawn interval; lock length; collect interval; steal carry time; minutes to first rebirth |
+| **Steal / collect simulator** (STEAL THE BRAINROT 25.0 / 3.98; GO UP 19.3 / 6.15; Steal An Egg 24.7 / 2.32; GROW 55.4 / 3.80) | own base, first purchase <= 20 s [ref:game-feel-rules §3]; first interaction <= 10 s [skill:simulator-design] | no rounds; Roblox original: base locked 30 s on join, lock 60 s, +10 s per rebirth [web:guides via search]; restock 3-5 min, boosts 15 min, events hourly [skill:simulator-design]; event countdown "STARTS IN 25m 57s" on screen [yt:me4KS9lLWZA f2] | - | instant (guess) | 0 | >= 4 (income tick, collect pad, purchase, new creature) (guess) | spawn -> first purchase; lane spawn interval; lock length; collect interval; steal carry time; minutes to first rebirth |
 | **Tycoon** (YOUTUBER 3 35.8 / 1.34; HACKER 32.1 / 1.39) | first buy <= 10 s; no purchase gap > 60-90 s in the first 10 min (guess); zone 2 at 5-8 min [skill:simulator-design] | one long session, D7 2-4 % [api] | - | instant | 0 | 2-4 (guess) | list of purchase gaps for the first 15 min; income per s at 1 / 5 / 15 min |
 | **Parkour / only up** (Only Up 16.2 / 1.42; 500-level 22.1 / 1.13; Cizzorz remake 24.1 / 1.32) | first jump <= 5 s (guess) | stage 10-30 s (guess); Epic parkour sample runs on a 30 s timer, +10 s per pickup [web:epic/verse-parkour-template]; Only Up has no checkpoints, a fall can send the player back to the start [web:guides via search] | - | <= 1-2 s at the checkpoint (guess; default is 5 s) | 2 s | 2-6 checkpoints (guess) | spawn -> first jump; seconds per stage for stages 1-20; fall -> control; fails per stage |
 | **Horror** (GRILLA 13.5 / 1.42; Phantom Investigation 24.7 / 1.32) | first sign of the threat <= 60 s (guess) | not found | not found | not found | not found | not found | spawn -> first scare; scares per 5 min; death -> control; run length |
@@ -230,12 +230,16 @@ and pip meters [web:epic/38-00 release notes].
 - Verse feedback runs on the server, so it arrives one ping late (guess); only native feedback is predicted on the client.
 
 ### Feedback per action (sequence, not stack; recipes in [[juice-and-animation]]; owner limits from [[owner-preferences]] 3, 4, 6, 8)
+
+The device view only. What must happen per action and its caps: [[game-feel-rules]] §2 (binding); timings and
+recipes: [[juice-and-animation]] §3.
+
 | Action | Layers available | Device / system | Owner-safe intensity |
 |---|---|---|---|
 | Hit an enemy | native damage number + native hit sound | nothing to build; never hide them | native only; no extra VFX |
-| Eliminate | native alert and feed + one own sound to the killer + siphon number | Audio Player (instigator only), island siphon | 1 short sound; no centre popup; optional burst Dust Poof at the victim |
+| Eliminate | native alert and feed + one own sound to the killer + siphon number | Audio Player (instigator only), island siphon | own kill sting to the killer, +1 semitone per elimination this round; "+200" siphon pop over the health bar; stat line pulses; no centre popup; optional burst Dust Poof at the victim [ref:juice-and-animation §3] |
 | Get eliminated | native effect + 1 s respawn or instant spectate | island settings | no second screen, no post process |
-| Round start | 3-2-1 or "STARTING IN n", last 3 s larger + cage opens | HUD text (owner's bx_roundhud: 40 px white, 54 px gold at <= 3) [owner:BX_NOTES], Barrier | small top-centre text, one tick sound |
+| Round start | 3-2-1 or "STARTING IN n", last 3 s larger + cage opens | HUD text (owner's bx_roundhud: 40 px white, 54 px gold at <= 3) [owner:BX_NOTES], Barrier | small top-centre text; a tick per second rising in pitch for 3-2-1, a GO sting at 0, "FIGHT" 1 s [ref:juice-and-animation §3] |
 | Round win | native round screen + slow motion + accolade | island settings, Accolades (Large splash) | about 5 s in total; one placed burst by default |
 | Item granted (Pillars beat) | icon swap + countdown text + auto-equip | HUD widget (hive: arrow icon turns into a gift at 0 s [yt:k1QRo8s8XBA f3]) | one small top-centre widget; no VFX |
 | Pickup / coin / payout | pickup sound + counter roll + "+X" near the counter | VFX Spawner sound "Pickup", Verse UI | sound + counter roll + 1-8 coin meshes / icons to the counter; never particles |
@@ -244,7 +248,7 @@ and pip meters [web:epic/38-00 release notes].
 | Fail / fall | instant return + soft sound | Damage Volume, 1 s respawn | no red flash, no shake |
 | Speed boost / launch | whoosh + Action Lines <= 3 s, blend 0.25 s | Post Process (instigator), Audio Player | low strength, off by default; never Radial Blur, Simple Blur, Heatwave |
 | Storm / zone step | native storm notice + own small timer | storm devices | native only (owner switched his own storm line off) [owner:BX_NOTES] |
-| Rank up / streak | accolade + badge change + one sound | Accolades, Verse UI | Small splash; at most once per several minutes |
+| Rank up / streak | accolade + badge change + one sound | Accolades, Verse UI | rank up: Small splash; streak: sound + Accolade at 3 / 5 / 10, a pill only if he asked [ref:juice-and-animation §5b] |
 | Low health | native bar; optional Vignette | Post Process (instigator) | off by default; low strength if asked |
 
 Never for this owner: continuous particle effects as ambience, blur effects, Neon Party / Retro / Halftone grades, large
@@ -257,7 +261,7 @@ centre popups, more than one message layer at once [skill:owner-preferences 3, 4
 1. **Five-tile rule.** The first enemy or the core interactable is <= 27 m (5 tiles, 5 s at 5.48 m/s) from every spawn,
    or in view at once. Box fights use 2 tiles.
 2. **Kill the defaults.** Respawn 5 -> 1 s, immunity 5 -> 1 s, round score 15 -> <= 2 s, HUD message 5 -> 2 s, auto start set
-   to 15 s (0 means 90 s).
+   to 15 s (Off = a 90 s countdown on public islands).
 3. **Round gap <= 15 s, measured.** A round change alone costs about 11 s; winner + score screens get the remaining 3.5 s.
    Respawn formats use one endless round, or a round only every 10 min.
 4. **Last-one-standing rounds <= 3 min**, ended by a storm (owner: 116 s), because the average loser watches half of it.

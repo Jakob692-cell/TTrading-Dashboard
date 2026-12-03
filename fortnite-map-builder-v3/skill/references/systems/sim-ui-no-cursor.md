@@ -142,7 +142,7 @@ Native part -> device -> UMG widget carried by a device -> Verse widget last [re
 | `ui_dialogs` | Pop-Up Dialog texts and responses (rebirth, code reward; welcome back = toast, see §1 #8) | dialog response event (verify in digest) | calls into the owning sim module |
 | `ui_hints` | which Input Triggers are enabled per state; first-time tips (`SeenTips`) | `ui_state` | `Enable` / `Disable` on Input Trigger devices |
 | `ui_world` | text on labels and boards (price, rate, level, countdowns) | catalogue, economy, clock | prop text / material parameters |
-| `ui_toasts` | gain toasts (sum per 0.5 s), RUN!!, admin line | economy, steal, `sim_admin` | HUD Message device calls |
+| `ui_toasts` | gain toasts (sum per 1 s; 0.5 s only for the +1 rep counter), RUN!!, admin line | economy, steal, `sim_admin` | HUD Message device calls |
 
 **Focus rules for Verse modals** (from the forum record; Epic does not document controller focus):
 1. Set **Is Focusable** on the widget blueprint's root; without it, D-pad navigation starts only after a first press

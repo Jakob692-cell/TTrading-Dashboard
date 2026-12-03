@@ -18,12 +18,14 @@ taken.
 ## 1. Pitch (German, design-gates §12)
 
 **GROW YOUR MONSTERS** - „Züchte Monster auf deinem Beet, aber das Wetter mutiert sie live."
-- Vorbilder: GROW THE BRAINROT (55.317 Spieler/Tag, D1 66 %), MONSTER COLLECTION (29.690/Tag, D1 63 %). Fällt durch: Sprite Garden (39.614/Tag, D1 14 %), weil dort gesammelt wird ohne Beet, das verdient, und ohne Uhren, die zurückholen.
+- Vorbilder: GROW THE BRAINROT (55.317 Spieler/Tag, D1 66 % / D7 66 %, 3,80 Sessions/Tag, 216 Min. pro Spieler und Tag), MONSTER COLLECTION (29.690/Tag, D1 63 % / D7 50 %, 2,80 Sessions/Tag). Fällt durch: Sprite Garden (39.614/Tag, D1 14 % / D7 9 %, 1,21 Sessions/Tag, 11 Min.), weil dort gesammelt wird ohne Beet, das verdient, und ohne Uhren, die zurückholen.
 - Passt zu Fortnite: 7/10 - Verse-Ökonomie, UI-Art von dir
 - Tempo: erste Aktion nach 6 s, Runde = Wachs-Loop 8-45 s (Start), Pause 0 s (Sternschnuppe alle 5 min, Wetter alle 15 min)
+- Gefühl: alle <= 10 s eine Belohnung, Cash rollt ab Sekunde 14 jede Sekunde; erste 10 s: Reihe ablaufen, Samen ploppen mit Ton in die Erde; Kauf: die Zelle füllt sich sichtbar, das Monster hüpft ins Beet, sein $/s-Schild springt
 - HUD: Fortnite-eigen + 4 eigene Elemente (Wetter-Uhr, Cash + Cash/s, Bestenliste, Menüleiste) + 2 kurzzeitige (Server-Zeile, Boost-Timer)
 - Clip: Blitz schlägt im Gewitter in ein wachsendes Legendary ein, „CHARGED x15", sein $/s springt von 525 auf 7,9K
-- Wiederkommen: alle 5 min fällt ein Sternsamen in die Mitte und 6 Spieler rennen drum / dein Beet wächst offline weiter, Gewitter alle 2 h, Samstag Aurora-Show
+- Wiederkommen: alle 5 min fällt ein Sternsamen in die Mitte und 6 Spieler rennen drum / dein Beet wächst offline weiter, Gewitter alle 2 h, Samstag Aurora-Show; fair: Neulinge 15 Min. nicht abschlagbar beim Tragen, Gewinner setzt eine Runde aus, Stardust für alle, die mitgerannt sind, nichts Bezahltes am Stern
+  (Das Verb allein hält niemanden - es halten die Basis, die verdient, andere Spieler in Reichweite und die Uhren.)
 - Schwachstelle: „Monsters" zieht als Titelwort nichts (Median D1 13 %) - der Klick muss vom Thumbnail und von Clips kommen, und ein Grow-Sim mit eigenem Thema über 10.000 Spieler/Tag gibt es auf Fortnite noch nicht.
 
 ---
@@ -270,7 +272,7 @@ No tutorial panel. Floor text "WALK TO PLANT" on every row, "COLLECT" on the pad
 | 16 | Waits occupied | every grow timer runs in parallel with something to do; nothing blocks the player |
 | 17 | Fixed beat | cash moves every 1 s from second 14 |
 | 20 | Goal distance | purchase gap <= 60-90 s in the first 10 min (economy run: max 73 s) |
-| 22 | Reveal tiers | Common-Rare <= 1 s pop, Epic 1.5 s, Legendary+ / Star 2-3 s with server line; >= 3 visibly different tiers |
+| 22 | Reveal tiers | Common-Rare <= 1 s pop, Epic and Legendary <= 1.5 s, Star (1-in-10K+) 2.5-3 s with server line ([[game-feel-rules]] §3); >= 3 visibly different tiers |
 | 23 | Odds and pity | stall board odds = rolled odds; Starfall odds on the tower; Legendary pity "5/8" on the stall |
 | 24 | Broadcasts | Legendary+ / Prism / Charged / Star only, <= 1 per 30 s, 3 s |
 | 28 | Lost progress | the only loss is a carried Star Seed (not yet yours); plot contents can't be taken; rejoin keeps all |

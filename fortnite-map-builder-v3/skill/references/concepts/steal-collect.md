@@ -18,9 +18,11 @@ name, art or layout.
 - Vorbilder: STEAL THE BRAINROT (450.098/Tag, D1 58 %), GO UP FOR BRAINROTS (215.121/Tag, D1 59 %), mit eigenem Nomen: STEAL THE DINO (2.663/Tag, D1 49 %). Fällt durch: STEAL THE SPRITE! (D1 15 %), weil offenes BR-Gelände, keine Basis, volles Kampf-HUD.
 - Passt zu Fortnite: 7/10 - Verse-Ökonomie plus eigener HUD-Block
 - Tempo: erste Aktion nach ~3 s (Schiene 8 m vor dem eigenen Tresor), erster Kauf <= 10 s, keine Runden (Endlos-Session), Pause 0 s, Respawn 1 s
+- Gefühl: alle <= 10 s eine Belohnung; erste 10 s: Geode auf der Schiene, der erste Hieb knackt sie mit Ton, der Gemling hüpft auf den Sockel; Kauf: Drop-in auf den Sockel, $/s-Schild rollt hoch
 - HUD: Fortnite-eigen + 3 eigene Elemente (Cash-Block unten links, nächste Uhr oben links, aktive Boosts unten rechts) + 1 kurze Server-Zeile
 - Clip: Spitzhacke knackt den Geoden auf dem Sockel, ein roter Mythic-Gemling bricht raus - der Nachbar klaut ihn, zwei Hiebe, er fliegt zurück nach Hause
-- Wiederkommen: Star-Geode alle 5 Min. in der Grube - wer zuerst 5 Treffer landet, muss ihn heimtragen / täglicher Code + Login-Stempel, Mythic für alle alle 2 h, Samstag 20:30 UTC Deep-Quake-Show
+- Wiederkommen: Star-Geode alle 5 Min. in der Grube - wer zuerst 5 Treffer landet, muss ihn heimtragen / täglicher Code + Login-Stempel, Mythic für alle alle 2 h, Samstag 20:30 UTC Deep-Quake-Show; fair: Basis-Schutz 10 Min. für Neulinge, Neulinge beim Tragen 15 Min. nicht abschlagbar, Splitter für alle, die mitgemacht haben, nie bezahltes Klauen
+  (Das Verb allein hält niemanden - es halten die Basis, die verdient, andere Spieler in Reichweite und die Uhren.)
 - Schwachstelle: „Gemlings" zieht null Klicks (kein Gem-/Kristall-Titel über 110 Spieler/Tag) - den Traffic müssen „STEAL THE" und das Thumbnail holen; eigene Steal-Sims halten (D1 49 %), bleiben aber klein (<= 3.100/Tag).
 ```
 
@@ -118,7 +120,7 @@ GATE SHEET - STEAL THE GEMLINGS - 2026-12-03
 7 Come-back:  worksheet and ten checks in section 4 below; one more round: Star Geode every 5 min, vault lock
               ticking, next buy < 60 s ; tomorrow: offline earnings (8 h cap), login stamp + daily code,
               Mythic for everyone every 2 h, Saturday show ; update rhythm 5+ versions / week in launch month
-              (content rows) ; target >= 2.0 sessions per player per day, D1 >= 44 %.
+              (content rows) ; launch bar >= 2.0 sessions per player per day, D1 >= 40 % (band 44; [[design-gates]] gate 10).
               10 checks: 9 pass on paper, #3 (grey-box repeat test) pending a private code ; server 6 ;
               newcomer shield 10 min ; nothing from group B.                                     PASS
 Scope:        every spec line carries [owner: ...] / [genre g-n] / [aber] / [blueprint §n] (section 3-10);
@@ -416,7 +418,7 @@ mid-swing with the pickaxe, the quarry rim behind; the Star Geode thumbnail swap
 | 6 | HUD pass (gate 4) + 1080p screenshot review + feel checklist (section 6) | 4 custom groups, centre empty, every native part shows a real value |
 | 7 | Launch: 22 species / 66 index rows, codes table, first Saturday show scheduled, 5+ versions a week planned | - |
 
-**Gate after launch (days 1-3, `F island SNAP <code>`):** D1 >= 40 % (sim target 44 %) and >= 2.0 sessions per player per
+**Gate after launch (days 1-3, `F island SNAP <code>`):** D1 >= 40 % (the retaining band 44 %; [[design-gates]] gate 10) and >= 2.0 sessions per player per
 day = keep the loop, ship rows. D1 < 20 % = fix the first five minutes (rail distance, first crack, purchase gaps)
 before anything else. D1 20-40 % or sessions < 2.0 = fix the come-back layer (Star Geode interval 5 -> 7 min if the pit
 is crowded and vaults idle, offline earnings, steal drama) before adding content. Monetization only after the gate.

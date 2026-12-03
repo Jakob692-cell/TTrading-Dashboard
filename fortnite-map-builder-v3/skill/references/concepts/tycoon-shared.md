@@ -27,9 +27,11 @@ launch. The plot cannot be robbed. The only thing another player can take is the
 - Vorbilder: Star Wars Droid Tycoon (97.382 Spieler/Tag, D1 59 %), BUILD A HOUSE (15.153/Tag, D1 44 %), klein und stark: Miner Tycoon 2 (1.557/Tag, D1 58 %, 2,39 Sessions/Tag). Fällt durch: BUILD A SUPERMARKET (D1 15 %), weil Solo-Laden ohne geteilte Quelle, ohne öffentlichen Wert und ohne Uhren, die weiterlaufen.
 - Passt zu Fortnite: 7/10 - Verse-Ökonomie plus eigener Cash-Block
 - Tempo: erste Aktion nach ~5 s (Pad 1 liegt 4 m vor dem Spawn), Runde = keine (Endlos-Session, Kauf alle 3-35 s), Pause 0 s
+- Gefühl: Kauf alle 3-35 s, jeder lässt ein Teil sichtbar ins Aquarium fallen; erste 10 s: Pad 1, der erste Tank fällt mit Platsch ein, Fische schwimmen los; Kauf: Tank-Schild rollt hoch
 - HUD: Fortnite-eigen + 2 eigene Elemente (Cash-Block unten links, nächste Uhr oben links) + 1 kurze Server-Zeile
 - Clip: Mond-Ei-Countdown läuft ab, das Ei steigt auf dem Gezeitenfelsen aus dem Wasser, drei Spieler rennen über die Stege, einer schnappt es und trägt es leuchtend heim - Schnitt - es schlüpft ein Starwhale in Galaxie-Optik, sein Tank-Schild springt auf $4.8K/s
-- Wiederkommen: Mond-Ei alle 6 Min. in der Lagune - wer zuerst dran ist, trägt es heim / Reservetank füllt sich offline (3-8 h), Tauchglocke 30 Min., Glow Tide alle 2,5 h, Samstag 20:30 UTC Deep-Night-Show
+- Wiederkommen: Mond-Ei alle 6 Min. in der Lagune - wer zuerst dran ist, trägt es heim / Reservetank füllt sich offline (3-8 h), Tauchglocke 30 Min., Glow Tide alle 2,5 h, Samstag 20:30 UTC Deep-Night-Show; fair: Neulinge 15 Min. nicht abschlagbar beim Tragen, Gewinner-Pause, Splitter für die anderen, nichts Bezahltes am Mond-Ei
+  (Das Verb allein hält niemanden - es halten die Basis, die verdient, andere Spieler in Reichweite und die Uhren.)
 - Schwachstelle: „Aquarium" zieht null (keine Insel über 100 Spieler/Tag, ein AQUARIUM TYCOON mit 48/Tag und D1 10 % gibt es schon), und ohne IP liegt der größte Tycoon dieser Bauart bei 15.153/Tag - Wiederkommen ist belegt, Traffic nicht.
 ```
 
@@ -220,7 +222,7 @@ Moon Egg build (retention-hooks §3, adapted to a tycoon with 8 plots):
   server line "MIA HAS THE MOON EGG". A rival who stays within 2 m of the carrier for 1 s knocks it loose (Verse distance
   check at 2 Hz only while an egg is carried, verify); the dropper cannot re-grab for 3 s. Fallback if the playtest
   finds this messy: no knock-loose, the contest is the race and the hold only.
-- **Deliver:** into the hatch tank on the own plot (Capture Area); hatches after 2:00 with a 2-3 s reveal and a
+- **Deliver:** into the hatch tank on the own plot (Capture Area); hatches after 2:00 with a reveal per [[game-feel-rules]] §3 (<= 1.5 s; 2.5-3 s only 1-in-10K+) and a
   server line "MIA HATCHED A MOONRAY". The roll happens on grab: Epic 70 %, Legendary 25 %, Mythic 4.5 %, Secret
   (Moonray) 0.5 %, shown on the lagoon board.
 - **Unclaimed:** gone after 30 s with a puff; the next egg is not moved earlier.
@@ -320,7 +322,7 @@ rebirth stall its requirement, the lagoon board the egg odds and the Current's o
 | 24 | Broadcasts | only egg events and Legendary+; <= 3 s; >= 30 s apart | one queue (§4.1) |
 | 25 | Centre box | only Fortnite's interact prompt | HUD forms below |
 | 28 | Lost progress | the only loss is an egg in transit; rejoin keeps everything; crash loses <= 30 s | 30 s batch save |
-| 30 | Effects | no ambient particles, no bloom halo, <= 3 layers per action, glow by emissive material | owner-preferences §3, §8 |
+| 30 | Effects | no ambient particles, no bloom halo, sequence, not stack ([[game-feel-rules]] §9); camera shake off; no screen flash; glow by emissive material | owner-preferences §3, §8 |
 | 33 | Leave screen | >= 3 come-back reasons visible at minute 20 (sim rule) | bell timer, reserve tank, clock B, rebirth stall |
 | 34 | Dark patterns | none: no prompt at FULL, no paid egg / luck / skip, no "must stay" wording, no XP for time | §3.2 "Never" |
 

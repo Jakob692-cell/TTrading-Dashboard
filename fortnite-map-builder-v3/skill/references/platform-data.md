@@ -9,11 +9,17 @@ without a browser. Refresh it before you quote it if it is older than about two 
 > includes a tiny first-day cohort with D1 near 100 %, so new risers read too high (CHAPTER 2 FFA 53 here, about 30
 > on its daily values; Relentless Battlegrounds 62 vs 41-58; Find Anomalies 29 vs a daily 4 after launch). The
 > current `scripts/fn_platform.py` weights D1 / D7 by each day's players; for a new island also read its daily
-> values ([[trends-now]] does). Established islands barely change.
+> values ([[trends-now]] does). Established islands barely change - but by 1-5 points (GROW THE BRAINROT 68 / 67
+> plain vs 66 / 66 weighted; MONSTER COLLECTION 58 / 48 vs 63 / 50).
+>
+> **Quote rule (one source of truth):** when you name an island to him, quote `F island SNAP <code>` (players-weighted;
+> the same values as the system blueprints and section 6, which were re-run with it). Sections 2-5 stay plain means
+> for ranking and medians. Players / day, min / player / day and sessions / day are three different columns: always
+> say which one a number is.
 
 Read this when you choose or judge a format (gate 2 and gate 3 in [[design-gates]]). For what a format looks
 and plays like, [[genre-playbooks]] is still the place; for Discover mechanics and wave case files,
-[[trend-radar]].
+`trend-radar` (PC-only).
 
 **What the numbers are.** Players/day = unique players per day, mean of the 7 full days. Min/player/day and
 sessions/day (plays per unique player) come straight from the API; min/session = minutes played / plays.
@@ -270,38 +276,41 @@ everywhere: one visit, no reason for a second.
 36 islands: 13 are 1v1 / build-fight / mechanics maps, 8 collection sims, 5 hangouts and party hubs, 3 zone
 wars / scrims, 2 box PvP, 2 tycoons.
 
-| Code | Title | Genre | Players/day | Min/player/day | Sessions/day | D1 / D7 |
+D1 / D7 in this table: players-weighted, re-run with `fn_platform.py island` on 2026-12-03 (round 3) so that they
+match the system blueprints; the selection (D1 >= 40 %) was made on plain means, and no row fell below 40.
+
+| Code | Title | Genre | Players/day | Min/player/day | Sessions/day | D1 / D7 (weighted) |
 |---|---|---|---:|---:|---:|---:|
-| 0017-2877-1308 | GROW THE BRAINROT | steal_collect | 55,317 | 216 | 3.80 | 68 / 67 |
-| 7875-7934-3852 | GO UP FOR BRAINROTS | steal_collect | 215,121 | 121 | 6.15 | 57 / 53 |
-| 9597-0931-6909 | MONSTER COLLECTION 🎲 | steal_collect | 29,690 | 135 | 2.80 | 58 / 48 |
-| 3225-0366-8885 | STEAL THE BRAINROT | steal_collect | 450,098 | 100 | 3.98 | 56 / 47 |
+| 0017-2877-1308 | GROW THE BRAINROT | steal_collect | 55,317 | 216 | 3.80 | 66 / 66 |
+| 7875-7934-3852 | GO UP FOR BRAINROTS | steal_collect | 215,121 | 121 | 6.15 | 59 / 54 |
+| 9597-0931-6909 | MONSTER COLLECTION 🎲 | steal_collect | 29,690 | 135 | 2.80 | 63 / 50 |
+| 3225-0366-8885 | STEAL THE BRAINROT | steal_collect | 450,098 | 100 | 3.98 | 58 / 48 |
 | 9960-1973-3840 | VIOLET 2.0 | party_mini | 5,610 | 96 | 4.34 | 60 / 47 |
-| 6980-2761-9936 | Fight The Brainrot | steal_collect | 46,240 | 73 | 3.64 | 57 / 44 |
+| 6980-2761-9936 | Fight The Brainrot | steal_collect | 46,240 | 73 | 3.64 | 61 / 47 |
 | 7865-8305-9184 | Star Wars Droid Tycoon | tycoon | 97,382 | 108 | 1.92 | 59 / 41 |
 | 7564-0121-1651 | K1NG 1V1 BUILD FIGHT [NEW WEAPONS!] | 1v1_build | 8,663 | 29 | 2.55 | 49 / 38 |
 | 2276-7799-6979 | Ballistic R | other | 7,837 | 70 | 4.37 | 45 / 37 |
-| 4554-4413-1515 | FRUITS VS BRAINROTS | steal_collect | 7,074 | 58 | 3.27 | 44 / 35 |
-| 7112-8777-0902 | LYADOLL PARTY | roleplay | 21,640 | 63 | 2.93 | 48 / 35 |
-| 1602-6355-3892 | Peterbot 1v1 | 1v1_build | 30,890 | 30 | 2.56 | 47 / 33 |
+| 4554-4413-1515 | FRUITS VS BRAINROTS | steal_collect | 7,074 | 58 | 3.27 | 46 / 35 |
+| 7112-8777-0902 | LYADOLL PARTY | roleplay | 21,640 | 63 | 2.93 | 48 / 36 |
+| 1602-6355-3892 | Peterbot 1v1 | 1v1_build | 30,890 | 30 | 2.56 | 48 / 33 |
 | 2930-7963-4380 | BLACKOUTZ TRAINING 🎯 | 1v1_build | 26,561 | 31 | 1.68 | 51 / 33 |
 | 2424-4344-7824 | MECHANICS TRAINING V5 🎯 | 1v1_build | 101,483 | 29 | 1.74 | 48 / 33 |
-| 4174-4446-0308 | BLACKOUTZ 1V1 | 1v1_build | 13,393 | 28 | 2.51 | 46 / 32 |
-| 7675-8305-9560 | Rapid 2V2V2 Zero Build 💎 | 1v1_build | 11,404 | 59 | 2.56 | 43 / 31 |
-| 6898-9449-5160 | Steal An Egg | steal_collect | 140,245 | 56 | 2.32 | 46 / 31 |
-| 8879-3031-2747 | SQUAD BOX PVP | box_pvp | 15,512 | 31 | 2.14 | 40 / 31 |
+| 4174-4446-0308 | BLACKOUTZ 1V1 | 1v1_build | 13,393 | 28 | 2.51 | 47 / 32 |
+| 7675-8305-9560 | Rapid 2V2V2 Zero Build 💎 | 1v1_build | 11,404 | 59 | 2.56 | 43 / 32 |
+| 6898-9449-5160 | Steal An Egg | steal_collect | 140,245 | 56 | 2.32 | 46 / 32 |
+| 8879-3031-2747 | SQUAD BOX PVP | box_pvp | 15,512 | 31 | 2.14 | 41 / 30 |
 | 9520-0654-8075 | PRO REALISTICS (1v1 to 4v4) | zone_wars | 53,785 | 36 | 2.05 | 40 / 30 |
 | 7411-3894-4219 | Steal A Verity | steal_collect | 7,246 | 69 | 2.49 | 46 / 30 |
 | 2202-9105-4524 | the Last STORM 🌀 - 5v5 سكرمز العاصفه | zone_wars | 32,914 | 40 | 2.02 | 44 / 29 |
 | 8402-3642-6726 | Sideflipz Build Fights (200 Pumps) | 1v1_build | 63,556 | 29 | 1.96 | 41 / 28 |
 | 1832-0431-4852 | 1v1 Build Fights! [4.6.4] | 1v1_build | 235,843 | 25 | 2.24 | 41 / 27 |
-| 1541-6710-6518 | 1V1 BUILD FIGHT [SETTY] | 1v1_build | 22,653 | 22 | 2.48 | 42 / 27 |
+| 1541-6710-6518 | 1V1 BUILD FIGHT [SETTY] | 1v1_build | 22,653 | 22 | 2.48 | 43 / 28 |
 | 7314-4269-5911 | The Hood | roleplay | 19,041 | 66 | 2.61 | 40 / 27 |
 | 9862-4661-6699 | MELAAD PARTY | roleplay | 13,042 | 84 | 4.06 | 47 / 27 |
 | 2733-4577-9175 | 2v2v2 Piece Control Box Fights Arenas | box_pvp | 11,939 | 33 | 2.03 | 42 / 27 |
-| 7441-9489-4182 | the Last STORM 🌀 - 2v2 سكرمز العاصفه | zone_wars | 189,202 | 31 | 2.05 | 40 / 26 |
+| 7441-9489-4182 | the Last STORM 🌀 - 2v2 سكرمز العاصفه | zone_wars | 189,202 | 31 | 2.05 | 41 / 26 |
 | 7541-3275-7180 | Community Frenzy | br_like | 6,919 | 69 | 10.13 | 43 / 25 |
-| 4432-4107-7174 | COMMU 1V1 BUILD FIGHT (200 PUMP) | 1v1_build | 23,765 | 30 | 2.05 | 41 / 25 |
+| 4432-4107-7174 | COMMU 1V1 BUILD FIGHT (200 PUMP) | 1v1_build | 23,765 | 30 | 2.05 | 42 / 25 |
 
 ## 7. Does a title word pull players? (check before a word goes into a title)
 
@@ -380,7 +389,7 @@ row in section 2 for the base rate.
 ## 9. Limits
 
 - 7 days only, no release date, no version count, no server size, no thumbnail: those are on fortnite.gg island
-  pages (built-in browser on the PC, see [[trend-radar]]).
+  pages (built-in browser on the PC, see `trend-radar` (PC-only)).
 - D1 / D7 are Epic's "day-over-day retention" without a stated population; do not compare them with Roblox
   numbers ([[roblox-method]] section 4).
 - An island live for fewer than 7 days has no D7 yet ("-"), and its D1 rests on few days.

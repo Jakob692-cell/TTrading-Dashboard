@@ -7,7 +7,7 @@
 > Research file of the v3 upgrade (2026-11-30), kept close to the original report so that every rule keeps its
 > evidence tag. `fn.py` in the tags is `scripts/fn_platform.py` (same data, the commands take a snapshot folder).
 > Paths that start with `S/` point into the research workspace of that day and are not part of the skill; the
-> frames named as picks are in `references/frames/hud_top/` with a [[captions]]. Corrections that the full platform
+> frames named as picks are in `references/frames/hud_top/` with a [[frames/hud_top/captions|captions]]. Corrections that the full platform
 > snapshot made necessary are marked **[lead]**.
 >
 > **[lead] Corrections from the format blueprints (`formats/`):** Pillars' next-item countdown is 9-16 % of screen
@@ -155,7 +155,9 @@ and event timers / schedules (the "admin abuse" sims).
    the health bars, or the minimap. Attach instead: directly above the health bars (<= 7 % H), under the
    minimap (<= 4.5 % H), or top-centre.
 4. **One identity element, top-centre.** PvP / parkour / hangout: dark pill, magnifier icon, name + code,
-   <= 3 % H, <= 20 % W. Sim / tycoon: logo <= 7 % H, <= 16 % W. Never both.
+   <= 3 % H, <= 20 % W. Sim / tycoon: the leaders show a logo <= 7 % H, <= 16 % W; for this owner the identity
+   element in play is the native `Island Code Display`, the logo goes on the loading screen and, small, in the lobby
+   HUD ([[owner-preferences]] §4). Never both.
 5. **Text size.** Labels 1.8-2.1 % H (1.0-1.2x native). Counters <= 4 % H. One hero number per screen may
    be larger: sim money 5-6.5 % H, horror timer 6 % H. Nothing under 1.5 % H.
 6. **Colour.** PvP: dark translucent pill, white, one accent; team modes use the two team colours only.
@@ -180,6 +182,9 @@ and event timers / schedules (the "admin abuse" sims).
     playtime rewards belong on a lobby board.
 
 ### 10-line checklist for a client screenshot (1280x720)
+
+On a 1080p still multiply every pixel value by 1.5 (pill <= 33 px, labels 20-23 px, counters <= 45 px, hero number
+<= 70 px, logo <= 75 px, centre box x 576-1344, y 324-756).
 1. Count persistent custom elements and groups; compare with rule 1 for the genre.
 2. Box x 384-896, y 216-504: anything custom inside? Fail.
 3. PvP: quickbar (x > 55 %, y > 80 %), health bars (x < 22 %, y 85-95 %), minimap (x > 80 %, y < 30 %)
@@ -213,10 +218,10 @@ Cnt = persistent custom elements (groups / items for heavy HUDs). Native: ALL = 
 | CRAZY RED VS BLUE 2898-7886-8847, 28/14 | ZfbjNUOckpk | 4 +1 | "RVB + code" pill TC 2.6 % H 14 % W; score bar TC 4.4 % H 21 % W red / blue; rank + XP under minimap 4.4 % H; "2X HEALTH" above health 4 % H; vault countdown TC 14 % H transient | ALL + team list | empty |
 | SUPER RED VS BLUE 2786-2114-8349, 28/13 | TZUZZMTxcr0 (weapon lobby only) | 3 | code on red / blue pill TC 2.5 % H 11 % W; score "0 0" under it; rank "GOLD II 730/1,000" above health 4 % H | ALL | interact prompt |
 | Bed Wars 7048-8422-2298, 33/16 | ORLeHhmVaB0 | 3 +1 | 4 team diamonds under minimap 9 % H; gold + diamond counters MR 4 % H; gem total above health 6 % H; "GOLD NEXT SPAWN IN 36 SECONDS" TC transient | ALL + team list | empty |
-| STEAL THE BRAINROT 3225-0366-8885, 56/47 | 82z_cffBsJY; dvCnAPQICZE (webcam covers a third) | 8 / ~38 | see (d) | HID | interact prompt |
-| GO UP FOR BRAINROTS 7875-7934-3852, 57/53 | KpRZZYzsZ2k; suIfHH_U9ig (webcam) | 7 / ~30 | logo TC; event timer TL; leaderboard TR 34 % W; schedule MR; 6 key hints ML; stats panel BL 8 % H 20 % W; 10-slot hotbar BC | HID | f3: revive prompt 17 % H x 31 % W |
+| STEAL THE BRAINROT 3225-0366-8885, 58/48 | 82z_cffBsJY; dvCnAPQICZE (webcam covers a third) | 8 / ~38 | see (d) | HID | interact prompt |
+| GO UP FOR BRAINROTS 7875-7934-3852, 59/54 | KpRZZYzsZ2k; suIfHH_U9ig (webcam) | 7 / ~30 | logo TC; event timer TL; leaderboard TR 34 % W; schedule MR; 6 key hints ML; stats panel BL 8 % H 20 % W; 10-slot hotbar BC | HID | f3: revive prompt 17 % H x 31 % W |
 | Steal An Egg 6898-9449-5160, 46/31 | skoK2TPKnp0 | 9 / ~14 | logo TC 5 % H; Shop / Index / gear ML 4 % H 9 % W green / blue; speed + money BL 4.5 % H; egg / paw buttons MR 5 % H; event pill + night timer BR; compact hotbar BC | HID | empty |
-| GROW THE BRAINROT 0017-2877-1308, 68/67 | pW2ldHzC0Rg (f2 rejected, f1 half covered) | 9 / ~20 | 4 stat pills ML 3 % H; battle + fever timers ML; raid countdown TC; leaderboard TR 22 % W; 2 event timers MR; inventory count BL; 6-slot hotbar BC | HID | interact prompt |
+| GROW THE BRAINROT 0017-2877-1308, 66/66 | pW2ldHzC0Rg (f2 rejected, f1 half covered) | 9 / ~20 | 4 stat pills ML 3 % H; battle + fever timers ML; raid countdown TC; leaderboard TR 22 % W; 2 event timers MR; inventory count BL; 6-slot hotbar BC | HID | interact prompt |
 | Brainrot Card Tycoon 7672-1003-7237, 55/39 | WoRyZesFTXU | 7 / ~14 | logo TC; "ADMIN ABUSE IN" pill TL 4 % H 23 % W (+ tutorial tracker early); leaderboard TR; money BL 6.5 % H white; 6-slot hotbar BC; weather panel BR | HID | world progress bar over the pack |
 | Miner Tycoon 2 2311-7649-8274, 58/42 | WUncPuGJJbM | 9 / ~17 | logo TC 4 % H; target bar TC; quest tracker TL 11 % H 25 % W; player card with own health BL; 3 round tool slots BC; 4 resource rows right; 2 notification buttons TR | HID | crosshair |
 | MY PRISON CELL 9300-2105-4340, 25/4 | RsJU6eAB3n0 | 6 | day / night bar TC 5 % H 28 % W; hint pill TC; "TOTAL CPS" pill ML; 4 key hints; money floating at x 10 % y 70 %; 5-slot hotbar BC | native health, quickbar and build bar still on | f1: full-screen "BUSTED" |

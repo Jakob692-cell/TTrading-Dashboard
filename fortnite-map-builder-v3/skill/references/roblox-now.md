@@ -6,10 +6,10 @@
 Research file for `fortnite-map-builder` v3, key `roblox_now`. It **adds to** [[roblox-hits]] (v2 fragment: Steal a
 Brainrot, Grow a Garden, 99 Nights, Dress to Impress, Rivals, Doors, Pet Sim 99, Blox Fruits, Adopt Me, Brookhaven,
 Fisch, Dead Rails, Arsenal, TDS, Plants vs Brainrots, Steal An Egg are covered there and skipped here),
-[[roblox-method]] (the approach) and `research/trends_now.md` (which already holds Fortnite status numbers for
+[[roblox-method]] (the approach) and [[trends-now]] (which already holds Fortnite status numbers for
 battlegrounds, one block, hitman, river, crash, tower defense). Here the new part is **how the games look and play
-on screen**: HUD counts and positions, world layout, the first minute, the loop. Numbers from trends_now are not
-repeated; they are cited as `[ref:trends_now §n]`.
+on screen**: HUD counts and positions, world layout, the first minute, the loop. Numbers from trends-now are not
+repeated; they are cited as `[ref:trends-now §n]`.
 
 **Tags.** `[rs-live]` = rblxstat.com most-played list, live players 30 Nov (with place creation date);
 `[rs-11]` = rostats.io November chart (average, peak, change vs October); `[ntp]` = newtoplay.com new-games list
@@ -20,7 +20,7 @@ repeated; they are cited as `[ref:trends_now §n]`.
 C5 e)`. HUD counts are **custom on-screen elements in live play** (Roblox's own top-left menu/chat buttons are not
 counted), positions as screen regions.
 
-**Frames:** 16 videos pulled, 15 usable; 12 picks with captions in [[captions]].
+**Frames:** 16 videos pulled, 15 usable; 12 picks with captions in [[frames/roblox_now/captions|captions]].
 Rejected: kROAu0xuY9U (a Steam PC game called Lifeguard Simulator, not the Roblox one); face-cam frames of
 7HHjJAT3PUQ; anime-sticker edit frames of FE7XxjbivWc; zoomed edit frames of 9eobtjGyF84; the "PURE CHAOS"
 countdown overlay in hscKYsiQKr4 f1. All thumbnails count only as "what the creator sells", never as gameplay.
@@ -111,8 +111,8 @@ clip hook - Fortnite status - fit.
   (Shorts 612K-798K) [yt:N5yVVw1OAXg] [yt:a_TxfLvK4Vc].
 - **Clip hook:** one character countering everything ("Toji Can Deflect ANYTHING", 966K) [yt:pGfj9kzzxDE]; secrets.
 - **Fortnite status:** Jujutsu Shenanigans (Fortnite) 1,438 a day, D1 24 / 6; Relentless Battlegrounds is the
-  leader [api] [ref:trends_now §1 item 3]. Anime names are IP.
-- **Fit:** FFS 7 with own move animations, 9 with native melee + ability items [ref:trends_now §1 item 3].
+  leader [api] [ref:trends-now §1 item 3]. Anime names are IP.
+- **Fit:** FFS 7 with own move animations, 9 with native melee + ability items [ref:trends-now §1 item 3].
 
 #### 1.3 Dandy's World (place created 26 Jan 2024; "1.0" update about 21-23 Nov 2026)
 - **Sentence:** a squad of 8 (8 unverified: f3 shows about 5) cute toon characters goes down floor by floor, fills ichor machines, and runs from
@@ -206,8 +206,8 @@ clip hook - Fortnite status - fit.
   [yt:HncF6JlF9MI f1].
 - **Clip hook:** the gun-vs-horror pairing on the thumbnail [yt:HncF6JlF9MI thumb]; "Going to the Nether" Shorts
   [yt:VGoa0ncMEwQ].
-- **Fortnite status: open** - best "one block" island 688 a day, D1 8 (ONEBLOCK BLOCK EDITION; but the adjacent LUCKY BLOCK SKYBLOCK [SURVIVAL] has 16,389 a day, D1 11 / D7 1, no retention) [api] [ref:trends_now §1 item 4].
-- **Fit:** FFS 8 [ref:trends_now §1 item 4]. Add from the frames: the HUD port is 1:1 with native pieces
+- **Fortnite status: open** - best "one block" island 688 a day, D1 8 (ONEBLOCK BLOCK EDITION; but the adjacent LUCKY BLOCK SKYBLOCK [SURVIVAL] has 16,389 a day, D1 11 / D7 1, no retention) [api] [ref:trends-now §1 item 4].
+- **Fit:** FFS 8 [ref:trends-now §1 item 4]. Add from the frames: the HUD port is 1:1 with native pieces
   (progress bar = Tracker or HUD Message, night clock = Timer device, hotbar = native).
 
 #### 1.7 100 Miles Down the River (place created 12 Oct; listed release 17 Nov)
@@ -227,8 +227,8 @@ clip hook - Fortnite status - fit.
 - **Hooks:** the mile number; reach the ending; tips Shorts [yt:pBD1r50XPco].
 - **Clip hook:** the giant in the lightning over a tiny raft [yt:PVYQOpI12-o f1].
 - **Fortnite status: weak copies** - 100 MILES DOWN RIVER 31 → 7,419 → 1,468 a day, D1 24; 100 MILES DOWN THE
-  RIVER 961 → 1,030, D1 50 [api] [ref:trends_now §1 item 6].
-- **Fit:** FFS 8 with a native boat, 6 with a Verse raft [ref:trends_now §1 item 6].
+  RIVER 961 → 1,030, D1 50 [api] [ref:trends-now §1 item 6].
+- **Fit:** FFS 8 with a native boat, 6 with a Verse raft [ref:trends-now §1 item 6].
 
 #### 1.8 untitled monkey game (place created 17 Nov; listed release 25 Nov)
 - **Sentence:** play a legless ape (legless is from [ntp]; not visible in f1, unverified) that runs, climbs and leaps off walls to escape (or fight) a monster in a maze
@@ -245,7 +245,7 @@ clip hook - Fortnite status - fit.
   monster with a black-eyed face; teal and green apes [yt:zSOhQ_F1bFU f1-f3]. Layout: **closed maze of rooms**.
 - **Hooks:** coins; game modes; limb-loss as a running status (guess: a downed state).
 - **Clip hook:** the monster finding you ("I FOUND YOU", 36K) [yt:CO6hgWPjarA].
-- **Fortnite status:** untitled monkey Gorilla game 0 → 133 → 372 a day, D1 0 [api]. **Skeptic correction:** the original text called ape-chase horror "late" using GILLA [LETHAL APE] 1,575 (D1 7 / 6 / 4); but GILLA [HORROR] reached 231,297 on 28 Nov and 187,580 on 29 Nov (D1 18 / 14), GRILLA [HORROR] averages 165,300 (D1 21), GORILLA HIDE AND SEEK peaked at 131,819 and fell to 59,795 with D1 19 → 7 [api]. Ape chase is a live, huge Fortnite shape; only this specific monkey island is a flop. Conflicts with the "weak copies" label in §0.4; see ref:trends_now §1 item 15.
+- **Fortnite status:** untitled monkey Gorilla game 0 → 133 → 372 a day, D1 0 [api]. **Skeptic correction:** the original text called ape-chase horror "late" using GILLA [LETHAL APE] 1,575 (D1 7 / 6 / 4); but GILLA [HORROR] reached 231,297 on 28 Nov and 187,580 on 29 Nov (D1 18 / 14), GRILLA [HORROR] averages 165,300 (D1 21), GORILLA HIDE AND SEEK peaked at 131,819 and fell to 59,795 with D1 19 → 7 [api]. Ape chase is a live, huge Fortnite shape; only this specific monkey island is a flop. Conflicts with the "weak copies" label in §0.4; see [ref:trends-now §1 item 15].
 - **Fit:** as stated FFS 4 (C1 0 arm-walking custom locomotion, C2 1, C3 2, C4 0 custom movement, C5 1); as
   "survivors vs a monster with scarce guns" FFS 8. The legless climbing is the hook and it does not port.
 
@@ -284,8 +284,8 @@ clip hook - Fortnite status - fit.
   [yt:kARHcEQa-z4].
 - **Clip hook:** the stealth take-down on a crowd member [yt:9eobtjGyF84 f1].
 - **Fortnite status: open** - "hitman|silent killer|assassin": only +1 clickers (5,415, D1 6) [api]
-  [ref:trends_now §1 item 5].
-- **Fit:** FFS 8 NPC version, 9 PvP version [ref:trends_now §1 item 5]. The three-word status pill is the
+  [ref:trends-now §1 item 5].
+- **Fit:** FFS 8 NPC version, 9 PvP version [ref:trends-now §1 item 5]. The three-word status pill is the
   frame-proven HUD for it.
 
 #### 1.11 Crash Engine (place created 17 Nov; listed release 26 Nov)
@@ -306,7 +306,7 @@ clip hook - Fortnite status - fit.
 - **Clip hook:** "car vs hydraulic press / crusher" [yt:R80c0WBIpGs] [yt:7HHjJAT3PUQ thumb].
 - **Fortnite status:** CAR CRASH BATTLE 3652-0494-8746: 5,125 → 7,984 a day, daily D1 23-33, 1.47 sessions per
   player [api]; CRASH LAB 287, D1 4 [api].
-- **Fit:** FFS 2 as played, 9 as a native-vehicle derby without deformation [ref:trends_now §1 item 7].
+- **Fit:** FFS 2 as played, 9 as a native-vehicle derby without deformation [ref:trends-now §1 item 7].
 
 ---
 
@@ -363,7 +363,7 @@ No open world among the 11. The plot ring of the 2025 steal sims [ref:roblox-met
 | # | Pitch (one sentence) | Why | FFS | Watch out |
 |---|---|---|---:|---|
 | 1 | **"One killer, ten survivors, five generators: fix them before the clock runs out or get hunted."** | Forsaken grows (+7.5 %) at 54,595 average; Fortnite's best copy has 473 a day with D1 23 [api] → open; all verbs native (sprint, hold-interact, killer melee or shotgun); HUD fits in 3 elements (clock, generator count 0/5, team alive count) where Forsaken uses 7 groups. | 8 | Server size: Forsaken runs 2 v 12; keep the survivor panel as a single "alive 7/10" count, not portraits. Own killer look (no Roblox characters). |
-| 2 | **"One block in the sky: mine it with your pickaxe, build out, hold the night with your guns."** | Roblox #12 within 2 weeks; 0 one-block islands above 688 (skyblock lucky-block survival 16,389, D1 11 / D7 1) [api]; pickaxe harvest + build + shoot are Fortnite's own hands; the HUD is already 4 native-style items. | 8 | Use an own look (meteor rock, crate), not voxel block textures; phases or endless nights so it does not run out. [ref:trends_now §2 #1] |
+| 2 | **"One block in the sky: mine it with your pickaxe, build out, hold the night with your guns."** | Roblox #12 within 2 weeks; 0 one-block islands above 688 (skyblock lucky-block survival 16,389, D1 11 / D7 1) [api]; pickaxe harvest + build + shoot are Fortnite's own hands; the HUD is already 4 native-style items. | 8 | Use an own look (meteor rock, crate), not voxel block textures; phases or endless nights so it does not run out. [ref:trends-now §2 #1] |
 | 3 | **"Take a contract, find your target in the crowd, take them out quietly - and don't get compromised."** | Silent Killer #40 three weeks after creation; 0 Fortnite hitman islands outside clickers [api]; hidden-killer verbs retain best on Fortnite (Murder Mystery D1 38 / 27) [api]; 3-element HUD with a 3-word status pill is proven on screen. | 8-9 | Age rating (dragging bodies); <= 30 NPCs; PvP version (one hitman among look-alikes) scores 9. |
 
 Close but not chosen: a **"Murderers vs Sheriffs" duel mode** inside the owner's box/1v1 formats (FFS 10, Roblox

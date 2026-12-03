@@ -7,13 +7,13 @@
 > Research file of the v3 upgrade (2026-11-30), kept close to the original report so that every rule keeps its
 > evidence tag. `fn.py` in the tags is `scripts/fn_platform.py` (same data, the commands take a snapshot folder).
 > Paths that start with `S/` point into the research workspace of that day and are not part of the skill; the
-> frames named as picks are in `references/frames/hud_native/` with a [[captions]]. Corrections that the full platform
+> frames named as picks are in `references/frames/hud_native/` with a [[frames/hud_native/captions|captions]]. Corrections that the full platform
 > snapshot made necessary are marked **[lead]**.
 
 Study for skill v3, 2026-11-30. Two parts: (1) what Fortnite's own devices and settings can show, read from
 Epic's documentation; (2) the owner's record of what he rejected on screen, read from the recovered session.
 No new video frames were pulled; I looked at 7 client stills of the owner's own maps and 1 leader frame that the
-earlier session had already saved (`references/frames/hud_native/`, with [[captions]]).
+earlier session had already saved (`references/frames/hud_native/`, with [[frames/hud_native/captions|captions]]).
 
 ## Source tags
 

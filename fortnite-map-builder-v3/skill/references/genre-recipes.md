@@ -88,7 +88,7 @@ Loop: free-for-all in a central pit, weapons from spawners around the ring, resp
   the crosshair system), spawners ~13, barriers ~10, mutator volumes, timers, explosive barrels,
   grind rails; score manager + player references for a podium leaderboard.
 - Packs: `PitFFA_pack` T3D device packs (weapon wall, vault, crosshair picker, sky lobby,
-  leaderboard, lobby UI) - paste them with [[t3d-prefabs]]; several need a Verse device or
+  leaderboard, lobby UI) - paste them with `t3d-prefabs` (PC-only); several need a Verse device or
   replacement materials first (pack table there).
 - Verse: crosshair system (library version is per-team, rewrite it per-player for FFA), leaderboard
   manager (sorts score manager values into player references), lucky/spinner wheel, elimination VFX,

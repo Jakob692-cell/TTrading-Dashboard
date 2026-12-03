@@ -209,13 +209,13 @@ Alle ausgewählten Gameplay-Bilder mit Beschreibung. Bilder: `references/frames/
 ## Steal / Collect Sims
 
 ![[01_steal_the_brainrot_hud_ring_-Ry293HcVCU_f1.jpg|640]]
-*STEAL THE BRAINROT 3225-0366-8885 (56 / 47, 3.98) | The full simulator ring at its densest: logo top-centre (~6.7 % H, 10.5 % W), event title + mm:ss top-left, leaderboard top-right (Rebirths / Steals / Luck / Cash, 31 % W), 3-entry event schedule right-middle, 15 boost icons with timers bottom-right, luck + tier + money bottom-left (money 4.7 % H, largest text), 7-slot hotbar bottom-centre (8 % H*
+*STEAL THE BRAINROT 3225-0366-8885 (58 / 48, 3.98) | The full simulator ring at its densest: logo top-centre (~6.7 % H, 10.5 % W), event title + mm:ss top-left, leaderboard top-right (Rebirths / Steals / Luck / Cash, 31 % W), 3-entry event schedule right-middle, 15 boost icons with timers bottom-right, luck + tier + money bottom-left (money 4.7 % H, largest text), 7-slot hotbar bottom-centre (8 % H*
 
 ![[02_steal_the_brainrot_lane_and_world_labels_82z_cffBsJY_f2.jpg|640]]
 *STEAL THE BRAINROT (same) | The world grammar: red carpet lane (#E50005) through green grass with creatures walking on it; glass-fronted multi-storey base on the left ("YOUR BASE"); stalls with striped awnings (SHOP, LUCKY ...); world titles ADMIN MACHINE / PREMIUM SHOP / ETERNAL MACHINE; event and admin-abuse boards on the far wall; schedule shows "DIA DE MUERTOS STARTS IN 7d 0h 0m". Frame from t*
 
 ![[03_go_up_hub_event_board_InmuJopeGV0_f1.jpg|640]]
-*GO UP FOR BRAINROTS 7875-7934-3852 (57 / 53, 6.15) | Hub at spawn: a building facade carries the clock board (two events "STARTS IN 10m 35s / 40m 35s", "GUARANTEED ASCENDED 1h 49m 35s", "GUARANTEED ... 1d 1h 49m") under a "SUPPORT! FAVORITE & RECOMMEND" header; stalls UPGRADE SHOP / VIP / PREMIUM SHOP / COLLECTION; stepped colour blocks and glowing arches = the floors to climb. HUD: compact stats *
+*GO UP FOR BRAINROTS 7875-7934-3852 (59 / 54, 6.15) | Hub at spawn: a building facade carries the clock board (two events "STARTS IN 10m 35s / 40m 35s", "GUARANTEED ASCENDED 1h 49m 35s", "GUARANTEED ... 1d 1h 49m") under a "SUPPORT! FAVORITE & RECOMMEND" header; stalls UPGRADE SHOP / VIP / PREMIUM SHOP / COLLECTION; stepped colour blocks and glowing arches = the floors to climb. HUD: compact stats *
 
 ![[04_go_up_creature_labels_collect_pad_l7r4SFjhb1M_f2.jpg|640]]
 *GO UP FOR BRAINROTS (same) | World-space labels do the information work: mutation / name / rarity / $ per s / LVL over each creature ("Hacker Garbagzilla Ascended $1 Sx/s LVL 400"); floor text "Collect $129.3 Sx" on the pad; event sign "SUMMER EVENT in 33m 51s / ASCENDED SPAWN FOR EVERYONE in 3d 23h 22m". Logo top-centre is small (~5 % H). Creator face cam left.*
@@ -227,10 +227,10 @@ Alle ausgewählten Gameplay-Bilder mit Beschreibung. Bilder: `references/frames/
 *Steal An Egg (same) | Carry state: the player holds the egg overhead, the guardian (T-rex) chases, a red / green ring marks its ground, a pink line points the way, one transient "RUN!!" banner top-centre and a "Drop" button bottom-centre. Shop / Index / money are hidden in this state: the HUD changes with the player's state.*
 
 ![[07_grow_the_brainrot_base_pedestals_raid_clock_pW2ldHzC0Rg_f3.jpg|640]]
-*GROW THE BRAINROT 0017-2877-1308 (68 / 67, 3.80) | The best-retained island on the platform: a row of pedestals, each creature with "Lv:MAX / HP / ATK" and an up-arrow upgrade sign; "TO BATTLE" sign; "LoginStamp" board with a gift box; clocks: battle time 0:30 (top-left), fever in 2:19 (left), next raid boss in 12:50 (top-centre), event in 30:42:34 (right). Leaderboard columns include rebirths and*
+*GROW THE BRAINROT 0017-2877-1308 (66 / 66, 3.80) | The best-retained island on the platform: a row of pedestals, each creature with "Lv:MAX / HP / ATK" and an up-arrow upgrade sign; "TO BATTLE" sign; "LoginStamp" board with a gift box; clocks: battle time 0:30 (top-left), fever in 2:19 (left), next raid boss in 12:50 (top-centre), event in 30:42:34 (right). Leaderboard columns include rebirths and*
 
 ![[08_monster_collection_menu_bar_odds_board_of8m4t0Mn8E_f1.jpg|640]]
-*MONSTER COLLECTION 🎲 9597-0931-6909 (58 / 48, 2.80) | The no-cursor answer: a bottom bar of 7 labelled icon buttons (teleport, index, bag, roll with "ON" auto toggle, upgrade, shop, rebirth; ~12.5 % H, 57 % W) with controller glyphs to select (RB / R1) and confirm (RT / R2). 4 currencies left (rebirths 62, coins 790.5Sp, gems 66.4QD, luck 127.6Ud); world board lists the current monster pool with o*
+*MONSTER COLLECTION 🎲 9597-0931-6909 (63 / 50, 2.80) | The no-cursor answer: a bottom bar of 7 labelled icon buttons (teleport, index, bag, roll with "ON" auto toggle, upgrade, shop, rebirth; ~12.5 % H, 57 % W) with controller glyphs to select (RB / R1) and confirm (RT / R2). 4 currencies left (rebirths 62, coins 790.5Sp, gems 66.4QD, luck 127.6Ud); world board lists the current monster pool with o*
 
 ![[09_LOSER_steal_the_sprite_open_field_native_hud_WioxkBaUeJo_f3.jpg|640]]
 *STEAL THE SPRITE! 3709-2906-3605 (14 / 5, 1.49; growth x0.46) | What the weak variant looks like: Battle Royale terrain (open grass field, dark olive #44552D, purple night sky #542EB5), full native combat HUD (health, shield, quickbar with a Mythic AR, materials), a chest and a carried sprite, plus a large "TREASURE EVENT IN 08:15" banner (~12.5 % H, 52 % W) that reaches toward the centre band. No*

@@ -281,9 +281,8 @@ Budget and slots as [[systems/collection-sim]] §7 [ref:hud-budget.md]. Differen
 4. **Base economy, steal (with leftovers), clocks, codes** as [[systems/collection-sim]] §8 steps 2-4.
 5. **Feast Arena.** Test: at minute 20 two clocks are visible, one under 15 min; a full arena round runs 10 min.
 6. Look slice, HUD pass, screenshot review ([[systems/collection-sim]] §8 steps 5-6).
-7. **Launch.** Gate after launch (days 1-3): **D1 >= 40 % and >= 2.0 sessions per player per day** (collection-sim
-   gate; section 0 uses 30 / 1.8 to sort the market - pick one before quoting, as noted in [[systems/training-plus1]]
-   §0). If D1 sits at 5-16 with ~1.2 sessions, you shipped a size counter (section 0): fix the pets, the trip and the
+7. **Launch.** Gate after launch (days 1-3): **D1 >= 40 % and >= 2.0 sessions per player per day** (persistent-sim row
+   of the launch bar, [[design-gates]] gate 10; section 0's 30 / 1.8 only sorts the market). If D1 sits at 5-16 with ~1.2 sessions, you shipped a size counter (section 0): fix the pets, the trip and the
    clocks before adding tiers.
 
 ---

@@ -5,7 +5,7 @@
 > Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
 > build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
 > is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
-> research workspace; frames: `references/frames/animals_evolution/` (with [[captions]]); island list: [[animals_evolution]].
+> research workspace; frames: `references/frames/animals_evolution/` (with [[frames/animals_evolution/captions|captions]]); island list: [[formats/islands/animals_evolution]].
 
 Key `animals_evolution`. Research date 2026-11-30. Metrics: Epic API snapshot, 7 full days 23-29 Nov 2026 [api]
 (daily series read from `S/epic/metrics.jsonl`). Growth = (players Fri-Sun / Mon-Wed) / 1.38 (platform that week).
@@ -65,8 +65,8 @@ BREAK THE MOUNTAIN, +1 MECH EVOLUTION)?**
   reach, not a lasting map. In practice the leaders here are near-copies of a Roblox game's name, look and loop; the
   skill must not pitch a 1:1 port (IP risk, [[roblox-method]] section 4).
 - **(b) Lasting map:** the verb is the entry ticket to the collection-sim package (variable-outcome verb -> unit that
-  earns $/s on your plot -> rebirth -> clocks and events). Target D1 >= 25, D7 >= 10, sessions/day >= 1.7 (THROW FOOD,
-  Kick a Lucky Rot, Break The Egg). Fit score of that package: 5-6 (Verse-heavy band, [[fortnite-fit]] 6.3), so it
+  earns $/s on your plot -> rebirth -> clocks and events). Floor seen at the survivors: D1 >= 25, D7 >= 10, sessions/day >= 1.7 (THROW FOOD,
+  Kick a Lucky Rot, Break The Egg); the launch pass is [[design-gates]] gate 10 (persistent-sim row). Fit score of that package: 5-6 (Verse-heavy band, [[fortnite-fit]] 6.3), so it
   is pitched with the cost list.
 - Never pitch a finish-line verb ("eat / drink / break 100 % of X").
 
@@ -445,9 +445,9 @@ Patterns:
     pre-equipped in slot 1 [yt:1DRdbXMdXYY f1; gTeLUykj5sI f1].
 13. Target metrics before calling it a success: D1 >= 25 on day 3-7, D7 >= 10, sessions/day >= 1.7 (THROW FOOD 1.70,
     Break The Egg 1.76, Kick a Lucky Rot 2.40).
-    CONFLICT: [[roblox-method]] (gate after launch) says sims under D1 40 or 2 sessions/day mean the come-back layer
-    failed. These targets are the observed floor of the three survivors here (D1 29-36, 1.70-2.40 sessions), not the
-    Roblox-method bar; THROW FOOD (1.70) and Break The Egg (1.76) would fail that gate.
+    These are the observed floor of the three survivors here (D1 29-36, 1.70-2.40 sessions), not the launch pass.
+    The pass is the launch bar of [[design-gates]] gate 10: inside the collection package the persistent-sim row
+    (D1 >= 40 %, >= 2.0 sessions); THROW FOOD (1.70) and Break The Egg (1.76) would not pass it.
 14. Put an invite multiplier (+20 % per friend in the reference) on a world sign near spawn, not in the HUD
     [yt:BkxzjLDPwvM f1].
 

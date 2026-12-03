@@ -5,7 +5,7 @@
 > Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
 > build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
 > is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
-> research workspace; frames: `references/frames/tycoons/` (with [[captions]]); island list: [[tycoons]].
+> research workspace; frames: `references/frames/tycoons/` (with [[frames/tycoons/captions|captions]]); island list: [[formats/islands/tycoons]].
 
 Snapshot 23-29 Nov 2026 [api]; frames of 13 videos (10 long, 3 Shorts) in `S/v3/frames/tycoons/`, picks with captions in
 `references/frames/tycoons/`. Metric values below come from `fn_platform.py island` (players-weighted D1/D7); where the

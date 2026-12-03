@@ -13,10 +13,15 @@ the pitch. Gates 1, 2, 3, 7 and 6 run at the concept stage, gates 4 and 5 plus t
 gate 8 before the build is rolled out, gates 9 and 10 after building and after release. The numbers are names, not
 the order. Write the results into the gate log (section 11): it goes into the pitch and on top of `SPEC.md`.
 
+**Every design reply carries a gate log, also the short ones.** A change request, a feel wish, an object design, a
+single mechanic or a post-launch question gets the short log of section 11b (3-7 lines, only the gates that ran),
+at the end of the reply. A reply without it has skipped the gates, however good its content.
+
 "Du entscheidest" skips the owner's questions, never the gates. A change to an existing map ("mach krasser") runs
-only the gates it touches, and "krasser" without a target means 1-3 levers from the gap between his map and the
-gate-3 leaders, shown as small variants - in his record, new systems, decoration and HUD lines were never what he
-meant.
+only the gates it touches - but always these three: the map's current sentence (gate 1), one or two gate-3 leaders
+with numbers to compare against, and, when the map is live or he gives numbers, the launch bar of gate 10. "Krasser"
+without a target means 1-3 levers from the gap between his map and the gate-3 leaders, shown as small variants - in
+his record, new systems, decoration and HUD lines were never what he meant.
 
 A gate that fails does not mean "stop". It means: re-shape the concept (the gate says how), or tell the owner
 plainly what the weak point costs and let him decide. What it never means is "build it anyway and hope".
@@ -80,7 +85,7 @@ is how the deleted free for all happened.
 3. Name, with numbers: two leaders, one best retainer, one island with traffic and no return - and the one thing the
    retainers do that the loser does not.
 4. Look at frames of the leaders before deciding the look and the HUD: the picks in `frames/<format>/` and
-   `frames/<study>/` (each with [[captions]]), or fresh ones with `scripts/yt_search.py` + `scripts/yt_frames.py` (prefer raw gameplay from the
+   `frames/<study>/` (each with a `captions.md`), or fresh ones with `scripts/yt_search.py` + `scripts/yt_frames.py` (prefer raw gameplay from the
    last weeks). Describe what is on the screen; never infer it from a title.
 5. `F words SNAP <every word planned for the title>`: does the word pull players, and do they stay?
 
@@ -111,8 +116,8 @@ of 2 custom elements (max 4) and nothing in the screen centre.
 
 **Pass:** the spec lists the native settings and 0 to the budget of custom elements, each with its form; nothing
 custom in the centre box (x 30-70 %, y 30-70 %); exactly one identity element top-centre (code pill = the Island
-Setting `Island Code Display`, or a logo for sims); no element repeats a native part (round time, players left,
-eliminations, kit names).
+Setting `Island Code Display`; the logo stays on the loading screen and the lobby [owner]); no element repeats a native
+part (round time, players left, eliminations, kit names).
 
 **Fail:** a "UI list" with elements nobody asked for; anything offered "only if needed" that then gets built; any
 element whose form names a native part in line 3.
@@ -124,7 +129,7 @@ feature: that is the pattern this rule stops.
 ## Gate 5 - Speed budget
 
 **Why.** The owner names speed explicitly ("Schnelligkeit"), and Fortnite's own defaults are the slow part: respawn
-5 s, round score screen 15 s, a round change about 11 s, auto start 0 = 90 s. The islands players return to most
+5 s, round score screen 15 s, a round change about 11 s, Auto Start Off = a 90 s countdown on public islands. The islands players return to most
 often have the least dead time per loop: GO UP FOR BRAINROTS 6.15 sessions a day, Murder Mystery 2.81, Piece
 Control 2.38. Among the 513 islands above 5,000 players a day, those with >= 2.0 sessions per player per day have a
 median D1 / D7 of 40 / 25 %; those under 1.3 have 11 / 2 %.
@@ -134,8 +139,9 @@ into the spec: join -> first real action; round or loop length; time between rou
 maximum dead time. Then apply the defaults that must always be overridden (section 5 rule 2 there): respawn 1 s,
 immunity 1 s, round score <= 2 s, HUD message 2 s, auto start 15 s.
 
-**Pass (unless the format file says otherwise):** first real action <= 10 s after spawn (box fights <= 5 s, first
-enemy or interactable within 5 tiles = 27 m); first earned reward <= 60 s in sims; round gap <= 15 s measured;
+**Pass (unless the format file says otherwise; the binding values are [[game-feel-rules]] §3):** first real action
+<= 5 s after spawn (first enemy or interactable within 5 tiles = 27 m; sims: first buy <= 20 s; horror: first sign
+<= 60 s); first reward <= 10 s; sims >= 12 rewarded events in minute 1 ([[juice-and-animation]] §0); round gap <= 15 s measured;
 last-one-standing rounds <= 3 min, ended by a storm; party formats a beat every ~6 s; respawn formats one endless
 round. **Fail:** a hub walk, a tutorial, a vote or a locked first step before the first action; a speed number
 nobody wrote down.
@@ -167,12 +173,18 @@ hold D1 46-68 and 2.3-6.2 sessions a day; one-verb sims with the same toy hold D
 
 **Test.**
 - Collection sims, tycoons, anything with a number that goes up: answer the worksheet in [[roblox-method]] section 2
-  in order and run the ten checks in section 5. Use only group A of section 6 (feedback, rarity colours, real
+  in order and run the ten checks in section 5. Take the hook stack for the format from [[retention-hooks]] §2 (3-5
+  hooks at different horizons, UTC offsets) and say once that **the verb alone does not retain**: one-verb sims with
+  the same toy hold D1 5-31 (base rate above); what holds is the base that earns, other players in reach and the
+  clocks. Every contested reward gets its fair rule in the same line: newcomer shield, winner sits out one spawn or
+  shards for the others, nothing paid touches it ([[retention-hooks]] §3, §4). Use only group A of section 6 (feedback, rarity colours, real
   countdowns) and refuse group B (pressure timers, paid random items without odds, paid harm to others, anything
   paid near a prize wheel).
 - PvP formats: name the reason to play another round now (instant reset, random loadout, streak) and the reason to
   come back tomorrow (saved stats and rank shown natively, a weekly weapon pool in step with Fortnite's season, a fixed
-  weekly event or reset), and the update rhythm the format expects (sims 5-12 versions a week, PvP 1-5).
+  weekly event or reset), and the update rhythm the format expects (sims 5-12 versions a week, PvP 1-5). Party,
+  parkour, social: the same two lines from [[retention-hooks]] §2.6-2.8. PvP and party take at most two hooks (one
+  "next round", one "tomorrow"); bounty, ranked shield and rule windows are one-line offers.
 
 **Pass:** at least one hook for "one more round" and one for "tomorrow", each visible in the world or in a native
 display, and a target of >= 2.0 sessions per player per day for short-loop formats. **Fail:** the only reason to
@@ -206,8 +218,15 @@ a task and was ordered removed the next day.
 
 **Test.** Every feature line in `SPEC.md` ends with its source: `[owner: <his words>]`, `[genre sheet line n]` or
 `[aber]`. **Pass:** no line without a source. Library systems and extras appear in the pitch only as a one-line offer,
-one named object each, never inside a "recommended" option. A conditional idea ("nur falls nötig") becomes a task
-only when a still shows the need or he asks.
+one named object each, never inside a "recommended" option; at most two offers per reply. A conditional idea ("nur
+falls nötig") becomes a task only when a still shows the need or he asks.
+
+**The feel layer** ([[juice-and-animation]]) on things that already exist - motion, sound, number roll-ups, a
+material or emissive step on the touched object - is quality, not scope: it needs no source tag and is never an
+offer. **Any new visible thing is scope:** a new object, sign, light or light change, colour rim, world text, text
+line or HUD transient needs `[owner]`, `[genre sheet n]` or `[aber]` like every other feature. Systems he did not ask
+for in this request (a pity counter, a shop, a currency, trading) are offers, also when a reference file lists them
+as a default.
 
 ---
 
@@ -219,21 +238,57 @@ mid-play with the HUD, the round end and, for clip-led maps, three shots per sec
 order:
 1. the look pair again (our still next to the gate-3 reference frame) and the look on Low quality (textures in the
    UI texture group stay sharp);
-2. the 10-line HUD checklist ([[hud-budget]] section f): count, centre box, native parts uncovered and showing real
+2. the feel: the premium pass of [[juice-and-animation]] §9 on a 60 fps capture with sound (every custom input moves
+   and sounds, gains travel to their counter, every purchase changes the world, dead runs > 3 s in the first 5 min:
+   0) and the playtest checklist of [[game-feel-rules]] §12;
+3. the 10-line HUD checklist ([[hud-budget]] section f): count, centre box, native parts uncovered and showing real
    values (no "ZIEL -1", no "TEAM 1"), each fact once;
-3. the measured speed numbers next to the gate-5 targets (AutoTest log: join -> control, death -> control, round
+4. the measured speed numbers next to the gate-5 targets (AutoTest log: join -> control, death -> control, round
    end -> next control; or a stopwatch);
-3b. the premium pass of [[juice-and-animation]] §9 on a 60 fps capture with sound: every custom input moves and
-   sounds, gains travel to their counter, every purchase changes the world, dead runs > 3 s in the first 5 min: 0;
-4. the clip test of the format ([[clip-parkour]] section 3; for other formats the clip line of gate 6);
-5. what could not be checked; the self-test line last.
+5. the clip test of the format ([[clip-parkour]] section 3; for other formats the clip line of gate 6);
+6. what could not be checked; the self-test line last.
+
+SKILL.md section 7 is the short form of this list; this order is the master.
 
 ## Gate 10 - After publishing: D1 decides
 
 Discover tests, then scales: rises of 5-50x between day 0 and day 5 are normal. A slow first week is not the verdict;
-D1 is. Read the island with `F island SNAP <code>` (live) on days 1-3: D1 under 20 % = fix the first session (first
-minute, speed, clarity) before buying more attention or adding features; D1 >= 30 % and D7 >= 15 % = keep the loop
-and ship the update rhythm. For sims the targets are D1 >= 44 % and >= 2 sessions a day.
+D1 is. Runs on every live map he asks about ("keiner kommt wieder", "D1 ist schlecht", numbers in his message) and on
+every change or feel request where he gives D1 / sessions.
+
+**The launch bar - the one table for retention after launch.** Every other file links here instead of restating it.
+
+| Family | Pass on days 1-3 | Name as the leaders' level |
+|---|---|---|
+| Any format | D1 under 20 % = fix the first session before anything else | - |
+| PvP, 1v1, box, zone wars, Pillars, red vs blue, party | D1 >= 30 % and D7 >= 15 % (party-arcade adds >= 2.0 sessions as its target, [[systems/party-arcade]] §8) | Piece Control 33 / 19, 2.4 sessions (section 11 example) |
+| Persistent sims (collection, steal, hatch, grow, roll, climb, fighter; merge / zoo inside that skeleton) | D1 >= 40 % and >= 2.0 sessions per player per day | the retaining band D1 44 / D7 30 ([[roblox-method]] §2, check row); steal / collect cluster with >= 2 sessions: [[formats/brainrot_sims]] §11 |
+| Tycoon | D1 >= 30 % and >= 1.5 sessions (target 40 / 1.8) | [[systems/tycoon]] §8 |
+| Social hub | D1 >= 35 % and >= 2.5 sessions | [[systems/social-hub]] §8 |
+| One-verb / show sims (+1 training, throw, dress-up, job shop) | D1 >= 30 % and >= 1.8 sessions | a blueprint's own stricter line (slap, idle, merge: 35) stays its target |
+
+D1 30 % / 1.8 sessions is also the **sorting line** of the market tables ([[systems/README]], [[systems/sim-economy]]);
+it is not a launch pass for persistent sims. D1 >= the bar and D7 >= 15 % = keep the loop and ship the update rhythm
+(PvP 1-5 versions a week, sims 5-12).
+
+**Procedure (the post-launch answer):**
+1. **Numbers against the bar.** His D1, D7, sessions per player per day, min per player and players per day, each
+   with its unit, next to the family's bar and to two leaders of the format (`F island SNAP <codes>`, the format file
+   §11). Say what one week can and cannot show: a 5-day curve is noisy, D7 is not there yet, the title noun limits
+   reach (`F words SNAP <noun>`), traffic is not the problem when players / day hold.
+2. **First session** (D1 under the bar, always first): stopwatch numbers against [[game-feel-rules]] §3 and
+   [[juice-and-animation]] §0, §5 - spawn -> first action <= 5 s, first buy in sims <= 20 s, first world change by
+   ~8-10 s, a gain every N s, no dead run > 3 s, purchase gap <= 60-90 s in the first 10 min. Name the one number
+   that is furthest off.
+3. **Come-back audit** (sessions under the bar): walk [[retention-hooks]] §5 and the format's recipe in §2 - clocks at
+   three horizons (<= 1 h, ~daily, weekly), offline earnings with a cap, daily stamp or code, the contested timed
+   reward with its fair rule, the weekly show. Mark each **present / missing / unknown** from his files, STATUS or
+   message; for "unknown" state the assumption and carry on - do not end the reply with a question about it.
+4. **3-5 fixes in order**, first-session fixes before hooks, hooks before content; each with the number it should
+   move and how to read it on days 1-3 after the update. No new system, rebuild or ad spend before the first-session
+   number passes. Never a pressure timer, paywall or FOMO line ([[retention-hooks]] §4).
+5. **Short gate log** (section 11b) with lines 1 (the map's sentence), 3 (bar and leaders), 5 (first-session
+   numbers), 7 (hooks present / missing) and 10 (the verdict).
 
 ---
 
@@ -273,6 +328,24 @@ Look:      Ausschnitt-Still neben Frame des Marktführers: keine Klebestreifen, 
 Schwachstelle: der Karton ist Look, kein Spielprinzip - D1 hängt am Sturm-Tempo.
 ```
 
+## 11b. The short gate log (every reply that is not a full pitch)
+
+Only the gates that ran, one line each, at the end of the reply, German. Gates that did not run are left out, not
+marked. Typical sets: feel wish 1, 3, 5, 4, 9; object or hatch design 1, 3, 4, 8, scope; single mechanic 1, 2, 3, 4,
+7, scope; post-launch 1, 3, 5, 7, 10.
+
+```
+Gate-Log
+1 Satz:    Es ist <Format>, aber <Änderung>.  (die Map, wie sie heute ist)
+2 Fit:     <Verb der neuen Mechanik> native? -> FFS bleibt <n>/10
+3 Markt:   <Insel> <Spieler/Tag>, D1 <x> / D7 <y>, <s> Sessions; <Insel> ... [Frame: <file>]
+4 HUD:     eigene Elemente <n> von <Budget> (+<neu> / -<weg>); Mitte frei
+5 Tempo:   <Zahl, die zählt, vorher -> Ziel>
+7 Wiederkommen: <Haken da / fehlt>; Fair-Regel: <...>
+10 Launch: D1 <x> % / <s> Sessions gegen die Latte <bar> -> <Urteil>
+Scope:     neu sichtbar: <Liste mit Quelle> ; Angebote: <max. 2, je ein Objekt>
+```
+
 ## 12. The pitch the owner sees (German, one screen per idea)
 
 Pitch two or three ideas this way, recommend one, ask at most one question. If he says "du entscheidest", pick one
@@ -285,9 +358,13 @@ and start. Keep the numbers; they are why he trusts the pitch.
 - Tempo: erste Aktion nach <s> s, Runde <..>, Pause <s> s
 - HUD: Fortnite-eigen + <n> eigene Elemente (<Liste>)
 - Clip: <was der 10-s-Clip zeigt>
-- Wiederkommen: <Haken für noch eine Runde> / <Haken für morgen>
+- Gefühl: Belohnung alle <N> s; erste 10 s: <was sich bewegt und klingt>; Kauf / Upgrade: <was sich in der Welt ändert>
+- Wiederkommen: <Haken für noch eine Runde> / <Haken für morgen>; fair: <Neulingsschutz, Gewinner setzt aus, nichts Bezahltes>
 - Schwachstelle: <ehrlich, ein Satz>
 ```
+
+Sims add to "Wiederkommen" the sentence that the verb alone does not hold (gate 7). One screen per idea; offers
+(at most two, one object each) go in one line under the pitch, never as a list.
 
 ## 13. What changed against version 2, in one table
 
