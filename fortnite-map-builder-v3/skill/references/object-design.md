@@ -185,7 +185,7 @@ Player = 192 cm, grid 512 cm, polys = Epic LOD0 maxima by class [web:epic-ready]
 - **Luck:** dial or wheel face with tier-colour segments that turns only when used [yt:dADdzJdNHw8 f1].
 - **Codes keypad:** console 120 cm high, 3 x 4 physical buttons of 35 cm (default), tilted 30 deg like FISH's chest-height
   panels [yt:l5mkWn9dwrM f3] (seen: 4 panels of about 100 x 80 cm in a row on orange posts, so 35 cm is our own size, not observed); built from Buttons [ref:systems/collection-sim.md §3].
-- **Animation:** the working face (LED grid, dial, door) animates on use; idle is still; no constant particle stream.
+- **Animation:** the working face (LED grid, dial, door) animates on use; idle = slow material motion, working = controller loop ([[juice-and-animation]] §2); no constant particle stream.
 - **Build / budget:** kitbash Fortnite industrial / sci-fi galleries + one own hero mesh; complex medium <= 4,000
   polys, 1-2 K; hand-made LOD1 / LOD2 (§7). **Collision:** 2-4 UCX, interaction side open.
 
@@ -295,7 +295,7 @@ World-space, parked VFX Spawner + Audio Player per stand, no full-screen cutscen
 | 7 walk / fly to slot | 1.6 | 2.4 | 3.2 | 4.0 |
 
 Second press skips to step 6 after the first hatch of the session (guess); multi-hatch plays stands in parallel, the
-highest tier last (guess). Legendary+ adds a sound sting and a server HUD line, never more light. Fit to [ref:game-feel-rules.md §9]: Rare+ reveal = tier 2 (sound + one emissive change + 2 s line), Legendary+ = tier 3 (<= 3 s peak; the Mythic walk to slot at 4.0 s is after the peak); no particles per pickup (tier 1), so the currency flight in §2.10 stays a mesh move.
+highest tier last (guess). Legendary+ adds a sound sting, a server HUD line and an object-level light step (emissive 2 -> 4 for 0.5 s), never screen light. Fit to [ref:game-feel-rules.md §9]: Rare+ reveal = tier 2 (sound + one emissive change + 2 s line), Legendary+ = tier 3 (<= 3 s peak; the Mythic walk to slot at 4.0 s is after the peak); no particles per pickup (tier 1), so the currency flight in §2.10 stays a mesh move.
 
 **Pack unbox:** pack tilts 15 deg (0.2 s), foil top peels (0.3 s), card rises 60 cm and flips 180 deg (0.5 s), tier
 frame colour shows on the flip, card shrinks into the collection wall (0.4 s): 1.4 s total, +0.6 s hold for

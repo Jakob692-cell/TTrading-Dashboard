@@ -72,8 +72,7 @@ is stated and the change noted.
 
 ## 3. Look and art direction
 - Quality bar: "Millionen-Map" - crisp, clean, calm, premium. Blur, haze, bloom, particle clutter and overdone effects
-  read as cheap even when he asked for "cooler / more moving". When asked for "more", raise moderately and check
-  client shots for blur/clutter. Keep lighting values he called perfect untouched [feedback-bse-look].
+  read as cheap even when he asked for "cooler / more moving". When asked for "more", raise motion, sound, numbers and world change first, light last and moderately; check client shots for blur/clutter. Keep lighting values he called perfect untouched [feedback-bse-look].
 - Real Fortnite assets and dressing over primitive stand-ins (cones as mountains, translucent box goals looked cheap);
   he liked stadium stands, real props, real Fortnite pieces with material detail [user-design-preferences,
   og-rvb-build].
@@ -140,6 +139,12 @@ is stated and the change noted.
 - Like/Favorite boards and signage where every player passes, without reward promises [insane-football-likefav-board].
 
 ## 6. Gameplay feel
+- **Rewarding every second (2026-12-03):** "der Feedback von allem ... dieses Aufwerten ... dass es wirklich von der
+  ersten Sekunde an spannend wird ... Es muss sich ja die ganze Zeit rewarding anfühlen ... Auch Animationen." He looked
+  at our old projects and found a lot missing for "ein absolutes Premium-Ding". Read: every action answers with motion,
+  sound and a number; every upgrade changes the world; the first seconds are scripted. His look limits stay (no bloom,
+  blur, haze, screen flash, particle clutter): juice goes through motion, sound, numbers and world change
+  ([[juice-and-animation]]).
 - "Highly engaging": lots happening, intense shooting, visible feedback (damage numbers, kill callouts in a premium
   but discreet style), fast rounds, near-zero downtime [user-design-preferences, frontline-feel,
   fortnite-market-research].

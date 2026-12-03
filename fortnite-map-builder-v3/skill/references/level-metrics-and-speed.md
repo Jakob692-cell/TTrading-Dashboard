@@ -226,21 +226,20 @@ and pip meters [web:epic/38-00 release notes].
   that a camera shake rumbled the pad stopped working and is backlogged (Sept-Oct 2025) [web:forum/2659468].
 - **Runtime VFX spawning hitches**: `SpawnParticleSystem` froze servers for 0.3 s and more, bug open since Nov 2025; VFX
   from a placed device did not hitch [web:forum/2678335]. Same rule as the skill: park, do not spawn.
-- Hit-stop / time dilation in play, restyled native damage numbers, VFX visible to one single player (only team or class),
-  own elimination animation on the real character: not found.
+- Per-hit hit-stop, per-player time dilation, restyled native damage numbers and VFX visible to one single player (only team or class): not possible. Possible since: own animation on the real character (v41.10), global slow motion through a sequence (fragile), prop scale with easing. Corrected list: [[juice-and-animation]] §1.
 - Verse feedback runs on the server, so it arrives one ping late (guess); only native feedback is predicted on the client.
 
-### Feedback per action (max 3 layers; owner limits from [[owner-preferences]] 3, 4, 6, 8)
+### Feedback per action (sequence, not stack; recipes in [[juice-and-animation]]; owner limits from [[owner-preferences]] 3, 4, 6, 8)
 | Action | Layers available | Device / system | Owner-safe intensity |
 |---|---|---|---|
 | Hit an enemy | native damage number + native hit sound | nothing to build; never hide them | native only; no extra VFX |
 | Eliminate | native alert and feed + one own sound to the killer + siphon number | Audio Player (instigator only), island siphon | 1 short sound; no centre popup; optional burst Dust Poof at the victim |
 | Get eliminated | native effect + 1 s respawn or instant spectate | island settings | no second screen, no post process |
 | Round start | 3-2-1 or "STARTING IN n", last 3 s larger + cage opens | HUD text (owner's bx_roundhud: 40 px white, 54 px gold at <= 3) [owner:BX_NOTES], Barrier | small top-centre text, one tick sound |
-| Round win | native round screen + slow motion + accolade | island settings, Accolades (Large splash) | about 5 s in total; confetti as one burst only if asked |
+| Round win | native round screen + slow motion + accolade | island settings, Accolades (Large splash) | about 5 s in total; one placed burst by default |
 | Item granted (Pillars beat) | icon swap + countdown text + auto-equip | HUD widget (hive: arrow icon turns into a gift at 0 s [yt:k1QRo8s8XBA f3]) | one small top-centre widget; no VFX |
-| Pickup / coin / payout | pickup sound + counter roll + "+X" near the counter | VFX Spawner sound "Pickup", Verse UI | sound + number; coin bursts only in the simulator look and capped |
-| Purchase / cannot afford | confirm sound + price turns green / red + error sound | Audio Player, Verse UI | no dialog, no VFX |
+| Pickup / coin / payout | pickup sound + counter roll + "+X" near the counter | VFX Spawner sound "Pickup", Verse UI | sound + counter roll + 1-8 coin meshes / icons to the counter; never particles |
+| Purchase / cannot afford | confirm sound + price turns green / red + error sound | Audio Player, Verse UI | no dialog; one parked Dust Poof at the build spot |
 | Checkpoint | short sound + checkpoint lights up + 2 s line | Audio Player, emissive material swap, HUD Message 2 s | emissive glow without bloom halo; no particles |
 | Fail / fall | instant return + soft sound | Damage Volume, 1 s respawn | no red flash, no shake |
 | Speed boost / launch | whoosh + Action Lines <= 3 s, blend 0.25 s | Post Process (instigator), Audio Player | low strength, off by default; never Radial Blur, Simple Blur, Heatwave |
@@ -270,7 +269,7 @@ centre popups, more than one message layer at once [skill:owner-preferences 3, 4
 8. **Drops <= 3 storeys (1152 cm) or fall damage off.** Nothing in between: 4-6 storeys only punishes.
 9. **Parkour is measured, not guessed**: gaps at 50 / 60-75 / 85-95 % of the measured run-jump, a checkpoint every stage,
    back in control <= 2 s. No parkour stage ships before the calibration course (1.8) has been run.
-10. **Three layers, pre-placed, short**: per action at most one sound (<= 0.5 s), one burst effect, one small line (<= 2 s);
+10. **Pre-placed, short, sequenced**: <= 2 overlapping sounds (each <= 0.5 s), bursts placed never spawned, one small line (<= 2 s);
     devices parked in the level, never spawned at runtime; no continuous particles, no blur, no haptics promised.
 
 ---

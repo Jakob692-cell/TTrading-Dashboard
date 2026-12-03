@@ -28,7 +28,7 @@ picked frames in `GALERIE.md`.
 | Route | His words | What runs |
 |---|---|---|
 | **R1 New map** | "bau / mach mir eine ... Map", "virale Map", a new format or idea | gates 1, 2, 3 (+7 for sims, +6 for clip wishes) -> pitch -> gates 4, 5 + scope trace -> gate 8 look slice -> build -> verify |
-| **R2 Change a map** | "mach krasser", "mach X rein", "das gefällt mir nicht", corrections | read STATUS / notes; write the map's current sentence (gate 1) if missing; classify the wish (look, speed, HUD, feature); run only the gates it touches (8 look, 5 timing, 4 screen, 2 if Verse is added). "Krasser" without a target = 1-3 levers taken from the gap between his map and the gate-3 leaders, shown as small variants - never new HUD, decoration or a new system by default |
+| **R2 Change a map** | "mach krasser", "mach X rein", "das gefällt mir nicht", corrections | read STATUS / notes; write the map's current sentence (gate 1) if missing; classify the wish (look, speed, HUD, feature); run only the gates it touches (8 look, 5 timing, 4 screen, 2 if Verse is added). "Krasser" without a target = 1-3 levers taken from the gap between his map and the gate-3 leaders, shown as small variants - never new HUD, decoration or a new system by default; a feel pass ([[juice-and-animation]] §9) is always one of the levers |
 | **R3 Screen wish** | "zeig ... an", "HUD", "Anzeige", "Rang", "Coins" | gate 4 for each item: native means first; remove echo lines (texts that repeat a native display) before adding anything; a streak is a short notice (Accolade or feed line at 3 / 5 / 10), not a permanent counter; rank as a scoreboard column or Stat Creator bar; a currency only with something to spend - ask what it buys or propose leaving it out. If the result still breaks the budget, say the count once with a way to stay in it, then do what he decides |
 | **R4 Technical** | bug, import, publish, project setup, editor trouble | no design gates; preflight and the build references |
 
@@ -100,14 +100,14 @@ element repeats a native fact (round time, players left, eliminations, kit names
 when he asked, with his words quoted; island code = the Island Setting. Fail -> cut, do not shrink.
 
 **Gate 5 - Speed** ([[level-metrics-and-speed]] §3, §5). Output: six numbers in the spec - join -> first real
-action, loop or round length, gap between rounds, respawn, longest dead time, beats per minute - plus the defaults
+action, loop or round length, gap between rounds, respawn, longest dead time, beats per minute, the feel plan (reward interval N, the 0-10 s opening script, the upgrade visuals, the sound cue list: [[juice-and-animation]] §0, §4, §5, §7) - plus the defaults
 switched off (respawn 5 -> 1 s, immunity 5 -> 1 s, round score 15 -> <= 2 s, HUD message 5 -> 2 s, auto start 15 s).
 Pass: inside the format's row; first contact <= 27 m (5 tiles, 5 s); round gap <= 15 s; last-one-standing rounds
 <= 3 min ended by a storm; party formats a beat every ~6 s; respawn formats one endless round. After the build the
 measured value stands next to each target. Fail -> change the layout or the timers, not the HUD.
 
 **Scope trace** (every spec and every pitch). Every feature line ends with its source: [owner: his words], [genre sheet line n] or
-[aber]. No line without a source. Library systems and extras appear only as a one-line offer, one named object each,
+[aber]. No line without a source. The feel layer (motion, sound, numbers, world change per [[juice-and-animation]]) is quality, not scope: it needs no source tag and is never an offer. HUD elements, systems and decoration still need one. Library systems and extras appear only as a one-line offer, one named object each,
 never bundled into a "recommended" option - this includes come-back hooks: name them, but a shop, currency or unlock system is an offer, not part of the recommendation, unless he asked for it.
 
 **Before any pitch:** check [[owner-preferences]] §8 (rejected things) for the format. If he dropped or rejected it before (zone wars "gibt es tausendfach", horror dropped once), say so in one line and why this version is different - or advise against it.
@@ -168,7 +168,7 @@ restarting his sessions is fine (say that you did). `SessionToolset_StartSession
 
 A green self-test says the wiring works; none of his rejections were about wiring. Report in this order:
 1. the look pair again (our still next to the reference frame), and the look on Low quality;
-2. the feel: the playtest checklist of [[game-feel-rules]] (thumbnail promise in 5 s, no silent input, wait limits);
+2. the feel: the premium pass of [[juice-and-animation]] §9 on a 60 fps capture with sound (silent motion 0, gains travel, purchases change the world, dead runs > 3 s: 0) and the playtest checklist of [[game-feel-rules]] (thumbnail promise in 5 s, no silent input, wait limits);
 3. the HUD: the 10-line checklist of [[hud-budget]] (f) on a 1080p still, every native part showing a real value;
 4. the measured speed numbers next to the gate-5 targets (from the AutoTest log or a stopwatch);
 5. the clip test where gate 6 applies;
@@ -195,7 +195,7 @@ and ship the update rhythm (PvP 1-5 versions a week, sims 5-12).
 | Gate 4 | [[hud-native]] §6, §7 (§1 for every switch); [[hud-budget]] (b), (f) | [[hud-native]] §9 when custom UI is right |
 | Gate 5 | [[level-metrics-and-speed]] §3, §5 | §2 sizing when the layout is new; §1 metrics |
 | Gate 7 and every "mach krasser" (hooks) | [[retention-hooks]] - the mechanics that keep players in the game (contested timed spawns, server moments, restocks, storage timers, rivalry, streaks ...): pick 3-5 at different horizons, never cross the dark-pattern line | - |
-| Gate 5, 6, 9 (feel) | [[game-feel-rules]] - every input rewards, thumbnail promise in 5 s, no long waits, pacing ladder, playtest checklist (all formats) | - |
+| Gate 5, 6, 9 (feel) | [[game-feel-rules]] - every input rewards, thumbnail promise in 5 s, no long waits, pacing ladder, playtest checklist (all formats); [[juice-and-animation]] (recipes, animation kit, opening script, premium pass) - every build after the look slice and every "krasser" | - |
 | Gate 8 | [[owner-preferences]] §3, §8; the gate-3 frames; [[object-design]] for every object (look family, sizes, rarity looks, labels, reveal, brief template) | [[roblox-look]] §1-2 for the Roblox look |
 | Build | [[device-cookbook]]; [[boxfight-abilities-performance]] (round PvP); [[t3d-prefabs]]; [[library]]; [[devices-and-assets]]; [[verse-gotchas]] | [[genre-recipes]] as an inventory of library maps (not a to-do list) |
 | Verify | [[testing-and-publishing]]; [[hud-budget]] (f); the format's clip test | - |

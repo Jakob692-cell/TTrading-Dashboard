@@ -223,6 +223,8 @@ order:
    values (no "ZIEL -1", no "TEAM 1"), each fact once;
 3. the measured speed numbers next to the gate-5 targets (AutoTest log: join -> control, death -> control, round
    end -> next control; or a stopwatch);
+3b. the premium pass of [[juice-and-animation]] §9 on a 60 fps capture with sound: every custom input moves and
+   sounds, gains travel to their counter, every purchase changes the world, dead runs > 3 s in the first 5 min: 0;
 4. the clip test of the format ([[clip-parkour]] section 3; for other formats the clip line of gate 6);
 5. what could not be checked; the self-test line last.
 

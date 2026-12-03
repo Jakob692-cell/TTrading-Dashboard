@@ -142,7 +142,7 @@ Rows not listed (session, world ring, collect pad, clocks, codes, daily, leaderb
 | System | Carried by | Verse needed for | Lesson / limit |
 |---|---|---|---|
 | Egg stand | a stand prop + Button (interact "Hatch 1 - 250") or Conditional Button; odds board as world text above the stand | price check, weighted roll, pity | world odds board ("Common 60 % ... 1/1,000") like MONSTER COLLECTION's pool board [yt:dWKgZ3UxJos f1] |
-| Hatch moment | egg prop at the stand, **VFX Spawner** + **Audio Player** pre-placed per stand, rarity beam colour; HUD Message for the name | which effect per tier | native "chest opening" is already the hatch [ref:roblox-method.md §2 table]; no full-screen cutscene; parked effects, no runtime spawning |
+| Hatch moment | egg prop at the stand, **VFX Spawner** + **Audio Player** pre-placed per stand, a short emissive column mesh on the stand in tier colour (<= 1 s); HUD Message for the name | which effect per tier | native "chest opening" is already the hatch [ref:roblox-method.md §2 table]; no full-screen cutscene; parked effects, no runtime spawning |
 | Server callout | HUD Message to all for Legendary+ ("X hatched a MYTHIC!") | tier check | status visible to strangers [ref:roblox-method.md P8] |
 | Pet inventory / equip | a stall or hotbar item opens a centred modal (cards, lock, delete, "Equip best") | stacks, sort, auto-equip | menu only on purpose; auto-equip best by default [web:ps99-slots], [ref:simulator-design.md §2] |
 | Equipped team (visual) | **pedestals around the player's home plot** show the equipped pets as parked props; one shared vault of hidden props per species | which prop goes where | no per-tick followers: BSE needed `SetGlobalTransform` per tick and froze clients; `SetOrigin` was not drawn [ref:fortnite-fit.md §4] |
@@ -234,7 +234,7 @@ luck event 10-15 min every hour; boss event every 2-4 h; admin show weekly; incu
 | Time | Beat | System |
 |---|---|---|
 | 0-5 s | spawn on the home plot, one free Starter Egg on the nest in front: "Hatch!" | hatch |
-| 5-10 s | 1.5 s crack, green beam, pet appears on pedestal 1, auto-equipped; "+15 % coins" floats | hatch, team |
+| 5-10 s | 1.5 s crack, green crack light, pet appears on pedestal 1 (pedestal pets idle-bob and hop 20 cm / 250 ms on every collect), auto-equipped; "+15 % coins" floats | hatch, team |
 | 10-30 s | three coin piles between home and the Basic Egg stand; pickaxe them, coins fly to the HUD | breakables |
 | 30-60 s | first Basic Egg (50); second pet on pedestal 2; first collect at the home pad | stands, display |
 | 1-3 min | 4-6 more hatches; pity counter seen on the stand; someone's MYTHIC callout on screen | luck, callout |

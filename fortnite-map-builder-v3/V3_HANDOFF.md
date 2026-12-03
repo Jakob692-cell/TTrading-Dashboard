@@ -29,6 +29,20 @@ Gates; "fertig" heißt Look-Paar + HUD-Zählung + gemessene Zeiten, der Selbstte
 - `evals/evals.json`: 8 Testfälle in deinem Stil (ASMR-Parkour, virale Map, Pillars-Variante, Roblox-Sim,
   Fußball, Horror, "mach krasser", HUD-Wunsch)
 
+## Neu seit dem ersten v3-Paket (3.12.2026)
+
+- **Spielgefühl-Kapitel `references/juice-and-animation.md`:** Feedback auf jede Aktion, 26 Animations-Rezepte mit
+  genauen Werten (Wippen, Aufploppen, Geld fliegt zum Konto, Zahl zählt hoch, Ei bricht, Basis-Teil fällt rein ...),
+  Rezepte für 25 Momente, Upgrade-Gefühl, die ersten 10 s / 60 s / 5 min, Sound-Kit, Premium-Check mit 26 Punkten.
+  Die zu harten Grenzen in game-feel-rules, level-metrics-and-speed, object-design und pet-egg-hatch sind gelockert;
+  der Premium-Check ist jetzt Pflicht in Gate 5, Gate 9 und beim Prüfen in SKILL.md.
+- **Objekt-Design `references/object-design.md`:** wie Wesen, Eier, Podeste, Stände, Maschinen, Schilder und
+  Seltenheiten aussehen, mit Brief-Vorlage; 28 Beispielbilder in der Galerie.
+- **23 Sim-Baupläne** in `references/systems/` (neu: Merge, Tsunami/Lava-Flucht, Kämpfer/Power, Pet-Pflege/Trade,
+  Speed/Rennen, Größer werden, Zoo/Aquarium, Slap, Mode/Dress-up).
+- **5 fertige Sim-Konzepte mit Ranking** in `references/concepts/`.
+- **Retention-Hooks** (`retention-hooks.md`) und Feel-Regeln für alle Formate (`game-feel-rules.md`).
+
 ## Installieren (auf dem PC)
 Ordner `fortnite-map-builder-v3` herunterladen (Branch `claude/charming-keller-6c3j1u`), dann in PowerShell:
 `powershell -ExecutionPolicy Bypass -File .\install_v3.ps1`

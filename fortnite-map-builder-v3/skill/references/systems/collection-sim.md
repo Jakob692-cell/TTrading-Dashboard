@@ -245,13 +245,16 @@ more than ~10 minutes of earnings.
 |---|---|---|
 | 0-5 s | loading card: logo + ONE tip that names a clock ("Rare egg every hour!") | clock |
 | 5-10 s | spawn on your own empty plot facing the hub; in view: the lane with price-tagged creatures, other players' full bases, one board with "next event in 9:41" | world, source, clock |
-| 10-20 s | first buy with the $100 starting cash; creature walks / is carried to your base | source, carry |
-| 20-60 s | it earns; "+$" pops; first walk over the collect pad; second buy | economy |
+| 5-10 s | first buy with the $100 starting cash (cap 20 s): price pulses, press dips, chime, "-$100"; creature lifts and follows; drop-in on pedestal 1 with "$10/s" pop | source, carry, juice |
+| 10-60 s | money rolls every 1 s; pad counts in the world; first collect flies icons to the counter; second buy drops in; first cheap stat upgrade felt at once; a gain every 5-10 s | economy, juice |
 | 1-3 min | three more buys, the first Uncommon; someone steals from a neighbour in view (drama you see before it happens to you) | steal |
 | 3-5 min | first slot-cap message ("8/8 - upgrade base"); first upgrade | base |
 | 5-8 min | zone 2 / better lane tier unlocks; first code from the keypad (on the path) | source, codes |
 | 8-10 min | first short event starts: luck x2 for 5 min; first Rare | clock, luck |
 | leaving at ~20 min | visible: next event countdown, guaranteed rare in 1 h, rebirth progress bar at 40 %, "base earns while you are away (8 h cap)" | come-back |
+
+Second by second, with sound and motion per beat: [[juice-and-animation]] §5a; the premium pass (§9 there) runs
+before the build is shown.
 
 No tutorial panel. World text teaches: every object carries name, rarity, $/s, price; pads say "Collect"; stalls carry
 one word.

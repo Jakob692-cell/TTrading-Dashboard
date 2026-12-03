@@ -36,7 +36,9 @@ Game Developer, "Exploitative game design"; **hunt** PC Gamer, Hunt: Showdown ro
 3. **Short:** no wait is longer than its cap (section 3); every wait over 3 s has something to do and a visible end.
 4. **Rhythm:** something happens *to me* every 6-30 s, something bigger every few minutes, and a reason to return is
    on screen when I leave.
-5. **Calm and honest:** native first, at most three layers, crisp; intensity grows with rarity; nothing faked.
+5. **Crisp, rewarding and honest:** native verbs stay native; everything custom moves, sounds and counts; the
+world changes with every upgrade; intensity grows with importance through length, amplitude, pitch and audience,
+never brightness or screen coverage; nothing faked. Recipes: [[juice-and-animation]].
 
 ---
 
@@ -86,8 +88,10 @@ channels, even when nothing is gained (a "no" is a sound + a red price, never si
 web:rbx-ux]. Missing feedback reads as a bug [web:rbx-ux]. The answer's size follows importance (section 9), not
 frequency: the most frequent input gets the smallest answer.
 
-**The feedback stack** (layers in time; an action uses the layers it needs, never more than three custom ones)
-[ref:level-metrics-and-speed.md §5 rule 10]:
+**The feedback stack** (layers in time; an action uses the layers it needs). Every custom input moves (dip / pop
+/ squash) and sounds within 100 ms; every gain travels to its counter; every number rolls; every purchase changes
+the world. Sequence beats, never stack them: one thing moving per screen region; T1 <= 1 s, T2 <= 2 s, T3 <= 3 s
+([[juice-and-animation]] §3):
 
 | Layer | When | What | Notes |
 |---|---|---|---|
@@ -104,19 +108,19 @@ jump keep their **native** answer, and Verse results (buy, hatch, collect) land 
 |---|---|---|---|---|---|
 | Shoot | native weapon sound + recoil | - | - | none | never add |
 | Hit | native hit marker + hit sound + damage number | native number stacks | - | HUD Controller: damage numbers **on** | never hide numbers [ref:hud-native.md §4] |
-| Eliminate | native alert "Eliminated X" + feed | one own short sound to the killer | siphon / refill number, score tick | Audio Player (instigator only), island siphon, Score Manager | 1 sound; no centre popup; optional Dust Poof at the victim |
+| Eliminate | native alert "Eliminated X" + feed | one own short sound to the killer | siphon / refill number, score tick | Audio Player (instigator only), island siphon, Score Manager | own sting with a pitch step per elim, "+200" siphon pop, stat line pulse, streak pill at 3 / 5 / 10; no centre popup |
 | Get eliminated | native elimination effect + camera on the killer | - | respawn <= 1 s setting or spectate | island settings | no second screen, no post process |
 | Build / edit | native piece + native build sound | - | - | none | keep native sounds: they are the genre's ASMR [ref:boxpvp.md §8] |
 | Jump / land | native | - | - | none | add nothing per jump |
 | Checkpoint | short sound + pad lights up | stage number ticks | "Stage 12 / 40" line 2 s | Checkpoint Pad, Audio Player, emissive swap, HUD Message 2 s | no particles, no bloom halo |
 | Fail / fall | soft sound | instant return | - | Damage Volume / void, respawn 1 s | no red flash, no shake |
-| Pickup / coin | pickup sound | counter roll + "+X" near the counter | - | VFX Spawner sound "Pickup", Verse UI | sum to one "+X" per second [ref:sim-economy.md §3] |
-| Buy | confirm sound + price flips | item appears / placed | income rate ticks up | Conditional Button, Audio Player, Verse UI | no dialog |
+| Pickup / coin | pickup sound, pitch +1 per pickup in a chain, object pops 1.2 | object pops out, 1-8 meshes / icons fly to the counter (<= 700 ms), counter rolls + bounces | - | VFX Spawner sound "Pickup", Audio Player, animation_controller, Verse UI | no particles; sum to one "+X" per second [ref:sim-economy.md §3] |
+| Buy / upgrade | dip + 2-note chime + price flips, "-$X" red | the bought thing drops or pops in (squash, Dust Poof) | it starts working, "+X/s" delta, next price pulses | hidden prop + animation_controller, parked VFX Spawner, Audio Player | no dialog; changes the world within 1 s |
 | Cannot afford / locked | error sound + price red | - | - | Audio Player, Verse UI | no dialog, no shop popup |
 | Collect pad | collect sound | "+$16.2K" roll-up | cash counter lands with a tick | Trigger, Verse UI | one line |
 | Hatch / roll / reveal | open sound | crack / beam 1-1.5 s, tier colour | tier name + world label; Legendary+ goes to L4 | VFX Spawner (placed, burst), Audio Player, HUD Message | low tiers <= 1 s, top tiers 2-3 s, skip setting [ref:rng-roll.md §3] |
 | Item granted (Pillars) | icon flips to the item | auto-equip in quickbar | countdown restarts | Item Granter, Timer, HUD widget | no VFX [ref:pillars.md §8] |
-| Round won | native slow motion + victory | accolade (Large) | winner 2 s + score 1.5 s | island settings, Accolades | ~5 s in total; confetti one burst only if asked |
+| Round won | native slow motion + victory | accolade (Large) | winner 2 s + score 1.5 s | island settings, Accolades | ~5 s in total; own win sting; placement line for everyone; one placed burst by default, ask only about strong or continuous effects |
 | Round lost | native screen | stat or "+score" of the match | next countdown | Score Manager, HUD Message | a consolation number every round (section 5) |
 | Rank up / streak | sound + badge change | accolade (Small) | - | Accolades, Verse UI | once per several minutes at most |
 
@@ -196,13 +200,16 @@ next-day line is gate 7: winners in every format are separated by sessions per d
   >= 10-20 % (guess); numbers never stop [ref:tycoons.md §12]. Sum pops to one "+X" per second.
 - **Every round pays something,** harder content more [web:lewis]: a number that moves every match for the loser too
   ("+10 SCORE" per game, currency every horror round) [ref:boxpvp.md §11; ref:horror_hide.md §12].
-- **Streaks (PvP):** a killstreak or win-streak line on the native feed or one small transient; multi-kills escalate
-  the sound, not the screen. **Comebacks:** full refill on elimination (siphon), instant respawn, the next fight within
+- **Streaks (PvP):** a killstreak or win-streak line on the native feed or one small transient; multi-kills escalate the sound and a small streak pill (3 / 5 / 10, <= 1 s, under the top-centre element), never the screen. **Comebacks:** full refill on elimination (siphon), instant respawn, the next fight within
   seconds, a rematch pad with a live count; no rubber-banding that takes from the winner.
 - **First kill guaranteed early:** 40 % of Hunt players never kill a hunter [web:hunt]; a new player kills within
   2 min - warm-up targets, a bot opener or a solo fallback in 1v1 [ref:onevone.md §12].
 - **Peak-end:** every round and every session ends on a high (win screen, stat card, payout roll-up, next goal
   teaser), never on a bare loss screen [web:gutwin16].
+- **Anticipation, world change, idle life, pitch chains, reward interval:** every random or timed reward has a 0.3-1.5 s
+  honest build-up; every purchase changes something visible from 10 m within 1 s; >= 3 slow material motions in every
+  still; repeated gains step up in pitch and reset when the chain breaks; something rewarding every N s per format and
+  no dead run > 3 s in the first 5 min ([[juice-and-animation]] §0, §4, §6).
 
 ---
 
@@ -288,29 +295,31 @@ premium look where bloom, blur, haze and particle clutter read as cheap [ref:own
 when intensity scales with importance; juice dosage follows an inverted U - none and extreme both lower the experience
 [web:kao20, secondhand via Lin 2022 (verify)].
 
-| Tier | Events | Allowed layers | Never |
-|---|---|---|---|
-| 0 every input | shoot, hit, build, jump, step | native only | anything added |
-| 1 frequent result | coin, pickup, buy, checkpoint, item grant | one sound <= 0.5 s + one number or light | particles per pickup |
-| 2 milestone | round win, stage block done, rank up, zone unlock, Rare+ reveal | sound + one placed burst or emissive change + a 2 s line | centre popup, screen effect |
-| 3 rare peak | victory, Legendary+, record, rebirth | burst + accolade + server line, <= 3 s; confetti once if asked | shake, flash, slow-mo beyond the native round end |
+| Tier | Events | Required | Allowed | Never |
+|---|---|---|---|---|
+| 0 native verbs | shoot, hit, build, edit, jump | native answer untouched | own kill sting (tier 1) | anything over native hit / build feedback |
+| 1 every custom input, frequent result | press, pickup, collect, buy, place, rep, checkpoint, item grant | motion of the touched thing (60-200 ms) + sound (variants, pitch chain) + a number that rolls or pops; gains fly to their counter (1-8 meshes / icons <= 700 ms) | element flash <= 150 ms | particles per pickup, continuous particles, centre popups, screen effects |
+| 2 milestone | upgrade, level / rank up, zone, Rare / Epic reveal, steal delivered, round win, final 2 | 1-2 s sequence: anticipation, impact, number, world change, one top-centre line <= 2 s (HUD Message Zoom / Bounce) | one placed object-shaped burst; object light step; character pose | screen flash, shake, blur, bloom, rays |
+| 3 peak | Legendary+, rebirth, record, #1, victory | 2.5-3 s: ramped anticipation, 200-300 ms hold, object pop to 1.3x, own stinger, world change others see, accolade, server line | one placed burst; native slow motion; camera push (verify) | rays, vignette, bloom, flash; shake off by default (taste, guess); no time dilation beyond the native round end |
 
 - **Sound first, it is the cheapest juice:** short (<= 0.5 s), in a band distinct from gunfire, "apparent but not
-  distracting"; 2-3 variants for any sound heard every few seconds (guess); a rising pitch for chains (3 pitched
-  files, guess); in parkour one step sound per material, changed with object and colour every 8-30 steps
+  distracting"; 2-3 variants for any sound heard every few seconds (guess); a rising pitch for chains (5-8 steps by Audio Player Playback Speed or pre-pitched files; ladder in [[juice-and-animation]] §7); in parkour one step sound per material, changed with object and colour every 8-30 steps
   [ref:clip-parkour.md §3 rules 2, 8].
 - **Music subtle and optional;** many players keep Fortnite's music slider low [ref:owner-preferences.md §6].
 - **Glow yes, halo no:** emissive materials for rarity and lit checkpoints; no bloom, no blur (Radial, Simple), no
   Heatwave, no Neon Party / Retro / Halftone; Action Lines <= 3 s, off by default [ref:level-metrics-and-speed.md §4].
 - **Effects are placed, never spawned:** VFX Spawner devices parked in the level; `SpawnParticleSystem` froze servers
-  for 0.3 s+ (bug open since Nov 2025) [ref:level-metrics-and-speed.md §4]. No continuous ambient particles.
+  for 0.3 s+ (bug open since Nov 2025) [ref:level-metrics-and-speed.md §4]. No continuous ambient particles. Idle motion through materials is required, not banned.
 - **One message layer at a time,** centre box (30-70 %) empty except Fortnite's prompt [ref:hud-budget.md (f) rule 2].
 
-**What Fortnite cannot do** (do not design around it, do not promise it) [ref:level-metrics-and-speed.md §4]:
-controller haptics (no creator API); hit-stop or time dilation in play; restyled native damage numbers; VFX visible
-to one single player (team or class only); VFX size or intensity on the VFX Spawner; an own elimination animation on
-the real character; camera shake outside a Cinematic Sequence (memory-heavy; refused for this owner anyway);
-client-side Verse feedback.
+**What Fortnite cannot do** (corrected 2026-12-03 from Epic docs and release notes up to v43.10; detail and sources in
+[[juice-and-animation]] §1): controller haptics; client-side Verse (every Verse reaction is one round trip late, so
+Verse juice starts with a motion that hides the ping); per-hit hit-stop and per-player time dilation; Verse control of
+VFX size or Niagara parameters; one-player VFX on the Spawner; per-player prop visibility or animation outside
+Instigator-Only sequences; tweens in Verse UI (use UMG widget animations); restyled native damage numbers (verify).
+**Possible, though this file said no before:** own animation on the real character (v41.10); prop scale with easing
+(animation_controller keyframes: squash, pop-in, bounce); camera shake through a Cinematic Sequence (off by taste, not
+an owner rule); global slow motion through a sequence (fragile).
 
 ---
 
@@ -328,7 +337,7 @@ client-side Verse feedback.
   capped, shotgun range 7-15 m) [ref:level-metrics-and-speed.md §2].
 - **No haptics promised;** the rumble has to come from sound and sight.
 - **Performance is feel:** stable frame rate on Low; no hitch on a reveal, an elimination or a round change; replacement
-  character / VFX kits <= 8 per server in OG maps; animated actors per player area ~30 (guess) (verify: ffa_og.md has no such figure; it names 5-6 players per server and delay growing with players nearby).
+  character / VFX kits <= 8 per server in OG maps; animated actors per player area <= 30, of which <= 8 permanently looping (guess); budget in [[juice-and-animation]] §8.
 
 ---
 
@@ -395,11 +404,16 @@ frame of control. "Still" = a client screenshot at 1280 x 720. Pass values diffe
 | 27 | Fair deaths | 0 deaths whose cause the tester cannot name; hazards telegraphed >= 1 s | ask after each death in 10 deaths |
 | 28 | Lost progress | parkour <= 30-45 s per death (unless declared); sim steal loss <= 10 min earnings; rejoin keeps all | stopwatch; leave and rejoin |
 | 29 | Stuck time | no tester stuck > 10-15 s without a hint; no dead end | watch 3 new testers, note pauses |
-| 30 | Effects | no continuous particles, blur, bloom halo, shake; <= 3 layers per action; no runtime spawning | device list; grep Verse for `SpawnParticleSystem` |
+| 30 | Effects | no continuous particles, blur, bloom halo, screen flash; camera shake off by default; sequence not stack; no runtime spawning | device list; grep Verse for `SpawnParticleSystem` |
 | 31 | Sound | effects <= 0.5 s; A/V offset within +/-45 ms; music subtle and optional | frame-step a hit in the capture; listen with music off |
 | 32 | Mobile / performance | readable on a phone; thumbnail reads at 160 px; no hitch on reveal or elimination | phone session; frame-time capture on Low |
 | 33 | Ending and come-back | every round ends on a win screen or stat card + next goal; leave screen shows >= 1 come-back reason (sims >= 3) | still of the round end and of the last minute |
 | 34 | Dark patterns | none of the refuse rows of section 11 | walk the table row by row |
+| 35 | Silent motion | every custom interactable moves when touched (dip / pop / squash) | capture, touch each one |
+| 36 | Gains travel | 10 / 10 gains fly to their counter and the counter rolls | capture 10 pickups / collects |
+| 37 | World change | every purchase is visible at 10 m without the HUD | before / after stills per purchase |
+| 38 | Idle alive | 10 s capture without input shows motion in every third of the screen | 10 s idle capture |
+| 39 | Dead seconds | 0 runs > 3 s without a reward or motion in the first 5 min | 5 min capture with sound, [[juice-and-animation]] §9 |
 
 ---
 
