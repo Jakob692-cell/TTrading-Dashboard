@@ -29,6 +29,15 @@ show and content every few days. Without it the same verb sits at D1 5-15 % and 
 | Plot tycoon / build a X | [[systems/tycoon]] | buy-pad tycoons no (median 17.5/3); with a shared rare source, value sign and clocks yes | Star Wars Droid Tycoon; BUILD A HOUSE 44/25 |
 | Job / shop / clean | [[systems/job-shop-sim]] | no (16 islands, median 12/2) - event mode or a skin on the skeleton | - |
 | Survive N nights / waves | [[systems/survival-days]] | no as a run (99 Nights ports D1 3-12) - only as an event or with a base | - |
+| Merge / fuse | [[systems/merge-sim]] | no as "merge a X" alone (SUPER MERGE A NUKE falls from D1 68 to 25 in a week); yes as a sink in the skeleton | Star Wars Droid Tycoon (fuse 3); MONSTER COLLECTION fusion |
+| Escape the hazard (tsunami / lava / wave) | [[systems/escape-hazard]] | yes, but only one island: the hazard replaces the source of a collection sim | ESCAPE TSUNAMI FOR THE BRAINROTS 44/33, 2.87 (2,539/day) |
+| Fighter / power / anime sim | [[systems/fighter-power-sim]] | no as "train power -> zone boss"; yes when fighters earn in a base | Fight The Brainrot 61/47, 3.64; MONSTER COLLECTION 63/50 |
+| Pet care / adopt / trade | [[systems/pet-care-trade]] | no as an Adopt-Me town; yes as care + levels on pets in the skeleton | GROW THE BRAINROT 66/66; PETS VS BRAINROTS 66/59 (small) |
+| Speed / race upgrade | [[systems/speed-race-sim]] | no as a race or "+1 speed"; yes as the key of how far you get before a clock | ESCAPE TSUNAMI FOR THE BRAINROTS; Steal An Egg |
+| Grow bigger / size | [[systems/size-grow-sim]] | no (and Fortnite cannot scale the avatar); yes when the thing that grows is owned and earns | GROW THE BRAINROT 66/66, 3.80 |
+| Zoo / aquarium / museum | [[systems/zoo-aquarium-display]] | no as a tycoon (zoo words pull nobody); yes as the display base of a creature collection | STEAL THE DINO 49/39, 3.06; MONSTER COLLECTION |
+| Slap / push / knockback | [[systems/slap-push-sim]] | rounds no (D1 5-24); a saved glove collection yes (niche); slap as claim verb in a base yes | SLAP FIGHTS 39/29, 2.53; Fight The Brainrot 61/47 |
+| Dress-up / fashion show | [[systems/dress-up-style-sim]] | no as a show (median 24/8, 1.48 sessions) - event mode or outfits as a collection | - |
 
 ## Systems every sim needs
 

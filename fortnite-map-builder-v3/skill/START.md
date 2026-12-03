@@ -28,8 +28,8 @@ Graph-Farben: rot = Ablauf, orange = Formate, grün = Systeme, grau = Bilder.
 Übersicht: [[formats/README|Formate-Index]]
 
 ## Systeme (Baupläne)
-- [[systems/README|Übersicht aller Sim-Baupläne]] - 14 Sim-Arten + 5 Sim-Systeme + Social-Hub, Party
-- Sims: [[systems/collection-sim|Sammel/Steal]] · [[systems/grow-farm|Grow/Farm]] · [[systems/pet-egg-hatch|Pets/Eier]] · [[systems/rng-roll|RNG]] · [[systems/training-plus1|Training/+1]] · [[systems/throw-launch-distance|Werfen/Weite]] · [[systems/climb-height-sim|Klettern]] · [[systems/mine-dig-break|Minen]] · [[systems/fishing-catch|Angeln]] · [[systems/idle-factory|Idle/Fabrik]] · [[systems/battle-collect|Sammeln+Kämpfen]] · [[systems/tycoon|Tycoon]] · [[systems/job-shop-sim|Job/Shop]] · [[systems/survival-days|Überleben]]
+- [[systems/README|Übersicht aller Sim-Baupläne]] - 23 Sim-Arten + 5 Sim-Systeme + Social-Hub, Party
+- Sims: [[systems/collection-sim|Sammel/Steal]] · [[systems/grow-farm|Grow/Farm]] · [[systems/pet-egg-hatch|Pets/Eier]] · [[systems/rng-roll|RNG]] · [[systems/training-plus1|Training/+1]] · [[systems/throw-launch-distance|Werfen/Weite]] · [[systems/climb-height-sim|Klettern]] · [[systems/mine-dig-break|Minen]] · [[systems/fishing-catch|Angeln]] · [[systems/idle-factory|Idle/Fabrik]] · [[systems/battle-collect|Sammeln+Kämpfen]] · [[systems/tycoon|Tycoon]] · [[systems/job-shop-sim|Job/Shop]] · [[systems/survival-days|Überleben]] · [[systems/merge-sim|Merge]] · [[systems/escape-hazard|Tsunami/Lava-Flucht]] · [[systems/fighter-power-sim|Kämpfer/Power]] · [[systems/pet-care-trade|Pet-Pflege/Trade]] · [[systems/speed-race-sim|Speed/Rennen]] · [[systems/size-grow-sim|Größer werden]] · [[systems/zoo-aquarium-display|Zoo/Aquarium]] · [[systems/slap-push-sim|Slap/Schubsen]] · [[systems/dress-up-style-sim|Mode/Dress-up]]
 - Für alle Sims: [[systems/sim-economy|Wirtschafts-Mathe]] · [[systems/sim-ui-no-cursor|UI ohne Cursor]] · [[systems/sim-live-ops|Events/Admin-Show]] · [[systems/sim-progression-save|Speichern]] · [[systems/sim-monetization|Monetarisierung]]
 - Extra: [[systems/social-hub|Social-Hub]] · [[systems/party-arcade|Party/Arcade]]
 
