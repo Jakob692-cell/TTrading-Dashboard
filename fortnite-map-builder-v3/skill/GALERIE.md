@@ -176,7 +176,7 @@ Alle ausgewählten Gameplay-Bilder mit Beschreibung. Bilder: `references/frames/
 
 ## Red vs Blue / Bed Wars / Murder Mystery
 
-![[321RyFv9itI_f3.jpg|640]]
+![[teams_321RyFv9itI_f3.jpg|640]]
 *MEGA RED VS BLUE (Short, 116K views) | How the format is clipped: vertical Short, big keypad of the in-base code terminal, the code "29917" typed in, score bar with the island code visible at the top.*
 
 ![[CxG7LLmn9-4_thumb.jpg|640]]
@@ -540,7 +540,7 @@ Alle ausgewählten Gameplay-Bilder mit Beschreibung. Bilder: `references/frames/
 ![[1yZPbGB4kUM_f1.jpg|640]]
 *1V1 WITH EVERY GUN 6155-1398-4059 (627K/day) | 136K. Code pill "HIVE 6155-1398-4059" top centre; huge damage numbers and cube-burst particles fill the frame = the elimination effect IS the clip.*
 
-![[teams_321RyFv9itI_f3.jpg|640]]
+![[321RyFv9itI_f3.jpg|640]]
 *MEGA RED VS BLUE 8234-1352-6956 (444K/day) | 116K. Secret-code keypad (big 0-9 buttons, CODE, CLOSE) over a red base; RED vs BLUE score at top. Keypad codes = an entire Shorts genre.*
 
 ![[H1Lby1upHcY_f1.jpg|640]]
