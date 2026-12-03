@@ -5,7 +5,7 @@
 > Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
 > build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
 > is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
-> research workspace; frames: `references/frames/party_arcade/` (with `captions.md`); island list: `formats/islands/party_arcade.md`.
+> research workspace; frames: `references/frames/party_arcade/` (with [[captions]]); island list: [[party_arcade]].
 
 Cluster key `party_arcade`. Snapshot: Epic API, 7 full days 23-29 Nov 2026 [api]. 3,339 islands match the cluster rule, 134
 of them above 1,000 players a day; cluster medians 28 min/player/day, 21 min/session, 1.26 sessions/day, D1 16 %, D7 5 %
@@ -478,7 +478,7 @@ MECCHA ESCAPE over brick, RAPID 2v2v2 in pink chrome, HOW TO ROB A BANK in neon 
    they removed:** other players as the challenge, and the instant next round.
 6. **The minigame label cuts retention when added to a clean PvP core (D1 -33 to -58 %, D7 -63 to -78 %).** Minigame Pillars 14 / 4 vs PILLARS 33 / 18;
    MINIGAME BOX PVP 20 / 6 vs BOX PVP 30 / 16 [api] (skeptic: 33 / 18 was wrong; Piece Control 2v2 is 33 / 19) [ref:trends-now.md 19, not re-checked]. A variety playlist is a weekend mode, not a
-   core. Contradicts `viral-design.md` 4 ("100-minigame vote map fell to 1.0K"): it holds 50,826 a day, rising
+   core. Contradicts [[viral-design]] 4 ("100-minigame vote map fell to 1.0K"): it holds 50,826 a day, rising
    45,758 > 60,669 this week [api] - big, but D1 20.
 7. **A version number and "[FIXES]" in public = an island that is maintained.** Rapid shows "versão 47" in the HUD, FORT
    LOCK carries "[FIXES]" in the title, VIOLET "2.0" [yt:ho7iFctZfWM f2; api]. None of the no-return islands shows a

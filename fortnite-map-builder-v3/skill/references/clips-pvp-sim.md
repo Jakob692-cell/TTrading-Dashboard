@@ -1,11 +1,11 @@
 # Clips for PvP, sim, horror and social maps
 
-> **Read when:** gate 6 for every format except parkour / ASMR (those: `clip-parkour.md`). Research of 2026-11-30; paths starting with `S/` point into the
+> **Read when:** gate 6 for every format except parkour / ASMR (those: [[clip-parkour]]). Research of 2026-11-30; paths starting with `S/` point into the
 > research workspace; frames: `references/frames/clips_pvp_sim/`.
 
-Research file for v3 (2026-11-30). Companion to `clip-parkour.md` (parkour / ASMR / satisfying is NOT repeated here).
+Research file for v3 (2026-11-30). Companion to [[clip-parkour]] (parkour / ASMR / satisfying is NOT repeated here).
 Sources: 33 YouTube searches (23 with `--shorts`; results in `S/v3/frames/clips_pvp_sim/search/all*.txt`), frames of
-25 videos looked at (2x2 contact sheets in `S/v3/frames/clips_pvp_sim/sheets/<id>.jpg`; 12 picks + `captions.md` in
+25 videos looked at (2x2 contact sheets in `S/v3/frames/clips_pvp_sim/sheets/<id>.jpg`; 12 picks + [[captions]] in
 `.../picks/`), [api] = Epic snapshot 23-29 Nov 2026 via `fn_platform.py`, [web:...] = WebSearch summaries (pages not
 opened). Frames are YouTube's auto stills at about 25/50/75 % plus the creator thumbnail: no audio, no first second,
 no clip length. "(guess)" = inference. Views are as the search returned them (Shorts rarely show an age; the month

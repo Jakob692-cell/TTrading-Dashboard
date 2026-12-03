@@ -1,12 +1,12 @@
 # Roblox now: top and rising games as played, and their Fortnite status
 
-> **Read when:** gate 7 and Roblox-port ideas, with `roblox-method.md` and `trends-now.md`. Research of 2026-11-30; paths starting with `S/` point into the
+> **Read when:** gate 7 and Roblox-port ideas, with [[roblox-method]] and [[trends-now]]. Research of 2026-11-30; paths starting with `S/` point into the
 > research workspace; frames: `references/frames/roblox_now/`.
 
-Research file for `fortnite-map-builder` v3, key `roblox_now`. It **adds to** `roblox-hits.md` (v2 fragment: Steal a
+Research file for `fortnite-map-builder` v3, key `roblox_now`. It **adds to** [[roblox-hits]] (v2 fragment: Steal a
 Brainrot, Grow a Garden, 99 Nights, Dress to Impress, Rivals, Doors, Pet Sim 99, Blox Fruits, Adopt Me, Brookhaven,
 Fisch, Dead Rails, Arsenal, TDS, Plants vs Brainrots, Steal An Egg are covered there and skipped here),
-`roblox-method.md` (the approach) and `research/trends_now.md` (which already holds Fortnite status numbers for
+[[roblox-method]] (the approach) and `research/trends_now.md` (which already holds Fortnite status numbers for
 battlegrounds, one block, hitman, river, crash, tower defense). Here the new part is **how the games look and play
 on screen**: HUD counts and positions, world layout, the first minute, the loop. Numbers from trends_now are not
 repeated; they are cited as `[ref:trends_now §n]`.
@@ -16,11 +16,11 @@ repeated; they are cited as `[ref:trends_now §n]`.
 (release date + one-line description); `[api]` = Epic data API snapshot `S/epic` (23-29 Nov, via
 `fn_platform.py find` and `_tn_scripts/daily.py`; platform trend 1.38); `[yt:<id> fN]` = a frame I looked at;
 `[yt:<id>]` = search row (views, age); `[web:<site>]` = search snippet; `[ref:<file> §n]` = v3 references;
-`(guess)` = my inference. FFS = Fortnite-fit score, `fortnite-fit.md` §6, written `FFS n (C1 a, C2 b, C3 c, C4 d,
+`(guess)` = my inference. FFS = Fortnite-fit score, [[fortnite-fit]] §6, written `FFS n (C1 a, C2 b, C3 c, C4 d,
 C5 e)`. HUD counts are **custom on-screen elements in live play** (Roblox's own top-left menu/chat buttons are not
 counted), positions as screen regions.
 
-**Frames:** 16 videos pulled, 15 usable; 12 picks with captions in `references/frames/roblox_now/captions.md`.
+**Frames:** 16 videos pulled, 15 usable; 12 picks with captions in [[captions]].
 Rejected: kROAu0xuY9U (a Steam PC game called Lifeguard Simulator, not the Roblox one); face-cam frames of
 7HHjJAT3PUQ; anime-sticker edit frames of FE7XxjbivWc; zoomed edit frames of 9eobtjGyF84; the "PURE CHAOS"
 countdown overlay in hscKYsiQKr4 f1. All thumbnails count only as "what the creator sells", never as gameplay.

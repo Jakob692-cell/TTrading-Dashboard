@@ -106,7 +106,7 @@ Techniques are described in our own words; the template's Verse is not to be cop
   because players then blame themselves for losses and requeue.
 - New situation every round (random spawn; optionally random class/perk), because that creates "one more round".
 - Visible/audible feedback (killfeed, elimination sound for the killer, slow-mo, XP toast via Accolades), because
-  rewards must be felt - all native or device-driven, no extra HUD line (gate 4 in `design-gates.md`).
+  rewards must be felt - all native or device-driven, no extra HUD line (gate 4 in [[design-gates]]).
 - Onboarding without menus: join -> <= 15 s auto start -> own cell + "Game Starts In 5" -> fight.
 - Session hooks: many rounds, standing on the scoreboard, saved elims/wins and a winner reward (the leader has them).
 - Let spectators understand what they watch, so they stay for the next round.

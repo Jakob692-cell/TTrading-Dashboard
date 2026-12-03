@@ -1,9 +1,9 @@
 # Fortnite fit: what the platform carries, what fights you, and the fit score
 
-> **Read when:** gate 2 of `design-gates.md` (before a concept is pitched or built). Section 6 is the fit score,
+> **Read when:** gate 2 of [[design-gates]] (before a concept is pitched or built). Section 6 is the fit score,
 > section 8 the re-shape rules, section 10 the one-sentence test; sections 1-5 are the lookup tables behind them.
 > **[lead]** The genre searches in this file ran on a partial snapshot ("best island found" = lower bound). The
-> complete numbers are in `platform-data.md`; where the two differ, `platform-data.md` is right. Two cases matter:
+> complete numbers are in [[platform-data]]; where the two differ, [[platform-data]] is right. Two cases matter:
 > football is not empty ("Soccer / Football" 1114-3520-5951: 53,751 players a day, D1 19 / D7 16), and "ASMR" in a
 > title now has one island at 15,485 players a day (a Fall Guys-type obby, D1 11 / D7 3). Neither changes the
 > scores: a word that brings visitors is not a verb that keeps them.
@@ -11,10 +11,10 @@
 > Research file of the v3 upgrade (2026-11-30), kept close to the original report so that every rule keeps its
 > evidence tag. `fn.py` in the tags is `scripts/fn_platform.py` (same data, the commands take a snapshot folder).
 > Paths that start with `S/` point into the research workspace of that day and are not part of the skill; the
-> frames named as picks are in `references/frames/fit_capabilities/` with a `captions.md`. Corrections that the full platform
+> frames named as picks are in `references/frames/fit_capabilities/` with a [[captions]]. Corrections that the full platform
 > snapshot made necessary are marked **[lead]**.
 >
-> **[lead] Correction from `formats/boxpvp.md`:** the good example "It's box fights, but every round you flip three
+> **[lead] Correction from [[boxpvp]]:** the good example "It's box fights, but every round you flip three
 > cards and that's your loadout" passes the sentence and fit tests, but its closest live version (MEME BOX PVP's
 > per-round 3-card power draft) has the worst retention of the box leaders: D1 15 / D7 5, 1.23 sessions a day. Fit and
 > sentence are necessary, not sufficient - gate 3 (winners vs losers of the format) decides.
@@ -632,9 +632,9 @@ For a sim the title itself is the sentence: *"`<verb>` `<thing>` (to `<get what>
 `fortnite-market-research.md`, `fortnite-data-api.md`, `frontline-arsenal-v3.md`, `uefn-og-movement-settings.md`,
 `uefn-low-quality-lods.md`, `bse-roblox-references.md`; `S/fn_skill/other_files/.../BOX_Source/BX_NOTES.md`,
 `SPEC.md`, `verse/*.verse`, `OG_Source/OGRVB_SPEC.md`, `OG_Source/systems/SYSTEMS_NOTES.md.PARTIAL`,
-`V1_Source/SPEC.md`; skill references `owner-preferences.md`, `genre-recipes.md`,
-`boxfight-abilities-performance.md`, `simulator-design.md`, `mcp-editor-workflow.md`, the fragments of
-`verse-gotchas.md`, `devices-and-assets.md`, `device-cookbook.md`, `library/own_projects.md`; agent summaries
+`V1_Source/SPEC.md`; skill references [[owner-preferences]], [[genre-recipes]],
+[[boxfight-abilities-performance]], [[simulator-design]], [[mcp-editor-workflow]], the fragments of
+[[verse-gotchas]], [[devices-and-assets]], [[device-cookbook]], `library/own_projects.md`; agent summaries
 `S/fn_skill/data/subagent_reports/05_*, 07_*, 13_*, 15_*, 16_*, 17_*`; `S/fn_skill/timeline.md`,
 `user_messages.md`, `assistant_messages.md`, `raw/full_tool_log.md` (#580: excerpts of three notes that otherwise
 exist only on the owner's PC).

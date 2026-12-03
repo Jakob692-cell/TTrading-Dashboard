@@ -1,14 +1,14 @@
 # System blueprint: the collection / steal simulator in Fortnite
 
 > **Read when:** any steal, collect, grow, hatch or "Roblox-style" simulator is pitched or built - after gates 1-3
-> (`SKILL.md`), together with gate 7 (`roblox-method.md`). This file is the **build architecture**: which systems the
+> (`SKILL.md`), together with gate 7 ([[roblox-method]]). This file is the **build architecture**: which systems the
 > game has, how they connect, where the data lives, which device or Verse module carries each part, the start
 > numbers, the build order and the tests. The **why** (what the leaders do, numbers per island) is in
-> `formats/brainrot_sims.md`; the look in `roblox-look.md`; loop field data in `simulator-design.md`.
+> [[brainrot_sims]]; the look in [[roblox-look]]; loop field data in [[simulator-design]].
 >
 > Status: written 2026-12-03 from the verified research of 2026-11-30. Numbers tagged **(default)** are design starting
 > values to tune on a private code, not measured facts. Verse in this file is structure, not compiled code: check every
-> API name against the Verse digest of the project before writing it (`verse-gotchas.md`).
+> API name against the Verse digest of the project before writing it ([[verse-gotchas]]).
 
 ---
 
@@ -23,7 +23,7 @@ The platform has two kinds of "sims", and they look alike in a thumbnail:
 | Sessions per player per day | 2.3-6.2 | 1.1-1.3 |
 | What exists | a base that stores and shows the collection and earns per second; other players' bases in reach; clocks at three horizons; a weekly live show; content every few days | one verb and a number |
 
-Source: `formats/brainrot_sims.md` §11, `formats/animals_evolution.md`, `platform-data.md` §2 [api, 23-29 Nov 2026].
+Source: [[brainrot_sims]] §11, [[animals_evolution]], [[platform-data]] §2 [api, 23-29 Nov 2026].
 Copying the leaders' skeleton is not enough either ("Break The Egg": same HUD and clocks, D7 13): the **rhythm of the
 clocks and the weekly show** and **daily content rows** are the product. The verb is only the entry ticket.
 
@@ -132,7 +132,7 @@ Rules:
 ## 3. Which device or module carries each system (device ladder)
 
 Island setting -> device -> widget carried by a device -> Verse. Verse is the economy and the glue, not the movement,
-not the session flow (`fortnite-fit.md` §4).
+not the session flow ([[fortnite-fit]] §4).
 
 | System | Carried by | Verse needed for | Lesson / limit |
 |---|---|---|---|
@@ -184,7 +184,7 @@ followers).
 
 ## 5. Numbers and curves (start values to tune)
 
-All **(default)**: starting points from the leaders' visible numbers and `simulator-design.md`, to be tuned on a private
+All **(default)**: starting points from the leaders' visible numbers and [[simulator-design]], to be tuned on a private
 code with a stopwatch.
 
 **Rarity ladder** (6+ named tiers in colour, Fortnite's own rarity colours first):

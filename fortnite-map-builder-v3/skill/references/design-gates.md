@@ -21,7 +21,7 @@ meant.
 A gate that fails does not mean "stop". It means: re-shape the concept (the gate says how), or tell the owner
 plainly what the weak point costs and let him decide. What it never means is "build it anyway and hope".
 
-The data commands use `scripts/fn_platform.py` on the newest snapshot folder (see `platform-data.md` section 8);
+The data commands use `scripts/fn_platform.py` on the newest snapshot folder (see [[platform-data]] section 8);
 `F` below stands for `python -I -X utf8 <skill>\scripts\fn_platform.py` and `SNAP` for the snapshot folder.
 
 ---
@@ -36,8 +36,8 @@ idea is this short.
 **Test.** Write: *"It's `<a format the player already plays>`, but `<one change he can see in the first 30 s>`."*
 For a collection sim the title is the sentence: *"`<Verb>` `<thing>` (to `<get what>`)"*.
 
-**Pass:** one known format word (one of the genre rows in `platform-data.md` section 2), exactly one "but", every
-verb native (`fortnite-fit.md` section 1), the change is a thing or a rule visible in the first round - never a
+**Pass:** one known format word (one of the genre rows in [[platform-data]] section 2), exactly one "but", every
+verb native ([[fortnite-fit]] section 1), the change is a thing or a rule visible in the first round - never a
 system (ranks, quests, currencies, seasons are never the "but"), at most 15 words, a 14-year-old could say it in
 voice chat.
 
@@ -45,7 +45,7 @@ voice chat.
 parkour with satisfying sounds" (the "but" cannot be seen); "a free for all with ledges, a vault, music buttons and a
 podium" (a feature list is not a change - that was the deleted FFA).
 
-Details and five good / five bad sentences: `fortnite-fit.md` section 10.
+Details and five good / five bad sentences: [[fortnite-fit]] section 10.
 
 ## Gate 2 - Fortnite fit
 
@@ -54,12 +54,12 @@ collection sims whose hand does only native things (walk, interact, carry). No t
 management or Verse-simulated-sport core. The owner's lowest-fit project (a Verse-moved football) scored 1 of 10 and
 cost the most work.
 
-**Test.** Score the concept with the Fortnite-fit score in `fortnite-fit.md` section 6: veto check (section 5),
+**Test.** Score the concept with the Fortnite-fit score in [[fortnite-fit]] section 6: veto check (section 5),
 name the verb the hand does in 8 of 10 seconds, mark every system N / D / V, score C1-C5.
 
 **Pass:** 7-10. **5-6:** only as the collection-sim package or on the owner's explicit order, with the cost named
 in the pitch (Verse economy, UI art from him, small servers, frequent updates). **0-4:** never pitch as stated;
-re-shape with `fortnite-fit.md` section 8 (split hook from verb, swap to the nearest native verb, turn menus into
+re-shape with [[fortnite-fit]] section 8 (split hook from verb, swap to the nearest native verb, turn menus into
 places, give the session back to Fortnite) and score again. If the hook does not survive the re-shape, say so.
 
 **Remember:** fit is a gate, not a promise. OG BOX PVP and OG Red vs Blue scored 10 and were still rejected twice
@@ -74,13 +74,13 @@ mechanisms that separate its leaders from its copies - they are in the format fi
 is how the deleted free for all happened.
 
 **Test, in this order:**
-1. `F genres SNAP` (or `platform-data.md` section 2): the genre's median D1 / D7 and its no-return count.
+1. `F genres SNAP` (or [[platform-data]] section 2): the genre's median D1 / D7 and its no-return count.
 2. Open `formats/<format>.md` (index: `formats/README.md`). Read section 11 "winners vs losers" and section 12
    "blueprint". If no format file fits, `F top SNAP 30 --class <genre> --sort d7` and `F find SNAP "<word>" 20`.
 3. Name, with numbers: two leaders, one best retainer, one island with traffic and no return - and the one thing the
    retainers do that the loser does not.
 4. Look at frames of the leaders before deciding the look and the HUD: the picks in `frames/<format>/` and
-   `frames/<study>/` (each with `captions.md`), or fresh ones with `scripts/yt_search.py` + `scripts/yt_frames.py` (prefer raw gameplay from the
+   `frames/<study>/` (each with [[captions]]), or fresh ones with `scripts/yt_search.py` + `scripts/yt_frames.py` (prefer raw gameplay from the
    last weeks). Describe what is on the screen; never infer it from a title.
 5. `F words SNAP <every word planned for the title>`: does the word pull players, and do they stay?
 
@@ -99,13 +99,13 @@ readable. Eight of twelve rejected on-screen items were added without being aske
 of 2 custom elements (max 4) and nothing in the screen centre.
 
 **Test.**
-1. Native pass first (`hud-native.md` section 6): Island Settings UI block, round and game end, team names, Map
+1. Native pass first ([[hud-native]] section 6): Island Settings UI block, round and game end, team names, Map
    Controller over the play area, one HUD Controller only if a native part must go (reason written next to each `No`).
-2. For every fact the loop needs, walk the decision tree in `hud-native.md` section 2. Stop at the first native means
+2. For every fact the loop needs, walk the decision tree in [[hud-native]] section 2. Stop at the first native means
    that works.
-3. Every custom element left gets the seven-line request form (`hud-native.md` section 7) in the spec: fact, who and
+3. Every custom element left gets the seven-line request form ([[hud-native]] section 7) in the spec: fact, who and
    when, already shown natively?, native means, slot, leaves when, who asked.
-4. Count against the genre budget (`hud-budget.md` rule 1): 1v1 / box / zone wars / FFA <= 2 persistent custom
+4. Count against the genre budget ([[hud-budget]] rule 1): 1v1 / box / zone wars / FFA <= 2 persistent custom
    elements; Pillars / piece control / parkour <= 3; Red vs Blue / Bed Wars <= 4; horror / hide / roleplay <= 5
    groups; sim / tycoon <= 8 groups, <= 20 items.
 
@@ -129,7 +129,7 @@ often have the least dead time per loop: GO UP FOR BRAINROTS 6.15 sessions a day
 Control 2.38. Among the 513 islands above 5,000 players a day, those with >= 2.0 sessions per player per day have a
 median D1 / D7 of 40 / 25 %; those under 1.3 have 11 / 2 %.
 
-**Test.** Fill the speed line from `level-metrics-and-speed.md` section 3 for the format and write the target numbers
+**Test.** Fill the speed line from [[level-metrics-and-speed]] section 3 for the format and write the target numbers
 into the spec: join -> first real action; round or loop length; time between rounds; respawn; reward / item cadence;
 maximum dead time. Then apply the defaults that must always be overridden (section 5 rule 2 there): respawn 1 s,
 immunity 1 s, round score <= 2 s, HUD message 2 s, auto start 15 s.
@@ -149,14 +149,14 @@ So the map needs a clip that sells it AND a game that keeps the players the clip
 
 **Test.** Write two lines: *the 10-second clip* (what happens in it, from which camera) and *the first frame /
 thumbnail* (one object, one colour identity, the title word). Then check them against the format's clip rules:
-`clip-parkour.md` sections 1 and 3 for parkour / obby / ASMR / satisfying maps; for PvP, sims, horror and social
-maps section 10 of the format file and `viral-design.md` sections 3 and 8.
+[[clip-parkour]] sections 1 and 3 for parkour / obby / ASMR / satisfying maps; for PvP, sims, horror and social
+maps section 10 of the format file and [[viral-design]] sections 3 and 8.
 
 **Pass:** the clip shows the "but" of gate 1; the look has one colour identity a 160 px thumbnail can read; the island
 code is visible in play (Island Setting); there is a film mode or the HUD is small enough to film; the map keeps
 players without the clip (gate 7). **Fail:** a clip idea that needs the creator's editing to be interesting; a look
 of many small detailed props (looks like noise at clip size); "ASMR" / "satisfying" used as the in-game promise
-(they belong in captions - see the note in `clip-parkour.md`).
+(they belong in captions - see the note in [[clip-parkour]]).
 
 ## Gate 7 - Come-back (the Roblox questions)
 
@@ -166,7 +166,7 @@ session-end hook, the come-back clocks, the weekly show. The data says the same:
 hold D1 46-68 and 2.3-6.2 sessions a day; one-verb sims with the same toy hold D1 5-31 and 1.1-1.7.
 
 **Test.**
-- Collection sims, tycoons, anything with a number that goes up: answer the worksheet in `roblox-method.md` section 2
+- Collection sims, tycoons, anything with a number that goes up: answer the worksheet in [[roblox-method]] section 2
   in order and run the ten checks in section 5. Use only group A of section 6 (feedback, rarity colours, real
   countdowns) and refuse group B (pressure timers, paid random items without odds, paid harm to others, anything
   paid near a prize wheel).
@@ -188,7 +188,7 @@ seen. v2 even said "blockout first, art later".
 
 **Test.** Build one representative slice from real Fortnite pieces or his own asset family. Take a client still at
 eye height and put it next to the gate-3 reference frame. List the element types in both (floor, walls, props,
-light, sky, signs, HUD). Read `owner-preferences.md` sections 3 and 8 against it: premium and calm (no blur, bloom,
+light, sky, signs, HUD). Read [[owner-preferences]] sections 3 and 8 against it: premium and calm (no blur, bloom,
 particle clutter), real pieces over primitive stand-ins, the genre's standard look before own themes, nothing from
 "rejected things".
 
@@ -219,11 +219,11 @@ mid-play with the HUD, the round end and, for clip-led maps, three shots per sec
 order:
 1. the look pair again (our still next to the gate-3 reference frame) and the look on Low quality (textures in the
    UI texture group stay sharp);
-2. the 10-line HUD checklist (`hud-budget.md` section f): count, centre box, native parts uncovered and showing real
+2. the 10-line HUD checklist ([[hud-budget]] section f): count, centre box, native parts uncovered and showing real
    values (no "ZIEL -1", no "TEAM 1"), each fact once;
 3. the measured speed numbers next to the gate-5 targets (AutoTest log: join -> control, death -> control, round
    end -> next control; or a stopwatch);
-4. the clip test of the format (`clip-parkour.md` section 3; for other formats the clip line of gate 6);
+4. the clip test of the format ([[clip-parkour]] section 3; for other formats the clip line of gate 6);
 5. what could not be checked; the self-test line last.
 
 ## Gate 10 - After publishing: D1 decides

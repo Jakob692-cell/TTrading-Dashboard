@@ -2,7 +2,7 @@
 
 Use this when the owner asks for the classic Roblox simulator look (Steal-a-Brainrot-style, pet/egg/
 tycoon simulators): loud, saturated, plastic, everything glowing or bouncing a little, big chunky UI.
-It is an **opt-in style**: for every other map the defaults in `owner-preferences.md` (premium,
+It is an **opt-in style**: for every other map the defaults in [[owner-preferences]] (premium,
 no candy colours) stay. Lessons from the owner's own Roblox-style port "Break and Steal an Egg"
 (project `s6tealegganbrainrot`, `BSE_Source`) are folded in below and marked [BSE].
 
@@ -35,7 +35,7 @@ no candy colours) stay. Lessons from the owner's own Roblox-style port "Break an
 7. **UI**: chunky rounded buttons, thick dark outline, vertical gradient, drop shadow, icon + number,
    huge abbreviated numbers (1.5K, 2.3M, 4.1B), currency always visible, bottom bar. In Fortnite there is no free
    cursor during play: put menus on hotbar slots, Fortnite's key-hint list and step-on stations, not a clickable
-   side button column (1 of 6 Fortnite sim leaders has one, with a key glyph per stack: `hud-budget.md` (d)).
+   side button column (1 of 6 Fortnite sim leaders has one, with a key glyph per stack: [[hud-budget]] (d)).
 8. **Rarity ladder** visible on everything (colour + glow level).
 
 ### Owner's limits even in this style [BSE, feedback-bse-look]
@@ -64,7 +64,7 @@ no candy colours) stay. Lessons from the owner's own Roblox-style port "Break an
 | Outline / text stroke | `#101018` |
 | Zone hues | red `#FF4040`, orange `#FF9A1F`, yellow `#FFE234`, lime `#9BFF3A`, cyan `#29E3FF`, blue `#3B6BFF`, pink `#FF4FD8` |
 Emissive colours: keep one channel near 0 and intensity 2-4, otherwise they burn to white under
-Fortnite's tonemapper (`devices-and-assets.md`).
+Fortnite's tonemapper ([[devices-and-assets]]).
 
 ## 3. UEFN recipes
 **Master material `M_<P>_Plastic`** (build with `MaterialToolset_*`, no Custom node - UEFN validation
@@ -74,7 +74,7 @@ lerp(1, StudShade, StudStrength); Normal = lerp(flat, StudNormal, StudStrength);
 Emissive + Fresnel(exponent 3.5) x RimStrength x (Color x 0.5 + 0.5) [BSE `mcp/mat_rim.py`: Fortnite-like
 bright silhouette edge]. World-aligned or UV-tiled stud textures, one stud per 50 cm feels right.
 One material instance per palette colour; switch colours per actor with override materials (props need
-`bAllowCustomMaterial`, see `devices-and-assets.md`).
+`bAllowCustomMaterial`, see [[devices-and-assets]]).
 - **Stud textures**: `python -I scripts/stud_tex.py <out_dir> 256 T_<P>_Stud` writes a tileable normal map
   (`...N.png`) + shade map (`...S.png`), pure Python. Import with `TextureToolset_ImportFile`; normal map as normal compression; world
   textures must stream; clear the LODBias 2 import default.
@@ -94,10 +94,10 @@ One material instance per palette colour; switch colours per actor with override
   "HappyPlace" were tried in BSE: whole map neon, stacks turned black - don't.
 - **World text**: in BSE billboard text did not render or sat in the wrong place in game; Epic's Billboard page
   documents in-game text, so test one billboard in a client before relying on it either way. Until then signs are
-  geometry or textured quads (`devices-and-assets.md`: world text section, BSE glyph/sprite pipeline).
+  geometry or textured quads ([[devices-and-assets]]: world text section, BSE glyph/sprite pipeline).
 - **Meshes**: Fortnite's own glossy pieces work as base (Obstacle Course tiles, `CP_L_Primitive_*`,
   primitive props) with plastic MIs; own chunky meshes via OBJ/FBX import - fix the Low/Medium LOD trap
-  after every import (`devices-and-assets.md`) or boxy meshes turn to spikes on clients [BSE].
+  after every import ([[devices-and-assets]]) or boxy meshes turn to spikes on clients [BSE].
 - **Audio**: cheerful loop + pop/coin/cash SFX from Creative's own audio (only Creative audio validates).
 
 ## 4. UI in this style
@@ -114,7 +114,7 @@ One material instance per palette colour; switch colours per actor with override
   transparency, tinted at runtime or not (then white/grey only), exact baked text or "no text", where it
   sits (annotated layout map), reference frames. Pattern: `BSE_Source\ui\pack_ui.py prep|build`, zip
   <= 30 MiB for Remote Control. Import his returns with the BSE `import_ui.py` pattern. Verse UI facts:
-  `verse-gotchas.md` (canvas layering, centring maths, texture blocks).
+  [[verse-gotchas]] (canvas layering, centring maths, texture blocks).
 - Kenney's CC0 UI Pack is a fine placeholder kit until his art arrives.
 
 ## 5. Free resources (licences checked 2026-11-28; re-check the licence file on download)
@@ -136,7 +136,7 @@ One material instance per palette colour; switch colours per actor with override
 **Roblox UI kits don't transfer**: most "free simulator UI kits" (rblx-essentials Studded UI, BuiltByBit,
 ryvion) are Roblox Studio `.rbxm` files with Roblox asset IDs and Roblox-only licences - not usable in UEFN.
 Only kits that ship PNG/PSD/SVG with a CC0/permissive licence count. Layout and UX conventions for shops,
-payouts and onboarding: `simulator-design.md`.
+payouts and onboarding: [[simulator-design]].
 Local copies (when downloaded): `C:\Users\roesl\UEFN_Library\free_assets\`.
 
 ## 6. Build order for a Roblox-look map

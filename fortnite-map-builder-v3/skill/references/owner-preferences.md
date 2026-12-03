@@ -45,7 +45,7 @@ is stated and the change noted.
 - Goal metric he names: average playtime ("es geht um max playtime"); pick the format from data (Epic API +
   fortnite.gg) [feedback-real-maps-over-verse-sims, fortnite-data-api]. Read playtime together with D1 / D7 and
   sessions per player per day: tycoons have a median of 33 min per player but D1 15 / D7 2, while islands with 2+
-  sessions a day have a median D1 / D7 of 40 / 25 (`platform-data.md`).
+  sessions a day have a median D1 / D7 of 40 / 25 ([[platform-data]]).
 - He rejected formats that "exist a thousand times" (OG zone wars) but later accepted proven formats with a trend
   keyword (Pillars core, Red vs Blue, FFA) - so: proven core loop, fresh readable hook. Latest stance (2026-11-28):
   proven format first [feedback-real-maps-over-verse-sims].
@@ -63,7 +63,7 @@ is stated and the change noted.
 - Has asked for competitive elements in some maps: ranked tiers with visible rank (HUD badge, scoreboard column),
   daily streaks, saved stats/loadouts [user-design-preferences, frontline-rank, og-rvb-build]. Build them when he
   asks for them in this map, not as a default; prefer native displays (scoreboard column, Stat Creator) and keep
-  the HUD budget (`hud-budget.md`). On OG BOX PVP (2026-11-29) he kept exactly two saved-stat lines: overall
+  the HUD budget ([[hud-budget]]). On OG BOX PVP (2026-11-29) he kept exactly two saved-stat lines: overall
   bottom left, this game top right.
 - Instant-death boundary rules feel unfair to him: a player in the air must still have a chance; death only on clearly
   wrong contact [feedback-real-maps-over-verse-sims, ten-floors-build].
@@ -84,7 +84,7 @@ is stated and the change noted.
   families/maps; our value is rules, loot, systems and data [og-rvb-build].
 - "Like the reference" means saturated, visible relief and detail, checked from player eye height - pale low-relief
   fields read as flat grey planes [comet-crew-build].
-- (Exception on request: when he asks for the Roblox / simulator / brainrot look, `roblox-look.md` wins
+- (Exception on request: when he asks for the Roblox / simulator / brainrot look, [[roblox-look]] wins
   over the colour and "nothing childish" rules below - his limits on bloom, blur and clutter still apply.)
 - Nothing childish: premium sports-broadcast / AAA style, no cartoon icons, candy stripes, stars, crowns; signs as 3D
   light boxes with depth (frame, edge light), not flat textures [user-design-preferences].
@@ -182,7 +182,7 @@ is stated and the change noted.
 - "Mach den Skill nochmal deutlich krasser": very strong games at the press of a button, from the current top and
   rising maps (gameplay, UI, game design, speed). Named failures: random or overloaded HUD; game principles that make
   no sense in Fortnite; no idea how e.g. an ASMR parkour must look to go viral on TikTok; the Roblox game design
-  approach missing; maps detailed but without the approach of top-notch games. The answer is `design-gates.md`.
+  approach missing; maps detailed but without the approach of top-notch games. The answer is [[design-gates]].
 - Earlier (2026-11-29 13:13): the skill should analyse lots of video and the big games incl. Roblox (what makes them
   successful, interface, structure, HUD), understand how Fortnite systems are built, and stop doing too much in Verse.
 

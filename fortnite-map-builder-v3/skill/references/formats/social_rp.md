@@ -5,7 +5,7 @@
 > Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
 > build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
 > is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
-> research workspace; frames: `references/frames/social_rp/` (with `captions.md`); island list: `formats/islands/social_rp.md`.
+> research workspace; frames: `references/frames/social_rp/` (with [[captions]]); island list: [[social_rp]].
 
 Snapshot 23-29 Nov 2026 [api]. 18 videos looked at (14 long or live, 4 Shorts), frames in `S/v3/frames/social_rp/`, picks
 with captions in `.../picks/`. Daily curves from `S/epic/metrics.jsonl` via `S/v3/work_social/daily.py`. Sub-group

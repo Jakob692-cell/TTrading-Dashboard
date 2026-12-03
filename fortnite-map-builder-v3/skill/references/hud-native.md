@@ -1,19 +1,19 @@
 # HUD the Fortnite way: native displays first, custom HUD last
 
-> **Read when:** gate 4 of `design-gates.md` (before ANY on-screen element is added), and for the native pass on
+> **Read when:** gate 4 of [[design-gates]] (before ANY on-screen element is added), and for the native pass on
 > every map (section 6). Section 2 is the decision tree, section 7 the request form, section 1 the switch for every
-> native HUD part. How much leaders really show per genre: `hud-budget.md`.
+> native HUD part. How much leaders really show per genre: [[hud-budget]].
 >
 > Research file of the v3 upgrade (2026-11-30), kept close to the original report so that every rule keeps its
 > evidence tag. `fn.py` in the tags is `scripts/fn_platform.py` (same data, the commands take a snapshot folder).
 > Paths that start with `S/` point into the research workspace of that day and are not part of the skill; the
-> frames named as picks are in `references/frames/hud_native/` with a `captions.md`. Corrections that the full platform
+> frames named as picks are in `references/frames/hud_native/` with a [[captions]]. Corrections that the full platform
 > snapshot made necessary are marked **[lead]**.
 
 Study for skill v3, 2026-11-30. Two parts: (1) what Fortnite's own devices and settings can show, read from
 Epic's documentation; (2) the owner's record of what he rejected on screen, read from the recovered session.
 No new video frames were pulled; I looked at 7 client stills of the owner's own maps and 1 leader frame that the
-earlier session had already saved (`references/frames/hud_native/`, with `captions.md`).
+earlier session had already saved (`references/frames/hud_native/`, with [[captions]]).
 
 ## Source tags
 
@@ -364,12 +364,12 @@ How to keep it Fortnite-like:
 |---|---|---|---|
 | `SKILL.md` §3 | "use Verse for anything with state, loops, UI or persistence" | sends all UI to Verse | "UI: native part, then device, then widget on a device; Verse canvas only with a passed form" |
 | `SKILL.md` §1 | spec must contain a "UI list" | invites inventing UI | replace with "native pass settings + 0-3 HUD forms" |
-| `genre-recipes.md` | "Every map ... has HUD messages"; zone wars "HUD messages ~12", "kill-streak HUD"; gun game "kill-streak UI"; RvB "kill counter + team score display" | counts from library maps read as targets; team score repeats the native top-centre score | mark as inventory, not as a to-do; drop the Verse score display |
-| `boxfight-abilities-performance.md` §1b | "show the three names in a small HUD line" | repeats the quickbar [O:still 06] | delete |
-| `boxfight-abilities-performance.md` §5 | feedback list ends with "small HUD" | vague licence | "killfeed, sound, slow-mo, XP toast" |
-| `viral-design.md` §8 | "Island code in the HUD ... code pill" | reads like a custom element | name the Island Setting |
-| `owner-preferences.md` §2 | "ranked tiers with visible rank (HUD badge ...)" | reads as a default | "when he asks for rank" |
-| `roblox-look.md` §3 | "billboard text does not render in game" | contradicts Epic's page [E:billboard] and the template's use of billboards as editor labels only [O:report 11] | test once in a client, then state the result |
+| [[genre-recipes]] | "Every map ... has HUD messages"; zone wars "HUD messages ~12", "kill-streak HUD"; gun game "kill-streak UI"; RvB "kill counter + team score display" | counts from library maps read as targets; team score repeats the native top-centre score | mark as inventory, not as a to-do; drop the Verse score display |
+| [[boxfight-abilities-performance]] §1b | "show the three names in a small HUD line" | repeats the quickbar [O:still 06] | delete |
+| [[boxfight-abilities-performance]] §5 | feedback list ends with "small HUD" | vague licence | "killfeed, sound, slow-mo, XP toast" |
+| [[viral-design]] §8 | "Island code in the HUD ... code pill" | reads like a custom element | name the Island Setting |
+| [[owner-preferences]] §2 | "ranked tiers with visible rank (HUD badge ...)" | reads as a default | "when he asks for rank" |
+| [[roblox-look]] §3 | "billboard text does not render in game" | contradicts Epic's page [E:billboard] and the template's use of billboards as editor labels only [O:report 11] | test once in a client, then state the result |
 
 ---
 
@@ -456,8 +456,8 @@ characters in the intro and 512 in the option [E:billboard]; custom victory call
 island settings page and 150 on the End Game device page [E:island, E:endgame].
 
 **Owner files read**: `user_messages.md`, `assistant_messages.md`, `timeline.md`, both compaction summaries,
-all 11 files in `data/memory/`, `skill/references/owner-preferences.md`, `boxfight-abilities-performance.md`,
-`genre-recipes.md`, `device-cookbook.md.KNOWN_LINES.md` (one line only), `library/boxpvp_template_analysis.md`,
+all 11 files in `data/memory/`, [[owner-preferences]], [[boxfight-abilities-performance]],
+[[genre-recipes]], `device-cookbook.md.KNOWN_LINES.md` (one line only), `library/boxpvp_template_analysis.md`,
 sub-agent reports 09, 11, 15, 16, and in `other_files/`: `BOX_Source/BX_NOTES.md`, `SPEC.md`, `ed_bx.py`,
 `verse/bx_hud.verse`, `verse/bx_roundhud.verse`, `verse/bx_game.verse`, `verse/bx_config.verse`,
 `OG_Source/OGRVB_SPEC.md`, `SYSTEMS_NOTES.md.PARTIAL`, `V1_Source/SPEC.md`.

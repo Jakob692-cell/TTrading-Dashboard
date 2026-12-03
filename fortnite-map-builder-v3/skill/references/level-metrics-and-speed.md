@@ -1,6 +1,6 @@
 # Level metrics, speed budgets and feel
 
-> **Read when:** gate 5 of `design-gates.md` (speed budget) and whenever you size an arena, a jump, a spawn layout
+> **Read when:** gate 5 of [[design-gates]] (speed budget) and whenever you size an arena, a jump, a spawn layout
 > or a round. Section 3 is the speed budget per format, section 2 the sizing rules, section 5 the ten rules. Many
 > timings of the leaders are still (guess): the last column of the section 3 table says what to stopwatch, and
 > `V3_HANDOFF.md` describes how (storyboard sheets on the PC).
@@ -8,7 +8,7 @@
 > Research file of the v3 upgrade (2026-11-30), kept close to the original report so that every rule keeps its
 > evidence tag. `fn.py` in the tags is `scripts/fn_platform.py` (same data, the commands take a snapshot folder).
 > Paths that start with `S/` point into the research workspace of that day and are not part of the skill; the
-> frames named as picks are in `references/frames/fortnite_metrics/` with a `captions.md`. Corrections that the full platform
+> frames named as picks are in `references/frames/fortnite_metrics/` with a [[captions]]. Corrections that the full platform
 > snapshot made necessary are marked **[lead]**.
 
 Every number is tagged: `[web:…]` read on the web today, `[owner:…]` measured or set in the owner's projects,
@@ -230,7 +230,7 @@ and pip meters [web:epic/38-00 release notes].
   own elimination animation on the real character: not found.
 - Verse feedback runs on the server, so it arrives one ping late (guess); only native feedback is predicted on the client.
 
-### Feedback per action (max 3 layers; owner limits from `owner-preferences.md` 3, 4, 6, 8)
+### Feedback per action (max 3 layers; owner limits from [[owner-preferences]] 3, 4, 6, 8)
 | Action | Layers available | Device / system | Owner-safe intensity |
 |---|---|---|---|
 | Hit an enemy | native damage number + native hit sound | nothing to build; never hide them | native only; no extra VFX |

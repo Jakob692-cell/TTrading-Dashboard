@@ -6,13 +6,13 @@ typical (median) per map. Device names are the class names you see in `ListDevic
 
 **This is an inventory of what library maps contain, not a to-do list.** Counts of HUD messages and "Verse worth
 adding" lines describe what someone built once; they are not targets. What goes on the screen is decided by gate 4
-(`design-gates.md`, `hud-native.md`, `hud-budget.md`), and the format's leaders are in `formats/<format>.md`.
+([[design-gates]], [[hud-native]], [[hud-budget]]), and the format's leaders are in `formats/<format>.md`.
 
 Every map, whatever the genre, has: 1 `Device_ExperienceSettings_V2_UEFN` (island settings), player
 spawners (`BP_Creative_Player_Spawner_Prop`), mutator volumes for lobby rules, barriers to gate areas,
 HUD messages, and usually an `Device_EliminationManager_V3` + `Device_Accolades_V2` (XP). Decide team
 setup in Island Settings first: Fortnite's teams and respawn timer are the source of truth
-(`verse-gotchas.md`, `devices-and-assets.md`).
+([[verse-gotchas]], [[devices-and-assets]]).
 
 Grid: build tile 512 cm, wall height 384 cm. Most competitive maps snap everything to it.
 
@@ -21,7 +21,7 @@ Grid: build tile 512 cm, wall height 384 cm. Most competitive maps snap everythi
 ## Zone wars (storm + rounds, builds on)
 Loop: spawn on pads -> moving storm over several phases -> last player/team wins the round -> rounds
 to N points. Plain OG zone wars was once rejected as "exists a thousand times"; pitch it only with a
-fresh, readable hook (`owner-preferences.md`).
+fresh, readable hook ([[owner-preferences]]).
 - Devices: spawners ~30 (per team clusters), `StormControllerAdvanced_V2` 1 + `StormBeaconAdvanced_V2`
   ~5 (one per phase), item granters ~5 (round loadout), class selector/designer ~15 (team/loadout
   per round), teleporters ~15 (lobby -> zone), weapon mod benches, HUD messages ~12, timed objective /
@@ -30,12 +30,12 @@ fresh, readable hook (`owner-preferences.md`).
   containers if not loadout-based.
 - Verse seen in library maps: ranked/points with persistence, kill-streak display, speed rounds, moving spawn
   pads, FNCS-style points (don't use FNCS branding). Any display among these passes gate 4 first; streaks read
-  better as an Accolade or a feed line than as a permanent counter (`hud-native.md` section 2).
+  better as an Accolade or a feed line than as a permanent counter ([[hud-native]] section 2).
 - Library: ForeverZW, Scrims, SoloZoneWarsEndGame_, duolategame / endgameduozw (PBWA building kit),
   zonewars1v14v4, Euphoriax "Infinite Zonewars" (moving pads, instant respawn).
 
 ## Box fights / box PvP
-**Read `boxfight-abilities-performance.md` first** - the proven 7x7x2 recipe (spawn cages, storm clock, roof-cone
+**Read [[boxfight-abilities-performance]] first** - the proven 7x7x2 recipe (spawn cages, storm clock, roof-cone
 blockers, round settings, ability system, performance) from the BoxPvPTemplate teardown.
 Loop: players fight inside closed boxes; round reset rebuilds the box; often several arenas with a
 lobby and arena assignment.
@@ -76,7 +76,7 @@ Loop: two teams, big prop-built level, loadouts from vending machines/chests, te
   mounted turrets, item spawners, save points, air vents, grind rails, fixed-point camera.
 - World: 2,300-3,400 actors of obstacle-course/agency kits; mirrored halves.
 - Verse seen: kill counter + team score display, persistent rank + progress bar. The team score is native (Island
-  Setting `Show Top Center Score HUD` with a score goal, `hud-native.md`); a Verse score display repeats it. Rank
+  Setting `Show Top Center Score HUD` with a score goal, [[hud-native]]); a Verse score display repeats it. Rank
   only when the owner asks for it (Stat Creator shows it natively).
 - Library: Redvblue / red / SuperpowerRedvsblueTDM / Darth Vader variant are the SAME level
   (PrisonerVSCops.umap) - one study is enough; drop the film characters. battlefield, rvb_zb.
@@ -88,7 +88,7 @@ Loop: free-for-all in a central pit, weapons from spawners around the ring, resp
   the crosshair system), spawners ~13, barriers ~10, mutator volumes, timers, explosive barrels,
   grind rails; score manager + player references for a podium leaderboard.
 - Packs: `PitFFA_pack` T3D device packs (weapon wall, vault, crosshair picker, sky lobby,
-  leaderboard, lobby UI) - paste them with `t3d-prefabs.md`; several need a Verse device or
+  leaderboard, lobby UI) - paste them with [[t3d-prefabs]]; several need a Verse device or
   replacement materials first (pack table there).
 - Verse: crosshair system (library version is per-team, rewrite it per-player for FFA), leaderboard
   manager (sorts score manager values into player references), lucky/spinner wheel, elimination VFX,
@@ -110,8 +110,8 @@ Loop: stages with a checkpoint each; falling = back to checkpoint; progress pers
 Loop: claim a plot, buy droppers/upgrades with a currency, income ticks, rebirth multiplies.
 - Devices: buttons / conditional buttons as buy pads, item granters, vending machines, HUD messages,
   trigger volumes for plot claim, prop movers/animated props for droppers, tracker.
-- Loop, pacing, onboarding and shop rules for tycoon/simulator/steal maps: `simulator-design.md`;
-  the look: `roblox-look.md`.
+- Loop, pacing, onboarding and shop rules for tycoon/simulator/steal maps: [[simulator-design]];
+  the look: [[roblox-look]].
 - Verse does the economy (costs, income/s, rebirth, offline earnings, persistence) - use the
   `roblox-simulator-economy` skill's cost-curve maths and translate to Verse.
 - Library: TycoonPackV1 (VFX/material/texture pack: coin values, buy/claim icons, hammers),

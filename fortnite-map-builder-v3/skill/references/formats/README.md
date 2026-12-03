@@ -7,9 +7,9 @@ word, pitches that pass and fail), plus the fit score. Every format also has its
 in `islands/<key>.md` (leaders, best retainers, new this week, traffic without return; snapshot 23-29 Nov 2026).
 
 All 13 formats have a blueprint (`<key>.md`). For release dates, version counts and server sizes the v2 genre tables
-in `genre-playbooks.md` complement them.
+in [[genre-playbooks]] complement them.
 
-| Key | Format | Genre class (`platform-data.md` §2) | Genre median D1 / D7 | Leaders (players/day, D1/D7) | Blueprint |
+| Key | Format | Genre class ([[platform-data]] §2) | Genre median D1 / D7 | Leaders (players/day, D1/D7) | Blueprint |
 |---|---|---|---|---|---|
 | [`pillars`](pillars.md) | Pillars / party last-one-standing | pillars | 23 / 10 | PILLARS 861K/d 33/18; SUPER PILLARS 35/21 | pillars.md |
 | [`boxpvp`](boxpvp.md) | Box PvP / box fights / piece control | box_pvp | 23 / 9 | Piece Control 2v2 723K/d 33/19; BOX PVP 572K 29/16; SQUAD BOX PVP 40/31 | boxpvp.md |
@@ -49,5 +49,5 @@ in `genre-playbooks.md` complement them.
   every round, 4-8 min rounds, third person): TEDDY 34/22, HIDE OR DIE 29/16. First-person stories, seasonal prop
   hunts and trend-name clones spike and empty (none of 62 first-person horror islands reaches D1 25).
 
-Corrections these blueprints make to other references are marked **[lead]** in those files (`clip-parkour.md`,
-`hud-budget.md`, `fortnite-fit.md`, `platform-data.md`).
+Corrections these blueprints make to other references are marked **[lead]** in those files ([[clip-parkour]],
+[[hud-budget]], [[fortnite-fit]], [[platform-data]]).

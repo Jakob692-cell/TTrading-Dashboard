@@ -1,13 +1,13 @@
 # HUD budget: what leading islands really put on the screen
 
-> **Read when:** gate 4 of `design-gates.md` and every time you review a client screenshot (the 10-line checklist).
+> **Read when:** gate 4 of [[design-gates]] and every time you review a client screenshot (the 10-line checklist).
 > The budget table (b), the 12 element types (c) and the 12 rules (f) are the parts to apply; (a) is the evidence.
-> How to show a fact natively instead: `hud-native.md`.
+> How to show a fact natively instead: [[hud-native]].
 >
 > Research file of the v3 upgrade (2026-11-30), kept close to the original report so that every rule keeps its
 > evidence tag. `fn.py` in the tags is `scripts/fn_platform.py` (same data, the commands take a snapshot folder).
 > Paths that start with `S/` point into the research workspace of that day and are not part of the skill; the
-> frames named as picks are in `references/frames/hud_top/` with a `captions.md`. Corrections that the full platform
+> frames named as picks are in `references/frames/hud_top/` with a [[captions]]. Corrections that the full platform
 > snapshot made necessary are marked **[lead]**.
 >
 > **[lead] Corrections from the format blueprints (`formats/`):** Pillars' next-item countdown is 9-16 % of screen

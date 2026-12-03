@@ -2,14 +2,14 @@
 
 > **Read when:** "was ist gerade angesagt", "mach mir was Virales", a Roblox hit to port, and weekly (section d =
 > the 20-minute routine). Trends move in days: anything here older than two weeks is history, re-run the routine.
-> Research notes of 2026-11-30 (no skeptic pass, usage limit). The D1 of new risers in `platform-data.md` sections 3-4 is
+> Research notes of 2026-11-30 (no skeptic pass, usage limit). The D1 of new risers in [[platform-data]] sections 3-4 is
 > inflated by a tiny first day; this file reads daily values, and `scripts/fn_platform.py` now weights by players.
 > Paths starting with `S/` point into the research workspace; frames: `references/frames/trends_now/`.
 >
 
 Research file for `fortnite-map-builder` v3, key `trends_now`. Written 2026-11-30. It is a trend sheet a map maker
-can act on this week, plus the routine that rebuilds it every Monday. It extends `trend-radar.md` (v2) and
-`platform-data.md` sections 4 and 7. It does not repeat them.
+can act on this week, plus the routine that rebuilds it every Monday. It extends [[trend-radar]] (v2) and
+[[platform-data]] sections 4 and 7. It does not repeat them.
 
 **Tags.** `[api]` = Epic data API snapshot in `S/epic` (all 286,156 islands, full days 23-29 Nov 2026; the
 platform's own Fri-Sun / Mon-Wed trend that week is **1.38**). Commands are `fn_platform.py` plus four small research
@@ -17,9 +17,9 @@ scripts in `S/v3/research/_tn_scripts/` (`newwords.py`, `multifind.py`, `daily.p
 Daily numbers are 23 → 29 Nov. `[web:<key>]` keys are listed in section 7. `[yt:<id>]` = YouTube search row
 (views and age as shown on 2026-11-30). `[yt:<id> fN]` = a frame I looked at. `[ref:<file> §n]` = the new v3
 references. `[skill:trend-radar]` = v2. `(guess)` = my inference. FFS = the Fortnite-fit score from
-`fortnite-fit.md` §6, written as `FFS n (C1 a, C2 b, C3 c, C4 d, C5 e)`.
+[[fortnite-fit]] §6, written as `FFS n (C1 a, C2 b, C3 c, C4 d, C5 e)`.
 
-**Frames:** 9 videos, 17 picks with captions in `references/frames/trends_now/captions.md`. No TikTok page could be
+**Frames:** 9 videos, 17 picks with captions in [[captions]]. No TikTok page could be
 read (it returns an empty shell), so YouTube Shorts view counts are the stand-in for TikTok here.
 
 ---
@@ -33,7 +33,7 @@ read (it returns an empty shell), so YouTube Shorts view counts are the stand-in
    - 100 Miles Down the River: 17 Nov → 27 Nov (10 days).
    - Clean The Ballpit!: 15 Nov → 25-26 Nov (10-11 days).
 
-   This contradicts v2 `trend-radar.md` §4 ("a Fortnite version within ~2 months is the observed lag"). Two creator
+   This contradicts v2 [[trend-radar]] §4 ("a Fortnite version within ~2 months is the observed lag"). Two creator
    accounts port in series: `dab` made Shoot Arrows For Animals and a FISH FOR SECRET ANIMALS 🎣 (7894-9836-5600), and
    `forsgames` made CLEAN THE BALLPIT and SURVIVE YOUR IDEAS [api, creator codes checked]. Skeptic note: the Fish for
    Secret Animals! numbers below (2,205 → 1,035 → 153) belong to a different creator's island (`biene`, 0425-2380-2913);
@@ -61,7 +61,7 @@ read (it returns an empty shell), so YouTube Shorts view counts are the stand-in
    | Find Anomalies | 29 | **4** |
    | SCP EVOLUTION | 29 | 17-22 |
 
-   `platform-data.md` §3 and §4 print the means. **For any island live under 7 days, quote the D1 of the last two
+   [[platform-data]] §3 and §4 print the means. **For any island live under 7 days, quote the D1 of the last two
    full days.**
 4. **Native verbs decide which Roblox trends can be built.**
    - Three of this week's Roblox breakouts fit Fortnite better than Roblox: One Block Horrors But Gun (mine with the

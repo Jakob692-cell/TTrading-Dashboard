@@ -17,7 +17,11 @@ genre's reference was seen, and things were added that he never asked for.
 **The one principle:** gates before building, native before custom. A gate is a short test with a written result
 (a sentence, a score, a list of islands, a count, a pair of stills). A rule binds only if it produces something he
 or you can see - so every gate below names its output, and the outputs go into the gate log at the top of the
-project's `SPEC.md`. `references/design-gates.md` has the reasons, procedures and the log template.
+project's `SPEC.md`. [[design-gates]] has the reasons, procedures and the log template.
+
+File links: `[[name]]` is an Obsidian link to `references/name.md` (`[[formats/x]]` -> `references/formats/x.md`,
+`[[systems/x]]` -> `references/systems/x.md`). The folder doubles as an Obsidian vault: start page `START.md`, all
+picked frames in `GALERIE.md`.
 
 ## 1. Route the request first
 
@@ -37,27 +41,27 @@ show the short gate log so he sees why, and start with the look slice.
    `VerseToolset_BuildAll`, the DeviceToolset and SessionToolset tools you need).
 2. Confirm the editor answers and **which project is open** (editor world path; the first segment is the content
    mount, often a GUID; `AssetToolset_GetAssetContentRoots` confirms). Wrong project open = stop and say so. MCP port
-   closed: `mcp-editor-workflow.md`. Concept work, specs and offline prep need no editor.
+   closed: [[mcp-editor-workflow]]. Concept work, specs and offline prep need no editor.
 3. Read the project's source folder next to the `.uefnproject` (`<XX>_Source/`): STATUS first, then SPEC and the
    gate log.
 
 ## 3. The gates
 
 Data commands: `F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`, `SNAP` = the newest snapshot folder
-(`platform-data.md` section 8; refresh in the background if it is older than about two weeks).
+([[platform-data]] section 8; refresh in the background if it is older than about two weeks).
 
-**Gate 1 - One sentence** (`fortnite-fit.md` §10). Output: *"Es ist <Format, das Spieler kennen>, aber <eine
+**Gate 1 - One sentence** ([[fortnite-fit]] §10). Output: *"Es ist <Format, das Spieler kennen>, aber <eine
 Änderung, die man in den ersten 30 s sieht>."* (sims: *"<Verb> <Ding> (für <was>)"*). Pass: at most 15 words, one
-"aber", no "und"; a format word players search (`platform-data.md` §7); every verb native (`fortnite-fit.md` §1); the
+"aber", no "und"; a format word players search ([[platform-data]] §7); every verb native ([[fortnite-fit]] §1); the
 change is a thing or a rule visible in a thumbnail - never a system (rank, quest, currency, season, ability pack).
-Fail -> re-shape (`fortnite-fit.md` §8) or let the idea go; never pitch a feature list.
+Fail -> re-shape ([[fortnite-fit]] §8) or let the idea go; never pitch a feature list.
 
-**Gate 2 - Fortnite fit** (`fortnite-fit.md` §5-6). Output: `FFS n/10 (C1..C5), schwächster Punkt: ...` after the
+**Gate 2 - Fortnite fit** ([[fortnite-fit]] §5-6). Output: `FFS n/10 (C1..C5), schwächster Punkt: ...` after the
 veto check. Pass: 7-10 (at 7-8 name the cost in one line). 5-6 only as the collection-sim package with gate 7 passed,
 or on his explicit order with the cost list. 0-4: re-shape and re-score; if the hook dies in the re-shape, say so.
 A high score is a ticket, not a promise: OG BOX PVP scored 10 and was still corrected for look and extras.
 
-**Gate 3 - The format's reality: numbers, then pictures** (`platform-data.md` §2, §5-8; `formats/<format>.md`).
+**Gate 3 - The format's reality: numbers, then pictures** ([[platform-data]] §2, §5-8; `formats/<format>.md`).
 Output: the genre row (median D1 / D7, no-return count); two leaders, the best retainer and one island with traffic
 and no return, each with players a day and D1 / D7, plus the one thing the retainers do that the loser does not
 (section 11 of the format file); `F words` for every planned title word; a genre sheet of at most 10 lines (arena in
@@ -71,7 +75,7 @@ D1 is under 15 % are caption words, not the promise. Fail -> another format, or 
 data cannot promise.
 
 **Gate 7 - Roblox worksheet** (sims, tycoons, collection, steal, "+1", evolution, or "Roblox" in the wish;
-`roblox-method.md` §2-3, §5-6). Output: the eight answers in order (toy, loop, number, visible status, friction with a
+[[roblox-method]] §2-3, §5-6). Output: the eight answers in order (toy, loop, number, visible status, friction with a
 shield, session-end hook, come-back clocks, weekly show), each with a Fortnite verb or device; the first-60-s beat
 sheet; the ten checks; players per server (4-8); the newcomer shield; one line on monetization (only group A). Write
 the worksheet out in the pitch, not only the result. Own theme and own creatures - never the trend's characters
@@ -80,13 +84,13 @@ outcome at 4-8 players per server, and two clocks (<= 1 h and >= 1 day); nothing
 random items without odds, paid steals or recovery). Fail: a one-verb novelty with nothing persistent (median D1 14,
 D7 2) -> add base, others and clocks, or drop it.
 
-**Gate 6 - The clip** (parkour, obby, deathrun, only up, "satisfying", "ASMR", "TikTok": `clip-parkour.md` §1-3;
-PvP, sims, horror, social: `clips-pvp-sim.md`). Output: the filmed look chosen; the 10-second clip and the first
+**Gate 6 - The clip** (parkour, obby, deathrun, only up, "satisfying", "ASMR", "TikTok": [[clip-parkour]] §1-3;
+PvP, sims, horror, social: [[clips-pvp-sim]]). Output: the filmed look chosen; the 10-second clip and the first
 frame in one line each; a film mode in the spec where clips matter. Pass: the clip shows the "aber" of gate 1; one
 colour identity a 160 px thumbnail reads; island code via the Island Setting; the map keeps players without the clip.
 After the build: the six-point clip test on three stills per section. Fail -> rebuild the section.
 
-**Gate 4 - HUD: Fortnite's first, then a form per extra** (`hud-native.md` §2, §6-7; `hud-budget.md` (b), (f)).
+**Gate 4 - HUD: Fortnite's first, then a form per extra** ([[hud-native]] §2, §6-7; [[hud-budget]] (b), (f)).
 Output: the native pass (Island Settings UI block, round and game end, team names, Map Controller over the play
 area, one HUD Controller only with a reason per `No`); one seven-line form per custom element (fact, who and when,
 already shown natively?, native means, slot, leaves when, who asked); the count. Pass: within the genre budget (1v1 /
@@ -95,7 +99,7 @@ horror / hide / roleplay 5 groups; sim / tycoon 8 groups and 20 items); nothing 
 element repeats a native fact (round time, players left, eliminations, kit names); rank, streak and coin displays only
 when he asked, with his words quoted; island code = the Island Setting. Fail -> cut, do not shrink.
 
-**Gate 5 - Speed** (`level-metrics-and-speed.md` §3, §5). Output: six numbers in the spec - join -> first real
+**Gate 5 - Speed** ([[level-metrics-and-speed]] §3, §5). Output: six numbers in the spec - join -> first real
 action, loop or round length, gap between rounds, respawn, longest dead time, beats per minute - plus the defaults
 switched off (respawn 5 -> 1 s, immunity 5 -> 1 s, round score 15 -> <= 2 s, HUD message 5 -> 2 s, auto start 15 s).
 Pass: inside the format's row; first contact <= 27 m (5 tiles, 5 s); round gap <= 15 s; last-one-standing rounds
@@ -106,9 +110,9 @@ measured value stands next to each target. Fail -> change the layout or the time
 [aber]. No line without a source. Library systems and extras appear only as a one-line offer, one named object each,
 never bundled into a "recommended" option - this includes come-back hooks: name them, but a shop, currency or unlock system is an offer, not part of the recommendation, unless he asked for it.
 
-**Before any pitch:** check `owner-preferences.md` §8 (rejected things) for the format. If he dropped or rejected it before (zone wars "gibt es tausendfach", horror dropped once), say so in one line and why this version is different - or advise against it.
+**Before any pitch:** check [[owner-preferences]] §8 (rejected things) for the format. If he dropped or rejected it before (zone wars "gibt es tausendfach", horror dropped once), say so in one line and why this version is different - or advise against it.
 
-**Gate 8 - Look slice, never a blockout** (`owner-preferences.md` §3; the gate-3 frames). Output: one representative
+**Gate 8 - Look slice, never a blockout** ([[owner-preferences]] §3; the gate-3 frames). Output: one representative
 slice built from real Fortnite pieces or his own asset family, a client still at eye height next to the gate-3
 reference frame, and the list of element types in both. Pass: no grey or flat-colour surfaces; nothing in ours that
 the genre's frames do not show (themes, decoration, extra systems); lighting he approved untouched; when he asks for
@@ -138,18 +142,18 @@ decision, one idea and the start. German, numbers included - they are why he tru
   coordinates in 512 cm tiles; HUD forms; clip shot list; scope trace; what "done" means. Get a yes on a top-down plan
   before agents build a layout.
 - **World**: the genre's standard look from the format file §5 and the gate-3 frames, in real Fortnite pieces; sizes
-  from `level-metrics-and-speed.md` §2 (grid 512 / 384 cm, five-tile rule, sightline caps, drops <= 3 storeys).
+  from [[level-metrics-and-speed]] §2 (grid 512 / 384 cm, five-tile rule, sightline caps, drops <= 3 storeys).
   Generators as Python scripts in the source folder (`execute_python`, batched with `await asyncio.sleep(0)`); prefab
-  packs per `t3d-prefabs.md`; imports per `devices-and-assets.md` (LOD and texture-group traps).
-- **Devices** (`device-cookbook.md`; reliable mechanics and their key option in `fortnite-fit.md` §3): place with
+  packs per [[t3d-prefabs]]; imports per [[devices-and-assets]] (LOD and texture-group traps).
+- **Devices** ([[device-cookbook]]; reliable mechanics and their key option in [[fortnite-fit]] §3): place with
   `DeviceToolset_PlaceDevice`, configure with `SetDeviceProperty` / `SetClassicDeviceOption`, wire with
   `AddEventBinding`; label (`ActorToolset_SetLabel`) and folder (`LevelToolset_SetActorFolder`) every device; read
-  properties back - several setters report success and do not apply (`mcp-editor-workflow.md`).
+  properties back - several setters report success and do not apply ([[mcp-editor-workflow]]).
 - **The device ladder**: island setting -> device -> widget carried by a device -> Verse. Verse is for state, saves,
   random draws and event glue; not for the game itself (a simulated ball, custom movement, own rounds or session flow:
-  `fortnite-fit.md` §4) and not for UI a device can show. Verse UI is wiped by every round change.
+  [[fortnite-fit]] §4) and not for UI a device can show. Verse UI is wiped by every round change.
 - **Verse**: `VerseToolset_WriteFile`, `VerseToolset_BuildAll` until green, then place the Verse device and assign its
-  `@editable` fields; `verse-gotchas.md` before UI, persistence, per-tick loops or round code. Library systems are
+  `@editable` fields; [[verse-gotchas]] before UI, persistence, per-tick loops or round code. Library systems are
   for learning; write your own.
 - Before deleting or overwriting anything in his project, look at it; prefer moving into an `_Old` folder.
 
@@ -157,20 +161,20 @@ decision, one idea and the start. German, numbers included - they are why he tru
 
 His workflow: build everything first (green Verse build + editor checks), then ONE combined client test; stopping and
 restarting his sessions is fine (say that you did). `SessionToolset_StartSession` -> `GetSessionStatus` ->
-`GetVerseOutput` / client logs -> `CaptureGameViewport` stills -> `StopSession` (`testing-and-publishing.md`).
+`GetVerseOutput` / client logs -> `CaptureGameViewport` stills -> `StopSession` ([[testing-and-publishing]]).
 
 A green self-test says the wiring works; none of his rejections were about wiring. Report in this order:
 1. the look pair again (our still next to the reference frame), and the look on Low quality;
-2. the HUD: the 10-line checklist of `hud-budget.md` (f) on a 1080p still, every native part showing a real value;
+2. the HUD: the 10-line checklist of [[hud-budget]] (f) on a 1080p still, every native part showing a real value;
 3. the measured speed numbers next to the gate-5 targets (from the AutoTest log or a stopwatch);
 4. the clip test where gate 6 applies;
 5. what you could not check; the self-test line last.
 
 ## 7. Publish and after launch
 
-`testing-and-publishing.md` checklist (validation, experimental-setting blockers, Epic's rules: odds for paid random
-items, wording, no AFK XP, metadata, IP; thumbnails 1440 x 1920 and 1920 x 1080); `monetization.md` for sales;
-`viral-design.md` §2-3 for title and thumbnail. `Island Code Display` on. Days 1-3 after release: `F island SNAP
+[[testing-and-publishing]] checklist (validation, experimental-setting blockers, Epic's rules: odds for paid random
+items, wording, no AFK XP, metadata, IP; thumbnails 1440 x 1920 and 1920 x 1080); [[monetization]] for sales;
+[[viral-design]] §2-3 for title and thumbnail. `Island Code Display` on. Days 1-3 after release: `F island SNAP
 <code>`. D1 under 20 % = fix the first five minutes before adding anything; D1 >= 30 % and D7 >= 15 % = keep the loop
 and ship the update rhythm (PvP 1-5 versions a week, sims 5-12).
 
@@ -178,19 +182,19 @@ and ship the update rhythm (PvP 1-5 versions a week, sims 5-12).
 
 | Step | Read | Only if |
 |---|---|---|
-| Preflight | `mcp-tool-map.md` (first editor contact); the project's STATUS | `mcp-editor-workflow.md` for hangs, port, lock |
-| Gates 1-2 | `fortnite-fit.md` §10, §5, §6 | §8 when a gate fails; §1-4 for what devices carry |
-| Gate 3 | `platform-data.md` §2, §7, §8; `formats/README.md` -> `formats/<format>.md` §2, §5, §11, §12; `frames/<format>/captions.md` | `trends-now.md` when a riser is the idea; `genre-playbooks.md` (v2) for release dates, versions, server sizes |
-| Gate 7 | `roblox-method.md` §2, §3, §5, §6; for any collection / steal sim the build architecture in `systems/collection-sim.md` | `simulator-design.md` for loop numbers; `roblox-now.md` and `trends-now.md` for Roblox hits being ported now; `roblox-look.md` when he wants that look |
-| Gate 6 | `clip-parkour.md` §1-3 (parkour / ASMR) or `clips-pvp-sim.md` (all other formats) | `clip-parkour.md` §5 when he expects clip traffic |
-| Pitch | `owner-preferences.md` §1-2, §7b | - |
-| Gate 4 | `hud-native.md` §6, §7 (§1 for every switch); `hud-budget.md` (b), (f) | `hud-native.md` §9 when custom UI is right |
-| Gate 5 | `level-metrics-and-speed.md` §3, §5 | §2 sizing when the layout is new; §1 metrics |
-| Gate 8 | `owner-preferences.md` §3, §8; the gate-3 frames | `roblox-look.md` §1-2 for the Roblox look |
-| Build | `device-cookbook.md`; `boxfight-abilities-performance.md` (round PvP); `t3d-prefabs.md`; `library.md`; `devices-and-assets.md`; `verse-gotchas.md` | `genre-recipes.md` as an inventory of library maps (not a to-do list) |
-| Verify | `testing-and-publishing.md`; `hud-budget.md` (f); the format's clip test | - |
-| Publish | `testing-and-publishing.md`; `monetization.md`; `viral-design.md` §2, §3, §9 | - |
-| Weekly / "was ist gerade angesagt" | `trends-now.md` §d (routine); `trend-radar.md` §1-5 | `roblox-hits.md` (v2) |
+| Preflight | [[mcp-tool-map]] (first editor contact); the project's STATUS | [[mcp-editor-workflow]] for hangs, port, lock |
+| Gates 1-2 | [[fortnite-fit]] §10, §5, §6 | §8 when a gate fails; §1-4 for what devices carry |
+| Gate 3 | [[platform-data]] §2, §7, §8; `formats/README.md` -> `formats/<format>.md` §2, §5, §11, §12; `frames/<format>/captions.md` | [[trends-now]] when a riser is the idea; [[genre-playbooks]] (v2) for release dates, versions, server sizes |
+| Gate 7 | [[roblox-method]] §2, §3, §5, §6; for any collection / steal sim the build architecture in [[collection-sim]] | [[simulator-design]] for loop numbers; [[roblox-now]] and [[trends-now]] for Roblox hits being ported now; [[roblox-look]] when he wants that look |
+| Gate 6 | [[clip-parkour]] §1-3 (parkour / ASMR) or [[clips-pvp-sim]] (all other formats) | [[clip-parkour]] §5 when he expects clip traffic |
+| Pitch | [[owner-preferences]] §1-2, §7b | - |
+| Gate 4 | [[hud-native]] §6, §7 (§1 for every switch); [[hud-budget]] (b), (f) | [[hud-native]] §9 when custom UI is right |
+| Gate 5 | [[level-metrics-and-speed]] §3, §5 | §2 sizing when the layout is new; §1 metrics |
+| Gate 8 | [[owner-preferences]] §3, §8; the gate-3 frames | [[roblox-look]] §1-2 for the Roblox look |
+| Build | [[device-cookbook]]; [[boxfight-abilities-performance]] (round PvP); [[t3d-prefabs]]; [[library]]; [[devices-and-assets]]; [[verse-gotchas]] | [[genre-recipes]] as an inventory of library maps (not a to-do list) |
+| Verify | [[testing-and-publishing]]; [[hud-budget]] (f); the format's clip test | - |
+| Publish | [[testing-and-publishing]]; [[monetization]]; [[viral-design]] §2, §3, §9 | - |
+| Weekly / "was ist gerade angesagt" | [[trends-now]] §d (routine); [[trend-radar]] §1-5 | [[roblox-hits]] (v2) |
 
 ## 9. Scripts (`scripts/`, run Python with `python -I -X utf8`)
 

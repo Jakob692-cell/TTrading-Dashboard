@@ -1,18 +1,18 @@
 # Roblox method: how hit developers think, translated to Fortnite
 
-> **Read when:** gate 7 of `design-gates.md`, and for every simulator, tycoon or collection idea before anything
+> **Read when:** gate 7 of [[design-gates]], and for every simulator, tycoon or collection idea before anything
 > else. Section 2 is the worksheet (answer in order), section 5 the ten checks, section 6 the line between good
-> feedback and dark patterns. The games themselves: `roblox-hits.md`; loop numbers: `simulator-design.md`; the
-> look: `roblox-look.md`.
+> feedback and dark patterns. The games themselves: [[roblox-hits]]; loop numbers: [[simulator-design]]; the
+> look: [[roblox-look]].
 >
 > Research file of the v3 upgrade (2026-11-30), kept close to the original report so that every rule keeps its
 > evidence tag. `fn.py` in the tags is `scripts/fn_platform.py` (same data, the commands take a snapshot folder).
 > Paths that start with `S/` point into the research workspace of that day and are not part of the skill; the
-> frames named as picks are in `references/frames/roblox_method/` with a `captions.md`. Corrections that the full platform
+> frames named as picks are in `references/frames/roblox_method/` with a [[captions]]. Corrections that the full platform
 > snapshot made necessary are marked **[lead]**.
 
-Adds the missing *approach* to `roblox-hits.md` (games), `simulator-design.md` (loop numbers) and
-`roblox-look.md` (look). Tags: `[KEY]` = web source in section 7 (opened unless marked), `[api]` = Epic data
+Adds the missing *approach* to [[roblox-hits]] (games), [[simulator-design]] (loop numbers) and
+[[roblox-look]] (look). Tags: `[KEY]` = web source in section 7 (opened unless marked), `[api]` = Epic data
 API 23-29 Nov 2026 via `fn.py`, `[list]` = fortnite.gg list file, `[yt:<id> fN]` = frame I looked at,
 `[skill:<file>]`, `(guess)` = my inference. Frames: `references/frames/roblox_method/`.
 

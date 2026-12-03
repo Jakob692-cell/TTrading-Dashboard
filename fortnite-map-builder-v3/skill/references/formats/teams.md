@@ -5,7 +5,7 @@
 > Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
 > build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
 > is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
-> research workspace; frames: `references/frames/teams/` (with `captions.md`); island list: `formats/islands/teams.md`.
+> research workspace; frames: `references/frames/teams/` (with [[captions]]); island list: [[teams]].
 
 Snapshot 23-29 Nov 2026 (Epic API, [api]); 20 videos pulled, frames of 17 looked at (list in section 14). Frames live in
 `S/v3/frames/teams/` (contact sheets in `sheets/`), picks with captions in `references/frames/teams/`.
@@ -225,7 +225,7 @@ AWA 4, MONSTER 4 (+ an XP pop), Bed Wars 3 (+1 transient), Murder Mystery 5 (6 w
 Native parts hidden: RvB and Bed Wars hide nothing (full combat HUD, minimap kept). Murder Mystery hides health,
 minimap, quickbar, build bar and materials and draws one hand slot - correct for a non-combat-first mode.
 
-Against `hud-budget.md` (RvB / Bed Wars <= 4; CONFLICT: hud-budget row for CRAZY counts 4 + 1 transient, this report counts 5-6; frame lCQILPPqYT4 f3 shows code, score, rank, LVL bar and killstreak = 5 persistent, no perk label in that frame, so 5 is the safe count; platform-data.md rounds CRAZY D1 28 and MEGA D7 19 where the daily table gives 29 and 20, a rounding difference only): **MEGA stays inside (4); CRAZY is over (5-6) and still holds D1 29**;
+Against [[hud-budget]] (RvB / Bed Wars <= 4; CONFLICT: hud-budget row for CRAZY counts 4 + 1 transient, this report counts 5-6; frame lCQILPPqYT4 f3 shows code, score, rank, LVL bar and killstreak = 5 persistent, no perk label in that frame, so 5 is the safe count; platform-data.md rounds CRAZY D1 28 and MEGA D7 19 where the daily table gives 29 and 20, a rounding difference only): **MEGA stays inside (4); CRAZY is over (5-6) and still holds D1 29**;
 Murder Mystery (5) sits on the horror / hide-and-seek / RP limit (<= 5 groups). Corrections to the budget:
 1. Add a **"deduction / party round" row**: native combat HUD hidden, role + timer box top-centre 6-7 % H, quest top-left,
    currencies right-middle, one hand slot - 5 groups.

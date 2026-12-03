@@ -2,11 +2,11 @@
 
 What the top Fortnite islands have in common across genres: title, thumbnail, first 60 s, retention,
 update rhythm, live events, social, discovery. Per-genre tables and the islands behind every number:
-`genre-playbooks.md` (same source tags: [fgg] fortnite.gg island/list pages and hourly curves, [api]
+[[genre-playbooks]] (same source tags: [fgg] fortnite.gg island/list pages and hourly curves, [api]
 Epic data API 7 days to 2026-11-28 via `KZ\fn_data\fn_data.py`, [yt:<id>] YouTube frames,
 [epic-doc] Epic's "Designing a successful event" page). Base rates, weekday/hour activity, Discover
-signals and the publish package are already in `testing-and-publishing.md` 11-14; loop/onboarding
-rules for sims in `simulator-design.md`. (guess) = inference.
+signals and the publish package are already in [[testing-and-publishing]] 11-14; loop/onboarding
+rules for sims in [[simulator-design]]. (guess) = inference.
 
 ## 1. The three strongest viral patterns
 1. **Proven format + one new word, then iterate fast.** Every riser of Nov 2026 is a known format with
@@ -51,7 +51,7 @@ rules for sims in `simulator-design.md`. (guess) = inference.
   the thumbnail changes with every event [fgg tiles, epic-doc].
 - **Horror**: one uncanny face or monster filling the frame, dark background, small title [fgg tiles].
 - **Meme/troll variants**: rows of streamer/meme faces - pulls clicks, retains badly (D1 15 vs 29) [api].
-- Thumbnail shows what the first minute shows (`simulator-design.md` 6); swap it for events.
+- Thumbnail shows what the first minute shows ([[simulator-design]] 6); swap it for events.
 
 ## 4. The first 60 seconds
 - PvP leaders: in action in seconds - join-in-progress drops you into the running round as a
@@ -75,7 +75,7 @@ rules for sims in `simulator-design.md`. (guess) = inference.
 | Box fights / piece control | 20-24 | 9-16 | 1.2-2.4 | 15-33 / 5-19 |
 | Zone wars | 22-33 | 13-22 | 1.4-2.1 | 25-40 / 12-26 |
 | Hangout (Mic Up) | 67 | 15 | 4.3 | 42 / 25 |
-| Obby / deathrun (new) | 20-23 | 16-19 | 1.1-1.4 | 7-27 / 1-13 (level lists 9-11 / 1-3; continuous climb, tag, co-op 26-33: `clip-parkour.md` §6) |
+| Obby / deathrun (new) | 20-23 | 16-19 | 1.1-1.4 | 7-27 / 1-13 (level lists 9-11 / 1-3; continuous climb, tag, co-op 26-33: [[clip-parkour]] §6) |
 | Horror / prop hunt | 14-41 | 12-26 | 1.2-1.6 | 12-29 / 2-16 |
 - Short-session formats win on repeat plays (duels 2.2 plays/day, Murder Mystery 2.9, Mic Up 4.3):
   design for "one more round" plus coming back later, not for one long session.
@@ -107,7 +107,7 @@ rules for sims in `simulator-design.md`. (guess) = inference.
 - **Island code in the HUD**: hive's Pillars and Box PvP and MEGA RED VS BLUE show a code pill at top
   centre all the time [yt:k1QRo8s8XBA, smfynj35rl8, dP5lLRg5Ko4] - every clip and stream advertises the code.
   Use the Island Setting `Island Code Display` (Show and Include Watermark; visible on the published island only),
-  not a custom widget (`hud-native.md` row 30).
+  not a custom widget ([[hud-native]] row 30).
 - **YouTube formats that carry maps**: "I spent 24 hours / 7 days in X", "x2 ADMIN ABUSE + GUARANTEED ...",
   "first time playing" (simulators); kill-count gameplay and "secret locations" (RvB); hour-long
   handcam/keyboard-ASMR zone wars sessions (one Go Goated playlist has 743 videos) [yt search
@@ -117,7 +117,7 @@ rules for sims in `simulator-design.md`. (guess) = inference.
 - Discover tests then scales: rises of 5-50x between day 0 and day 5 are typical; Infinite Pillars Sniper
   waited 18 days, The Fun Eighth Rooms 8 days before their jump [fgg 1m curves] - a slow first week is not
   a verdict; D1 is.
-- Release timing and weekday effects: `testing-and-publishing.md` 12 (peaks 16-20 UTC; events of the
+- Release timing and weekday effects: [[testing-and-publishing]] 12 (peaks 16-20 UTC; events of the
   leaders sit on Saturday 13-15 and 20-22 UTC [fgg 1w curves]).
 
 ## 9. What dead copies lack (checklist before publishing)

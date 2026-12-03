@@ -1,6 +1,6 @@
 # Clips and the filmed look: parkour / obby / ASMR / satisfying
 
-> **Read when:** gate 6 of `design-gates.md` for any parkour, obby, deathrun, only-up or "satisfying" map, and
+> **Read when:** gate 6 of [[design-gates]] for any parkour, obby, deathrun, only-up or "satisfying" map, and
 > whenever the owner wants a map that films well. Section 1 is the build spec of the four filmed looks, section 2
 > the blueprint, section 3 the rules and the clip test.
 > **[lead]** One number in this file is out of date against the full snapshot: "ASMR" in a title is no longer
@@ -14,14 +14,14 @@
 > Research file of the v3 upgrade (2026-11-30), kept close to the original report so that every rule keeps its
 > evidence tag. `fn.py` in the tags is `scripts/fn_platform.py` (same data, the commands take a snapshot folder).
 > Paths that start with `S/` point into the research workspace of that day and are not part of the skill; the
-> frames named as picks are in `references/frames/tiktok_parkour/` with a `captions.md`. Corrections that the full platform
+> frames named as picks are in `references/frames/tiktok_parkour/` with a [[captions]]. Corrections that the full platform
 > snapshot made necessary are marked **[lead]**.
 >
-> **[lead] Correction from `formats/parkour.md`:** the blueprint below says "one checkpoint per floor, never back to
+> **[lead] Correction from [[parkour]]:** the blueprint below says "one checkpoint per floor, never back to
 > the bottom". The parkour data says the opposite for retention: Only Up has no checkpoints (a fall can cost the run)
 > and leads at D1 27 / D7 13, while the checkpoint copies sit at D1 13-17 / D7 1-4 (the original's brand is a
 > confound). Level lists end inside one session and sit at D1 5-11. So: a continuous climb you can lose, or tag rounds
-> with other players; checkpoints only as an easy mode. Treat the filmed look below as the look, `formats/parkour.md`
+> with other players; checkpoints only as an easy mode. Treat the filmed look below as the look, [[parkour]]
 > as the game.
 
 Snapshot 2026-11-30. Sources: [yt:<id> fN] = frame I looked at (53 videos, contact sheets in

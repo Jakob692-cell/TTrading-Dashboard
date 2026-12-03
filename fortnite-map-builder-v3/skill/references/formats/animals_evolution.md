@@ -5,7 +5,7 @@
 > Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
 > build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
 > is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
-> research workspace; frames: `references/frames/animals_evolution/` (with `captions.md`); island list: `formats/islands/animals_evolution.md`.
+> research workspace; frames: `references/frames/animals_evolution/` (with [[captions]]); island list: [[animals_evolution]].
 
 Key `animals_evolution`. Research date 2026-11-30. Metrics: Epic API snapshot, 7 full days 23-29 Nov 2026 [api]
 (daily series read from `S/epic/metrics.jsonl`). Growth = (players Fri-Sun / Mon-Wed) / 1.38 (platform that week).
@@ -63,10 +63,10 @@ BREAK THE MOUNTAIN, +1 MECH EVOLUTION)?**
 - **(a) Spike (traffic, 1-2 weeks):** a one-verb title that rides a verb trending right now. Expect D1 5-15, D7 1-2,
   1.1-1.2 sessions/day [api: Eat, Drink, MECH, +1 SCP]. Only worth it if it can ship within days and the owner wants
   reach, not a lasting map. In practice the leaders here are near-copies of a Roblox game's name, look and loop; the
-  skill must not pitch a 1:1 port (IP risk, `roblox-method.md` section 4).
+  skill must not pitch a 1:1 port (IP risk, [[roblox-method]] section 4).
 - **(b) Lasting map:** the verb is the entry ticket to the collection-sim package (variable-outcome verb -> unit that
   earns $/s on your plot -> rebirth -> clocks and events). Target D1 >= 25, D7 >= 10, sessions/day >= 1.7 (THROW FOOD,
-  Kick a Lucky Rot, Break The Egg). Fit score of that package: 5-6 (Verse-heavy band, `fortnite-fit.md` 6.3), so it
+  Kick a Lucky Rot, Break The Egg). Fit score of that package: 5-6 (Verse-heavy band, [[fortnite-fit]] 6.3), so it
   is pitched with the cost list.
 - Never pitch a finish-line verb ("eat / drink / break 100 % of X").
 
@@ -266,7 +266,7 @@ Other islands (custom groups, persistent):
   bottom-centre, "NIGHT IN 5:05" bottom-right, transient "Code reward: Kangaroo" / "Unlocked Clock!" bottom-centre
   [yt:BkxzjLDPwvM f1-f3].
 
-**Budget check** (`hud-budget.md` rule 1: sim <= 8 groups, <= 20 items): THROW FOOD (6 / ~18) and Eat the Ice Cream
+**Budget check** ([[hud-budget]] rule 1: sim <= 8 groups, <= 20 items): THROW FOOD (6 / ~18) and Eat the Ice Cream
 (5) are inside; SCP EVOLUTION (7 / ~25) and Break The Egg (8+ / ~30) are over on items. HUD load does not separate
 winners from losers here either (Eat the Ice Cream has the leanest HUD and the worst D1).
 
@@ -276,7 +276,7 @@ winners from losers here either (Eat the Ice Cream has the leanest HUD and the w
    boss banner of <= 2 s (guess on duration).
 2. A **flight / result camera with the HUD hidden** is part of the loop in throw sims [yt:gTeLUykj5sI f3]; the budget
    should say "hide the HUD during the payoff shot".
-3. (skeptic) Break The Egg's "PLAYTIME MILESTONES" panel and 5 timers on screen contradict `hud-budget.md` rule 12
+3. (skeptic) Break The Egg's "PLAYTIME MILESTONES" panel and 5 timers on screen contradict [[hud-budget]] rule 12
    (no permanent "play for N minutes" panel; playtime rewards belong on a lobby board) and its 8-group budget (38
    items only for event-driven sims). The report listed them as retainer traits without noting the conflict; the
    retention link is correlation (Break The Egg D7 13), not proof that the panel works. THROW FOOD's HUD also has a
@@ -425,27 +425,27 @@ Patterns:
    ("start at about 10" is unverified: the "10 > 12" sign is a next-upgrade price, $40.0M) [yt:fqc1CBYoZnE f2;
    web:bloxodes].
 6. Income runs offline; say so on a world sign at the pen. (Roblox guide only; not seen in Fortnite. Needs Verse
-   persistence: 4 maps x 256 KB per player, `fortnite-fit.md` persistence row; offline accrual itself is a guess.)
+   persistence: 4 maps x 256 KB per player, [[fortnite-fit]] persistence row; offline accrual itself is a guess.)
 7. Price ladder steps are x5 to x27 per food tier (free, 30, 150, 4K, 20K, 200K, 1M in the Roblox reference: x5, x27,
    x5, x10, x5), so "x5-x10" was too tight; take it as a (guess) [web:bloxodes].
 8. Ship with at least 2 clocks visible from the hub (event countdown, night / day or restock) - the retainers show
    3-4; the losers 0-1 [section 11.3]. (guess as a cause: n = 2 retainers, correlation only; THROW FOOD has D7 9
-   and 1.70 sessions with no clock seen. Consistent with `roblox-method.md` gate 9: two clocks, <= 1 h and >= 1 day.)
+   and 1.70 sessions with no clock seen. Consistent with [[roblox-method]] gate 9: two clocks, <= 1 h and >= 1 day.)
 9. Add a world PINPAD for numeric codes and publish 3-5 new codes per week (the codes video is the format's only
    Fortnite clip channel, up to 72K views per Short).
 10. Bump a visible version or event every 1-3 weeks (SCP EVOLUTION v5 -> v8; Break The Egg event every 2-3 weeks).
 11. HUD: <= 6 custom groups, hero cash 3.5-5 % H bottom-left, hotbar <= 6 slots bottom-centre, leaderboard top-right
     <= 5 rows; the verb meter may use the centre only while the verb runs.
-    CONFLICTS: `hud-budget.md` rule 5 gives a sim hero number 5-6.5 % H (this report measured 3.5 % in THROW FOOD, so
-    it is the lower, observed value); `fortnite-fit.md` says the native hotbar has 5 real slots (THROW FOOD draws 6
-    custom slots with one item: it is custom UI, so the "<= 6" is not a native fact; `hud-budget.md` rule 8 allows
-    <= 10); `hud-budget.md` rule 2 forbids anything persistent in the centre box, and the exception here is the
+    CONFLICTS: [[hud-budget]] rule 5 gives a sim hero number 5-6.5 % H (this report measured 3.5 % in THROW FOOD, so
+    it is the lower, observed value); [[fortnite-fit]] says the native hotbar has 5 real slots (THROW FOOD draws 6
+    custom slots with one item: it is custom UI, so the "<= 6" is not a native fact; [[hud-budget]] rule 8 allows
+    <= 10); [[hud-budget]] rule 2 forbids anything persistent in the centre box, and the exception here is the
     report's own proposal (single frame gTeLUykj5sI f2), not a v3 rule yet.
 12. Tutorial: at most 2 one-line pills top-centre, the first one pointing to the verb spot; the verb item is
     pre-equipped in slot 1 [yt:1DRdbXMdXYY f1; gTeLUykj5sI f1].
 13. Target metrics before calling it a success: D1 >= 25 on day 3-7, D7 >= 10, sessions/day >= 1.7 (THROW FOOD 1.70,
     Break The Egg 1.76, Kick a Lucky Rot 2.40).
-    CONFLICT: `roblox-method.md` (gate after launch) says sims under D1 40 or 2 sessions/day mean the come-back layer
+    CONFLICT: [[roblox-method]] (gate after launch) says sims under D1 40 or 2 sessions/day mean the come-back layer
     failed. These targets are the observed floor of the three survivors here (D1 29-36, 1.70-2.40 sessions), not the
     Roblox-method bar; THROW FOOD (1.70) and Break The Egg (1.76) would fail that gate.
 14. Put an invite multiplier (+20 % per friend in the reference) on a world sign near spawn, not in the HUD
@@ -458,11 +458,11 @@ Patterns:
 2. Never gate the verb with a forced wait (BRAIN FREEZE warm-up) in the first 10 minutes. (guess: the frame shows a
    "Close" button, so the wait may be skippable; the 12.3 min/session [api] is solid, the cause is not.)
 3. Never a "+1 stat" counter with a skin and nothing to collect (+1 MECH D1 7, +1 SCP D1 10, +1 RAGDOLL D1 10).
-4. Never port a Roblox title 1:1 (name, look, creature set): IP and duplicate-demotion risk (`roblox-method.md` 4).
+4. Never port a Roblox title 1:1 (name, look, creature set): IP and duplicate-demotion risk ([[roblox-method]] 4).
 5. Never judge success by the spike (x10-x60 growth happened to the worst islands too).
-6. Never put a permanent "SUPPORT / FAVORITE" ad banner in the HUD (rule 12 of `hud-budget.md`).
+6. Never put a permanent "SUPPORT / FAVORITE" ad banner in the HUD (rule 12 of [[hud-budget]]).
 7. Never pitch this format as a quick "viral" idea without naming which of the two forms it is and its target D7.
-8. Never a text code field; Fortnite has no text input - numeric pinpad only (C3 = 0 in `fortnite-fit.md`).
+8. Never a text code field; Fortnite has no text input - numeric pinpad only (C3 = 0 in [[fortnite-fit]]).
 
 **(c) The "one new word" slots**
 - May change: the verb (throw, kick, shoot, bat, ski-jump, fish, toss: all appear with D1 19-25 [api]); the object
@@ -488,7 +488,7 @@ Patterns:
   camera device; guess on implementation), animal spawn and rarity roll (Verse), pens with per-second income
   (Verse persistence), pinpad codes (Verse UI), leaderboard (Verse UI or native), day / event clocks (timer devices
   + Verse).
-- Fit score for "THROW FOOD"-style as built, procedure of `fortnite-fit.md` 6.1:
+- Fit score for "THROW FOOD"-style as built, procedure of [[fortnite-fit]] 6.1:
   C1 core verb = **1** (timing a meter, then watching the flight; 8 of 10 s are walking + pressing),
   C2 frame = **1** (one sim economy package), C3 screen = **1** (a currency column + shop menus),
   C4 engine risk = **1** (one Verse-moved object per player per throw + many idle animals in pens),
@@ -556,11 +556,11 @@ all verb-titled islands; every view count, age and length in section 10 (meta fi
 and food prices (web, not re-fetched); the 18-word player sentence and the Roblox 0-20 meter text come from the web guide, only the
 "+20" label is visible in the Fortnite frame. rJQA6NVbAbA f2 has a streamer face-cam, so its HUD is not clean.
 
-**Conflicts with the v3 references (noted next to the rules).** (1) `roblox-method.md` gate: sims under D1 40 or 2 sessions/day failed,
-while rule 13 targets D1 >= 25 / 1.7. (2) `hud-budget.md` rule 12 (no permanent playtime panel) vs Break The Egg's PLAYTIME MILESTONES
-treated as a retainer trait; rule 1 budget (8 groups / 20 items, 38 for event sims) vs Break The Egg 8+ / ~30. (3) `hud-budget.md`
-rule 2 (centre box empty) vs the report's meter exception, which rests on one frame. (4) `fortnite-fit.md`: native hotbar 5 slots vs
-rule 11 "<= 6". (5) `hud-budget.md` rule 5 hero number 5-6.5 % H vs 3.5 % measured. Minor: platform-data.md shows D1 19 for Shoot Arrows /
+**Conflicts with the v3 references (noted next to the rules).** (1) [[roblox-method]] gate: sims under D1 40 or 2 sessions/day failed,
+while rule 13 targets D1 >= 25 / 1.7. (2) [[hud-budget]] rule 12 (no permanent playtime panel) vs Break The Egg's PLAYTIME MILESTONES
+treated as a retainer trait; rule 1 budget (8 groups / 20 items, 38 for event sims) vs Break The Egg 8+ / ~30. (3) [[hud-budget]]
+rule 2 (centre box empty) vs the report's meter exception, which rests on one frame. (4) [[fortnite-fit]]: native hotbar 5 slots vs
+rule 11 "<= 6". (5) [[hud-budget]] rule 5 hero number 5-6.5 % H vs 3.5 % measured. Minor: platform-data.md shows D1 19 for Shoot Arrows /
 SKI JUMP and 31 for THROW FOOD where the island call gives 24 / 21 / 30 (different rounding or window; report uses the island call).
 Fit-score arithmetic (5, 7, 5, 7) adds up and matches the 5-6 band row.
 

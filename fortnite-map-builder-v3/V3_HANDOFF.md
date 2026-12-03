@@ -56,3 +56,9 @@ Siehe `TESTERGEBNIS.md`: v3 schlägt v2 in 16 von 16 blind bewerteten Prüfungen
    jeder Blaupause in Abschnitt 7 und in `level-metrics-and-speed.md` Abschnitt 3.
 4. Datenstand alle ~2 Wochen auffrischen: `fn_platform.py pull-list` + `pull-metrics --prev` in einen neuen
    Ordner `Konzepte\fn_data\snap_<datum>`.
+
+## Obsidian
+Der Skill-Ordner ist gleichzeitig ein Obsidian-Vault. In Obsidian: "Ordner als Vault öffnen" ->
+`C:\Users\roesl\.claude\skills\fortnite-map-builder`. Startseite `START.md` (alle Formate, Wissen, Systeme verlinkt),
+`GALERIE.md` (alle 228 Gameplay-Bilder mit Beschreibung), Lesezeichen und Graph-Farben sind voreingestellt
+(rot = Ablauf, orange = Formate, grün = Systeme). Links im Text sind `[[...]]`-Links; Claude liest sie genauso.

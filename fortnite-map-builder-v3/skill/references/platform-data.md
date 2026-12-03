@@ -9,11 +9,11 @@ without a browser. Refresh it before you quote it if it is older than about two 
 > includes a tiny first-day cohort with D1 near 100 %, so new risers read too high (CHAPTER 2 FFA 53 here, about 30
 > on its daily values; Relentless Battlegrounds 62 vs 41-58; Find Anomalies 29 vs a daily 4 after launch). The
 > current `scripts/fn_platform.py` weights D1 / D7 by each day's players; for a new island also read its daily
-> values (`trends-now.md` does). Established islands barely change.
+> values ([[trends-now]] does). Established islands barely change.
 
-Read this when you choose or judge a format (gate 2 and gate 3 in `design-gates.md`). For what a format looks
-and plays like, `genre-playbooks.md` is still the place; for Discover mechanics and wave case files,
-`trend-radar.md`.
+Read this when you choose or judge a format (gate 2 and gate 3 in [[design-gates]]). For what a format looks
+and plays like, [[genre-playbooks]] is still the place; for Discover mechanics and wave case files,
+[[trend-radar]].
 
 **What the numbers are.** Players/day = unique players per day, mean of the 7 full days. Min/player/day and
 sessions/day (plays per unique player) come straight from the API; min/session = minutes played / plays.
@@ -69,7 +69,7 @@ How to read it:
    216 islands above 5,000 players a day are in the no-return band (4 %). Median D1 23-29 %.
 2. **Collection sims are two different things under one label.** The leaders (persistent base, other players'
    bases, event clocks) are the best-retained islands on the platform; the genre median is only 22 / 9 because
-   most entries are thin copies. See `roblox-method.md` section 4.
+   most entries are thin copies. See [[roblox-method]] section 4.
 3. **Parkour, horror, hide and seek / prop hunt are traffic without return.** Parkour: 24 of 33 large islands
    in the no-return band, median D1 9 %, 3 % reach D1 30. Horror: 17 of 30, 1 % reach D1 30. Hide / prop:
    6 of 10, none reach D1 30. A map in these genres needs a stated reason to be the exception (section 6
@@ -380,8 +380,8 @@ row in section 2 for the base rate.
 ## 9. Limits
 
 - 7 days only, no release date, no version count, no server size, no thumbnail: those are on fortnite.gg island
-  pages (built-in browser on the PC, see `trend-radar.md`).
+  pages (built-in browser on the PC, see [[trend-radar]]).
 - D1 / D7 are Epic's "day-over-day retention" without a stated population; do not compare them with Roblox
-  numbers (`roblox-method.md` section 4).
+  numbers ([[roblox-method]] section 4).
 - An island live for fewer than 7 days has no D7 yet ("-"), and its D1 rests on few days.
 - 14,015 listed islands returned no metrics at all (the API answers 404 for them).

@@ -6,8 +6,8 @@ translated to Fortnite. Paraphrased from openly licensed sources reviewed 2026-1
 **[DB]** mimmo-the-root/UEFN-dream-bot-team (MIT), **[BM]** brockmartin/roblox-game-skill (no licence -
 only rough numbers paraphrased), **[AE]** AshExplained/roblox-skills (MIT). Longer notes with source tags:
 `library/roblox_findings.md`. Numbers are field observations, not laws - measure your own map with the
-Epic data API (`testing-and-publishing.md`). Economy maths: the `roblox-simulator-economy` skill.
-Look and UI art rules: `roblox-look.md`.
+Epic data API ([[testing-and-publishing]]). Economy maths: the `roblox-simulator-economy` skill.
+Look and UI art rules: [[roblox-look]].
 
 ## 1. Loop design
 - **A-B-C test**: A = the main loop, nameable from title/thumbnail alone; B makes A easier (upgrades,
@@ -30,7 +30,7 @@ Look and UI art rules: `roblox-look.md`.
 
 ## 2. Onboarding
 - No forced tutorial: spawn next to the first action, first objective in view, at most a 5-word line; removing a
-  tutorial raised D1 in Speed Run Simulator (`roblox-method.md` P5). Where guidance is needed it stays short and
+  tutorial raised D1 in Speed Run Simulator ([[roblox-method]] P5). Where guidance is needed it stays short and
   contextual: under 1 min in total, each earn step <= 3 s and ~5 words, ends where the loop closes, UI hidden until
   needed; a 3-min forced tutorial lost most players within 5 min; 16 -> 12 steps raised completion 33 % -> 58 %. [TH]
 - Auto-equip (never an equip step); first objective next to spawn (failure 22 % -> 12 %); no locked or
@@ -66,7 +66,7 @@ Look and UI art rules: `roblox-look.md`.
 - Streaks: don't reset on one missed day (freeze); rewards 1x, 1.2x, 1.5x, 2x, 3x; show the day-7 reward
   on day 1; plan a new unlock at the day-3 "2-3 hour wall". [TH, AE]
 - Playtime gifts at 1, 5, 10, 15, 30, 60 min, front-loaded, reset per session; never "MUST STAY IN GAME"
-  wording - check Fortnite's AFK-XP rules (`testing-and-publishing.md`). [TH]
+  wording - check Fortnite's AFK-XP rules ([[testing-and-publishing]]). [TH]
 - Visible pity counter that never resets silently; exact return timers ("Back in 4h 32m"); welcome-back
   screen for offline earnings. [TH]
 - **Players must meet**: 93 % of new players played alone where reserved friend slots left one open slot;
@@ -83,7 +83,7 @@ Look and UI art rules: `roblox-look.md`.
   failure/shortfall; labels that differ from what is granted; unverifiable rewards for like/favourite;
   "leaving resets progress" wording; earned currency styled as real money; paid harm to other players. [TH]
 - Check against Epic's rules before using: paid streak recovery, paid skips, paid server-wide boosts;
-  paid random items need the disclosure flags (`testing-and-publishing.md`). Don't copy cheap gacha rolls
+  paid random items need the disclosure flags ([[testing-and-publishing]]). Don't copy cheap gacha rolls
   or Robux price ladders.
 
 ## 6. Benchmarks (rough - sources disagree)

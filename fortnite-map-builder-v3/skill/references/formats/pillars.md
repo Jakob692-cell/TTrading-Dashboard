@@ -5,7 +5,7 @@
 > Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
 > build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
 > is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
-> research workspace; frames: `references/frames/pillars/` (with `captions.md`); island list: `formats/islands/pillars.md`.
+> research workspace; frames: `references/frames/pillars/` (with [[captions]]); island list: [[pillars]].
 
 Cluster key `pillars`. Snapshot: Epic API, 7 full days 23-29 Nov 2026 [api]. 1,021 islands with "pillar" in the title had
 players that week (skeptic recount; the draft said 1,062). 69 of them had at least 1,000 players a day; together they had 1.86 M players a day, and PILLARS
@@ -214,7 +214,7 @@ Creators come from `islands.jsonl`; the Katoo creator code was not checked. Grow
     [yt:LSc7MDB4Cuo f3; yt:k1QRo8s8XBA f2].
   - The kill feed shows a 47 m sniper kill [yt:ZCvzgmj3FOQ f3], and a Short is titled "One Shot ... From 107
     Metres", so the farthest pairs are 50-100 m apart (guess).
-  - Conflict: `level-metrics-and-speed.md` row "Pillars, 12" already estimates tops about 1 tile wide and neighbours reached with a 2-3 piece bridge (guess). This report says 3-4 pieces (guess). Neither is measured; use 2-4 pieces until stopwatched.
+  - Conflict: [[level-metrics-and-speed]] row "Pillars, 12" already estimates tops about 1 tile wide and neighbours reached with a 2-3 piece bridge (guess). This report says 3-4 pieces (guess). Neither is measured; use 2-4 pieces until stopwatched.
 - **Pillar tops:**
   - PILLARS: round capitals about 1-2 tiles across with a square cap (guess) [yt:7r18kOuPj4I f2].
   - Super Pillars: round mint / white platforms and thin poles with small caps [yt:zlznadKWfng f1].
@@ -309,15 +309,15 @@ TL; "NEW ITEM" circle TC 7 % H; rank panel BL 8 % H x 20 % W; "+77 XP SURVIVOR".
 
 **GOTH MOMMY PILLARS** [yt:teUG93fRiSc f3]: plain "NEXT ITEM IN 0:02" TC 3 % H; "ROUND 01/100" + trophy TL 1.8 % H;
 blank black minimap. Custom: **2-3**. A light HUD and still D1 10: the HUD count does not separate winners from
-losers by itself. This confirms `hud-budget.md` (e).
+losers by itself. This confirms [[hud-budget]] (e).
 
-**Against the budget in `hud-budget.md`** (Pillars ≤ 3 persistent custom elements):
+**Against the budget in [[hud-budget]]** (Pillars ≤ 3 persistent custom elements):
 - Within budget: PILLARS 2, Duo 2V2 3, Super Pillars 3.
 - Over: Super Pillars 4 when the round counter shows; Minigame Pillars 5; Infinite Sniper 7-8.
 
 **Corrections to the budget:**
 1. The next-item countdown is the beat and may be the largest custom element: 9-16 % H including the icon in
-   the leaders, more than the "10 % H, 12 % W" recorded in `hud-budget.md` (a). Allow up to 12 % H for the icon plus
+   the leaders, more than the "10 % H, 12 % W" recorded in [[hud-budget]] (a). Allow up to 12 % H for the icon plus
    number and size the panel for German. "NÄCHSTER GEGENSTAND IN" makes the leader's panel 2x wider than in English
    [yt:LSc7MDB4Cuo f1 vs yt:7r18kOuPj4I f2].
 2. The code pill is not required for retention: Super Pillars has the best D7 and shows none.
@@ -512,7 +512,7 @@ losers by itself. This confirms `hud-budget.md` (e).
 6. **Rounds of 3-4 min:** about 1.5 min free phase, then a storm that closes on the centre. One copy cut 7 → 4 min.
    Target 6-8 rounds per 25-minute session.
 7. **No respawn inside a round.** The eliminated player spectates the live round natively. Keep the time from the
-   last elimination to the next round's control ≤ 15 s (budget from `level-metrics-and-speed.md` 5; not measured on
+   last elimination to the next round's control ≤ 15 s (budget from [[level-metrics-and-speed]] 5; not measured on
    the leaders).
 8. **Space neighbouring columns 3-4 build pieces apart (15-20 m)** and keep the farthest pair under about 100 m
    (guess; calibrate). Tops 1-2 tiles across, each with **one giant themed prop (about 1 tile)** as the only cover.
@@ -590,7 +590,7 @@ losers by itself. This confirms `hud-budget.md` (e).
   - Persistence for wins / elims / rank (Verse persistable).
   - Accolades for elimination and win XP, rate-limited.
   - Props are static meshes; no physics.
-- **Fit score** (rubric in `fortnite-fit.md` 6):
+- **Fit score** (rubric in [[fortnite-fit]] 6):
   - C1 = 3: native combat and movement are the challenge.
   - C2 = 2: Fortnite runs join, rounds, storm and spectate; Verse only grants, draws one widget and saves.
   - C3 = 2: native HUD + 2-3 small elements.
@@ -658,10 +658,10 @@ the ROUND 39/100 newer Super Pillars capture, the 3 other cited frames I did not
 the PILLARS (DUO) release date 2026-11-15 (cited from a fragment, not re-opened): not re-checked.
 
 **Conflicts with references:**
-- `level-metrics-and-speed.md` (Pillars, 12 row) already gives a 2-3 piece bridge; this report said "no estimate exists" and 3-4: now noted next to rule text.
-- `hud-budget.md` (a) records the countdown panel as 10 % H x 12 % W: matches the English frame; the report's 9-16 % H correction stands (German 26 % W seen).
-- `platform-data.md` and `hud-budget.md` list Minigame Pillars at 13 / 4 and x14.5; current API is 14 / 4, x14.4.
-- No rule contradicts `fortnite-fit.md`, `roblox-method.md` or `clip-parkour.md`; the round length of 3-4 min matches `level-metrics-and-speed.md` (2-4 min, guess).
+- [[level-metrics-and-speed]] (Pillars, 12 row) already gives a 2-3 piece bridge; this report said "no estimate exists" and 3-4: now noted next to rule text.
+- [[hud-budget]] (a) records the countdown panel as 10 % H x 12 % W: matches the English frame; the report's 9-16 % H correction stands (German 26 % W seen).
+- [[platform-data]] and [[hud-budget]] list Minigame Pillars at 13 / 4 and x14.5; current API is 14 / 4, x14.4.
+- No rule contradicts [[fortnite-fit]], [[roblox-method]] or [[clip-parkour]]; the round length of 3-4 min matches [[level-metrics-and-speed]] (2-4 min, guess).
 
 **Rules resting on guesses:** pillar spacing 3-4 pieces / farthest 100 m (already "(guess)"), round 3-4 min and 6-8 rounds per session (guess), time
 between rounds <= 15 s (budget, not measured), "rounds beat respawn" mechanism (guess), XP-for-time risk (a policy reading, not observed).

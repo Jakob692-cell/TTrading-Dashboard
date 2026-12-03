@@ -5,13 +5,13 @@
 > Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
 > build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
 > is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
-> research workspace; frames: `references/frames/horror_hide/` (with `captions.md`); island list: `formats/islands/horror_hide.md`.
+> research workspace; frames: `references/frames/horror_hide/` (with [[captions]]); island list: [[horror_hide]].
 
 Written 2026-11-30 for the v3 upgrade of `fortnite-map-builder`. Metrics: Epic API, 7 full days 23-29 Nov 2026 [api]
 (`fn_platform.py island / top / find / words`, plus the daily values in `S/epic/metrics.jsonl`). "Growth" = players
 Fri-Sun / Mon-Wed divided by the platform's 1.38. Frames: 16 long videos and 4 Shorts pulled, 3 frames + thumbnail each,
 all looked at (contact sheets in `S/v3/frames/horror_hide/sheets/`, picks with captions in `.../picks/`). Sizes are read
-off 1280x720 frames as % of screen height (H) / width (W), +-1 point. Rejected frames are listed in `picks/captions.md`.
+off 1280x720 frames as % of screen height (H) / width (W), +-1 point. Rejected frames are listed in [[captions]].
 Helper scripts: `S/v3/work_horror/` (daily values, sub-group medians, robust D1, palettes).
 
 ---
@@ -26,7 +26,7 @@ Helper scripts: `S/v3/work_horror/` (daily values, sub-group medians, robust D1,
    platform rose 1.38x into the weekend) [api daily].
 2. **Correction: Find Anomalies [COOP] is not a retainer.** Its 7-day mean D1 of 29-30 % comes from a 100 % value on its
    second day with players; the daily values are 33, 100, 4, 4, 4, 4 % (median 4 %), D7 0, 9.7 min per session [api
-   daily]. `platform-data.md` section 4 lists it with "D1 29" - read daily values before quoting a new island's D1.
+   daily]. [[platform-data]] section 4 lists it with "D1 29" - read daily values before quoting a new island's D1.
 3. **Why do the two winners retain (rounds, roles, proximity chat, map size, HUD, camera)?**
    - Rounds and roles: **yes, the separator.** Both are short multiplayer rounds with a 1-vs-many role split re-rolled
      each round: TEDDY "6 survivors vs 1 hunter, the hunter sets traps, survivors repair generators to escape"
@@ -272,7 +272,7 @@ Custom persistent: 2 groups. Native shown: quickbar, markers, party list, map hi
 
 **SCREAM AND RUN** (v43) [yt:eaamalahAZ0 f1 f3]: TL beast icon 8 % H + "Become the beast" 3 % H red + "4:54" 2.5 % H
 red (C); BC 3-4 slot hotbar 8 % H with "Buy" / "Use" prompt (C); ML 1 key hint "Settings" (N); off-screen player
-marker MR (N); XP pops in world (N accolade). Custom: 2 groups. (`hud-budget.md` counted 6 / ~14 on an older capture
+marker MR (N); XP pops in world (N accolade). Custom: 2 groups. ([[hud-budget]] counted 6 / ~14 on an older capture
 with an objective list; phase-dependent.)
 
 **GRILLA** [yt:VVd50nvbAWY f3]: TR LEADERBOARD 10 rows (first draft said 11), 32 % H x 16 % W, row pitch ~2.9 % H, text ~1.5 % H (C); BL gorilla icon + "4"
@@ -298,7 +298,7 @@ spectator buttons. Custom: 5 groups.
 REMAINING 7/16" + coins; MR team logo ("TEAM PROP" / "TEAM HUNTERS", 9 % H); Grinch TL "PLAY FOR 60 MINS 0/60" +
 "COLLECT 5 CHILL GUY 1/5"; transients "NEXT ROUND 7 seconds", "You are a PROP". Custom: 3-4 groups.
 
-**Budget check against `hud-budget.md` (horror 5-6 groups, hide <= 5):** every island here is inside it. Corrections:
+**Budget check against [[hud-budget]] (horror 5-6 groups, hide <= 5):** every island here is inside it. Corrections:
 1. The budget is a ceiling, not a target: the best retainer TEDDY uses **2** custom groups and keeps Fortnite's
    quickbar, markers and party list; SCREAM AND RUN also runs on 2. The shared core of the winners is 3 elements:
    objective counter (x/5), phase timer, lives (or the role).
@@ -460,7 +460,7 @@ role roll; lobby time; coins per round; how often a player becomes the monster i
 4. **Round 4-8 min, gap <= 10 s** (measured anchors 4:10, 7:30, ~5:00; prop hunt gap 7 s); no map vote longer than
    6 s; no pre-round over 15 s.
 5. **Third person, survivors in their own Fortnite skins (seen for TEDDY and HIDE OR DIE only);** only the monster gets a custom body; first person only as
-   a toggle (0 of 62 first-person-tagged islands reach a 7-day D1 25). (guess for causality: the tag group also holds the story escapes, so camera is confounded with format. Counter-example inside the group: SCREAM AND RUN, tagged first person, D1 24 / D7 11 at 47,505 a day, and its own frame shows no avatar, i.e. first person [yt:eaamalahAZ0 f3]. Conflict with the reference: `fortnite-fit.md` 1.4 lists the First Person Camera device as Beta, and the report's rule makes no claim that first person is impossible - it is a preference, not a measured cause.)
+   a toggle (0 of 62 first-person-tagged islands reach a 7-day D1 25). (guess for causality: the tag group also holds the story escapes, so camera is confounded with format. Counter-example inside the group: SCREAM AND RUN, tagged first person, D1 24 / D7 11 at 47,505 a day, and its own frame shows no avatar, i.e. first person [yt:eaamalahAZ0 f3]. Conflict with the reference: [[fortnite-fit]] 1.4 lists the First Person Camera device as Beta, and the report's rule makes no claim that first person is impossible - it is a preference, not a measured cause.)
 6. **Two lives per survivor;** a catch = native downed state or "GRABBED!" + carry, not instant removal; out = spectate
    with previous / next.
 7. **HUD core = 3 custom elements** (objective counter TL 4 % H, timer TC 7-9 % H, lives BL) + role items <= 4 slots;
@@ -529,7 +529,7 @@ per-area darkness; Changing Booth in the lobby.
 player (how the leaders do it: not established; guess a custom skeletal mesh / character swap or a hidden player with a
 follower mesh - a C4 cost); end-card UI (small Verse UI).
 
-**Fit score** (rubric `fortnite-fit.md` 6):
+**Fit score** (rubric [[fortnite-fit]] 6):
 | concept | C1 verb (3) | C2 frame (2) | C3 screen (2) | C4 engine (2) | C5 proof (1) | FFS |
 |---|---:|---:|---:|---:|---:|---:|
 | Asymmetric chase as in rule set (a) | 2 (run, hide, interact; monster melee) | 1 (one custom system: role roll + currency / shop) | 2 (<= 4 small elements) | 1 (custom monster body) | 1 (HIDE OR DIE 33,858) | **7 / 10** - cost: the monster character |
@@ -539,7 +539,7 @@ follower mesh - a C4 cost); end-card UI (small Verse UI).
 
 Reading: fit does not separate winners from losers here - the native prop hunt scores 9 and retains worst (D1 8),
 the linear escape scores 7 like the winning form. **Gate on session shape (rounds + role roll + 5-step objective),
-not on fit**, exactly as `fortnite-fit.md` finding 2 warns ("fit is a gate, not a promise").
+not on fit**, exactly as [[fortnite-fit]] finding 2 warns ("fit is a gate, not a promise").
 
 ---
 
@@ -590,9 +590,9 @@ not on fit**, exactly as `fortnite-fit.md` finding 2 warns ("fit is a gate, not 
 - Not re-checked (web snippets, YouTube view counts, upload ages, Roblox comparisons, palettes, sizes of the other HUD elements): left as cited.
 
 **Conflicts with references.**
-- `platform-data.md` still lists Find Anomalies D1 29 (the report's correction stands: daily 4) and older D1 values for GRILLA / GILLA / GORILLA H&S / TEDDY (1-2 points lower).
-- `hud-budget.md` says both horror islands hide the native quickbar; TEDDY keeps it (already noted in section 6), and hud-budget gives HIDE OR DIE a 6 % H timer where the frame measures about 7.5-9 % H (noted in section 6).
-- `fortnite-fit.md` scores the First Person Camera device Beta (C4 1); the report's camera rule is a preference drawn from tag statistics, not a platform constraint.
-- `level-metrics-and-speed.md` gives hide / prop hunt round limits of 5 min plus 30-60 s hold; the report's 4-8 min and "pre-round <= 15 s" rule (rule 4) are partly beyond the measured anchors (7 s gap, 39 s pre-round observed) - treat the <= 15 s as a design target (guess).
+- [[platform-data]] still lists Find Anomalies D1 29 (the report's correction stands: daily 4) and older D1 values for GRILLA / GILLA / GORILLA H&S / TEDDY (1-2 points lower).
+- [[hud-budget]] says both horror islands hide the native quickbar; TEDDY keeps it (already noted in section 6), and hud-budget gives HIDE OR DIE a 6 % H timer where the frame measures about 7.5-9 % H (noted in section 6).
+- [[fortnite-fit]] scores the First Person Camera device Beta (C4 1); the report's camera rule is a preference drawn from tag statistics, not a platform constraint.
+- [[level-metrics-and-speed]] gives hide / prop hunt round limits of 5 min plus 30-60 s hold; the report's 4-8 min and "pre-round <= 15 s" rule (rule 4) are partly beyond the measured anchors (7 s gap, 39 s pre-round observed) - treat the <= 15 s as a design target (guess).
 
 **Trust level: medium-high.** Numbers and HUD counts are sound after the corrections; the weak parts are causal statements (camera, trend word, currency rate) and timing, which the report already flags as not measured.

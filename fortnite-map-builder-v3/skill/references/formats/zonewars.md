@@ -5,7 +5,7 @@
 > Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you
 > build on with `F island` (`F` = `python -I -X utf8 <skill>\scripts\fn_platform.py`). D1 of islands live under 7 days
 > is inflated in plain 7-day means; the current script weights by players. Paths starting with `S/` point into the
-> research workspace; frames: `references/frames/zonewars/` (with `captions.md`); island list: `formats/islands/zonewars.md`.
+> research workspace; frames: `references/frames/zonewars/` (with [[captions]]); island list: [[zonewars]].
 
 Cluster key `zonewars`. Snapshot: Epic API, 7 full days 23-29 Nov 2026 [api]. 3,258 islands matched the cluster rule;
 123 had at least 1,000 players a day, 2.49 M players a day together. Cluster medians over those 123: 28 min per player per
@@ -276,7 +276,7 @@ SOLO CUP 1 in play (+ stats in lobby); INFINITE LATE GAME 3+; GOTH MOMMY 3.
 Native parts hidden: none in any leader. Realistics move the native storm / alive / elims column to the left of the
 minimap (BR layout) and put the score under it [yt:H2Zx--zlixA f1]; that is native, not hidden.
 
-Budget check against `hud-budget.md` (zone wars <= 2): all leaders stay inside. **Corrections:**
+Budget check against [[hud-budget]] (zone wars <= 2): all leaders stay inside. **Corrections:**
 1. The "RUNDE x/100" line counted as custom for TILTED in hud-budget.md (a) is native (it localises and appears identically
    on GO GOATED, TILTED and Last STORM). TILTED's custom count is 1 (code text), possibly 2.
 2. Add: the best-retaining leader (Last STORM 2v2, 41 / 26) has **0** custom elements; the budget is a ceiling, and 0 is a
