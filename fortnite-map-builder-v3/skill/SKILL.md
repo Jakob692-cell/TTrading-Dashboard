@@ -189,7 +189,7 @@ and ship the update rhythm (PvP 1-5 versions a week, sims 5-12).
 | Preflight | [[mcp-tool-map]] (first editor contact); the project's STATUS | [[mcp-editor-workflow]] for hangs, port, lock |
 | Gates 1-2 | [[fortnite-fit]] §10, §5, §6 | §8 when a gate fails; §1-4 for what devices carry |
 | Gate 3 | [[platform-data]] §2, §7, §8; `formats/README.md` -> `formats/<format>.md` §2, §5, §11, §12; `frames/<format>/captions.md` | [[trends-now]] when a riser is the idea; [[genre-playbooks]] (v2) for release dates, versions, server sizes |
-| Gate 7 | [[roblox-method]] §2, §3, §5, §6; for every sim / tycoon type the build blueprint in [[systems/README]] (steal / collect: [[collection-sim]]) | [[simulator-design]] for loop numbers; [[roblox-now]] and [[trends-now]] for Roblox hits being ported now; [[roblox-look]] when he wants that look |
+| Gate 7 | [[roblox-method]] §2, §3, §5, §6; for every sim / tycoon type the build blueprint in [[systems/README]] (steal / collect: [[collection-sim]]); for "mach mir eine Sim" without his own idea the ranked ready concepts in [[concepts/README]] | [[simulator-design]] for loop numbers; [[roblox-now]] and [[trends-now]] for Roblox hits being ported now; [[roblox-look]] when he wants that look |
 | Gate 6 | [[clip-parkour]] §1-3 (parkour / ASMR) or [[clips-pvp-sim]] (all other formats) | [[clip-parkour]] §5 when he expects clip traffic |
 | Pitch | [[owner-preferences]] §1-2, §7b | - |
 | Gate 4 | [[hud-native]] §6, §7 (§1 for every switch); [[hud-budget]] (b), (f) | [[hud-native]] §9 when custom UI is right |
