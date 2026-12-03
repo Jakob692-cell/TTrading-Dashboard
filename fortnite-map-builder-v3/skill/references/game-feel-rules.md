@@ -149,6 +149,12 @@ jump keep their **native** answer, and Verse results (buy, hatch, collect) land 
 | Purchase gap (sims, first 10 min) | <= 60-90 s | - | price curve [ref:collection-sim.md §5] |
 | Forced wait (warm-up, energy, freeze) | 0 in the first 10 min | "BRAIN FREEZE" (Eat the Ice Cream): 12.3 min per session, D1 5, the weakest of its cluster [ref:animals_evolution.md §2; api] | - |
 
+**A reveal is a timeline that adds up.** Write each step with start and end in ms; steps that overlap run inside
+another step (the tier-colour climb inside the wobble), never after it; the end of the step where the creature
+reaches full size is <= the cap. Worked sums from [[juice-and-animation]] §3: Legendary / Mythic 600 wobble (climb in
+its last 400) + 200 silent hold + 150 shell + 200 pop + 350 hold at 1.3x = 1500 ms; "NEW!" and the accolade come with
+control back. Common <= 1 s: 300 wobble + 150 shell + 200 pop = 650 ms (calc).
+
 **Make unavoidable waits feel short** [web:maister; web:nng-resp]:
 - **Occupy it:** build in the cage during the countdown, warm-up targets in the lobby, emotes, a jump course beside
   the queue. Every wait over 3 s has a verb (guess).

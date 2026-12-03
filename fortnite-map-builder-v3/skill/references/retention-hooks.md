@@ -316,12 +316,21 @@ only when he asks for horror.
 A 6-player steal or pet sim. All numbers **(default)**, tune on a private code. Builds on [[systems/collection-sim]]
 §3-§5 and the clock of [[systems/sim-live-ops]] §4.
 
+**In an answer, pick from this section; do not copy it whole.** Core: interval, world-board clock, T-60 line, spawn
+place, contest rules 1-5, one catch-up (shards), one winner cooldown (the rule, without a ring), the carry shield.
+Further options - the doubled newcomer shard, the "WON" ring (a new visible thing), the guaranteed rare window
+beside it, a pity counter - are at most one line of offers. The egg's look is one line unless he asks for it
+([[object-design]] brief). Devices marked (verify) go in one "zu prüfen" line after the build list, not as hedges
+in every row.
+
 **Interval.** Every 5 min on the UTC grid (mm:00, mm:05 ...), so every server shows the same time and a returning player
 can predict it [ref:systems/sim-live-ops §3]. Paused during the 3-min guaranteed window (#2) and the weekly show; the show
 replaces it with its own waves. If playtests show the hub crowded and the base empty, move to 7-10 min.
 
 **Warning countdown.**
-- Always: hub Billboard "SECRET EGG IN 3:12" + the soonest clock in the HUD top-left (one timer) [ref:systems/collection-sim §7].
+- Always: hub Billboard "SECRET EGG IN 3:12" (the world board is the clock). No new HUD timer for it: if the map
+  already has its one next-clock line top-left ([[concepts/README]] HUD rule), that line may show the soonest clock;
+  otherwise the board alone [ref:systems/collection-sim §7].
 - T-60 s: HUD line top-centre "SECRET EGG IN 60 s - SKY GARDEN" (names the spawn point), <= 3 s, outside the centre
   box; it counts against the server's one-line-per-30 s cap (rule 2 of §0).
 - T-10 s: soft light pillar (white / rarity colour, never golden) on the spawn point + audio cue; floor ring glows. The owner rejected golden beacon beams and ticking markers [ref:owner-preferences §8].
@@ -340,7 +349,7 @@ same point twice in a row. Each point is equally far from the 6 base plots (+-10
    waiting moment. While hatching it follows the normal base lock (#36).
 5. **Unclaimed:** despawns after 30 s with a "GONE" puff; the next spawn is not moved earlier.
 6. **Winner cooldown:** the last winner shows a "WON" ring and cannot grab the next egg (one spawn) - stops one strong
-   player from farming every egg.
+   player from farming every egg. The rule needs no ring: the "WON" ring is a new visible thing and an offer.
 
 **Server announcement** (top-centre, <= 3 s each, never the centre box). On grab: "{NAME} GOT THE SECRET EGG - steal
 it before they're home!" On delivery: "{Name}'s Secret Egg hatches in 2:00." On hatch: reveal + "{NAME} HATCHED A
@@ -355,7 +364,7 @@ SECRET <creature>". Names only via Player Reference / UI
 
 **Fairness for newcomers.** Two shields, two numbers (used the same way in every concept): the **base shield**
 (#48) protects a newcomer's base for 10 min; the **carry shield** protects a newcomer carrying a contested spawn for
-the first 15 min of play - he cannot be tagged or stolen from on the way home; a newcomer's first shard counts double. The egg's content is rolled on grab, not
+the first 15 min of play - he cannot be tagged or stolen from on the way home (option, offer only: a newcomer's first shard counts double). The egg's content is rolled on grab, not
 before, so nobody can "see" a better egg.
 
 **Devices and Verse**

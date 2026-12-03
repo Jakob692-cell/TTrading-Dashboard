@@ -115,9 +115,12 @@ of 2 custom elements (max 4) and nothing in the screen centre.
    groups; sim / tycoon <= 8 groups, <= 20 items.
 
 **Pass:** the spec lists the native settings and 0 to the budget of custom elements, each with its form; nothing
-custom in the centre box (x 30-70 %, y 30-70 %); exactly one identity element top-centre (code pill = the Island
+custom in the centre box (x 30-70 %, y 30-70 %) - a transient there too needs `[owner]`, a genre frame is not
+enough; every element on screen listed as native or custom; exactly one identity element top-centre (code pill = the Island
 Setting `Island Code Display`; the logo stays on the loading screen and the lobby [owner]); no element repeats a native
-part (round time, players left, eliminations, kit names).
+part (round time, players left, eliminations, kit names) - except a line he chose to keep
+([[owner-preferences]] §2: OG BOX PVP overall stats bottom-left, this game top-right): name the overlap once, remove
+it only on his word.
 
 **Fail:** a "UI list" with elements nobody asked for; anything offered "only if needed" that then gets built; any
 element whose form names a native part in line 3.
@@ -226,7 +229,11 @@ material or emissive step on the touched object - is quality, not scope: it need
 offer. **Any new visible thing is scope:** a new object, sign, light or light change, colour rim, world text, text
 line or HUD transient needs `[owner]`, `[genre sheet n]` or `[aber]` like every other feature. Systems he did not ask
 for in this request (a pity counter, a shop, a currency, trading) are offers, also when a reference file lists them
-as a default.
+as a default. **Centre box** (x / y 30-70 %): only the prompt, the verb and a T3 object; a custom text or banner there
+needs `[owner]` - a genre frame proves the genre uses it, not that he wants it in his centre. **Cost:** a feel item
+that needs Verse UI or a UMG widget animation (scale pulse, zoom intro) says so in its scope line ("UMG, verify"),
+so the build cost is visible before he says yes. **Offers** stay on the request's topic: a feel or mechanic answer
+offers feel or hook items, never decoration (rim, light, sign, prop).
 
 ---
 
@@ -331,19 +338,21 @@ Schwachstelle: der Karton ist Look, kein Spielprinzip - D1 hängt am Sturm-Tempo
 ## 11b. The short gate log (every reply that is not a full pitch)
 
 Only the gates that ran, one line each, at the end of the reply, German. Gates that did not run are left out, not
-marked. Typical sets: feel wish 1, 3, 5, 4, 9; object or hatch design 1, 3, 4, 8, scope; single mechanic 1, 2, 3, 4,
-7, scope; post-launch 1, 3, 5, 7, 10.
+marked. Typical sets: feel wish 1, 2, 3, 5, 4, 9; object or hatch design 1, 3, 4, 8, scope; single mechanic 1, 2, 3,
+4, 7, scope; post-launch 1, 3, 5, 7, 10. On an existing map line 1 is its current sentence with the "aber" and how
+this change sharpens it - never only a verb pair. Before sending, read the log against the body and the offers line:
+what the log calls built is not offered, what is offered is not in the log.
 
 ```
 Gate-Log
-1 Satz:    Es ist <Format>, aber <Änderung>.  (die Map, wie sie heute ist)
-2 Fit:     <Verb der neuen Mechanik> native? -> FFS bleibt <n>/10
+1 Satz:    Es ist <Format>, aber <Änderung>.  (die Map, wie sie heute ist) -> schärft das aber: <wie>
+2 Fit:     <Verb der neuen Mechanik> native? / keine neuen Verben -> FFS bleibt <n>/10
 3 Markt:   <Insel> <Spieler/Tag>, D1 <x> / D7 <y>, <s> Sessions; <Insel> ... [Frame: <file>]
-4 HUD:     eigene Elemente <n> von <Budget> (+<neu> / -<weg>); Mitte frei
+4 HUD:     nativ: <Liste> ; eigen: <Liste, von ihm behaltene markiert> ; <n> von <Budget> (+<neu> / -<weg>); Mitte frei
 5 Tempo:   <Zahl, die zählt, vorher -> Ziel>
 7 Wiederkommen: <Haken da / fehlt>; Fair-Regel: <...>
 10 Launch: D1 <x> % / <s> Sessions gegen die Latte <bar> -> <Urteil>
-Scope:     neu sichtbar: <Liste mit Quelle> ; Angebote: <max. 2, je ein Objekt>
+Scope:     neu sichtbar: <Liste mit Quelle> ; UMG / Verse UI: <Liste oder keine> ; Angebote: <max. 2, je ein Objekt, zum Thema>
 ```
 
 ## 12. The pitch the owner sees (German, one screen per idea)

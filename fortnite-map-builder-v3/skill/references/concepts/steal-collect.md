@@ -199,7 +199,7 @@ skipped, Gem Rush :32:30-:37:30 ends before it). Offline earnings (8 h cap) is a
   crack: Epic 70 % / Legendary 25 % / Mythic 4.5 % / Secret 0.5 % (board shows the odds). Income scales to the
   winner's deepest vein.
 - Unclaimed after 30 s: "GONE" puff; next spawn not moved earlier. Winner cooldown: the last winner sits out one spawn
-  ("WON" ring).
+  (a "WON" ring that shows it is an offer, not part of the rule).
 - Catch-up: everyone who hit it or bonked a carrier gets 1 Star Shard; 5 shards = an own Star Geode (~25 min of honest
   trying); a newcomer's first shard counts double; a newcomer carrier (first 15 min) cannot be bonked (verify).
 - Lines (EN in game): "MIA CRACKED THE STAR GEODE - stop her before she's home!", "Mia's Star Gemling wakes in 2:00",

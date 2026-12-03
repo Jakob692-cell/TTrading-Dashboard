@@ -226,7 +226,7 @@ Moon Egg build (retention-hooks §3, adapted to a tycoon with 8 plots):
   server line "MIA HATCHED A MOONRAY". The roll happens on grab: Epic 70 %, Legendary 25 %, Mythic 4.5 %, Secret
   (Moonray) 0.5 %, shown on the lagoon board.
 - **Unclaimed:** gone after 30 s with a puff; the next egg is not moved earlier.
-- **Winner cooldown:** the last winner wears a "WON" ring and cannot grab the next egg (one spawn).
+- **Winner cooldown:** the last winner cannot grab the next egg (one spawn); a "WON" ring showing it is an offer.
 - **Catch-up:** every player who touched the egg or held / knocked during that spawn gets 1 Moon shard (presence alone
   does not count, AFK rule); 5 shards = an own Moon Egg in the hatch tank. Newcomers (first 15 min) cannot be knocked
   loose, and their first shard counts 2.

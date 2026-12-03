@@ -165,7 +165,8 @@ and event timers / schedules (the "admin abuse" sims).
    pill or an outline.
 7. **Each fact once.** Do not repeat what the native HUD shows (round time, players left, elims under
    the minimap) and never show one value twice (Cars Only Up shows progress as %, bar and metres;
-   My Prison Cell shows two hotbars).
+   My Prison Cell shows two hotbars). Exception: a line he chose to keep (OG BOX PVP overall / this game stats,
+   [[owner-preferences]] §2) stays until he says otherwise; name the overlap once.
 8. **Non-combat mode: hide the native combat HUD** (health, minimap, quickbar, build bar, resources) and
    use one custom hotbar bottom-centre, <= 10 slots, ~6 % H. PvP mode: keep all of it. Hiding only the
    minimap is fine when its slot is reused for the score.

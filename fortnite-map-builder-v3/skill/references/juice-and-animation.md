@@ -19,7 +19,9 @@
 > control of VFX size. (3) **Scope:** a feel pass works on things that already exist - motion, sound, number roll-ups,
 > a material step on the touched object. A new object, sign, light or light change, colour rim, world text or HUD
 > transient is scope ([[design-gates]] scope trace): it needs his words or the genre's frames, otherwise it is a
-> one-line offer. Native verbs (shoot, hit, build) stay native.
+> one-line offer. Native verbs (shoot, hit, build) stay native. **Size:** a first feel answer details at most three
+> moments (the ones he named, else the first slice); the other rows of §3 / §5 are one line, their recipes on
+> request - this file is a menu, not a template to copy.
 >
 > **How it relates:** [[game-feel-rules]] = the rules and caps (what must happen, what is never allowed);
 > **this file** = the concrete recipes, the animation kit and the build path for each. [[object-design]] = what an
@@ -257,15 +259,15 @@ values (default) from [ref:juice-craft §4] unless tagged.
 | Rebirth (T3) | -10 s: bar pulses every 2 s, machine light on; t 0 whoosh rising 600 ms | 0-600 base objects sink in a wave, 40 ms per item, 200 ms EaseIn each; 600-900 silence and stillness | 900-1300 deep chord, "x2.5 CASH" world text 0 -> 1.3 -> 1.0, HUD multiplier rolls; 1300-3000 first slot drops back in with the new trim; celebration pose (offer only, [[fortnite-fit]] §4); server line for notable counts | base trim material = rebirth tier | recipes 4, 20, 24; first buys of the new run land in 2-3 s |
 | Hatch Common / Uncommon (T1) | dip + click | wobble 300 ms; crack, shell pops off 150 ms | pet pops 200 ms, label pops; index "+1 / 171" | pet hops to its pedestal | recipes 18, 19; total <= 1 s |
 | Hatch Rare / Epic (T2) | same | wobble ramp 600 ms; crack light in tier colour at the end; tier stinger | label in tier colour, one spin | pedestal strip in tier colour | total ~1.5 s |
-| Hatch Legendary / Mythic (T3) | same | ramp 600 ms + 200 ms hold; crack light steps through the tiers up to the true one, 100 ms and +1 pitch per step | pet at 1.3x, held 0.5 s, "NEW!"; Small accolade | pedestal + server line | total <= 1.5 s (cap of [ref:game-feel-rules §3] unless the tier is 1-in-10K+); never show a higher tier and retract [web:clark09] |
-| Hatch 1-in-10K+ (T3) | same | ramp 1200 ms + 300 ms silent hold; final step to the galaxy material | held 1.5-2 s; Large accolade; "X hatched a SECRET (1 in 2M)!" | world pedestal / board | total 2.5-3 s; auto-hatch: low tiers in parallel in 300-500 ms, only Rare+ interrupts [ref:rng-roll §3] |
+| Hatch Legendary / Mythic (T3) | same | 0-600 ms wobble ramp, the crack light stepping through the tiers to the true one inside its last 400 ms (100 ms and +1 pitch per step, <= 4 steps); 600-800 silent hold | 800-950 shell pops off; 950-1150 pet pops to 1.3x; held at 1.3x to 1500, then "NEW!" and Small accolade with control back | pedestal + server line | sum 600 + 200 + 150 + 200 + 350 = 1500 ms (calc) = the cap of [ref:game-feel-rules §3]; never show a higher tier and retract [web:clark09] |
+| Hatch 1-in-10K+ (T3) | same | ramp 1200 ms + 300 ms silent hold; final step to the galaxy material | shell 150 + pop 200 ms (full size at ~1850 ms), held to the 2.5-3 s total (~0.65-1.15 s, calc); Large accolade; "X hatched a SECRET (1 in 2M)!" | world pedestal / board | total 2.5-3 s; auto-hatch: low tiers in parallel in 300-500 ms, only Rare+ interrupts [ref:rng-roll §3] |
 | Place item (T1) | ghost snaps to the nearest slot, green / red outline, tick per slot change | drop 0.5 m in 150 ms EaseIn, squash 80 ms, settle 120 ms, soft thud | label stack pops, slot strip lights, "+X/s" delta; index ticks if new | slot filled | recipes 6, 8 |
-| Steal (T2) | hold-interact ~0.8 s with a rising tone [yt:dqBYjl6yUKk f3] | creature lifts overhead 200 ms EaseOut; HUD drops to carry state, "RUN!!" 1.5 s [yt:dqBYjl6yUKk f2] | delivered: drop-in on my pedestal + bigger sting, "STOLEN!" green 2 s; steal count ticks on the board | my base gains it | recipes 6, 20 |
+| Steal (T2) | hold-interact ~0.8 s with a rising tone [yt:dqBYjl6yUKk f3] | creature lifts overhead 200 ms EaseOut; HUD drops to carry state, "RUN!!" 1.5 s top-centre, never the centre box [yt:dqBYjl6yUKk f2] | delivered: drop-in on my pedestal + bigger sting, "STOLEN!" green 2 s; steal count ticks on the board | my base gains it | recipes 6, 20 |
 | Stolen from (T2) | the moment the hold starts: 2-note alarm to me, base warning light pulses (the fair warning) | - | loss: red pedestal outline + "STOLEN by {name}" world text 10 s, low sting, at once the revenge marker and a 60 s steal-back timer [ref:game-feel-rules §8] | empty pedestal | no full-screen red, no shake [ref:game-feel-rules §2, §11] |
 | Hit / defeat creature (T0-T2) | native hit sound + damage number [ref:hud-native §4]; defeat: deeper sound, hold 150 ms (boss 500 ms) [web:ssb-hitlag] | idle pause 60-80 ms, squash 10 %, white 50 ms, knockback 30-60 cm; defeat: pop 1.2 -> 0 in 200 ms, 3-5 coins hop out (300 ms arc) and fly to me | HP lag bar trails 300 ms; "+X" green; boss: server line | drop pile, then respawn pop | recipes 9, 23; 2-3 defeat variants [web:nijman-gd] |
 | Elimination, PvP (T1) | native alert + feed | own kill sting to the killer, +1 semitone per elim this round [audit 5] | "+200" siphon number pops over the health bar; stat line pulses 115 -> 100 % with accent colour 300 ms [audit 5, 6] | - | Audio Player instigator only; Score Manager |
 | Round start / cage open, PvP (T2) | tick per second, pitch up for 3-2-1, digit pops 120 -> 100 % in 150 ms [audit 1] | at 0: "GO" sting to all; barrier dissolves 200 ms or drops | "FIGHT" 1 s top-centre, HUD Message Zoom [audit 2] | cages open | §5b |
-| Round win, PvP (T3) | own win sting + native slow motion [audit 7] | "#1 of 16 - 4 ELIMS"; everyone else "#5 of 16" | Medium accolade; offer: the winner's cage gets a gold rim next round (a new visible element - only with his yes) | (offer) gold rim seen by the lobby [audit 4] | ~5 s total [ref:owner-preferences §6] |
+| Round win, PvP (T3) | own win sting + native slow motion [audit 7] | "#1 of 16 - 4 ELIMS"; everyone else "#5 of 16" | Medium accolade | - (a gold rim on the winner's cage is decoration: not offered in a feel answer, only if he asks for status in the world) [audit 4] | ~5 s total [ref:owner-preferences §6] |
 | Checkpoint (T1) | bright 2-note chime, a step higher on each consecutive stage; pad sinks 4 cm and lights in the zone colour | stage number rolls 11 -> 12 with bounce | "STAGE 12 / 40" 2 s [ref:game-feel-rules §2] | pad stays lit | recipe 8 |
 | New zone (T2) | music layer crossfades over 1.5 s; sky switches exactly at the border [ref:owner-preferences §3] | title card "ZONE 2 - CANDY CLIFFS" slides in, 2 s | Small accolade; first entry only a 1.5 s camera reveal (verify cost) | zone's best item in view from the entry | Patchwork layer; HUD Message Slide |
 | Daily / offline (T2) | join: bottom-centre toast 3 s "Welcome back - +$4.2M" (event-banner cap [ref:game-feel-rules §3]) | money rolls old -> new over 1.5 s with icons from the base | stamp board: gift box shakes 400 ms, lid pops, reward flies; today's stamp punches in | tomorrow's stamp shows the next reward [yt:pW2ldHzC0Rg f3] | recipes 10, 11, 15 |
@@ -289,7 +291,7 @@ itself ("$1/S shack" vs "$6,357,104/S mansion") [yt:Z4aGV-bA7O8 thumb].
 | Stat (speed, luck, capacity) | a proxy object: treadmill stripe colour, backpack grows, pickaxe tier material, luck dial segment lights | stat pops 1.2 in 150 ms; the effect felt in the next 5 s (faster run, bigger haul) |
 | Collect pad / storage | pad grows one size step or gains a rim colour; floor text cap rises | pad drop-in |
 | Rebirth | base trim and pedestal rims in the rebirth colour; multiplier sign on the machine | §3 rebirth row |
-| PvP rank / winner kit | rank badge tier colour (only where he asked for ranks); the winner's Legendary pops into the quickbar with its sound; offer only: winner's cage gold rim [audit 3-4] | round-start reveal |
+| PvP rank / winner kit | rank badge tier colour (only where he asked for ranks); the winner's Legendary pops into the quickbar with its sound; no cage rim unless he asks for status in the world [audit 3-4] | round-start reveal |
 
 **Shown level, always** (sims, tycoons, hubs; in PvP only what he asked for): level in the world (sign, pip row of 3-5 lights, material tier) (default); the next price on
 the object, breathing when affordable (recipe 3). **Before / after:** two stills at 10 m; a tester names the change
@@ -335,12 +337,12 @@ horizons on screen: next buy <= 1 min, floor 3 / zone 2 <= 5 min, rebirth 15-25 
 | 2 / 3 / 4 | "3", "2", "1" top-centre, each pops 120 -> 100 % in 150 ms, last 3 s larger | tick per second, pitch up | - |
 | 5 | "GO": barrier dissolves 200 ms or drops; "FIGHT" 1 s, Zoom intro [audit 2] | GO sting to all | the fight |
 | 5-8 | first shots; first native damage number by 8 s [audit 31] | native weapon + hit sounds | damage numbers |
-| 8-10 | first trade; (only if he approved the rim) winner of last round visible by the gold rim on his cell [audit 4] | - | status seen |
+| 8-10 | first trade (no rim on the last winner's cell unless he asked for status in the world [audit 4]) | - | - |
 
 **First 60 s:** a feedback event every <= 5 s alive [audit 32] (guess); first elimination by 60 s
 [ref:game-feel-rules §4]: native alert + own sting + "+200" siphon pop + stat pulse; eliminated = "#n of 16 · +1 game"
 + "NEXT ROUND IN ~1:40" as one line, then spectate [audit 8]; phase start = rising cue; "FINAL 2" transient + music
-sting; offer only (a light change): ceiling lights warm -> red over the last phase by a material parameter [audit 9].
+sting; a light change (ceiling lights warm -> red over the last phase [audit 9]) is decoration: only if he asks about the arena's look.
 **Transient budget box / 1v1:** one transient at a time [ref:hud-budget (f)] - the countdown digits, "FIGHT", one
 round-end line; a streak = sound + Accolade at 3 / 5 / 10, a pill only if he asked; nothing persistent beyond his
 budget of 2. **First 5 min:** 1-2 rounds of <= 3 min

@@ -64,7 +64,8 @@ is stated and the change noted.
   daily streaks, saved stats/loadouts [user-design-preferences, frontline-rank, og-rvb-build]. Build them when he
   asks for them in this map, not as a default; prefer native displays (scoreboard column, Stat Creator) and keep
   the HUD budget ([[hud-budget]]). On OG BOX PVP (2026-11-29) he kept exactly two saved-stat lines: overall
-  bottom left, this game top right.
+  bottom left, this game top right. Lines he kept are his decision: a feel or HUD pass does not remove, move or
+  restyle them, even where they overlap a native count (hud-budget rule 7) - name the overlap once and ask.
 - Instant-death boundary rules feel unfair to him: a player in the air must still have a chance; death only on clearly
   wrong contact [feedback-real-maps-over-verse-sims, ten-floors-build].
 - Repeatedly asks for impossible features (any Fortnite skin for everyone, licensed songs, per-player OG movement
