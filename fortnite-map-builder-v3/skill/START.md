@@ -35,6 +35,7 @@ Graph-Farben: rot = Ablauf, orange = Formate, grün = Systeme, grau = Bilder.
 
 ## Wissen
 - [[retention-hooks]] - Halte-Mechaniken: Geheim-Ei mit Timer & Co., fertige Kombinationen pro Spielart, die Grenze zu Dark Patterns
+- [[object-design]] - Objekt-Design: wie Wesen, Eier, Podeste, Stände, Maschinen, Schilder und Seltenheiten aussehen (Größen, Farben, Material, Labels, Hatch-Animation, Brief-Vorlage)
 - [[game-feel-rules]] - Spielgefühl für alle Formate: jede Eingabe belohnt, Thumbnail-Versprechen in 5 s, keine langen Wartezeiten, Test-Checkliste
 - [[design-gates]] - Die 8 Gates + Pitch-Vorlage
 - [[platform-data]] - Alle 286.156 Inseln in Zahlen

@@ -727,3 +727,91 @@ Alle ausgewählten Gameplay-Bilder mit Beschreibung. Bilder: `references/frames/
 
 ![[smfynj35rl8_f3.jpg|640]]
 *BOX PVP: storm 1:01 with 8 alive, 10 elims; storm circle visible on the minimap inside the box.*
+
+## Objekt-Design: Fortnite-Sim-Leader
+
+![[01_stb_lane_stalls_titles_82z_cffBsJY_f2.jpg|640]]
+*STEAL THE BRAINROT 3225-0366-8885 | Red carpet lane #E50005 (about 3-4 m) through bright green grass; a creature with an ice-crystal mesh aura walking on it; glass-fronted multi-storey base with neon trims ("YOUR BASE"); stalls = white counter + red/white striped awning + wooden posts; floating 3D titles in function colours (PREMIUM SHOP yellow, ETERNAL MACHINE red, SHOP green); dark schedule boards on the tan per...*
+
+![[02_stb_base_slots_collect_pads_D8FKZnvhTJ0_f2.jpg|640]]
+*STEAL THE BRAINROT (Christmas) | Inside a base: light grey floor, dark wall with a white rounded window band; one neon-green collect pad (about 1.5 x 1 m) per slot with floor text "Collect / $176.8B"; 4-5-line labels (event / name / Secret / $ per s / price, "Open!" on Lucky Rots); present-box Lucky Rots with faces; Christmas mutation = hats + red/green. Confetti and sparks = the clutter we drop.*
+
+![[03_fight_tb_smooth_creature_5line_label_73jm8hPTwMs_f2.jpg|640]]
+*Fight The Brainrot 6980-2761-9936 | Family B: smooth glossy violet octopus (0.5x player) with dot eyes; 5-line label name / Rare (cyan) / X170 (red) / $55/S (yellow) / $6K (green); red-orange carpet with grey shoulders; grey stone Greek gate with a red arch as the spawner; stone timer plinths with white panels.*
+
+![[04_goup_hero_creature_label_l7r4SFjhb1M_f3.jpg|640]]
+*GO UP FOR BRAINROTS 7875-7934-3852 | Hero shot: voxel kaiju (about 2.5x player, guess - no player in frame), navy body, orange wings; label red countdown "76 s" / name / Ascended (red) / $127M/s (green); constant-size label looks small on a giant. Pastel hazy sky with floating islands = haze we would not copy.*
+
+![[05_goup_mutation_labels_collect_pad_l7r4SFjhb1M_f2.jpg|640]]
+*GO UP FOR BRAINROTS | Mutation as a whole-skin swap: "Hacker" = black body with emissive green matrix glyphs (1.8x player); label icon row / mutation / name / rarity / $ per s / LVL; mint collect tile with "Collect $129.3 Sx".*
+
+![[06_monster_collection_voxel_pets_lane_3Pv5FuHogmg_f1.jpg|640]]
+*MONSTER COLLECTION 9597-0931-6909 | Cube pets (0.25x player, head = body) with HP bars following the player; mint road #01BF7F with white dashes, lime verges; teal walls with portholes and yellow caps; dark purple pedestal disc with a 1.3x crystal monster; gradient 3D wordmarks ("Admin Event", "DAILY GIFT"). Cleanest bright palette of the genre.*
+
+![[07_droid_tycoon_bays_tier_droids_q0EgfmnsDzM_f1.jpg|640]]
+*Star Wars Droid Tycoon 7865-8305-9184 | Family C: droids at player size on dark hex pads with thin white emissive outlines; tier = whole-body material (Gold = translucent emissive yellow); teal wall consoles with green warning-triangle screens; labels = gold hex credit icon + rate, magenta "+delta/s", total; 3D gold hex credit pickup in the foreground.*
+
+![[08_droid_tycoon_kiosk_credit_pickup_5dgTDetQyfY_f3.jpg|640]]
+*Star Wars Droid Tycoon | Premium calm reference: mission kiosk with a floating yellow down-triangle and "START MISSION!", BB droid on a pad with a blue hologram cone, gold hex credit chip, warm sunset sky.*
+
+![[09_fish_button_stall_gems_l5mkWn9dwrM_f3.jpg|640]]
+*FISH FOR BRAINROTS 4177-0661-0836 | No-cursor button stall: 4 tilted panels (about 1 x 0.8 m) on orange posts at chest height on a dark slab - yellow (smiley +), purple EQUIP BEST, green COLLECT, grey gear; green gem shards floating around "$10M"; dark asphalt plot, red lane strip, orange wooden fences.*
+
+![[10_miner_tycoon2_star_ores_eaL1WMk6ZxU_f2.jpg|640]]
+*Miner Tycoon 2 2311-7649-8274 | Faceted low-poly ore boulders (about 1x player) in gold-orange with yellow-green vein seams; rarity = 1-5 gold 3D stars floating over each rock; grass field, fence, giant mushroom.*
+
+![[11_steal_an_egg_eggs_nests_guardian_O_O3g7KTb6E_f1.jpg|640]]
+*Steal An Egg 6898-9449-5160 | Voxel eggs (0.5x player) with magenta crowns on brown stick nests; sleeping white oni-dragon guardian with red markings (4x+); Roblox stud pattern on the green floor; "RUN!!" and "Drop" UI in the carry state.*
+
+![[12_grow_tb_fusion_pod_uBgF9I1eL38_f2.jpg|640]]
+*GROW THE BRAINROT 0017-2877-1308 | Machine silhouette: 2.5x red/black sci-fi pod with a glowing cyan portal door, pink and green emissive cylinders, grey hex base, side terminal; swirling cloud floor; 4 stacked currency pills HUD.*
+
+![[13_card_tycoon_collection_wall_packs_81mLo-bpOS8_thumb.jpg|640]]
+*Brainrot Card Tycoon 7672-1003-7237 | Gameplay still used as thumbnail: about 4 x 3 m collection wall, 6 x 3 card grid, missing cards greyscale, title tab "<name>'s Collection", "$14.7M/s", "11/171", BEST and FAVORITE slots; upright foil card packs (red, green, brown) with name + green price; Fortnite-real grass, palms, cliffs.*
+
+![[14_LOSER_pet_shop_tycoon_display_gSCldJ-injE_f3.jpg|640]]
+*PET SHOP TYCOON 6793-1693-5359 (2 years old; NOT today's 1228-7329-7095, whose gameplay was not found) | The no-return look: smooth inflatable-style animals on display platforms, no world labels, $ per s only in a 4-currency HUD stack, native health bars and minimap left on, realistic shop interior.*
+
+## Objekt-Design: Roblox-Originale
+
+![[01_sab_lane_brainrot_label_stack_ZqFgDAwthUM_f1.jpg|640]]
+*Steal a Brainrot [yt:ZqFgDAwthUM f1] | The core object: a voxel brainrot (pig "Svinina Bombardino", ~1 AH tall, ~1.3 AH wide, cube body #F8C3BF) walking down the studded red lane (#DA444D) with a 4-line world label: name white / rarity "Common" green / "$10/s" yellow / "$1.2K" green. Behind: striped-awning Shop stall (~1.5 AH), purple Craft Machine (#7F50A6, ~2.3 AH) on a grey plinth, COLLECT ZONE floor pad (#5EDB...*
+
+![[02_sab_craft_machine_collect_zone_laser_base_ZqFgDAwthUM_f2.jpg|640]]
+*Steal a Brainrot [yt:ZqFgDAwthUM f2] | Machine silhouette: chunky purple box, 2x2 LED grid face (lime/yellow cells), 4 round indicator lights on top, vent slots, antenna arms. CRAFT PAD with diagonal hazard stripes (#4D096E / black). Base fronts: dark grey studded shell, red vertical laser bars as the lock, brown sign board "jivesh67's Base" (#935441). Collect pad = flat green slab with white raised letters and a ...*
+
+![[03_sab_base_pedestals_voxel_brainrots_ZqFgDAwthUM_thumb.jpg|640]]
+*Steal a Brainrot [yt:ZqFgDAwthUM thumb, creator thumb] | Inside a base: one row of square plinths (dark grey rim, light-grey top, ~0.15 AH high, ~1 AH square), a green pad (#56FE73) in front of each, slot pitch ~1.6 AH. Five brainrots, each a different voxel silhouette at ~0.9-1.3 AH: rhino with toast, blue blob, cyan block-man, red ?-block with wings, sushi penguin. Dark navy wall with white studded window frames.*
+
+![[04_sab_gold_mutation_collect_pad_dThYHAoz7S0_f3.jpg|640]]
+*Steal a Brainrot [yt:dThYHAoz7S0 f3] | Rarity by recolour: a Gold elephant brainrot is the same voxel mesh flat-filled gold (#FCE538), ~1.3 AH tall / ~1.6 AH long; a second gold one is semi-transparent (carried / placement ghost - guess). "Collect $4" floats over the green pad; "FUSING READY!" signs; red laser lock bars at left; "STOLEN" red banner top.*
+
+![[05_gag_mutation_label_outline_glow_N76DucT-ZIw_f3.jpg|640]]
+*Grow a Garden [yt:N76DucT-ZIw f3] | Mutation treatment: a voxel mushroom (stem #E7BAFD, cap #DCC25E) gets a white outline, a yellow ground glow, and a 2-line label "Mushroom" (orange-red) / "HoneyGlazed" (yellow). Banner "A fruit in your garden mutated to Moonlit". Night sky #21239E. Native-style build tools "Hold and Drag to Move" with 5 square brown buttons.*
+
+![[06_gag_egg_hatch_prompt_giant_voxel_pets_AVPtMhPUlmI_f1.jpg|640]]
+*Grow a Garden [yt:AVPtMhPUlmI f1] | Eggs sit in the garden soil: a small striped gold egg (#CC8D1F, ~0.35 AH) with "E Hatch!" prompt. Pets are giant voxel animals that stand in the plot: giraffe (#B09019, spots #8F6A0F) > 2 AH, a lime voxel creature behind with magenta energy VFX. Soil #A25423 with stud grid, raised dark-brown borders.*
+
+![[07_ps99_golden_rainbow_variants_labels_D7l36qTosiI_f3.jpg|640]]
+*Pet Simulator 99 [yt:D7l36qTosiI f3] | Variant system on one mesh: Prince Donkey (grey #53585B) vs Golden (flat yellow #FBFF0A, white edge highlight) vs Rainbow (pastel, pink #FCE1D6 here, cyan #B5FBFD in f2 = hue cycles). Pets are cubes with huge eyes, tiny feet, accessory on top (crown, helmet). Label under each: white name + mini icon + "x56" count. Egg row with painted floor numbers 34-42. "Nice!" / "Great!" p...*
+
+![[08_ps99_egg_odds_bubble_1N34Pk0tfbs_f2.jpg|640]]
+*Pet Simulator 99 [yt:1N34Pk0tfbs f2, vertical short] | The egg stand read: black egg with lime crack lines and dripping lime drops on a white plinth; a white speech-bubble card above it with 6 pet icons and odds (57 % / 35.5 % / 7.1 % / 0.375 % / ?? / ??); white wooden sign "75x Huge Chance" in a typewriter font. Pet followers crowd the player.*
+
+![[09_ps99_hatch_card_breakables_eCv4iXr1oSE_f2.jpg|640]]
+*Pet Simulator 99 [yt:eCv4iXr1oSE f2] | Single-hatch reveal: the pet (Lemur cube) is shown big at screen centre with "Lemur" + its icon + yellow "New!". Breakables around: gold coin discs (#FAF10B), wooden crates of coins, white gift boxes with red ribbon (#E80510), flower-topped chests; floating HP bar "59,628 / 25x Coins!". Sand #FCEEA5, soft pastel cliffs. Letterboxed recording.*
+
+![[10_bgsi_screen_egg_rays_rarity_vignette_J3FMWcgqyhk_f1.jpg|640]]
+*Bubble Gum Simulator INFINITY [yt:J3FMWcgqyhk f1] | Hatch in screen space: a caged lava egg fills ~55 % of the screen height, tilted, white light rays streak outward, screen edges get a rainbow vignette (green #C3FF86 bottom-left, pink #D86973 bottom-right). Right: "Last Hatch: The Overlord 2e-06%". Top-left server line "just hatched a Shiny Easter Serpent (0.001%)".*
+
+![[11_bgsi_world_eggs_pedestal_CSGtQe1oS50_f2.jpg|640]]
+*Bubble Gum Simulator INFINITY [yt:CSGtQe1oS50 f2] | World eggs as landmarks: red egg with 3 big spots (body #D08C9D lit, spots #C71125) ~2-2.5 AH on a flat grey plinth with a round metal base; decorative Easter eggs on the grass (lime #88EB5A with white chevrons, pink with white chevrons). Low-poly faceted trees and rock cliffs, grass #5CFF82, sand path #EBE4C8, fountain. Smooth matte, no studs.*
+
+![[12_bss_hive_wall_hex_cells_dbzWAawMC-o_f1.jpg|640]]
+*Bee Swarm Simulator [yt:dbzWAawMC-o f1, creator face cam top-right] | The base as a wall: each player's hive is a curved slab in one colour (yellow #FBEA3F, green #2EFD45, red) ~4-5 AH tall, ~3 AH wide, with a honeycomb of hex cells (~0.55 AH each) holding bee-face icons and level numbers; white disc pad (~3 AH) with the owner's name printed on it; prompt "E Stop Making Honey"; Honey / Pollen bars top.*
+
+![[13_afs_star_stand_odds_card_EFMYJnNBSHE_f2.jpg|640]]
+*Anime Fighters Simulator [yt:EFMYJnNBSHE f2] | Summon source as a prop: a 3D five-point star (red #CD0009, ~0.8 AH) on a 3-tier stepped plinth with red / white stripes; next stand = yellow star. Overhead card: "Mythical Pity [174/11K]", 6 tiles (portrait + rarity name in rarity colour + %), key row E x6 / Q auto / R. Chat "Jak just opened a [Mythical] Falcon!" in magenta. Snow ground #BDD3D0. Creator subtitles in ...*
+
+![[14_adoptme_soft_vinyl_pets_2nQ132xXkLM_f2.jpg|640]]
+*Adopt Me! [yt:2nQ132xXkLM f2] | The other pet language: smooth, rounded, matte "vinyl toy" pets - a white winged deer (#FDEBFD) with yellow horns (#EEEA63) and pink blossoms, a phoenix in two yellows / oranges (#FFFF19, #FFC601). Black dot eyes with one white spec, no outlines, no studs. "Mythic Egg / Unhatched" world label behind. Background blur is probably the video edit (guess).*

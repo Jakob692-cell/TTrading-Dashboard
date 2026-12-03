@@ -118,6 +118,9 @@ reference frame, and the list of element types in both. Pass: no grey or flat-co
 the genre's frames do not show (themes, decoration, extra systems); lighting he approved untouched; when he asks for
 "more", two to four variants side by side. This pair is the first thing he sees; only then roll out. Internal
 blockouts for measuring are fine and never shown.
+For every object in the slice (creature, egg, pedestal, collect pad, stall, machine, sign, label) take the spec from
+[[object-design]]: one look family per map, size against the player, rarity as material swap and label colour (no
+bloom, rays or particle clutter), at most 4 label lines; fill its brief template (§9) per object before building.
 
 ## 4. Pitch (R1)
 
@@ -193,7 +196,7 @@ and ship the update rhythm (PvP 1-5 versions a week, sims 5-12).
 | Gate 5 | [[level-metrics-and-speed]] §3, §5 | §2 sizing when the layout is new; §1 metrics |
 | Gate 7 and every "mach krasser" (hooks) | [[retention-hooks]] - the mechanics that keep players in the game (contested timed spawns, server moments, restocks, storage timers, rivalry, streaks ...): pick 3-5 at different horizons, never cross the dark-pattern line | - |
 | Gate 5, 6, 9 (feel) | [[game-feel-rules]] - every input rewards, thumbnail promise in 5 s, no long waits, pacing ladder, playtest checklist (all formats) | - |
-| Gate 8 | [[owner-preferences]] §3, §8; the gate-3 frames | [[roblox-look]] §1-2 for the Roblox look |
+| Gate 8 | [[owner-preferences]] §3, §8; the gate-3 frames; [[object-design]] for every object (look family, sizes, rarity looks, labels, reveal, brief template) | [[roblox-look]] §1-2 for the Roblox look |
 | Build | [[device-cookbook]]; [[boxfight-abilities-performance]] (round PvP); [[t3d-prefabs]]; [[library]]; [[devices-and-assets]]; [[verse-gotchas]] | [[genre-recipes]] as an inventory of library maps (not a to-do list) |
 | Verify | [[testing-and-publishing]]; [[hud-budget]] (f); the format's clip test | - |
 | Publish | [[testing-and-publishing]]; [[monetization]]; [[viral-design]] §2, §3, §9 | - |
