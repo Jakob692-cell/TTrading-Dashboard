@@ -1,5 +1,6 @@
 # Format blueprint: Steal / collect simulators
 
+> **Build architecture** (systems, save data, devices, Verse modules, start numbers): `systems/collection-sim.md`.
 > **Read when:** gate 3 for this format - sections 11 (winners vs losers) and 12 (blueprint) first.
 >
 > Format blueprint of the v3 upgrade (research 2026-11-30, Epic API snapshot 23-29 Nov 2026). It was checked by a second agent (section "Verification" at the end). Re-check numbers you

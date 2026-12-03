@@ -20,6 +20,7 @@ Gates; "fertig" heißt Look-Paar + HUD-Zählung + gemessene Zeiten, der Selbstte
 - `references/formats/`: Blaupausen für alle 13 Formate (Pillars, Box PvP, 1v1, Zone Wars, FFA/OG, Red vs Blue/Bed
   Wars/Murder Mystery, Brainrot-Sims, +1/Evolution-Sims, Tycoons, Parkour, Horror/Hide, Roleplay, Party/Arcade) +
   Insel-Listen mit Zahlen (`formats/islands/`)
+- `references/systems/collection-sim.md` (Bauplan Sammel-/Steal-Sim: Systeme, Speicher, Geräte, Verse-Module, Startzahlen)
 - `references/clips-pvp-sim.md` (Clip-Formate für PvP/Sims/Horror), `roblox-now.md` (aktuelle Roblox-Spiele)
 - `references/frames/`: die ausgewählten Gameplay-Bilder mit Beschreibung
 - nachgebessert: `owner-preferences.md`, `viral-design.md`, `genre-recipes.md`, `boxfight-abilities-performance.md`,

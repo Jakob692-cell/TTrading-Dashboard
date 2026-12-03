@@ -181,7 +181,7 @@ and ship the update rhythm (PvP 1-5 versions a week, sims 5-12).
 | Preflight | `mcp-tool-map.md` (first editor contact); the project's STATUS | `mcp-editor-workflow.md` for hangs, port, lock |
 | Gates 1-2 | `fortnite-fit.md` §10, §5, §6 | §8 when a gate fails; §1-4 for what devices carry |
 | Gate 3 | `platform-data.md` §2, §7, §8; `formats/README.md` -> `formats/<format>.md` §2, §5, §11, §12; `frames/<format>/captions.md` | `trends-now.md` when a riser is the idea; `genre-playbooks.md` (v2) for release dates, versions, server sizes |
-| Gate 7 | `roblox-method.md` §2, §3, §5, §6 | `simulator-design.md` for loop numbers; `roblox-now.md` and `trends-now.md` for Roblox hits being ported now; `roblox-look.md` when he wants that look |
+| Gate 7 | `roblox-method.md` §2, §3, §5, §6; for any collection / steal sim the build architecture in `systems/collection-sim.md` | `simulator-design.md` for loop numbers; `roblox-now.md` and `trends-now.md` for Roblox hits being ported now; `roblox-look.md` when he wants that look |
 | Gate 6 | `clip-parkour.md` §1-3 (parkour / ASMR) or `clips-pvp-sim.md` (all other formats) | `clip-parkour.md` §5 when he expects clip traffic |
 | Pitch | `owner-preferences.md` §1-2, §7b | - |
 | Gate 4 | `hud-native.md` §6, §7 (§1 for every switch); `hud-budget.md` (b), (f) | `hud-native.md` §9 when custom UI is right |

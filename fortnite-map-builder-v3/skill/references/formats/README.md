@@ -39,7 +39,7 @@ in `genre-playbooks.md` complement them.
 - **FFA / OG:** FFA islands that hold players add one new verb or collection to the frame (an element brawler, a
   finisher collection with 20+ unlocks); rule tweaks like one-shot gun game sit at 16/4. "OG MOVEMENT" / "Chapter
   n" only with a real replacement-character system and small servers (5-8), otherwise D1 5-16.
-- **Steal / collect sims:** two populations under one label - persistent base + other players' bases in reach +
+- **Steal / collect sims** (build architecture: `../systems/collection-sim.md`): two populations under one label - persistent base + other players' bases in reach +
   clocks at three horizons (80 % of the players, D1 40+) vs one-run "X for eggs" titles (D1 10). Three clocks from
   minute one, a fixed weekly admin show, 4-8 bases in one small arena, labels on every object, 5+ versions a week.
 - **Parkour:** level lists end inside one session (pace x level count = minutes per session) and draw XP-quest
