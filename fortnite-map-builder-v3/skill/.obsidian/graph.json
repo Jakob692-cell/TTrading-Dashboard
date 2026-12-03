@@ -1,0 +1,33 @@
+{
+  "colorGroups": [
+    {
+      "query": "path:references/formats",
+      "color": {
+        "a": 1,
+        "rgb": 16753920
+      }
+    },
+    {
+      "query": "path:references/systems",
+      "color": {
+        "a": 1,
+        "rgb": 5431378
+      }
+    },
+    {
+      "query": "path:references/frames",
+      "color": {
+        "a": 1,
+        "rgb": 8421504
+      }
+    },
+    {
+      "query": "file:SKILL OR file:START OR file:design-gates",
+      "color": {
+        "a": 1,
+        "rgb": 16711680
+      }
+    }
+  ],
+  "showOrphans": false
+}

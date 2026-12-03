@@ -1,0 +1,16 @@
+# Picks - cluster `teams` (Red vs Blue / Bed Wars / Murder Mystery)
+
+| file | island | what to notice |
+|---|---|---|
+| E5b3tqGBJOA_f1.jpg | MEGA RED VS BLUE 8234-1352-6956 | Loading screen = the pitch in four words: "All Guns", "All Vehicles" over the arena itself: red half / blue half of grid-tile walls and floor, yellow arch gate in the dividing wall, helicopter parked. The first thing a joining player sees. |
+| E5b3tqGBJOA_f2.jpg | MEGA RED VS BLUE | Typical mid-play HUD of the leader: code text + "RED vs BLUE 107 60" top-centre, native team list top-left, native minimap with player / elim / clock row (16, 6, 20:33), custom rank progress "2,890 / 3,600" under it, one perk label "INSTANT RELOAD" above the health bars, native quickbar with infinite ammo. Centre empty, wood builds against the red wall. |
+| PQdpMHjTbe0_thumb.jpg | MEGA RED VS BLUE | The free weapon wall: dozens of guns hung on a white wall at the back of the red base, red floor grid, score 175-99. Taking a gun costs nothing. |
+| PQdpMHjTbe0_f3.jpg | MEGA RED VS BLUE | Transient "BUILDS ARE BEING RESET!" banner top-centre plus a countdown (06:55) next to the score; score 201-124 keeps counting through the reset - the match does not end. Clock under the minimap 42:07 (counting up). |
+| lCQILPPqYT4_f3.jpg | CRAZY RED VS BLUE 2898-7886-8847 | "VAULT OPENS IN: 31:13" - the one big number on screen (~14 % H), a scheduled event; the yellow gate in the middle wall shows the vault loot behind glass. Code pill "RVB 2898-7886-8847", red / blue score bar, "LVL 59" bar, killstreak label top-left. |
+| iTxXB5yH7BU_f1.jpg | CRAZY RED VS BLUE | Perk pads in the base: "2x Health", "Ground Slam", "Double Pump" on coloured floor pads, each with a coin price card (x30, x50). Bought with gold earned by eliminations. |
+| V0cwyjgnXk4_thumb.jpg | MONSTER RED VS BLUE 0566-9547-3224 (loser, D1 9) | Cyan / white arena instead of red / blue; an "EXOTIC" wall where each weapon costs 50 coins; "Unranked 0/100" rank box bottom-left; "Claim Now! PLAYTIME" reward icon left; score 0-0 and a player counter of 1 - the filmed server is empty. |
+| ORLeHhmVaB0_f2.jpg | Bed Wars 7048-8422-2298 (version 423) | Floating rock islands on water joined by player-built wood bridges; "GOLD - NEXT SPAWN IN 36 SECONDS" as the only top-centre text; four team diamonds (1-4) under the minimap; gold / diamond counters right-middle; persistent gem total above the health bars. |
+| CxG7LLmn9-4_thumb.jpg | Murder Mystery 5253-8468-3364 (version 447) | Native combat HUD hidden: no health, no minimap, no quickbar. Role + timer box "Survive 2:02" top-centre, quest "Be the Hero 0/1 - 300 coins" top-left, gems 411 + gold 11,342 right-middle, "QUEUED" perk slot, one hand / weapon slot bottom-right. (Face-cam at left middle is the streamer's, not the island's.) |
+| teams_321RyFv9itI_f3.jpg | MEGA RED VS BLUE (Short, 116K views) | How the format is clipped: vertical Short, big keypad of the in-base code terminal, the code "29917" typed in, score bar with the island code visible at the top. |
+
+Rejected frames: Km3u8wdHp4w f1 (face-cam only), cCLEbLRFb6I f1-f2 (overlay cards, Rockets vs Cars), CxG7LLmn9-4 f1 (Fortnite front-end lobby, not the island), meFiPgV2olc f1 (cinematic), lCQILPPqYT4 f1 (channel intro card).

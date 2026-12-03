@@ -1,0 +1,22 @@
+# Picks for the box PvP / piece control teardown (`v3/teardowns/boxpvp.md`)
+
+Frames are 1280x720 mid-video stills (f1/f2/f3 at about 25/50/75 %) or the creator's thumbnail (`thumb`).
+Creator overlays (hand cams, "USE CODE ... #AD", controller pictures) are not part of the island.
+
+| file | island (code) | what to notice |
+|---|---|---|
+| 01_pc2v2_rematch_lobby_-jxdRdEJgi4_f1.jpg | Piece Control 2v2 (0148-0322-5437, bullseye) | The between-match lobby is the retention machine: target-shaped REMATCH pad with a player count "00/04", "PLAY AGAIN +15", a "FIND A NEW LOBBY 2v2" board, the creator profile board with socials, and posters for the creator's other maps (Solo Zone Wars, Rapid Build Fights, Sweat Deathrun 2). HUD: Team 10/10 vs Enemy 0/10 bars top right (minimap slot), level pill "5,981 / 6,000" right of health, transient "Team 1 Wins!" bottom centre. Purple sky, purple wall with white block letters. |
+| 02_pc2v2_fight_hud_-jxdRdEJgi4_f3.jpg | Piece Control 2v2 | Mid-fight HUD: only three custom things - "Bullseye + code" pill top centre (3 % H, 21 % W), Team 5/10 / Enemy 1/10 bars top right (minimap hidden, slot reused), gem pill "6,149 / 7,500" beside health. Centre empty. Builds are plain wood/grey; light lilac light. |
+| 03_pc2v2_loadout_vote_fxhjx2tPkrE_f2.jpg | Piece Control 2v2 | Loadout vote wall in the lobby: five cards (Reload, Battle Royale, Chapter 4 Loot, OG, Pump / AR 200) each with a red/green toggle; "Pump AR 200" side board; floating "Rematch Bonus +15 SCORE!"; small "Updates On Thursdays!" sign; Halloween orange sky. Weekly content lives in the world, not in the HUD. |
+| 04_boxpvp_fight_hud_yCD_Ja1d2pU_f1.jpg | BOX PVP (2515-6266-7600, hive) | The leader's whole custom HUD is one pill ("HIVE 2515-6266-7600", 3 % H, 15 % W). Everything else native: minimap with the purple storm, storm 0:39 / 2 alive / 4 elims under it, spectator eye "10", key hints left. Orange (legendary) weapons = this player won the last round. |
+| 05_boxpvp_cage_countdown_yCD_Ja1d2pU_f2.jpg | BOX PVP | Round start: player inside a glowing yellow 1 x 1 cage, pre-building a ramp while the countdown reads "2" (top centre, ~6 % H); 16 alive. The first real action (building) happens before the cage opens. |
+| 06_boxpvp_thumbnail_look_yCD_Ja1d2pU_thumb.jpg | BOX PVP (creator's thumbnail) | The recognisable look at 160 px: rows of glowing yellow cage boxes on a wooden floor, a big yellow "BOX PVP" logo on the wall, Fortnite's "#1 VICTORY ROYALE" banner. Yellow + wood brown is the genre's colour signature. |
+| 07_memeboxpvp_hud_69O7q5gu3nM_thumb.jpg | MEME BOX PVP - BOX FIGHTS (SOLO) (3340-3042-2195, smuti) | The loser's screen: 6 persistent groups / 8 items - code pill, ROUND 6 pill (9 % H, 23 % W), LEFT 2 pill, DIAMOND rank bar 1580/3000 (in the minimap slot, minimap hidden), coins 2820 + elims 46 + wins 22 top left, a 17 % H meme power card ("Tung Sahur - pistol that activates a finisher") above health. D1 15 / D7 5. |
+| 08_memeboxpvp_card_draft_GeX2my_vFLA_f3.jpg | MEME BOX PVP (phone-filmed screen) | Between every round: "SELECTION ENDS IN 11", pick 1 of 3 meme power cards with rarity (LU LU legendary, PEPE rare, AMOGUS legendary), "SHUFFLE POWERS 100" coins; lobby on green checkerboard with a "ROUND WINNER" podium. The cards fill about two thirds of the screen. |
+| 09_squadboxpvp_lobby_-8ryLsBQxiE_f1.jpg | SQUAD BOX PVP (8879-3031-2747, hive) - best retainer, D1 40 / D7 31 | Same hive frame plus squads: cardboard-brown lobby, cardboard-box "BOX PVP" logo, yellow hexagon squad pads, "SELECT YOUR SQUAD 0:02" timer, "+4,912 XP" popup, a world sign "FOLLOW CREATOR", native team list top left. |
+| 10_2v2v2_arenas_hud_gNkuKm5lx-I_f3.jpg | 2v2v2 Piece Control Box Fights Arenas (2733-4577-9175, jogo) - D1 42 / D7 27 | Three-team first-to-7: "Round 5" + red 1/7, blue 1/7, green 2/7 boxes top right (minimap hidden, slot reused), code text top centre, rank badge beside health. Grey-white walls, dark floor, compact arena. |
+
+Rejected for island evidence: `jSPwRK6jvkA` (Short titled with the Ultimate Powers code but showing Battle Royale
+footage), `DLFvp1PVy9w` (tips Short, HUD hidden, no island), `O_jRNGPZysE` f1 and f3 and `p5bZPG-il3w` f3 (face cams),
+`p5bZPG-il3w` f2 centre (meme edit overlay), `dXTZ8lnS_10` (vertical live stream with a queue list; the island is
+6920-5457-5803, not the new riser), `m_F_AIQ1hv0` f1/f3 creator-name overlays (HUD still readable, used in the text).
