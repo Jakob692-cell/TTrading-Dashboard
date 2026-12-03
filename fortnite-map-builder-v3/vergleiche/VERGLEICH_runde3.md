@@ -19,9 +19,10 @@ Gleiche Anfrage, gleicher Kontext. **Vorher** = Skill vor Runde 2, **Nachher** =
 
 **Was an der Nachher-Antwort noch schwach war (jetzt im Skill behoben):**
 
-
-
-
+- **Zu lang** (~6 KB, mehr als ein Bildschirm, 7 Momente). → *Fix:* Längen-Deckel: erste Antwort = Diagnose + max. 3 Momente voll, Rest als eine Zeile.
+- **Scope-Creep:** Klau-Moment mit „RUN!!“ als Text in der Bildschirmmitte – hast du nicht gefragt. → *Fix:* Mitte-Text braucht deine eigenen Worte, ein Genre-Vorbild reicht nicht.
+- **Kein „wie schärft das dein aber“** für die bestehende Map. → *Fix:* Pflichtzeile bei bestehenden Maps.
+- **HUD nicht pro Element aufgelistet** (nur „0 neue“). → *Fix:* Gate 4 verlangt Liste nativ/custom pro Element.
 ### VORHER
 
 > Verstehe, du hast recht. Gerade kriegst du für einen Kauf nur einen Sound, die Zahl springt und das Wesen ist einfach da. Wo was passieren sollte, fehlt Bewegung, und genau das fühlt sich tot an. Am Loop fass ich nichts an, D1 31 % und 1.6 Sessions/Tag sind gut. Ich mach nur den Feel-Pass: Bewegung, Sound, Zahlen und dass sich die Welt sichtbar verändert. Neue HUD-Elemente, Bloom, Partikel, Screen-Flash oder Shake kommen nicht rein.
@@ -138,9 +139,10 @@ Gleiche Anfrage, gleicher Kontext. **Vorher** = Skill vor Runde 2, **Nachher** =
 
 **Was an der Nachher-Antwort noch schwach war (jetzt im Skill behoben):**
 
-
-
-
+- **Zu viele Extra-Systeme gestapelt** (Splitter, WON-Ring, doppelter Neuling-Splitter, 2-h-Angebot, Pity). → *Fix:* Kern-Set festgelegt: 1 Aufhol-Regel + 1 Cooldown, mehr nur auf Wunsch.
+- **Doppelte Uhr:** HUD-Timer oben links *und* Welt-Board. → *Fix:* Uhr nur in der Welt.
+- **Ei-Optik-Block zu lang** im ersten Wurf. → *Fix:* Objekt-Brief erst auf Nachfrage.
+- Kein „schärft das aber“-Satz (wie oben).
 ### VORHER
 
 > Geil, das ist genau der richtige Hebel. Es geht nicht ums Ei, sondern darum, dass Mia es sonst kriegt. Eins vorweg, ehrlich: Das Ei allein hält keinen. Break The Egg hat alle Uhren drin (6.737/Tag, D1 36 % / D7 13 %), aber der Loop dahinter ist schwach. Funktionieren tut's nur, wenn das Ei in deine Basis kommt und dir jemand es wieder abnehmen kann. So machen's die Vorbilder: Steal An Egg (140.245/Tag, D1 46 % / D7 32 %) und Star Wars Droid Tycoon (97.382/Tag, 59 % / 41 %). Bei Droid gibt's ein Band, seltene Spawns werden angesagt und wer zuerst greift, kriegt's.
@@ -230,9 +232,9 @@ Gleiche Anfrage, gleicher Kontext. **Vorher** = Skill vor Runde 2, **Nachher** =
 
 **Was an der Nachher-Antwort noch schwach war (jetzt im Skill behoben):**
 
-
-
-
+- **Timings gehen nicht auf:** Legendary „max 1,5 s“, aber die Schritte ergaben mehr. → *Fix:* Reveal-Zeitleiste, die aufaddiert (600+200+150+200+350 = 1500 ms).
+- **Widerspruch:** Pity im Gate-Log als gesetzt, gleichzeitig als Angebot. → *Fix:* Angebote dürfen nichts wiederholen, was schon drin ist.
+- **Zu lang** (~6,4 KB). → *Fix:* Längen-Deckel.
 ### VORHER
 
 > Kurz vorweg: Bei Pet Sim kommt das "krass" nicht von den Lichtstrahlen. Es kommt vom Aufbau: das Ei wackelt immer stärker, kurz ist es still, dann ploppt das Pet groß raus, die Seltenheitsfarbe ist sofort klar, "New!" steht dran und der ganze Server sieht den Callout. Das bauen wir 1:1 nach, aber in der Welt am Stand. Den Bildschirm-Kram von Bubble Gum Sim (Ei mitten im Screen, Strahlen, Regenbogen-Rand) lassen wir weg. Das wirkt bei dir billig, und in Fortnite gibt's dafür auch keinen sauberen Weg.
@@ -339,9 +341,10 @@ Gleiche Anfrage, gleicher Kontext. **Vorher** = Skill vor Runde 2, **Nachher** =
 
 **Was an der Nachher-Antwort noch schwach war (jetzt im Skill behoben):**
 
-
-
-
+- **Hat deine THIS-GAME-ELIMS-Zeile entfernt**, obwohl du die auf OG BOX PVP bewusst behalten hast. → *Fix:* Deine behaltenen HUD-Zeilen (Overall unten links, This Game oben rechts) sind geschützt – nie ungefragt entfernen.
+- **UMG-Puls ohne Kostenangabe** (Verse-UI kann kein Skalieren). → *Fix:* Jede UMG/Verse-UI-Sache bekommt eine Kosten-Zeile.
+- **Off-Topic-Angebot:** goldener Rand am Siegerkäfig = Deko, nicht gefragt. → *Fix:* Angebote nur zum Thema.
+- „FIGHT“ mit Zoom-Intro: noch ein Extra-Element, klein.
 ### VORHER
 
 > Alles klar. Premium heißt hier: Bewegung, Sound und Zahlen auf jeden Moment, aber kurz und am Objekt. Kein neues HUD, kein Bloom, kein Flash, kein Shake, keine Partikel. Dein Look und dein Licht bleiben, wie sie sind.
