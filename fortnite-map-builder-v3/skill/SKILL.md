@@ -191,6 +191,7 @@ and ship the update rhythm (PvP 1-5 versions a week, sims 5-12).
 | Pitch | [[owner-preferences]] §1-2, §7b | - |
 | Gate 4 | [[hud-native]] §6, §7 (§1 for every switch); [[hud-budget]] (b), (f) | [[hud-native]] §9 when custom UI is right |
 | Gate 5 | [[level-metrics-and-speed]] §3, §5 | §2 sizing when the layout is new; §1 metrics |
+| Gate 7 and every "mach krasser" (hooks) | [[retention-hooks]] - the mechanics that keep players in the game (contested timed spawns, server moments, restocks, storage timers, rivalry, streaks ...): pick 3-5 at different horizons, never cross the dark-pattern line | - |
 | Gate 5, 6, 9 (feel) | [[game-feel-rules]] - every input rewards, thumbnail promise in 5 s, no long waits, pacing ladder, playtest checklist (all formats) | - |
 | Gate 8 | [[owner-preferences]] §3, §8; the gate-3 frames | [[roblox-look]] §1-2 for the Roblox look |
 | Build | [[device-cookbook]]; [[boxfight-abilities-performance]] (round PvP); [[t3d-prefabs]]; [[library]]; [[devices-and-assets]]; [[verse-gotchas]] | [[genre-recipes]] as an inventory of library maps (not a to-do list) |
