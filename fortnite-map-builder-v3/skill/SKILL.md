@@ -27,7 +27,7 @@ name in backticks marked PC-only is not in this package (§10). Obsidian vault: 
 | **R1 New map** | "bau / mach mir eine ... Map / Sim", "virale Map", a new format or idea | gates 1 -> 2 -> 3 -> 7 -> 6 (short form) -> [[owner-preferences]] §8 check -> pitch -> 4 -> 5 -> scope trace -> 8 look slice -> build -> 9 |
 | **R2 Change or feel** | "mach krasser", "mach X rein", "das gefällt mir nicht", "fühlt sich langweilig / tot / flach an", "premium", "mehr Feedback / Animationen", corrections | read STATUS / notes. **Always:** the map's current sentence (gate 1) with its "aber" plus one line how this change sharpens it (no new verb = FFS unchanged, gate 2 in one line), one or two gate-3 leaders with numbers, and the gate-10 bar when the map is live or he gives numbers. Then the gates the wish touches (8 look, 5 timing + feel plan, 4 screen, 2 if Verse is added). "Krasser" without a target = 1-3 levers from the gap to the leaders, shown as small variants; a feel pass ([[juice-and-animation]] §9) is always one lever; at most one retention hook, as a one-line offer. Never new HUD, decoration, lights or a system by default |
 | **R3 Screen wish** | "zeig ... an", "HUD", "Anzeige", "Rang", "Coins" | gate 4 per item: native means first; remove echo lines (texts repeating a native display) before adding - except a line he chose to keep ([[owner-preferences]] §2, §4): name the overlap in one line, change it only when he says so; a streak is a short notice (Accolade or feed line at 3 / 5 / 10), not a counter; rank as scoreboard column or Stat Creator bar; a currency only with something to spend. Over budget: say the count once with a way to stay in it, then do what he decides |
-| **R4 Mechanic or object** | "bau so ein secret Ei / Event / Steal", "wie soll das Ei / Wesen / der Stand aussehen", hatch, reveal, a single feature | gate 1 (sentence of the map it goes into), 2 (is its verb native, FFS after), 3 (a leader that has it: numbers + a frame you looked at), 4 (HUD count after), 7 (fair rule for anything contested), scope trace; the [[object-design]] brief when he asks how it looks (egg, creature, stand), otherwise one look line and the brief on request |
+| **R4 Mechanic or object** | "bau so ein secret Ei / Event / Steal", "wie soll das Ei / Wesen / der Stand aussehen", hatch, reveal, a single feature | gate 1 (sentence of the map it goes into), 2 (is its verb native, FFS after), 3 (a leader that has it: numbers + a frame you looked at), 4 (HUD count after), 7 (fair rule for anything contested), scope trace; the [[object-design]] brief when he asks how it looks (egg, creature, stand), otherwise one look line and the brief on request; every opening / hatch / crack / roll / lane reveal from [[reveal-choreography]] |
 | **R5 Live numbers** | "keiner kommt wieder", "was soll ich ändern" with D1 / players / sessions, after a release | the gate-10 procedure of [[design-gates]] (bar, first session, come-back audit, 3-5 ordered fixes) |
 | **R6 Technical** | bug, import, publish, project setup, editor trouble | no design gates; preflight and the build references |
 
@@ -58,9 +58,9 @@ Verse one ping late); his look limits; nothing new visible without a source; the
 live numbers: the gate-10 bar - feel alone does not retain; name the missing hooks. Short gate log.
 
 **Object or hatch design (R4).** [[object-design]] brief per object (size against the player, silhouette, material,
-one look family, rarity as material + size + label colour); reveal per tier as a timeline whose steps add up inside
-the cap of [[game-feel-rules]] §3 (sum the ms); build path, skip / multi-open; paid eggs: odds at the source, no paid
-spin or wheel ([[systems/sim-monetization]] §9, [[retention-hooks]] §4); what transfers from the Roblox leader and
+one look family, rarity as material + size + label colour); reveal per class from [[reveal-choreography]] (its frame-exact
+table with the sum shown, inside the caps of [[game-feel-rules]] §3); build path, repeat / skip / multi-open (its §4); no paid eggs by default (if one is ever sold: odds per item
+before purchase, PaidRandomItem flag, the same reveal as a free egg), no paid spin or wheel ([[systems/sim-monetization]] §9, [[retention-hooks]] §4); what transfers from the Roblox leader and
 what clashes with Fortnite characters. Pity, shops, trading = offers. Gate log.
 
 **Low D1 after launch (R5).** His numbers against the family's bar and two leaders; the first-session number furthest
@@ -228,9 +228,9 @@ under 20 % = fix the first session before adding anything; sessions under the ba
 | Gate 6 | [[clip-parkour]] §1-3 (parkour / ASMR) or [[clips-pvp-sim]] | [[clip-parkour]] §5 when he expects clip traffic |
 | Pitch | [[owner-preferences]] §1-2, §7b, §8 | - |
 | Gate 4 | [[hud-native]] §6, §7 (§1 for every switch); [[hud-budget]] (b), (f) | [[hud-native]] §9 when custom UI is right |
-| Gate 5 and every feel wish | [[level-metrics-and-speed]] §3, §5; [[game-feel-rules]] §3 (binding caps), §5; [[juice-and-animation]] §0-§9 | §2 sizing when the layout is new |
+| Gate 5 and every feel wish | [[level-metrics-and-speed]] §3, §5; [[game-feel-rules]] §3 (binding caps), §5; [[juice-and-animation]] §0-§9; [[reveal-choreography]] for every opening or pull | §2 sizing when the layout is new |
 | Mechanic / event (R4) | [[retention-hooks]] §1, §3, §4; [[systems/sim-live-ops]] | the format's blueprint §5 |
-| Object / hatch (R4) | [[object-design]] §2-§4, §9; [[juice-and-animation]] §3 hatch rows; [[systems/pet-egg-hatch]]; [[systems/sim-monetization]] §9 for paid eggs | [[roblox-look]] §1-2 |
+| Object / hatch (R4) | [[reveal-choreography]] (timelines, keys, sounds, HUD, Verse template, QA); [[object-design]] §2-§3, §9; [[systems/pet-egg-hatch]]; [[systems/sim-monetization]] §9 for paid eggs | [[roblox-look]] §1-2 |
 | Gate 8 | [[owner-preferences]] §3, §8; the gate-3 frames; [[object-design]] | [[roblox-look]] §1-2 for the Roblox look |
 | "Krasser" | the gap to the gate-3 leaders; [[juice-and-animation]] §9; at most one hook from [[retention-hooks]] as an offer | - |
 | Live numbers (R5) | [[design-gates]] gate 10; [[retention-hooks]] §5; [[game-feel-rules]] §3 | the format file §11 |

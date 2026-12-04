@@ -146,7 +146,7 @@ Sources: `[blueprint §1 #n]` = the table row in collection-sim.md, `[owner]` = 
 | 1 | Profile + save | `sim_profile` (cash, rebirths, slots, crack tier, veins, pedestals) + `sim_social` (index bits, steals, shards, login day / streak, codes) in 2 of 4 persistent maps; write on change, migration field | Verse | [blueprint §1 #1, §2] |
 | 2 | Currency + income | one currency ($), income tick every 1 s summed per vault | `sim_economy` | [blueprint §1 #2] |
 | 3 | Source | 3 rails ("veins") of geodes on Prop Movers through the quarry: Surface, Crystal, Core; buy = interact on the passing geode, it rolls into your vault (one MoveTo, not per tick) | Prop Mover / animated track, Button per pool slot (verify attach), `sim_source` | [blueprint §1 #3] [genre g3] |
-| 3b | Crack | the geode on your pedestal opens after 3 pickaxe hits (Crack Power upgrades: 2, then 1); reveal sized by rarity | hit event (Prop Manipulator, verify) - fallback: hold interact 1.0 s native radial | [aber] |
+| 3b | Crack | the geode on your pedestal opens after 3 pickaxe hits (Crack Power upgrades: 2, then 1); per-hit stages and the post-hit reveal by class: [[reveal-choreography]] §2.2 (free at 0.46 / 1.05 / 1.35 / 2.8 s after the last hit) | hit event (Prop Manipulator, verify) - fallback: hold interact 1.0 s native radial, then the same reveal with H = 1 | [aber] |
 | 4 | Catalogue + rarity | 6 rail tiers + Star / Secret; 22 species x 3 mutations = 66 index entries, 30+ rows at launch | `sim_catalogue` data rows | [blueprint §1 #4, §5] |
 | 5 | Carry + place | stolen gemlings and the Star Geode are carried (native Capture Item, drops on elimination, returns home after 5 s) | Capture Item Spawner + Capture Area per vault | [blueprint §1 #5] [genre g8] |
 | 6 | Base | vault = 2-storey glass-front display cut into the quarry rim, pedestals glowing by rarity, sign "SLOTS 8/8" | props, Capture Area, `sim_base` | [blueprint §1 #6] [genre g2] |
@@ -191,11 +191,14 @@ skipped, Gem Rush :32:30-:37:30 ends before it). Offline earnings (8 h cap) is a
   line "STAR GEODE IN 60 s - NORTH PIT" (<= 3 s); T-10 s soft white light column + floor ring + audio cue (never
   golden beams or ticking markers [owner-preferences §8]).
 - Contest: every player's own hit counter; first to land 5 hits cracks it (Crack Power does not apply here - same 5
-  hits for everyone). Fallback if the hit test fails: hold interact 1.2 s, interrupted by a bonk (verify).
+  hits for everyone). Fallback if the hit test fails: hold interact 1.0 s (one value for every geode,
+  [[reveal-choreography]] §2.2), interrupted by a bonk (verify). No tier tell during the race: the content is rolled
+  at the cracking hit.
 - Carry home: the cracked Star gemling becomes a Capture Item; carrier slowed 15 % (Movement Modulator, verify) and
   shown by a beacon; two bonks eliminate the carrier (Max Health 40, pickaxe 20 per hit (verify)), it drops on the
   spot; the dropper cannot re-grab for 3 s.
-- Delivered: it settles on the vault's star pedestal and wakes after 2:00 with a server reveal; content rolled at the
+- Delivered: it settles on the vault's star pedestal and wakes after 2:00 with a server reveal (the delayed wake of
+  [[reveal-choreography]] §2.2: egg timeline of its class; the 0.5 % Secret is class C with the secret colour last); content rolled at the
   crack: Epic 70 % / Legendary 25 % / Mythic 4.5 % / Secret 0.5 % (board shows the odds). Income scales to the
   winner's deepest vein.
 - Unclaimed after 30 s: "GONE" puff; next spawn not moved earlier. Winner cooldown: the last winner sits out one spawn
@@ -263,7 +266,7 @@ skins), never the steal, the lock, the Star Geode, luck or crack outcomes.
 | Time | Beat | System |
 |---|---|---|
 | 0-10 s | spawn in own vault; first buy (Pebblit, $25) | source, carry |
-| 10-30 s | first crack (3 hits, <= 1 s reveal), income $3/s, two more buys | crack, economy |
+| 10-30 s | first crack (3 hits, then the 0.46 s class-A reveal), income $3/s, two more buys | crack, economy |
 | 30-60 s | first collect (+$96), first Uncommon Jadepup ($100, $9/s) | collect |
 | 60-90 s | first upgrade: Crack Power II ($150, 2 hits) | upgrades |
 | 1-3 min | 6-8 gemlings; a neighbour steals from another vault in view and gets bonked on the way home - drama seen before it happens to you; first Rare Sapphling ($500) | steal |
@@ -287,7 +290,7 @@ No tutorial panel; world text teaches (every geode: name, rarity, $/s, price; pa
 | 8 | Response time | pickaxe hit native (<= 100 ms); crack result and buy result <= 1 s (Verse) |
 | 17 | Fixed beat | cash moves every 1 s; one summed "+$" per second |
 | 20 | Goal distance | purchase gap <= 60 s in the first 10 min (sim: median max gap 45 s) |
-| 22 | Reveal tiers | Common / Uncommon <= 1 s matte, Rare-Epic 1 s glow, Legendary 1.5 s glow + sound, Mythic / Secret 2-3 s + server line; skippable from the second time |
+| 22 | Reveal tiers | after the last hit: Common / Uncommon 0.46 s matte, Rare / Epic 1.05 s glow + stinger, Legendary / Mythic (and the Star Secret at 0.5 %) 1.35 s climb + silent hold + server line, only 1-in-10K+ 2.8 s ([[reveal-choreography]] §2.2, caps of [[game-feel-rules]] §3); repeat and skip per its §4 |
 | 23 | Odds and pity | rail odds board (sums to 100 %), Star Geode odds board, pity counter on your vault sign ("LEGENDARY IN 88 GEODES"), never resets silently |
 | 24 | Broadcasts | Legendary+ cracks and Star Geode only, one line <= 3 s, <= 1 per 30 s |
 | 25 | Centre box | empty except the interact prompt and the native hold radial |

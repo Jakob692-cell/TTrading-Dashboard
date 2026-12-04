@@ -179,7 +179,7 @@ Module names are from [[systems/collection-sim]] §4 and [[systems/sim-live-ops]
 
 | # | Hook | Player experiences | Numbers | Who uses it | Fortnite build | Holds | Line |
 |---|---|---|---|---|---|---|---|
-| 52 | Reveal moment | server-wide cutscene for a top pull | [ref:roblox-method P8] | Pet Sim, PS99 | Cinematic Sequence (verify) or VFX + Audio, <= 3 s | S | skippable |
+| 52 | Reveal moment | a top pull everyone notices - in Fortnite as the world reveal + one server line, **no cutscene** (owner taste) | [ref:roblox-method P8] | Pet Sim, PS99 | class C / S timeline of [[reveal-choreography]] (1.35 / 2.8 s) + HUD server line 3 s | S | repeat / skip per its §4 |
 | 53 | Visible pity counter | "Legendary guaranteed in 34 rolls" | Genshin hard pity 90, soft ~74 [web:genshin-pity]; default 120 [ref:systems/collection-sim §5] | Genshin, sims | `sim_source` pity counter on the machine | S | never resets silently; nothing paid near a spin (4.4.15) |
 | 54 | Earned lucky block | "Lucky block - 0.3-0.5 % for the best" | SAB 0.3-0.5 % (conflict) [web:sab-lucky] | Steal a Brainrot | earned only; odds on the block | S | paid version: odds + `PaidRandomItem`, blocked for restricted players [ref:roblox-method §6] |
 

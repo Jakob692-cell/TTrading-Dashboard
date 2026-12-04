@@ -317,7 +317,7 @@ rebirth stall its requirement, the lagoon board the egg odds and the Current's o
 | 16 | Waits occupied | the 2:00 hatch, the 30 min bell and the egg countdown all run in parallel with pads | design; never a forced wait in the first 10 min |
 | 17 | Fixed beat | the number moves every 1 s; summed "+$" pop once per second | `tyc_economy` 1 s tick, one pop |
 | 18 / 20 | First upgrade and purchase gaps | first upgrade < 60 s; no gap > 60-90 s in the first 10 min | sim: max gap median 33 s, p90 37 s |
-| 22 | Reveal tiers | Common / Uncommon <= 1 s plain; Rare / Epic glow + 1-1.5 s; Legendary+ 2-3 s with own sound + server line | placed VFX Spawner bursts, never runtime-spawned |
+| 22 | Reveal tiers | by class per [[reveal-choreography]]: Common / Uncommon 0.8 s plain; Rare / Epic glow 1.3 s; Legendary / Mythic 1.35 s with own sound + server line; only 1-in-10K+ 2.8 s | placed VFX Spawner bursts, never runtime-spawned |
 | 23 | Odds and pity | Current odds 60 / 25 / 10 / 4 / 0.9 / 0.1 = 100 %; egg odds 70 / 25 / 4.5 / 0.5 = 100 %; pity counter visible, never resets silently | lagoon board text from the same data rows |
 | 24 | Broadcasts | only egg events and Legendary+; <= 3 s; >= 30 s apart | one queue (§4.1) |
 | 25 | Centre box | only Fortnite's interact prompt | HUD forms below |

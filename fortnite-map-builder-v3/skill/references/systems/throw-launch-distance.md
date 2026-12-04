@@ -222,7 +222,7 @@ consolation (default 10 % of the unit's 60 s income).
 
 **Base:** slots start at 8 (default), +2 per upgrade (TFFA "10 > 12" sign [[formats/animals_evolution]] §4).
 
-**Cycle time target:** walk to spot 3-5 s + meter 1-2 s + flight 3-6 s + roll reveal 1-2 s + walk / run home 8-20 s
+**Cycle time target:** walk to spot 3-5 s + meter 1-2 s + flight 3-6 s + roll reveal 0.7-1.35 s by class ([[reveal-choreography]] §2.4) + walk / run home 8-20 s
 = **one result every 15-35 s** (TFFA guess 8-15 s for meter + flight [[formats/animals_evolution]] §7).
 
 **Clocks:** as [[systems/collection-sim]] §5 plus the **distance cup**: every 15 min (default), 2 min window

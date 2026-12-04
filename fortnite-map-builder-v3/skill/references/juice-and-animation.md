@@ -25,7 +25,8 @@
 >
 > **How it relates:** [[game-feel-rules]] = the rules and caps (what must happen, what is never allowed);
 > **this file** = the concrete recipes, the animation kit and the build path for each. [[object-design]] = what an
-> object looks like (size, material, rarity ladder, reveal steps); this file = how it moves and sounds. Verse here is
+> object looks like (size, material, rarity ladder); [[reveal-choreography]] = every opening and pull (hatch, crack,
+> chest, lucky block, roll, lane spawn), frame-exact; this file = how everything else moves and sounds. Verse here is
 > structure, not compiled code: names from Epic's docs are written plain, the rest is marked (verify in digest) -
 > check every name against the project's Verse digest first ([[verse-gotchas]]).
 
@@ -82,7 +83,7 @@ it, through motion, sound, numbers and visible world change, scaled by importanc
 |---|---|---|---|---|---|
 | T0 native verbs | shoot, hit, build, edit, jump | native | native | native | native |
 | T1 every custom input, frequent result | press, pickup, collect, buy, place, rep, checkpoint, item grant | <= 1 s | 5-15 % scale, 3-5 cm (default) | 1 short cue, 2-3 variants, pitch chain | me (+ nearby at the source) |
-| T2 milestone | upgrade, level / rank up, zone, Rare / Epic reveal, steal delivered, round win | 1-2 s | 15-30 %, drop-ins 1.5-3 m (default) | 2-3 note cue | me + players in view |
+| T2 milestone | upgrade, level / rank up, zone, Rare / Epic reveal, steal delivered, round win | 1-2 s (reveals <= 1.5 s, [[reveal-choreography]]) | 15-30 %, drop-ins 1.5-3 m (default) | 2-3 note cue | me + players in view |
 | T3 peak | Legendary+, rebirth, record, #1, victory | 2.5-3 s for rebirth, record, victory; a hatch / roll reveal 2.5-3 s only for 1-in-10K+ tiers, Legendary / Mythic reveals <= 1.5 s [ref:game-feel-rules §3] | 30 %+, pop to 1.3x, held, then settles to its tier size ([[object-design]] §3) (default) | own stinger after a 200-300 ms hold | server line |
 
 Lengths [ref:juice-craft §0]. **Sequence, don't stack:** one thing moving per screen region; the centre box (30-70 %)
@@ -143,7 +144,8 @@ native damage numbers (verify). **Possible, though the skill said no:** own anim
 - **Cheapest tool that works:** idle, permanent motion = material (client, free); a reaction to an event =
   `animation_controller` one-shot; a multi-object choreography or a camera = Cinematic Sequence (rare, T3 only); a
   constant spin without Verse = Prop Mover [web:wpo-search; web:anim2; web:seq-ping].
-- **Scale keys are multiplicative** to the current scale: 1.0 -> 1.15 -> 1.0 is `1.15` then `1 / 1.15 = 0.870`
+- **Scale keys are multiplicative** to the current scale: 1.0 -> 1.15 -> 1.0 is `1.15` then `1 / 1.15 = 0.8696`
+  (0.870 would grow a pooled prop by 0.05 % per pop)
   [web:anim5] (calc); every "back" key inverts the keys before it. **Pivot at the bottom** for squash, wobble and
   drop-ins, or the object sinks into the floor (guess).
 - **Pre-placed and pooled:** everything that appears is placed hidden and shown; coin meshes, shell pieces and VFX
@@ -164,7 +166,7 @@ native damage numbers (verify). **Possible, though the skill said no:** own anim
 | 1 | Idle bob | creatures 2-4 cm, period 1.5-2.5 s, sine, random phase per instance; pickups 10 cm / 1.5 s [ref:juice-craft §6; ref:object-design §2.10] | material WPO on Z with PerInstanceRandom phase (client, free); fallback controller PingPong, 2 keys EaseInOut |
 | 2 | Idle spin | coins 90 deg/s, eggs 15 deg/s, display turntable 10-20 deg/s [ref:object-design §2.2, §2.10] (default) | WPO RotateAboutAxis for small pickups; Prop Mover rotate + Repeat for hero objects (no Verse) |
 | 3 | Breathe ("ready / affordable") | scale 1.00 -> 1.03, 2.5 s; emissive `0.6 + 0.4 sin(Time x 2)`; rim pulse 0.5 Hz when affordable [ref:object-design §2.2 (guess); audit 22] | material emissive (client); scale only via WPO along normals, 1-2 cm (default) |
-| 4-5 | Pop-in (4) / pop-out (5) | in: hidden at 1.0 -> key 0.05 (10 ms) -> Show -> x23 to 1.15 in 120 ms EaseOut -> x0.870 to 1.0 in 100 ms EaseInOut [ref:juice-craft §3.1] (calc); out: 1.1 in 60 ms EaseOut -> 0.05 in 140 ms EaseIn -> Hide (default) | controller one-shot; nothing appears instantly [web:slime-road] |
+| 4-5 | Pop-in (4) / pop-out (5) | in: hidden at 1.0 -> key 0.05 (10 ms) -> Show -> x23 to 1.15 in 120 ms EaseOut -> x0.8696 to 1.0 in 100 ms EaseInOut [ref:juice-craft §3.1] (calc); out: 1.1 in 60 ms EaseOut -> 0.05 in 140 ms EaseIn -> Hide (default) | controller one-shot; nothing appears instantly [web:slime-road] |
 | 6 | Squash on land | x(1.15, 1.15, 0.85) in 80 ms EaseOut -> x(0.826, 0.826, 1.247) = (0.95, 0.95, 1.06) in 90 ms -> x(1.053, 1.053, 0.943) = 1.0 in 60 ms (default) (calc) | controller, bottom pivot; overdoing it is the classic error [web:sns] |
 | 7 | Button press dip | down 3-5 cm or scale 0.92 in 60 ms EaseOut; release to 1.04 then 1.0 in 120 ms; emissive +1 for 150 ms [ref:juice-craft §4.1] | controller + MI swap lit / unlit; separate press and release beats [web:df-hover-thread] |
 | 8 | Pad light-up | pad sinks 4 cm in 80 ms; emissive 0 -> 3 -> hold 2 [ref:juice-craft §4.12; ref:object-design §2.9] | controller + one MI swap (no loop) |
@@ -177,8 +179,8 @@ native damage numbers (verify). **Possible, though the skill said no:** own anim
 | 15 | Door / gate open | rattle ±2 deg x 2 in 100 ms (anticipation), lock drops 30 cm + pops out 150 ms, bars slide into the floor 400 ms EaseIn; or doors swing 90 deg in 350 ms EaseOut + 5 deg back 120 ms [audit 27] (default) | controller; Barrier `Disable()` at the end of the motion (collision) |
 | 16 | Machine working loop | on use: rotor 360 deg/s, LED strip panner 1 tile/s, door closes 250 ms, "2/3" sign rolls; idle: rotor 20 deg/s (default) | idle = material; working = controller Loop, stopped by Verse at done |
 | 17 | Conveyor | stripe panner speed = walker speed, 1 m/s (default) [ref:object-design §2.5] | material panner (client); walkers = controller one-shot per lane segment, never per-tick MoveTo [web:anim2] |
-| 18 | Egg wobble and crack | rotation about the base, angle ramps 4 -> 8 -> 12 -> 15 deg while the half-period shrinks 220 -> 120 ms; 300 / 600 / 900 / 1200 ms by tier; shell 4-6 pieces out 40-80 cm + 30-90 deg in 250 ms EaseOut, then to 0.1 in 200 ms EaseIn, hide [ref:juice-craft §4.8; ref:object-design §2.2, §4; web:df-eggshake] | controller: one key list with growing amplitude (a ramp, never constant sine); shell pieces each own controller |
-| 19 | Reveal turntable | pet pops 0.05 -> 1.15 -> 1.0 in 200 ms, rises 20 cm, one 360 deg turn in 800 ms EaseInOut; Legendary+ 1.3x and hold 1 s, top tier hold 1.5-2 s [ref:juice-craft §4.8; ref:object-design §3] | controller; stand light strip = MI swap in tier colour |
+| 18 | Egg wobble and crack | **exact keys in [[reveal-choreography]] §2.1, §3.1** (the one source). Key numbers: roll about the base, angle grows, half-period shrinks to ~0.45x (A 110 -> 50 ms to 6 deg, 320 ms; B 120 -> 50 ms to 14 deg, 510 ms; C 100 -> 45 ms to 15 deg, 600 ms; S 140 -> 60 ms, 1,200 ms) [CODE in that file]; 4 shell pieces out 150 ms EaseOut, then to 0.1 in 120 ms EaseIn, hide | controller: the egg's lift + wobble = one key list (a ramp, never constant sine); shell pieces each own controller |
+| 19 | Reveal pop and turntable | **exact in [[reveal-choreography]] §3.1**: pop 0.05 -> 1.15 -> 1.0 x tier size in 120 + 100 ms; Rare / Epic look left-right (yaw +30, -60, +30 deg in 100 + 150 + 100 ms; a 360 in 300 ms was a whip); Legendary / Mythic 0.05 -> 1.43 -> 1.3 in 140 + 80 ms, held to 1,350 ms, settled x0.7692 in 200 ms after the cap; 1-in-10K+ turn 3 x 200 ms, unlock 2,800 ms | controller; the plinth ring (`M_TierLight`) = the stand's one tier light |
 | 20 | Base piece drop-in | footprint outline 150 ms; falls 150-300 cm in 300 ms EaseIn; squash (recipe 6); Dust Poof at landing; big modules 3 parts staggered 120 ms [ref:juice-craft §4.4] (default) | controller; one parked VFX Spawner per build spot; players out of the footprint first (moving collision [web:coll]) |
 | 21 | Leaderboard row move | row plate slides 400 ms EaseOut per place, rows swap, rank numeral bounces 1.08 [ref:juice-craft §4.15] | world: plate props with controller, names on Player Reference devices (verify they can move with the plate); HUD: text swap + bounce |
 | 22 | Trophy / pedestal rise | rises 120 cm in 600 ms EaseOut with 1.05 overshoot, settles 150 ms, then idle spin 20 deg/s [audit 27] (default) | controller rise; material spin after |
@@ -191,11 +193,13 @@ native damage numbers (verify). **Possible, though the skill said no:** own anim
 
 ```verse
 # STRUCTURE, NOT COMPILED. Names from Epic's prop-animation pages [web:anim2; web:anim5; web:anim6].
-using { /Fortnite.com/Devices; /Fortnite.com/Devices/CreativeAnimation }   # path as on [web:anim2]
-using { /UnrealEngine.com/Temporary/SpatialMath; /Verse.org/Simulation }
+using { /Fortnite.com/Devices }                                # one using per path (owner style)
+using { /Fortnite.com/Devices/CreativeAnimation }              # path as on [web:anim2]
+using { /UnrealEngine.com/Temporary/SpatialMath }
+using { /Verse.org/Simulation }
 juice_kit := module:
     # One key. Scale is multiplicative to the current scale [web:anim5].
-    Key<public>(Up:float, Scale:vector3, Seconds:float, Ease:InterpolationTypes):keyframe_delta =
+    Key<public>(Up:float, Scale:vector3, Seconds:float, Ease:cubic_bezier_parameters):keyframe_delta =   # InterpolationTypes is a module, not a type [reveal-choreography §5]
         keyframe_delta:
             DeltaLocation := vector3{X := 0.0, Y := 0.0, Z := Up}
             DeltaRotation := IdentityRotation()                    # (verify in digest)
@@ -205,7 +209,7 @@ juice_kit := module:
     Uni<public>(S:float):vector3 = vector3{X := S, Y := S, Z := S}
     Play<public>(Prop:creative_prop, Keys:[]keyframe_delta)<suspends>:void =
         if (Anim := Prop.GetAnimationController[]):
-            Anim.SetAnimation(Keys, ?Mode := animation_mode.OneShot)   # animation_mode (verify in digest)
+            Anim.SetAnimation(Keys, ?Mode := animation_mode.OneShot)   # OneShot / PingPong / Loop confirmed; always pass the mode
             Anim.Play()
             Anim.MovementCompleteEvent.Await()                         # API spelling; fires for OneShot only [web:ac-api]
     # Recipe 4: pop-in. Prop placed at full scale, hidden.
@@ -214,7 +218,7 @@ juice_kit := module:
         Prop.Show()                                                    # also re-enables collision [web:prop-api]
         Play(Prop, array{
             Key(0.0, Uni(23.0), 0.12, InterpolationTypes.EaseOut),     # 0.05 -> 1.15
-            Key(0.0, Uni(0.870), 0.10, InterpolationTypes.EaseInOut)}) # 1.15 -> 1.0
+            Key(0.0, Uni(0.8696), 0.10, InterpolationTypes.EaseInOut)}) # 1.15 -> 1.0
     # Recipe 20: drop-in. Prop placed at its final spot, hidden; lifted first.
     DropIn<public>(Prop:creative_prop, Poof:vfx_spawner_device, Thud:audio_player_device)<suspends>:void =
         Play(Prop, array{Key(250.0, Uni(1.0), 0.01, InterpolationTypes.Linear)})
@@ -257,10 +261,7 @@ values (default) from [ref:juice-craft §4] unless tagged.
 | Stat up / "+1" rep (T1) | rep sound, pitch climbs with the streak, reset after 1 s idle | "+1" at the body, summed per 0.5 s [ref:training-plus1 §3]; stat rolls | stat pops 1.2 in 150 ms with the delta | the proxy object changes (treadmill stripe, backpack size) | recipes 4, 11, 12 |
 | Level up (T2) | 3-note rising stinger | level number 1.0 -> 1.35 Back out, colour step; XP bar swipes empty in 200 ms and refills the overflow | 600-2000 "LEVEL 12 - +10 % SPEED" HUD Message Zoom 2 s; Small accolade at most every few min | the unlock appears (door opens, pad lights) | recipes 15, 25; [web:hudmsg] |
 | Rebirth (T3) | -10 s: bar pulses every 2 s, machine light on; t 0 whoosh rising 600 ms | 0-600 base objects sink in a wave, 40 ms per item, 200 ms EaseIn each; 600-900 silence and stillness | 900-1300 deep chord, "x2.5 CASH" world text 0 -> 1.3 -> 1.0, HUD multiplier rolls; 1300-3000 first slot drops back in with the new trim; celebration pose (offer only, [[fortnite-fit]] §4); server line for notable counts | base trim material = rebirth tier | recipes 4, 20, 24; first buys of the new run land in 2-3 s |
-| Hatch Common / Uncommon (T1) | dip + click | wobble 300 ms; crack, shell pops off 150 ms | pet pops 200 ms, label pops; index "+1 / 171" | pet hops to its pedestal | recipes 18, 19; total <= 1 s |
-| Hatch Rare / Epic (T2) | same | wobble ramp 600 ms; crack light in tier colour at the end; tier stinger | label in tier colour, one spin | pedestal strip in tier colour | total ~1.5 s |
-| Hatch Legendary / Mythic (T3) | same | 0-600 ms wobble ramp, the crack light stepping through the tiers to the true one inside its last 400 ms (100 ms and +1 pitch per step, <= 4 steps); 600-800 silent hold | 800-950 shell pops off; 950-1150 pet pops to 1.3x; held at 1.3x to 1500, then "NEW!" and Small accolade with control back | pedestal + server line | sum 600 + 200 + 150 + 200 + 350 = 1500 ms (calc) = the cap of [ref:game-feel-rules §3]; never show a higher tier and retract [web:clark09] |
-| Hatch 1-in-10K+ (T3) | same | ramp 1200 ms + 300 ms silent hold; final step to the galaxy material | shell 150 + pop 200 ms (full size at ~1850 ms), held to the 2.5-3 s total (~0.65-1.15 s, calc); Large accolade; "X hatched a SECRET (1 in 2M)!" | world pedestal / board | total 2.5-3 s; auto-hatch: low tiers in parallel in 300-500 ms, only Rare+ interrupts [ref:rng-roll §3] |
+| Hatch / crack / open / roll / lane spawn (T1-T3) | press click + lift 8-15 cm | accelerating wobble; B shows the true tier colour at 515 ms, C / S climb upward through the colours and stop at the truth, then a silent hold | burst, creature pop, tier stinger; HUD tier line (B+), server line + accolade (C / S) | creature walks to its slot (its slot prop pops), then the egg regrows on the empty plinth | **all frame-exact in [[reveal-choreography]]**: `T_free` A 800 / B 1,300 / C 1,350 / S 2,800 ms, next open + 620 (C / S + 820) (cap point + up to 120 ms press-to-eye <= the caps of [ref:game-feel-rules §3]); repeat, skip, multi and auto in its §4; never show a higher tier and retract [web:clark09] |
 | Place item (T1) | ghost snaps to the nearest slot, green / red outline, tick per slot change | drop 0.5 m in 150 ms EaseIn, squash 80 ms, settle 120 ms, soft thud | label stack pops, slot strip lights, "+X/s" delta; index ticks if new | slot filled | recipes 6, 8 |
 | Steal (T2) | hold-interact ~0.8 s with a rising tone [yt:dqBYjl6yUKk f3] | creature lifts overhead 200 ms EaseOut; HUD drops to carry state, "RUN!!" 1.5 s top-centre, never the centre box [yt:dqBYjl6yUKk f2] | delivered: drop-in on my pedestal + bigger sting, "STOLEN!" green 2 s; steal count ticks on the board | my base gains it | recipes 6, 20 |
 | Stolen from (T2) | the moment the hold starts: 2-note alarm to me, base warning light pulses (the fair warning) | - | loss: red pedestal outline + "STOLEN by {name}" world text 10 s, low sting, at once the revenge marker and a 60 s steal-back timer [ref:game-feel-rules §8] | empty pedestal | no full-screen red, no shake [ref:game-feel-rules §2, §11] |
@@ -383,13 +384,14 @@ best ("-0.4 s" green), a visible later section from a high point (next goal), a 
   every round win (element flash) [audit 10, 29].
 
 **Anticipation** - the half of juice we forgot [audit 39]:
-- Every random or timed reward has a 0.3-1.5 s build-up scaled by tier (wobble ramp, rising pitch, light steps, a
-  200-300 ms silent hold), honest, never staged [ref:juice-craft §5; web:clark09]; visible charge (pads count up,
+- Every random or timed reward has a build-up scaled by tier (wobble ramp, rising pitch, light steps, a 200 / 300 ms
+  silent hold for Legendary+ / 1-in-10K+), honest, never staged - exact per class in [[reveal-choreography]] §1
+  [ref:juice-craft §5; web:clark09]; visible charge (pads count up,
   crops grow in stages, a machine's ring fills).
 - Next goal always visible: the next price breathing, "Need $1.2K more", the next zone door, the pity bar ("Mythical
   Pity 174/11K" [yt:EFMYJnNBSHE f2]), the next leaderboard row.
 - Clocks: a countdown under 15 min always in view (event, restock, rare spawn) [ref:juice-craft §5]; the spawn arch's
-  light strip turns tier colour 1 s before a Rare+ walks out [ref:object-design §4].
+  light strip turns tier colour 1,000 ms before a Rare+ walks out (2,000 ms for 1-in-10K+) [[reveal-choreography]] §2.5.
 
 **Others' moments visible:** their drop-ins land in their bases, their hatch stinger is heard nearby (Audio Player at
 the stand, attenuation 4 m + 32 m [web:audio]), their rare is broadcast, their row climbs the board, their giant
@@ -402,7 +404,11 @@ creature crosses the map ("half the fun" [web:teknobird]).
 Lengths <= 0.5 s except stingers [ref:game-feel-rules §9] (default). **Pitch steps** by Audio Player Playback Speed
 [web:audio]: semitone ratio 2^(n/12) (calc) -> major-pentatonic ladder 0, 2, 4, 7, 9, 12 semitones = speeds 1.000,
 1.122, 1.260, 1.498, 1.682, 2.000 (calc); note that Playback Speed also shortens the sound (guess). One device per
-step, or a MetaSound preset with `PitchRandomSpread` for non-chain variety [web:metasound].
+step, or a MetaSound preset with `PitchRandomSpread` for non-chain variety [web:metasound]. **Reveal climbs** use one
+tier map in every container, on the same pentatonic scale shifted down: Common -5, Uncommon -3, Rare 0, Epic +2,
+Legendary +4, Mythic +7, Secret +12 = speeds 0.749, 0.841, 1.000, 1.122, 1.260, 1.498, 2.000 (calc), chimes <= 120 ms
+([[reveal-choreography]] §0, §3.3). The race-geode hit ladder (0 ... +12 in 8 steps, incl. +5 and +11) is a hit-count
+chain, not a tier map.
 
 | Cue | Length | Variants / pitch | Chain | Space / audience |
 |---|---|---|---|---|
@@ -416,8 +422,8 @@ step, or a MetaSound preset with `PitchRandomSpread` for non-chain variety [web:
 | Level up | 600 ms | 3-note rise | - | 2D |
 | Rep / training | <= 120 ms | 6 steps | climbs with the streak, reset after 1 s idle | 2D |
 | Coin arrival "tink" (HUD) | <= 80 ms | 3 variants | rides the pickup chain | 2D, me |
-| Hatch wobble click; crack | <= 80 ms; 200 ms | 3; 2 | one click per shake | spatial at the stand |
-| Tier stingers | 0.5 / 0.8 / 1.2 / 1.8 s | Rare, Epic, Legendary, Mythic / Secret own 2-note signature | - | spatial; top tier heard by all in range |
+| Hatch wobble click; crack | <= 80 ms; 200 ms | 2 alternating; 2 | one click per wobble extreme; the climb tones replace clicks on climb steps ([[reveal-choreography]] §3.3) | spatial at the stand |
+| Tier stingers | 0.5 / 0.8 / 1.2 / 1.8 / 1.8 s | Rare, Epic, Legendary, Mythic, Secret own signature; start at the burst, may ring past the stand unlock | - | spatial; top tier heard by all in range |
 | Rebirth whoosh + chord | 600 ms + 1 s | 1 | - | 2D me, spatial for others |
 | Steal hold tone; stolen alarm | 0.8 s rising; 2 notes 400 ms | 1; 1 | - | spatial; alarm to the victim only |
 | Kill sting; streak 3 / 5 / 10 | 300 ms; 0.6-1 s | 5 steps; 3 | +1 per elim this round | me only [audit 5] |
@@ -443,7 +449,7 @@ sequence-animated prop spiked ping to 120-300 ms [web:seq-ping]; a custom Niagar
 |---|---|---|
 | Animated actors near one player (~40 m view) | <= 30 | [ref:object-design §7] (guess) |
 | of these, permanently looping controller / sequence animations | <= 8; everything permanent goes to materials | (guess) |
-| One-shot animations per player event; mesh pools | <= 10 (8 coins + 2 labels); pool 8 per plot, 6 per stand | (guess); (default) |
+| One-shot animations per player event; mesh pools | <= 10 (8 coins + 2 labels); pool 8 per plot, 6 per shop stand; a reveal stand 7 ([[reveal-choreography]] §3.6) | (guess); (default) |
 | VFX bursts at once in view | <= 2; one parked spawner per stand / build spot | (guess) |
 | Verse loops | one 1 s economy ticker per server; roll-ups <= 20 SetText/s and <= 1.5 s per player; never per-tick MoveTo | [web:anim2] (guess) |
 | Cinematic sequences | <= 1 per player, T3 only; "Can Ever Affect Navigation" off; Instigator Only only from a pool of one device per player | [web:seq-ping; web:cine-bugs1] |
@@ -473,7 +479,7 @@ Every build before showing it: private code, fresh account, 60 fps capture **wit
 | 7 | Every purchase changes the world within 1 s, visible from 10 m without HUD | still pair per purchase type |
 | 8 | Every upgradable object shows its level in the world; every level / rank up unlocks something visible | walk the base; list levels 1-5 |
 | 9 | Nothing appears or disappears instantly | watch 10 appearances |
-| 10 | Reveals: >= 3 tiers distinct in length, sound and size; low <= 1 s, Legendary / Mythic <= 1.5 s, 2-3 s only for 1-in-10K+ tiers; honest anticipation | stopwatch 10 reveals [ref:game-feel-rules §3] |
+| 10 | Reveals: >= 3 tiers distinct in length, sound and size; low <= 1 s, Legendary / Mythic <= 1.5 s, 2.5-3 s only for 1-in-10K+ tiers; honest anticipation (climb only up, stops at the truth) | 0.25x replay of a 60 fps capture, frame-count per [[reveal-choreography]] §6 [ref:game-feel-rules §3] |
 | 11 | Idle (sims, tycoons, hubs, parkour; PvP: §6 PvP line): a 10 s no-input capture shows motion in every third of the screen; slow (>= 1.5 s), small, not in sync | capture [ref:juice-craft §8] |
 | 11b | Scope: nothing new visible (object, sign, light change, rim, world text, HUD transient) without his words or the genre's frames | list new visible things against the spec's sources |
 | 12 | Next goal visible in 10 of 10 random stills | [ref:game-feel-rules §12 #19] |
@@ -538,7 +544,8 @@ Old text quoted from the files as of 2026-12-03; where it wraps over two lines i
   build-up; every purchase changes something visible from 10 m within 1 s; >= 3 slow material motions in every still;
   repeated gains step up in pitch and reset when the chain breaks; something rewarding every N s per format and no
   dead run > 3 s in the first 5 min ([[juice-and-animation]] §0, §4, §6).`
-- **§9 tier table.** Old rows: `native only` / `one sound <= 0.5 s + one number or light` / `sound + one placed burst
+- **§9 tier table.** (Superseded for reveals: the applied game-feel-rules §9 row 3 caps Legendary / Mythic reveals at
+  1.5 s and allows no camera on reveals, [[reveal-choreography]]; this proposal is kept as history.) Old rows: `native only` / `one sound <= 0.5 s + one number or light` / `sound + one placed burst
   or emissive change + a 2 s line` / `burst + accolade + server line, <= 3 s; confetti once if asked`. New:
 
 | Tier | Events | Required | Allowed | Never |
@@ -612,7 +619,7 @@ dilation via sequence exists, per-hit hit-stop does not; character animation sin
 loop`, §4 `never more light` -> `an object-level light step (emissive 2 -> 4 for 0.5 s), never screen light` [audit
 19, 21]; [[design-gates]] gate 9: premium pass as a new step after step 3 (the speed numbers), not replacing step 2 (the HUD
 checklist) [audit 46]; [[systems/pet-egg-hatch]] §3 `rarity beam colour`
--> `a short emissive column mesh on the stand (<= 1 s)` [audit 42] and §6 `green beam` -> `green crack light`, pedestal pets idle-bob and hop 20 cm / 250 ms on
+-> `a short emissive column mesh on the stand (<= 1 s)` [audit 42] (superseded: the stand's one tier light is now the plinth ring `M_TierLight`, lit from the tell to `T_free` + 500, [[reveal-choreography]] §2.1) and §6 `green beam` -> `green crack light`, pedestal pets idle-bob and hop 20 cm / 250 ms on
 every collect [audit 35].
 
 ---
@@ -625,7 +632,7 @@ every collect [audit 35].
   `MovementCompleteEvent`, `InterpolationTypes`, `Pause`, `Show` confirmed on Epic's pages); whether a 0.05 scale key leaves collision artefacts on `creative_prop`.
 - **Ping:** how late a Verse dip feels at 60-100 ms (guess); whether Button / Trigger plays its own click [ref:game-feel-rules §13].
 - **Budgets** of §8 are guesses: profile a full 4-player base with all idle and event animations on Low.
-- **Per-player camera push** on a T3 reveal without a hitch; **character celebration** replication (v41.10) [web:charanim].
+- ~~Per-player camera push on a T3 reveal~~ withdrawn (owner taste: no camera device on reveals, [[reveal-choreography]] §1 rule 5); **character celebration** replication (v41.10) [web:charanim].
 - **Shake** is off by taste, not by an owner rule: if a T3 peak feels flat, show two variants [audit 50].
 - **Leaders' juice is unmeasured** (silent frames): one pass with sound on 3 leaders per family should replace these
   defaults [audit 41]; Playback Speed 2.0x may sound too thin -> cap the ladder at 9 semitones (1.682) (guess).

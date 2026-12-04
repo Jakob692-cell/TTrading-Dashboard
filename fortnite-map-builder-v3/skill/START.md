@@ -36,8 +36,9 @@ Graph-Farben: rot = Ablauf, orange = Formate, grün = Systeme, grau = Bilder.
 
 ## Wissen
 - [[retention-hooks]] - Halte-Mechaniken: Geheim-Ei mit Timer & Co., fertige Kombinationen pro Spielart, die Grenze zu Dark Patterns
-- [[object-design]] - Objekt-Design: wie Wesen, Eier, Podeste, Stände, Maschinen, Schilder und Seltenheiten aussehen (Größen, Farben, Material, Labels, Hatch-Animation, Brief-Vorlage)
+- [[object-design]] - Objekt-Design: wie Wesen, Eier, Podeste, Stände, Maschinen, Schilder und Seltenheiten aussehen (Größen, Farben, Material, Labels, Brief-Vorlage)
 - [[juice-and-animation]] - Premium-Gefühl: Feedback auf alles, Animations-Baukasten, Upgrade-Gefühl, die ersten 10 s / 60 s / 5 min, Sound-Kit, Premium-Check
+- [[reveal-choreography]] - Öffnen & Ziehen exakt: Ei, Geode, Truhe / Lucky Block, Roll, Lane-Spawn - Millisekunden-Timeline pro Seltenheit, Keyframes, Sound, VFX, HUD, Verse-Vorlage, Test
 - [[game-feel-rules]] - Spielgefühl für alle Formate: jede Eingabe belohnt, Thumbnail-Versprechen in 5 s, keine langen Wartezeiten, Test-Checkliste
 - [[design-gates]] - Die 10 Gates (1-8 vor dem Bau, 9 Prüfen, 10 nach Release), Launch-Latte, kurzer Gate-Log + Pitch-Vorlage
 - [[platform-data]] - Alle 286.156 Inseln in Zahlen

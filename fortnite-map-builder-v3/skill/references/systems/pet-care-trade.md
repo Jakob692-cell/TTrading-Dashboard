@@ -228,7 +228,7 @@ x2; **note** gate 7 group B: it must stay a bonus, never a penalty or a countdow
 | Time | Beat | System |
 |---|---|---|
 | 0-5 s | spawn on the home plot; a free starter egg on the crib: "Hatch!" | hatch |
-| 5-10 s | 1.5 s crack, baby pet on pedestal 1; bubble "HUNGRY" over it within 3 s | needs |
+| 5-10 s | 0.8 s class-A hatch ([[reveal-choreography]] §2.1), baby pet on pedestal 1; bubble "HUNGRY" over it within 3 s | needs |
 | 10-20 s | bowl next to the pedestal: "Feed (3 s)"; coins fly; +1 age point | care station |
 | 20-50 s | bubble "SLEEPY" -> bed; **age up to YOUNG** (glow, size step, sound) inside 60 s | age |
 | 1-3 min | first Basic Egg; two pets ask for the same need, one press serves both | eggs, care |

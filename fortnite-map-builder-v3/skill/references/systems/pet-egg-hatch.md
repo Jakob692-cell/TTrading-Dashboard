@@ -5,7 +5,8 @@
 > differs from the base architecture in [[systems/collection-sim]] (profile, economy tick, clocks, codes, HUD ring,
 > live show): **eggs as the source, hatch odds, pets that boost, fuse / variants, the index**. The why and the leader
 > numbers are in [[formats/brainrot_sims]]; Fortnite fit in [[fortnite-fit]]. How an egg and its reveal look:
-> [[object-design]] §2.2, §3, §4; reveal lengths: the one rule of [[game-feel-rules]] §3.
+> [[object-design]] §2.2, §3; the reveal itself (timelines, keys, sounds, HUD, repeat / skip / multi / auto, Verse):
+> [[reveal-choreography]]; reveal lengths: the one rule of [[game-feel-rules]] §3.
 >
 > **Every egg or hatch answer states the money line once** (§9, [[systems/sim-monetization]] §9): a paid egg is a
 > paid random item - odds shown at the stand before purchase, `PaidRandomItem`, blocked for restricted players,
@@ -76,7 +77,7 @@ COLLECTION or Steal An Egg 1:1 (rule 1.6, and the owner's BSE port ended at FFS 
 |---|---|---|---|
 | 1-2 | Profile, currency, income | as [[systems/collection-sim]] §1 rows 1-2 | yes |
 | 3 | Egg stands + egg tables | where pets come from; price, odds list per egg | yes (3 eggs in zone 1, 2 per later zone) |
-| 4 | Hatch moment | the <= 1.5 s reveal in rarity colour (2.5-3 s only for 1-in-10K+, [[game-feel-rules]] §3) | yes (it is the toy) |
+| 4 | Hatch moment | the class timeline of [[reveal-choreography]] §2.1: stand free at 0.8 / 1.3 / 1.35 s (Common-Uncommon / Rare-Epic / Legendary-Mythic; the egg regrows after the walk, next hatch at 1.42 / 1.92 / 2.17 s), 2.8 s only for 1-in-10K+ ([[game-feel-rules]] §3 caps) | yes (it is the toy) |
 | 5 | Pet catalogue + rarity | species, tier, boost values | yes (6+ tiers, 24+ species) |
 | 6 | Inventory + storage cap | own, sort, delete / sell for coins | yes (cap visible: "37/50") |
 | 7 | Equip team + boosts | the best N pets multiply coins / luck | yes (auto-equip best) |
@@ -147,7 +148,7 @@ Rows not listed (session, world ring, collect pad, clocks, codes, daily, leaderb
 | System | Carried by | Verse needed for | Lesson / limit |
 |---|---|---|---|
 | Egg stand | a stand prop + Button (interact "Hatch 1 - 250") or Conditional Button; odds board as world text above the stand | price check, weighted roll, pity | world odds board ("Common 60 % ... 1/1,000") like MONSTER COLLECTION's pool board [yt:dWKgZ3UxJos f1] |
-| Hatch moment | egg prop at the stand, **VFX Spawner** + **Audio Player** pre-placed per stand, a short emissive column mesh on the stand in tier colour (<= 1 s); HUD Message for the name | which effect per tier | native "chest opening" is already the hatch [ref:roblox-method.md §2 table]; no full-screen cutscene; parked effects, no runtime spawning |
+| Hatch moment | egg prop at the stand, **VFX Spawner** + **Audio Player** pre-placed per stand, the plinth ring as the stand's one tier light (`M_TierLight`), 4 pre-cut shell pieces, a pooled Reveal prop; HUD Message for the name ([[reveal-choreography]] §3.6 device list) | which effect per tier: [[reveal-choreography]] §2.1 | native "chest opening" is already the hatch [ref:roblox-method.md §2 table]; no full-screen cutscene; parked effects, no runtime spawning |
 | Server callout | HUD Message to all for Legendary+ ("X hatched a MYTHIC!") | tier check | status visible to strangers [ref:roblox-method.md P8] |
 | Pet inventory / equip | a stall or hotbar item opens a centred modal (cards, lock, delete, "Equip best") | stacks, sort, auto-equip | menu only on purpose; auto-equip best by default [web:ps99-slots], [ref:simulator-design.md §2] |
 | Equipped team (visual) | **pedestals around the player's home plot** show the equipped pets as parked props; one shared vault of hidden props per species | which prop goes where | no per-tick followers: BSE needed `SetGlobalTransform` per tick and froze clients; `SetOrigin` was not drawn [ref:fortnite-fit.md §4] |
@@ -172,7 +173,7 @@ Keep `sim_profile_store`, `sim_economy`, `sim_clock`, `sim_codes`, `sim_hud`, `s
 |---|---|---|---|
 | `pet_catalogue` | species rows: id, name, tier, boost type + value, prop id, egg membership | - | - (content of each update) |
 | `egg_tables` | per egg: price, weighted rows, pity line, shown odds text (generated from the same weights) | - | - |
-| `pet_hatch` | roll (luck, pity, event multiplier), multi-hatch, auto-hatch while inside the stand zone | stand buttons, zone enter / leave | Pets, Pity, TotalHatched, IndexBits |
+| `pet_hatch` | roll (luck, pity, event multiplier), multi-hatch, auto-hatch while inside the stand zone (reveal playback, multi stagger and auto cycle: `reveal.verse`, [[reveal-choreography]] §4-5) | stand buttons, zone enter / leave | Pets, Pity, TotalHatched, IndexBits |
 | `pet_incubator` | timed eggs, offline completion, claim | join, incubator triggers | Incubators, Pets |
 | `pet_team` | equip / auto-equip, boost sums (coins, luck, speed), pedestal visuals | inventory changes | Equipped; boost values for `sim_economy` |
 | `pet_fuse` | fuse rules, variant up, locks | fuse button + modal | Pets, IndexBits |
@@ -196,7 +197,7 @@ Rarity tiers and colours: as [[systems/collection-sim]] §5. Pet-specific values
 | Egg | Price | Odds Common / Uncommon / Rare / Epic / Legendary / Mythic | Hatch |
 |---|---|---|---|
 | Starter (free once at spawn) | 0 | guaranteed Uncommon | instant |
-| Basic Egg | 50 coins | 60 / 25 / 10 / 4 / 0.9 / 0.1 % | instant, 1.5 s reveal |
+| Basic Egg | 50 coins | 60 / 25 / 10 / 4 / 0.9 / 0.1 % | instant; reveal by class ([[reveal-choreography]]: 0.8 / 1.3 / 1.35 s) |
 | Spotted Egg | 400 | 45 / 30 / 16 / 7 / 1.8 / 0.2 % | instant |
 | Nest Egg (incubator) | 2,500 | 0 / 40 / 35 / 18 / 6 / 1 % | 5 min (first), later 1-8 h |
 | Event Egg | event currency | event species only, top tier 1/1,000-1/10,000 | 20 min - 2 h |
@@ -239,7 +240,7 @@ luck event 10-15 min every hour; boss event every 2-4 h; admin show weekly; incu
 | Time | Beat | System |
 |---|---|---|
 | 0-5 s | spawn on the home plot, one free Starter Egg on the nest in front: "Hatch!" | hatch |
-| 5-10 s | 1.5 s crack, green crack light, pet appears on pedestal 1 (pedestal pets idle-bob and hop 20 cm / 250 ms on every collect), auto-equipped; "+15 % coins" floats | hatch, team |
+| 5-10 s | the 0.8 s class-A hatch (guaranteed Uncommon: no tell, no climb; the green creature and its pop + tick sound say the tier), pet appears on pedestal 1 (pedestal pets idle-bob and hop 20 cm / 250 ms on every collect), auto-equipped; "+15 % coins" floats | hatch, team |
 | 10-30 s | three coin piles between home and the Basic Egg stand; pickaxe them, coins fly to the HUD | breakables |
 | 30-60 s | first Basic Egg (50); second pet on pedestal 2; first collect at the home pad | stands, display |
 | 1-3 min | 4-6 more hatches; pity counter seen on the stand; someone's MYTHIC callout on screen | luck, callout |
@@ -299,7 +300,7 @@ random item: item list with percentages, `PaidRandomItem` flag, blocked for rest
 a luck spin (rule 4.4.15) [ref:roblox-method.md §6], [ref:fortnite-fit.md §5]. Sell what MONSTER COLLECTION sells
 instead - permanent passes, no randomness: coins x2 (250 V), auto-collect (100 V), a fixed item pack (150 V), drop
 rate x2 (400 V), welcome-back reward x2 (200 V) [yt:dWKgZ3UxJos f3]. Here: x2 coins, +1 equip slot, +2 incubators,
-faster hatch animation, auto-hatch pass, cosmetic pedestal skins. Paid luck boosts touch odds: do NOT sell them at launch (conflicts with collection-sim §9 "nothing paid near a luck spin";
+auto-hatch pass, cosmetic pedestal skins (no "faster hatch animation": repeat and skip are free, [[reveal-choreography]] §4). Paid luck boosts touch odds: do NOT sell them at launch (conflicts with collection-sim §9 "nothing paid near a luck spin";
 whether a hatch counts as a luck spin under rule 4.4.15 is (verify)); if added later, flag "Consequential to Gameplay". Monetize after the gate passes.
 
 ---

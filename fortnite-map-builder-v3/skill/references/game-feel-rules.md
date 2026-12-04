@@ -118,7 +118,7 @@ jump keep their **native** answer, and Verse results (buy, hatch, collect) land 
 | Buy / upgrade | dip + 2-note chime + price flips, "-$X" red | the bought thing drops or pops in (squash, Dust Poof) | it starts working, "+X/s" delta, next price pulses | hidden prop + animation_controller, parked VFX Spawner, Audio Player | no dialog; changes the world within 1 s |
 | Cannot afford / locked | error sound + price red | - | - | Audio Player, Verse UI | no dialog, no shop popup |
 | Collect pad | collect sound | "+$16.2K" roll-up | cash counter lands with a tick | Trigger, Verse UI | one line |
-| Hatch / roll / reveal | open sound | crack / beam 1-1.5 s, tier colour | tier name + world label; Legendary+ goes to L4 | VFX Spawner (placed, burst), Audio Player, HUD Message | see §3 (Common / Uncommon <= 1 s, Rare-Mythic <= 1.5 s, 2.5-3 s only 1-in-10K+), skip setting [ref:rng-roll.md §3] |
+| Hatch / roll / reveal | open sound | wobble + crack, tier light in tier colour (never a beam) [[reveal-choreography]] | tier name + world label; Legendary+ goes to L4 | VFX Spawner (placed, burst), Audio Player, HUD Message | see §3 (Common / Uncommon <= 1 s, Rare-Mythic <= 1.5 s, 2.5-3 s only 1-in-10K+), skip setting [ref:rng-roll.md §3] |
 | Item granted (Pillars) | icon flips to the item | auto-equip in quickbar | countdown restarts | Item Granter, Timer, HUD widget | no VFX [ref:pillars.md §8] |
 | Round won | native slow motion + victory | accolade (Large) | winner 2 s + score 1.5 s | island settings, Accolades | ~5 s in total; own win sting; placement line for everyone; one placed burst by default, ask only about strong or continuous effects |
 | Round lost | native screen | stat or "+score" of the match | next countdown | Score Manager, HUD Message | a consolation number every round (section 5) |
@@ -142,18 +142,23 @@ jump keep their **native** answer, and Verse results (buy, hatch, collect) land 
 | Lobby / vote / draft | 0 between rounds | map vote <= 6 s; pre-round <= 15 s; loadout room only once per session | never a lobby, shop or draft between every round [ref:boxpvp.md §12] |
 | Menu | <= 3 presses to buy / equip / teleport | opens only on the player's action, red X | Verse UI, hotbar item [web:rbx-ux] |
 | Title card / cutscene | <= 2-3 s, skippable from the second time | none in PvP | HUD Message 2 s; no Cinematic Sequence in the loop |
-| HUD message on screen | <= 2 s | event start banner 3 s | HUD Message display time (default 5 s) |
+| HUD message on screen | <= 2 s | event start banner 3 s | HUD Message display time (default 5 s, verify; or `SetDisplayTime` from Verse) |
 | Victory presentation | ~5 s total | - | native round end [ref:owner-preferences.md §6] |
-| Hatch / roll / catch reveal (**the one reveal rule**; every other file links here) | Common / Uncommon <= 1.0 s; Rare / Epic <= 1.5 s; Legendary / Mythic <= 1.5 s | 2.5-3 s only for 1-in-10,000+ tiers; measured from the press to the creature at full size; the walk to its slot comes after, with control back; auto / multi-open once learned | VFX Spawner + Audio Player |
+| Hatch / roll / catch reveal (**the one reveal rule**; every other file links here) | Common / Uncommon <= 1.0 s; Rare / Epic <= 1.5 s; Legendary / Mythic <= 1.5 s | 2.5-3 s only for 1-in-10,000+ tiers; measured from the press to the **cap point**: the end of the creature's pop (Common-Epic) or the end of its peak hold / showcase (Legendary+), the same definition as [[reveal-choreography]] §0; the walk to its slot comes after, with control back; auto / multi-open once learned | VFX Spawner + Audio Player |
 | Grow / craft / cook timer (first 10 min) | <= 8-60 s per item | longer timers only after 10 min and always in parallel | Timer device |
 | Purchase gap (sims, first 10 min) | <= 60-90 s | - | price curve [ref:collection-sim.md §5] |
 | Forced wait (warm-up, energy, freeze) | 0 in the first 10 min | "BRAIN FREEZE" (Eat the Ice Cream): 12.3 min per session, D1 5, the weakest of its cluster [ref:animals_evolution.md §2; api] | - |
 
 **A reveal is a timeline that adds up.** Write each step with start and end in ms; steps that overlap run inside
-another step (the tier-colour climb inside the wobble), never after it; the end of the step where the creature
-reaches full size is <= the cap. Worked sums from [[juice-and-animation]] §3: Legendary / Mythic 600 wobble (climb in
-its last 400) + 200 silent hold + 150 shell + 200 pop + 350 hold at 1.3x = 1500 ms; "NEW!" and the accolade come with
-control back. Common <= 1 s: 300 wobble + 150 shell + 200 pop = 650 ms (calc).
+another step (the tier-colour climb inside the wobble), never after it; the cap point (end of the pop, or of the
+peak hold for Legendary+) is <= the cap. **The frame-exact timelines, keys and cues live in [[reveal-choreography]]**
+(the one source); its sums, in server ms, with a press-to-eye delay of 50-120 ms budgeted inside the cap (cap point
++ 120 <= cap): Common / Uncommon 100 lift + 320 wobble + 220 pop (cap point 640) + 160 hop = 800; Rare / Epic 120 +
+510 + 100 hold + 220 pop (cap point 950) + 350 look left-right = 1,300; Legendary / Mythic 150 lift + 600 wobble
+(climb on its last extremes) + 200 silent hold + 220 pop + 180 hold at 1.3x = 1,350 (cap point); 1-in-10K+ 2,800
+(calc). The server line and the accolade come with control back; the creature walks to its slot (400 ms, C / S after
+a 200 ms settle) and only then does the egg regrow, so the stand takes the next open at 1,420 / 1,920 / 2,170 / 3,620
+(calc).
 
 **Make unavoidable waits feel short** [web:maister; web:nng-resp]:
 - **Occupy it:** build in the cage during the countdown, warm-up targets in the lobby, emotes, a jump course beside
@@ -309,8 +314,8 @@ when intensity scales with importance; juice dosage follows an inverted U - none
 |---|---|---|---|---|
 | 0 native verbs | shoot, hit, build, edit, jump | native answer untouched | own kill sting (tier 1) | anything over native hit / build feedback |
 | 1 every custom input, frequent result | press, pickup, collect, buy, place, rep, checkpoint, item grant | motion of the touched thing (60-200 ms) + sound (variants, pitch chain) + a number that rolls or pops; gains fly to their counter (1-8 meshes / icons <= 700 ms) | element flash <= 150 ms | particles per pickup, continuous particles, centre popups, screen effects |
-| 2 milestone | upgrade, level / rank up, zone, Rare / Epic reveal, steal delivered, round win, final 2 | 1-2 s sequence: anticipation, impact, number, world change, one top-centre line <= 2 s (HUD Message Zoom / Bounce) | one placed object-shaped burst; object light step; character pose (offer only) | screen flash, shake, blur, bloom, rays |
-| 3 peak | Legendary+, rebirth, record, #1, victory | <= 1.5 s for Legendary / Mythic reveals; 2.5-3 s for 1-in-10K+ reveals, rebirth, record, victory: ramped anticipation, 200-300 ms hold, object pop to 1.3x, own stinger, world change others see, accolade, server line | one placed burst; native slow motion; camera push (verify) | rays, vignette, bloom, flash; shake off by default (taste, guess); no time dilation beyond the native round end |
+| 2 milestone | upgrade, level / rank up, zone, Rare / Epic reveal (<= 1.5 s, §3), steal delivered, round win, final 2 | 1-2 s sequence: anticipation, impact, number, world change, one top-centre line <= 2 s (HUD Message Zoom / Bounce) | one placed object-shaped burst; object light step; character pose (offer only) | screen flash, shake, blur, bloom, rays |
+| 3 peak | Legendary+, rebirth, record, #1, victory | <= 1.5 s for Legendary / Mythic reveals; 2.5-3 s for 1-in-10K+ reveals, rebirth, record, victory: ramped anticipation, 200-300 ms hold, object pop to 1.3x, own stinger, world change others see, accolade, server line | one placed burst; native slow motion and camera push (verify) only for rebirth, record and victory - reveals: none of these, the object in the world is the stage ([[reveal-choreography]] §1 rule 5) | rays, vignette, bloom, flash; shake off by default (taste, guess); no time dilation beyond the native round end |
 
 - **Sound first, it is the cheapest juice:** short (<= 0.5 s), in a band distinct from gunfire, "apparent but not
   distracting"; 2-3 variants for any sound heard every few seconds (guess); a rising pitch for chains (5-8 steps by Audio Player Playback Speed or pre-pitched files; ladder in [[juice-and-animation]] §7); in parkour one step sound per material, changed with object and colour every 8-30 steps

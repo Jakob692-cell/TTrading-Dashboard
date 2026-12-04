@@ -255,7 +255,7 @@ Legendary+ is in your stock); night 5 min of every 20 (sky only). Spacing check 
 | 5-6 min | first Rare (Glowtoad 3,500) from the guaranteed first-visit stock; daily Epic seed claimed, planted: "Ready in 7:58" | stall, H4 | a long timer runs in parallel |
 | 7-8 min | rain window (if the grid falls here; otherwise the next one by minute 22): sky turns, players run to plant | H2 | something happens to me every 6-30 s |
 | ~7-9 min | row 4 ($8,000); income ~$100-250/s | rows | numbers move every second |
-| ~10 min | first Epic grows (Voltbloom, $150/s); feed "Leo grew a LEGENDARY Stormhorn"; rebirth bar 3 % | grow, feed | Epic reveal 1.5 s, Legendary+ to the feed |
+| ~10 min | first Epic grows (Voltbloom, $150/s); feed "Leo grew a LEGENDARY Stormhorn"; rebirth bar 3 % | grow, feed | Epic reveal 1.3 s (class B, [[reveal-choreography]]), Legendary+ to the feed |
 | leaving (~20 min) | visible: a Legendary "Ready in 24:10", "STORM IN 1:12:40", rebirth 35 %, Stardust 3/5, "Your plot grows while you're away (8 h)", "DAILY SEED tomorrow" | come-back | >= 3 come-back reasons on screen |
 
 No tutorial panel. Floor text "WALK TO PLANT" on every row, "COLLECT" on the pad, "SEEDS" on the stall.
@@ -272,7 +272,7 @@ No tutorial panel. Floor text "WALK TO PLANT" on every row, "COLLECT" on the pad
 | 16 | Waits occupied | every grow timer runs in parallel with something to do; nothing blocks the player |
 | 17 | Fixed beat | cash moves every 1 s from second 14 |
 | 20 | Goal distance | purchase gap <= 60-90 s in the first 10 min (economy run: max 73 s) |
-| 22 | Reveal tiers | Common-Rare <= 1 s pop, Epic and Legendary <= 1.5 s, Star (1-in-10K+) 2.5-3 s with server line ([[game-feel-rules]] §3); >= 3 visibly different tiers |
+| 22 | Reveal tiers | Common / Uncommon <= 1 s (0.8), Rare / Epic 1.3 s, Legendary / Mythic 1.35 s, Star (1-in-10K+) 2.8 s with server line ([[reveal-choreography]] §0 and its grow substitution in §2.3; caps of [[game-feel-rules]] §3); >= 3 visibly different tiers |
 | 23 | Odds and pity | stall board odds = rolled odds; Starfall odds on the tower; Legendary pity "5/8" on the stall |
 | 24 | Broadcasts | Legendary+ / Prism / Charged / Star only, <= 1 per 30 s, 3 s |
 | 28 | Lost progress | the only loss is a carried Star Seed (not yet yours); plot contents can't be taken; rejoin keeps all |

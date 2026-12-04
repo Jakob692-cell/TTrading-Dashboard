@@ -125,7 +125,7 @@ Player = 192 cm, grid 512 cm, polys = Epic LOD0 maxima by class [web:epic-ready]
 - **Size:** carried 80-120 cm (0.5x player; dqBYjl6yUKk f2 shows the carried egg as a small item with a pink tether behind the runner, NOT overhead - carry style and size (verify)) [yt:dqBYjl6yUKk f2]; landmark egg 160-220 cm on a
   40 cm plinth [yt:CSGtQe1oS50 f2]; pack 150 cm standing [yt:81mLo-bpOS8 thumb]; lucky block 90-130 cm cube (est).
 - **Shape:** closed round (egg) or square (block, pack) form, one bold 2-colour motif (3 spots, band, chevrons),
-  a visible seam where it opens; 4-6 pre-cut shell pieces for the reveal (§4).
+  a visible seam where it opens; 4 pre-cut shell pieces for the reveal ([[reveal-choreography]] §2.1).
 - **Material / colour:** lacquer r 0.35-0.45; tier colour on 60 % of the shell, white or charcoal on the rest; one
   emissive detail (spots, seam, star) at 2-4, slow pulse for Rare+ `0.6 + 0.4 sin(Time x 2)` (guess)
   [ref:roblox-look.md §3].
@@ -281,35 +281,28 @@ Mutations (Gold, Frost, Honey) are a separate MI layer on top of the tier, with 
 
 ## 4. Reveal / hatch / unbox sequences
 
-World-space, parked VFX Spawner + Audio Player per stand, no full-screen cutscene, no screen flash, no rays
-[ref:systems/pet-egg-hatch.md]. All timings (guess) from [ref:_design_notes/roblox-sims.md §4], tune with a stopwatch.
+**Moved 2026-12-04: every reveal timing, key, sound, VFX and HUD line now lives in [[reveal-choreography]]** (egg
+hatch, geode crack, chest, lucky block, card pack, roll, lane spawn; repeat / skip / multi / auto; the Verse template;
+QA). This section keeps only the look rules and the numbers that must match there.
 
-**Egg hatch (per stand), times in s from the press:**
-
-Compressed 2026-12-03 (round 3) to the one reveal rule of [[game-feel-rules]] §3, measured from the press to the end
-of step 5: Common / Uncommon <= 1.0 s, Rare / Epic <= 1.5 s, Legendary / Mythic <= 1.5 s, 1-in-10K+ 2.5-3 s. Step 7
-runs after the cap with control back. The longer first draft (Rare / Epic 2.0, Legendary 2.4, Mythic 3.0 s) is
-superseded.
-
-| step | Common / Uncommon | Rare / Epic | Legendary / Mythic | Exotic / secret (1-in-10K+) |
-|---|---|---|---|---|
-| 1 lift 20 cm, turn to player | 0.0-0.1 | 0.0-0.15 | 0.0-0.15 | 0.0-0.3 |
-| 2 shakes (5 / 8 / 12 deg), one click each | 2 shakes to 0.35 | 3 shakes to 0.7 | 3 shakes to 0.7 + silent hold 0.2 to 0.9 | 3 shakes + 0.3 silent hold, stand light strip steps through the tiers, to 1.5 |
-| 3 tier ring pulse on plinth (emissive 2-3) | - | 0.7 | 0.9 | 1.5 |
-| 4 shell splits into 4-6 pieces, drop and fade 0.4 s | 0.35 | 0.7 | 0.9 | 1.5 |
-| 5 creature scales 0 -> 110 -> 100 % (Legendary+ pops to 1.3x of its tier size, then settles), one 360 deg turn | 0.4-0.9 | 0.75-1.4 | 0.95-1.5 | 1.6-2.8 |
-| 6 HUD Message: name in tier colour | 0.6 | 1.0 | 1.2 + server line | 2.0 + server line |
-| 7 walk / fly to slot (after the cap, control back) | 1.2 | 1.8 | 2.2 | 3.4 |
-
-Second press skips to step 6 after the first hatch of the session (guess); multi-hatch plays stands in parallel, the
-highest tier last (guess). Legendary+ adds a sound sting, a server HUD line and an object-level light step (emissive 2 -> 4 for 0.5 s), never screen light. Fit to [ref:game-feel-rules.md §3, §9]: reveal lengths are the one rule of game-feel §3 (above); Rare / Epic reveal = tier 2 (sound + one emissive change + a <= 2 s name line), Legendary / Mythic = tier 3 (own stinger after a 200 ms hold, object pop, server line, still <= 1.5 s; only 1-in-10K+ gets 2.5-3 s; the walk to slot is after the cap); no particles per pickup (tier 1), so the currency flight in §2.10 stays a mesh move.
-
-**Pack unbox:** pack tilts 15 deg (0.2 s), foil top peels (0.3 s), card rises 60 cm and flips 180 deg (0.5 s), tier
-frame colour shows on the flip, card shrinks into the collection wall (0.4 s): 1.4 s total, +0.6 s hold for
-Legendary+ (guess). **Lucky block:** squash 10 % (0.15 s), lid pops 40 cm, content rises and spins (0.6 s), block
-fades (0.3 s): 1.1 s (guess). **Lane spawn (steal sims):** the spawn arch's light strip turns tier colour 1 s before a
-Rare+ walks out; Legendary+ adds a HUD line "LEGENDARY on the lane" so the crowd forms (guess, the lane is the
-reveal in SAB / STB) [yt:ZqFgDAwthUM f1].
+- World-space only: parked VFX Spawner + Audio Player per stand, no full-screen cutscene, no camera device, no screen
+  flash, no rays or beams [owner]. The stand's **one tier light** is the plinth ring (`M_TierLight`: `TierColor`,
+  `Glow`); "crack light", "stand light strip", "ring pulse", "emissive column" and "beam" in older notes all mean it.
+- Reveal classes and stand unlock (`T_free`, server ms; cap point + up to 120 ms press-to-eye <= the cap of
+  [[game-feel-rules]] §3): A Common / Uncommon **800**; B Rare / Epic **1,300**; C Legendary / Mythic **1,350**; S
+  1-in-10,000+ **2,800** (its climb ends at the real label; Mythic steps add the gold galaxy layer, Secret the cyan
+  hue cycle, both as a material parameter).
+  Class by label, promoted to S by odds of 1 in 10,000 or rarer; a "Secret" label at better odds (e.g. 0.5 %) is C.
+- Egg: lift 8-15 cm, accelerating wobble about the base (A 4 keys to 6 deg, B 6 keys to 14 deg, C 8 keys to 15 deg,
+  S 12 keys), 4 pre-cut shell pieces fly out 150 ms and shrink 120 ms, the creature pops 0.05 -> 1.15 -> 1.0 x tier
+  size (C / S 0.05 -> 1.43 -> 1.3, held, settled after the cap), A hops, B looks left and right, then it walks to its slot
+  with control back and the egg regrows on the empty plinth (next open `T_free` + 620, C / S + 820). Tell: B shows the true colour at 515 ms; C / S climb upward through the tier colours on the last
+  wobble extremes and stop at the truth, then a silent hold (200 / 300 ms) before the burst.
+- Pack unbox and lucky block are variants of the chest and egg timelines ([[reveal-choreography]] §2.3); lane spawn:
+  the arch light strip shows the tier 1,000 ms (C climb, S 2,000 ms) before the unit appears, the walk is the
+  showcase ([[reveal-choreography]] §2.5) [yt:ZqFgDAwthUM f1].
+- Size at the peak: 1.3 x tier size means 1.43 x at the overshoot (calc): a Secret (x2.5) reaches ~4.3 m - plan the
+  stand's headroom ([[reveal-choreography]] §2.1).
 
 ![[10_bgsi_screen_egg_rays_rarity_vignette_J3FMWcgqyhk_f1.jpg|480]]
 *What we do not copy: screen-space egg, light rays, rainbow vignette. Keep the information (tier colour), drop the light show.*

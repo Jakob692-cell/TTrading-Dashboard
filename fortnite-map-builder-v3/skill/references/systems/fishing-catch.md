@@ -172,7 +172,7 @@ re-skinned; at most 6 reels running at once.
 ## 5. Numbers and curves (start values to tune)
 
 **Cycle time (default):** walk 0-5 s + cast 1 s + native bite wait (not controllable, measure: guess 3-8 s) + reel
-(Common / Uncommon land at once, Rare+ 2-4 s meter) + reveal 1.5 s = **one catch every 8-15 s**. Reference: Fisch's
+(Common / Uncommon land at once, Rare+ 2-4 s meter) + reveal by class (0.8 / 1.3 / 1.35 s, [[reveal-choreography]] with the fish-catch substitution of its §2.3) = **one catch every 8-15 s**. Reference: Fisch's
 fastest catch is 1.2 s + 6.8 s / (1 + progress speed) [web:rblxguide-fisch]; Catch and Tame commons 2-3 s, rarer ones
 longer [web:cat-guides].
 
@@ -265,7 +265,7 @@ Budget and layout as [[systems/collection-sim]] §7 ([[hud-budget]]). Difference
 - **top-right leaderboard:** Catches / Rebirths / Cash (as the leader) or Biggest catch instead of Catches.
 - **bottom-right:** weather or event + mm:ss (leader: "EVENT IN 14min" with an icon).
 - **while reeling** (<= 3 groups): the native meter, cash, key hint; leaderboard and boosts hidden.
-- **reveal:** in the world over the water (name, rarity, size, $/s); centred HUD Message only for Legendary+, 1.5 s. (Conflict: collection-sim §7 says "centre free"; prefer a world text for Legendary+ too, or accept as a 1.5 s transient exception.)
+- **reveal:** in the world over the water (name, rarity, size, $/s); Rare+ add the small top-centre tier line of [[reveal-choreography]] §3.5 (Legendary+ 2.0 s), never the centre box (owner taste; collection-sim §7 "centre free").
 - **world:** every water carries a sign (name, luck, odds, pity counter, bestiary n / N); the dock carries SELL,
   BAIT and the rod-shop arrow; the aquarium shows each tank's $/s; the weather board in the hub.
 - **hotbar:** rod, codes / bestiary book, base teleport; not 5 rods (one rod + tier number).

@@ -3,7 +3,8 @@
 > **Read when:** an "RNG", "roll for auras", "dice", "gacha", "luck" or Sol's-RNG-style game is pitched or built, after
 > gates 1-3 (`SKILL.md`) and together with gate 7 ([[roblox-method]]). This file covers only what differs from the base
 > architecture in [[systems/collection-sim]] (profile, economy tick, clocks, codes, HUD ring, live show) and from
-> [[systems/pet-egg-hatch]] (egg tables, hatch reveal, fuse, index). What it adds: **the roll as the main verb, the
+> [[systems/pet-egg-hatch]] (egg tables, fuse, index); the roll's reveal (tier ladder, timelines, keys, sounds, skip,
+> auto) is frame-exact in [[reveal-choreography]] §2.4. What it adds: **the roll as the main verb, the
 > 1-in-N ladder, luck stacking, bonus rolls, auto-roll, storage pressure, weather events and crafting from rolls**.
 > The why and the leader numbers are in [[formats/brainrot_sims]]; Fortnite fit in [[fortnite-fit]].
 >
@@ -69,7 +70,7 @@ different format: [[formats/pillars]]. Never port Sol's RNG, MONSTER COLLECTION 
 ```
       CLOCKS (weather / rift 10 min · pool rotation 30 min · potion timers · admin event · daily)
           v                    v                          v
- ROLL STATION ──roll (1 s)──> REVEAL (tier colour; rare = server callout) ──keep / auto-delete──> STORAGE (cap)
+ ROLL STATION ──roll (0.7-1.35 s)──> REVEAL (tier colour; rare = server callout) ──keep / auto-delete──> STORAGE (cap)
    ^   │  ^                                                                        │        │
    │   │  └── BONUS ROLL every 10th (x2) · PITY per tier · ROLL TICKETS (codes, quests)   │        └─3+ same─> FORGE
    │   v                                                                           v              (gear: luck,
@@ -83,7 +84,7 @@ different format: [[formats/pillars]]. Never port Sol's RNG, MONSTER COLLECTION 
 |---|---|---|---|
 | 1-2 | Profile, currency, income | as [[systems/collection-sim]] §1 rows 1-2 | yes |
 | 3 | Roll station + roll table | the verb: press, see the 1-in-N result | yes (it is the toy) |
-| 4 | Reveal + server callout | the 1 s moment; rare rolls shown to everyone | yes |
+| 4 | Reveal + server callout | the decelerating tier-ladder climb ([[reveal-choreography]] §2.4: stand free at 0.68 / 1.09 / 1.35 s, 2.8 s for 1-in-10K+); rare rolls shown to everyone | yes |
 | 5 | Result catalogue (1-in-N ladder) | what can be rolled, how rare, what it does | yes (12+ named steps from 1/2 to 1/100,000) |
 | 6 | Equip + effects | the best N results work: $/s at home, luck, roll speed | yes (auto-equip best) |
 | 7 | Storage + auto-delete | cap, lock, "delete below Rare" | yes (cap visible: "18/30") |
@@ -151,8 +152,8 @@ egg-stand, fuse and index rows as [[systems/pet-egg-hatch]] §3.
 |---|---|---|---|
 | Roll station | a ring on the floor in front of a big dice / altar prop: **Trigger** (or Mutator Zone) for "inside the ring", a **Button** with interact text "Roll"; the bar's Roll entry does the same | cooldown, roll, bonus counter | the hand: walk in, press interact - native [ref:fortnite-fit.md §6 C1 = 2]; no cursor click |
 | Auto-roll | same ring; a toggle in the bar ("Roll OFF / ON") as MONSTER COLLECTION shows [yt:l3s841mcGMg f1] | per-player loop at the cooldown while inside the ring | stops on leaving the ring; grants **no Accolades XP** (AFK rule) [ref:fortnite-fit.md §5]; Fortnite's idle kick and its timing (verify) |
-| Reveal | a reveal pedestal in front of the ring: parked result props swapped in, **VFX Spawner** + **Audio Player** per tier pre-placed; HUD Message one line "RARE - 1 in 64" | tier -> effect | 1 s for low tiers, 2-3 s for 1/10,000+; Sol's RNG lets players skip animations below a chosen rarity [web:ath-sols]: copy the idea as a setting |
-| Big-roll moment (optional) | **Fixed Point / Orbit camera** device for 2 s on 1/100,000+ (verify options) | trigger by tier | never on low tiers; test that it cannot trap the player |
+| Reveal | a reveal pedestal in front of the ring: parked result props swapped in, **VFX Spawner** + **Audio Player** per tier pre-placed; HUD Message one line "RARE - 1 in 150" | tier -> effect | class by 1 in N: < 100 = A (0.68 s), 100-999 = B (1.09 s), 1,000-9,999 = C (1.35 s), >= 10,000 = S (2.8 s) ([[reveal-choreography]] §0, §2.4); Sol's RNG lets players skip animations below a chosen rarity [web:ath-sols]: here repeat forms + skip of [[reveal-choreography]] §4 |
+| Big-roll moment | the class-S timeline (2.8 s, ladder to the top segment, 300 ms silent hold, turn) - **no camera device**: withdrawn 2026-12-04, the owner rejects cutscenes ([[owner-preferences]] §8) | class S | the world pedestal is the stage |
 | Server callout | HUD Message to all ("<name> rolled ECLIPSE - 1 in 250,000"); world board "BEST ROLLS TODAY" via Player Reference | tier threshold | status visible to strangers [ref:roblox-method.md P8]; names via Player Reference only |
 | Equip / display | home pedestals show the equipped results as parked props; equipped boosts as floating clovers | effect sums | no per-tick followers ([[systems/pet-egg-hatch]] §3: BSE froze clients) |
 | Aura on the body | **not** at launch: a VFX that follows a player (verify in digest) is the C4 risk; spike-test as in §8 step 6 | follow logic | if it fails, the aura lives on the pedestal and in the leaderboard column "Best 1/250K" |
@@ -176,7 +177,7 @@ Keep `sim_profile_store`, `sim_economy`, `sim_clock`, `sim_codes`, `sim_hud`, `s
 | `rng_luck` | the luck stack: gear, potions, weather, rebirth, bonus roll; one `GetLuck(Player)` | boost changes, clock | - (read by `rng_roll`, shown by `sim_hud`) |
 | `rng_roll` | cooldown, the roll, bonus counter, pity, tickets | ring button, bar, `rng_auto` | Results, PityCount, TotalRolls, BestRollN |
 | `rng_auto` | one loop per player in the ring; start / stop | ring enter / leave, toggle | AutoRollOn |
-| `rng_reveal` | tier -> pedestal prop, VFX, sound, callout threshold, skip setting | `rng_roll` result | - |
+| `rng_reveal` | 1-in-N -> class, plays the ladder + pedestal timelines of [[reveal-choreography]] §2.4 (template §5), callout threshold, repeat / skip | `rng_roll` result | - |
 | `rng_storage` | cap, lock, delete filter, storage-full stop | keep events, backpack modal | Results, DeleteBelowTier |
 | `rng_forge` | recipes, consume, gear grant | forge stall | Results, Gear |
 | `rng_weather` | event schedule, sky, server luck, event-only rows | Real Time Clock, Timers | server flags |
@@ -216,7 +217,9 @@ Good 1/5, Rare 1/16 [web:ath-sols checked]; the steps 1/64 ... 1/16,384, 1/350,0
 Rule: income per step grows ~2-4x while rarity grows ~3-4x, so a new personal best always pays; the rarest launch
 steps are about luck and status, not income.
 
-**Cooldown:** 1.0 s base (default; Sol's base value was not found), roll-speed gear and potions down to 0.4 s.
+**Cooldown:** 1.0 s base (default; Sol's base value was not found), roll-speed gear and potions down to 0.4 s. The
+effective cycle is never shorter than the reveal: max(cooldown, `T_free` + 220 ms) - with the repeat forms 0.44 s (A)
+/ 0.68 s (B) ([[reveal-choreography]] §4).
 Sol's speed potion -25 % for 30 s [web:gamezebo-potions checked], Eclipse device +50 % luck and -25 % cooldown [web:ath-sols checked].
 
 **Bonus roll:** every 10th roll x2 luck, counter under the Roll button ("x2 Luck Ready") [web:rblxguide-sols]; gear can
@@ -260,7 +263,7 @@ table one step up (a stage-3 roll cannot land below step 3).
 | Time | Beat | System |
 |---|---|---|
 | 0-5 s | spawn in the hub facing the big dice; floor ring "ROLL" 5 m away; board "RIFT in 12:30" | station, clock |
-| 5-15 s | first roll; 1 s reveal on the pedestal: "UNCOMMON - 1 in 4", auto-equipped, "+$2/s" floats | roll, equip |
+| 5-15 s | first roll; 0.68 s class-A reveal on the pedestal (ladder locks on green): "UNCOMMON - 1 in 4", auto-equipped, "+$2/s" floats | roll, equip |
 | 15-60 s | 20 more rolls; the 10th shows "x2 Luck Ready" and lands a Rare (first roll ticket guarantees it, default) | bonus, ticket |
 | 1-3 min | first collect at home; storage 12/30; a stranger's "1 in 8,000" callout on screen | economy, callout |
 | 3-5 min | quest line "Use your Rare Roll Ticket" [yt:l3s841mcGMg f1]; first 1/150; luck shows x1.3 | ticket, luck |
@@ -287,7 +290,8 @@ HUD budget as [[systems/collection-sim]] §7 (<= 8 groups, centre free). Changes
 - **World:** 1-in-N on every pedestal and in the odds board over each station (generated, at the viewer's luck);
   "BEST ROLLS TODAY" board in the hub; stage gates with price; rift portal with countdown.
 - **No casino look:** no slot reels, lever, coin shower or "JACKPOT" word; a dice, an altar or a star map
-  ([ref:fortnite-fit.md §5] "casino-style games").
+  ([ref:fortnite-fit.md §5] "casino-style games"). The honest stand-in for a reel's deceleration is the tier ladder
+  of [[reveal-choreography]] §2.4: it only ever lights tiers at or below the result.
 
 ---
 

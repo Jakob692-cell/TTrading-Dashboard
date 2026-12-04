@@ -242,7 +242,7 @@ star spawn, 3 min before the next one); Aurora warning at hh:29 (star mm:30 paus
 | 10-15 s | first swings: crack sound + "+1" pop per hit, Tracker "MOSS 4/70" moves | `mine_hits` |
 | ~13-20 s | first geode bursts: a Mossling lands on pedestal 1, "+1.5/s" label | `mine_loot`, base |
 | ~23 s | pickaxe 2 ($50) at the stall, one press: hits now count double (felt at once) | upgrade |
-| 35-50 s | PHASE UP: block turns to STONE, ring 1 of land pops out, guaranteed Uncommon geode, short reveal (<= 1.5 s); "NEED PICKAXE 3" on the block; pedestal 7 ($150) | phase, island |
+| 35-50 s | PHASE UP: block turns to STONE, ring 1 of land pops out, guaranteed Uncommon geode, 0.46 s class-A reveal after the last hit ([[reveal-choreography]] §2.2); "NEED PICKAXE 3" on the block; pedestal 7 ($150) | phase, island |
 | 1:00-1:40 | pickaxe 3 ($200) and 4 ($800); pedestals 8-10; coins/s 13 -> 110 | economy |
 | ~1:50-2:30 | phase 3 FROST; first Rare likely | phase |
 | by 5:00 | first Falling Star: T-60 line, white pillar at T-10, race over the bridges; "MIA GOT THE STAR CORE - stop her before she's home!"; everyone who hit it gets Stardust | Falling Star |
@@ -268,7 +268,7 @@ and a longest purchase gap of 52 s in the first 10 minutes; phase completions at
 | 16 | Waits occupied | 2:00 hatch, 30 s night lead | both run while you keep mining |
 | 17 | Fixed beat | coins move every hit (~0.7 s) and every 1 s from pedestals | count beats at min 1, 5, 20 |
 | 20 | Goal distance | purchase gap first 10 min | <= 60 s (greedy 52 s) |
-| 22 | Reveal tiers | phase-up and geodes are the moments | common <= 1 s, Legendary+ 2-3 s with a server line, Starborn galaxy |
+| 22 | Reveal tiers | phase-up and geodes are the moments | by class per [[reveal-choreography]]: Common / Uncommon <= 1 s, Legendary / Mythic 1.35 s with a server line, only 1-in-10K+ 2.8 s (Starborn galaxy) |
 | 23 | Odds and pity | geode odds, Star Core odds | on the stall and the anvil board, sum 100 %, pity Legendary after 120 geodes visible |
 | 24 | Broadcasts | star grab, hatch, Legendary+ | one line <= 3 s, <= 1 per 30 s |
 | 27 | Fair deaths | night creatures | hits telegraphed, respawn 1 s on own island, nothing lost |
