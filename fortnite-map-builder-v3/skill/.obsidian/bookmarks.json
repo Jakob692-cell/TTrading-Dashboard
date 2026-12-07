@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "type": "file",
+      "title": "Start",
+      "path": "START.md"
+    },
+    {
+      "type": "file",
+      "title": "SKILL",
+      "path": "SKILL.md"
+    },
+    {
+      "type": "file",
+      "title": "Design Gates",
+      "path": "references/design-gates.md"
+    },
+    {
+      "type": "file",
+      "title": "Formate",
+      "path": "references/formats/README.md"
+    },
+    {
+      "type": "file",
+      "title": "Sammel-Sim Bauplan",
+      "path": "references/systems/collection-sim.md"
+    },
+    {
+      "type": "file",
+      "title": "Galerie",
+      "path": "GALERIE.md"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Picks - party_arcade (party minigames / arcade / lava / squid / roguelike / heist / sandbox destruction)
+
+| file | island | what to notice |
+|---|---|---|
+| ho7iFctZfWM_f3.jpg | Rapid 2V2V2 Zero Build 7675-8305-9560 (D1 43 / D7 32) | The model island: native HUD kept; code text with "versão 47" top-centre; "RODADA 01/100" under the native storm / alive row; three team rows "Team 1/2/3 Round Wins x/10" right (5.3 % H each, 17 % H together - too tall); rank card "Bronze I 0/50" above health. A real-map POI as the arena. |
+| ho7iFctZfWM_f1.jpg | Rapid 2V2V2 loading screen | The whole tutorial in three lines: "Choose your team / Vote for loadout / First team to win 10 rounds wins the game". |
+| Wj0lRsASV2o_f3.jpg | Community Frenzy 7541-3275-7180 (10.13 sessions a day) | Native BR HUD plus two custom things: purple code pill top-centre and "EMOTE TO SQUAD UP" with empty slots top-left. Storm 0:45, licensed vehicle prompt, Kinetic Blade hints. |
+| KFRMzpDVyXc_f1.jpg | Community Frenzy Short (32K views) | How the format is clipped: vertical crop, story caption "we were friends" (betrayal), island code top-right of the play frame. |
+| a-3F_7NpZP4_f2.jpg | GENESIS SQUID GAME 5581-8600-6431 (45,875 a day, 2.29 sessions) | Party-show HUD: magnifier code pill 3.9 % H, big game timer "01:20" ~5 % H under it, "R2 Schubsen" push counter middle-left; numbered bibs on every player; rainbow track arena; minimap and build bar hidden. |
+| RpCk9xljqw8_f3.jpg | GENESIS SQUID GAME, "All Secret Codes" Short (211K views) | Rule presentation without a tutorial: title card "GAME ONE - RED LIGHT, GREEN LIGHT" plus one announcer subtitle line. Also shows the secret-code Short format that drives views. |
+| _ofBpAuBxU8_f1.jpg | How To Rob A Bank [HEIST] 2377-4632-6428 (D1 10, film tie-in) | The heavy PvE HUD of a no-return leader: detection meter TC, "SECURED CASH / YOUR BAG $593/$800" TL (19 % H), "CURRENT OBJECTIVE" + "VAN DEPARTURE 03:54" right, custom player card and 6-slot hotbar, "+$153" pop, NPC guard. |
+| Rg3n36OG5yQ_f3.jpg | MECCHA ESCAPE [ROGUELIKE] 3375-3385-7438 (D1 9) | Loser signals in one frame: "Playtime Reward 5 / 10 minutes" panels top-left, multiplier column right, "FAVORITE CREATOR" button, a neon kiosk lobby to walk through before the run. |
+| qnwDvGBftCU_f2.jpg | NUKE YOUR CITY 3326-2952-3371 (81,687 > 3,325 a day) | Not a party game: a clicker sim. V-Bucks shop "VIP Nuke 300 / Starter Pack 100 - Only valid in this island", currency column left, leaderboard top-right, rebirth / auto click / pets bar. |
+| 1QQkAv16Qc0_f2.jpg | VIOLET 2.0 9960-1973-3840 (D1 60 / D7 47) | The unknown retainer: purple-foliage park hub, giant wooden letters, native melee weapon (key hints Attack / Whirlwind / Jump Attack / Block / Lock On), code as plain text top-centre, native timer 116:54 (endless round), coin counter right. |
