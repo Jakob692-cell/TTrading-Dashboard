@@ -10,6 +10,11 @@ HINTERGRUND: Ich habe vom Inhaber das Tool "RoAutomation" bekommen (installiert 
 den Inhalt zu nutzen: Wir bauen die gleiche Plattform für Fortnite UEFN, er bekommt Prozente, wenn die Maps
 gut laufen. Ziel: so viel Wissen und Methode wie möglich aus RoAutomation in den Fortnite-Skill übertragen.
 
+ES IST SEHR VIEL INHALT - ALLES WISSEN SOLL REIN: Arbeite in Paketen, Ordner für Ordner, bis wirklich alles
+gelesen ist. Führe %TEMP%\roauto_report\FORTSCHRITT.md (jede Datei: gelesen / übernommen nach <Skill-Datei> /
+bewusst nicht / Grund). Hör erst auf, wenn die Liste keine ungelesenen Dateien mehr hat. Nutze Subagenten
+parallel, wenn es sehr viele Dateien sind. Wenn ein Kontext voll wird: Stand in FORTSCHRITT.md, dann weiter.
+
 SCHRITT 1 - FINDEN (nur lesen, nichts ändern):
 - Such die Installation: Startmenü-Verknüpfung (Ziel auslesen), C:\Program Files\, C:\Program Files (x86)\,
   %LOCALAPPDATA%\Programs\, %LOCALAPPDATA%\, %APPDATA%\, Dokumente. Such nach Ordnern/Dateien mit "roauto"
