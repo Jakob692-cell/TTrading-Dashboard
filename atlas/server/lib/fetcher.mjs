@@ -33,6 +33,13 @@ const POLICIES = {
   default: { minIntervalMs: 0, concurrency: 4 },
 };
 
+/** Source adapters may declare politeness policies for their hosts (source.hosts = {host: {minIntervalMs, concurrency}}). */
+export function setHostPolicy(host, policy) {
+  POLICIES[host] = { ...(POLICIES[host] ?? {}), ...policy };
+  const l = limiters.get(host);
+  if (l) { if (policy.minIntervalMs != null) l.minIntervalMs = policy.minIntervalMs; if (policy.concurrency != null) l.concurrency = policy.concurrency; }
+}
+
 class HostLimiter {
   constructor({ minIntervalMs = 0, concurrency = 4 }) {
     this.minIntervalMs = minIntervalMs;

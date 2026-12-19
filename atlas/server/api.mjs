@@ -3,6 +3,10 @@ import { sendJson, sendEnvelope, readJson, HttpError } from './lib/http.mjs';
 import { netStats } from './lib/fetcher.mjs';
 import { INDICATORS, INDICATOR_CATEGORIES } from './core/indicators.mjs';
 import { CANDIDATE_SOURCES } from './core/registry.mjs';
+import { CATEGORIES, collectLayers } from './core/layerspec.mjs';
+import path from 'node:path';
+import { existsSync, readdirSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export async function registerApi(app) {
   const { router, hub, db, log, config, sse } = app;
@@ -23,6 +27,18 @@ export async function registerApi(app) {
   });
 
   router.get('/api/datasets', ({ res }) => sendJson(res, 200, { datasets: hub.describe() }));
+
+  // ---- layer catalogue (declared by the source adapters) -------------------------------------------
+  app.layers = collectLayers(app.sourceModules ?? [], hub, log);
+  router.get('/api/layers', ({ res }) => {
+    const status = new Map(hub.describe().map((d) => [d.id, d]));
+    const sources = Object.fromEntries([...hub.sources.values()].map((s) => [s.id, { name: s.name, homepage: s.homepage, license: s.license, attribution: s.attribution ?? s.name }]));
+    sendJson(res, 200, {
+      categories: CATEGORIES,
+      sources,
+      layers: app.layers.map((l) => ({ ...l, datasetStatus: l.dataset ? (status.get(l.dataset)?.status ?? null) : null, lastOk: l.dataset ? (status.get(l.dataset)?.lastOk ?? null) : null })),
+    });
+  });
 
   // ---- registry -------------------------------------------------------------------------------
   router.get('/api/sources', ({ res }) => {
@@ -62,11 +78,15 @@ export async function registerApi(app) {
     sendJson(res, 200, { ok: true, settings: config.masked() });
   });
 
-  // feature modules register their own routes
-  for (const name of ['events', 'geo', 'entities', 'docs', 'workspace', 'orion', 'briefing']) {
-    let mod;
-    try { mod = await import(`./api/${name}.mjs`); }
-    catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND' || !String(e.message).includes(`api/${name}.mjs`)) throw e; continue; }
-    await mod.register(app);
+  // feature modules register their own routes: every server/api/*.mjs exporting register(app)
+  const apiDir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'api');
+  const files = existsSync(apiDir) ? readdirSync(apiDir).filter((f) => f.endsWith('.mjs') && !f.startsWith('_')).sort() : [];
+  for (const f of files) {
+    try {
+      const mod = await import(pathToFileURL(path.join(apiDir, f)).href);
+      if (typeof mod.register === 'function') await mod.register(app);
+    } catch (e) {
+      log.error(`API-Modul ${f} konnte nicht geladen werden: ${e?.stack ?? e}`);
+    }
   }
 }

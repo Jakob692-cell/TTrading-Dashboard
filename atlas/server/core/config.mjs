@@ -30,21 +30,31 @@ const DEFAULTS = {
   'orion.anthropicModel': 'claude-sonnet-5-5',
 };
 
+/** Source adapters may declare additional optional keys: source.config = [{key, secret, de, default?}] */
+export function declareConfig(specs) {
+  for (const c of specs ?? []) {
+    if (!c?.key || CONFIG_SCHEMA[c.key]) continue;
+    CONFIG_SCHEMA[c.key] = { secret: !!c.secret, de: c.de ?? c.key };
+    if (c.default !== undefined) DEFAULTS[c.key] = String(c.default);
+  }
+}
+
 export function loadConfig(dataDir) {
   mkdirSync(dataDir, { recursive: true });
   const file = path.join(dataDir, 'config.json');
   let stored = {};
   if (existsSync(file)) { try { stored = JSON.parse(readFileSync(file, 'utf8')); } catch { stored = {}; } }
-  const values = { ...DEFAULTS, ...stored };
+  const values = { ...stored };
   return {
-    get: (k) => values[k] ?? '',
-    all: () => ({ ...values }),
+    get: (k) => values[k] ?? DEFAULTS[k] ?? '',
+    all: () => ({ ...DEFAULTS, ...values }),
     /** values safe to show in the UI: secrets are masked */
     masked() {
       const out = {};
       for (const [k, spec] of Object.entries(CONFIG_SCHEMA)) {
-        const v = values[k] ?? '';
-        out[k] = { value: spec.secret ? (v ? '••••••' + String(v).slice(-3) : '') : v, set: !!v, secret: spec.secret, label: spec.de };
+        const own = values[k] ?? '';
+        const v = own || DEFAULTS[k] || '';
+        out[k] = { value: spec.secret ? (v ? '••••••' + String(v).slice(-3) : '') : v, set: !!own, isDefault: !own && !!DEFAULTS[k], secret: spec.secret, label: spec.de };
       }
       return out;
     },

@@ -2,7 +2,8 @@
 // Responsibilities: dataset registry, caching (memory + SQLite), stale-while-revalidate,
 // honest status reporting (LIVE / DELAYED / ... / OFFLINE / UNAVAILABLE), health history, background refresh.
 import zlib from 'node:zlib';
-import { fetchUp, fetchJson, fetchText, fetchBuffer, UpstreamError } from '../lib/fetcher.mjs';
+import { fetchUp, fetchJson, fetchText, fetchBuffer, UpstreamError, setHostPolicy } from '../lib/fetcher.mjs';
+import { declareConfig } from './config.mjs';
 
 /** Nominal data status of a dataset when everything works. */
 export const NOMINAL = ['LIVE', 'DELAYED', 'PERIODIC', 'HISTORICAL', 'ESTIMATED', 'FORECAST'];
@@ -37,7 +38,10 @@ export class DataHub {
   registerSource(mod) {
     const s = mod.source;
     if (!s?.id) throw new Error('source module without source.id');
+    if (this.sources.has(s.id)) throw new Error(`duplicate source id ${s.id}`);
     this.sources.set(s.id, s);
+    for (const [host, policy] of Object.entries(s.hosts ?? {})) setHostPolicy(host, policy);
+    declareConfig(s.config);
     for (const d of mod.datasets ?? []) {
       if (this.datasets.has(d.id)) throw new Error(`duplicate dataset id ${d.id}`);
       if (!NOMINAL.includes(d.nominal)) throw new Error(`dataset ${d.id}: invalid nominal status ${d.nominal}`);

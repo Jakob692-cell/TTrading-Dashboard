@@ -31,7 +31,7 @@ const { log } = await import('./lib/log.mjs');
 const { openDb } = await import('./lib/db.mjs');
 const { Router, sendJson, sendEnvelope, serveStatic, SseHub, HttpError } = await import('./lib/http.mjs');
 const { DataHub, HubError } = await import('./core/hub.mjs');
-const { SOURCE_MODULES } = await import('./sources/index.mjs');
+const { SOURCE_MODULES, SOURCE_LOAD_ERRORS } = await import('./sources/index.mjs');
 const { loadConfig } = await import('./core/config.mjs');
 const { registerApi } = await import('./api.mjs');
 
@@ -44,13 +44,16 @@ let PORT = Number(arg('port', process.env.ATLAS_PORT ?? 8484));
 const db = openDb(DATA_DIR);
 const config = loadConfig(DATA_DIR);
 const hub = new DataHub({ db, log, config });
-for (const mod of SOURCE_MODULES) hub.registerSource(mod);
+for (const mod of SOURCE_MODULES) {
+  try { hub.registerSource(mod); } catch (e) { log.error(`Quelle ${mod.source?.id ?? '?'} konnte nicht registriert werden: ${e.message}`); }
+}
+for (const e of SOURCE_LOAD_ERRORS) log.error(`Quellenmodul ${e.file} fehlerhaft: ${e.error.split('\n')[0]}`);
 
 const sse = new SseHub();
 hub.onEvent((ev) => sse.send(ev.type, ev));
 
 const router = new Router();
-const app = { ROOT, DATA_DIR, DIST, VERSION, db, hub, log, config, sse, router, startedAt: Date.now() };
+const app = { ROOT, DATA_DIR, DIST, VERSION, db, hub, log, config, sse, router, startedAt: Date.now(), sourceModules: SOURCE_MODULES };
 await registerApi(app);
 
 const ALLOWED_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', HOST]);
