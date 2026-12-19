@@ -1,0 +1,8 @@
+node_modules/
+var/
+web/public/cesium/
+*.log
+.DS_Store
+.vite/
+tests/e2e/out/
+runtime/
