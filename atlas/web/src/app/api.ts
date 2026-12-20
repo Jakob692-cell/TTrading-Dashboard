@@ -66,7 +66,7 @@ export function openStream(onEvent: (type: string, data: any) => void): () => vo
   const connect = () => {
     if (closed) return;
     es = new EventSource('/api/stream');
-    for (const type of ['dataset', 'event', 'change', 'hello']) es.addEventListener(type, (e) => { try { onEvent(type, JSON.parse((e as MessageEvent).data)); } catch { /* ignore */ } });
+    for (const type of ['dataset', 'event', 'change', 'hello', 'anomaly']) es.addEventListener(type, (e) => { try { onEvent(type, JSON.parse((e as MessageEvent).data)); } catch { /* ignore */ } });
     es.onerror = () => { es?.close(); retry = setTimeout(connect, 5000); };
   };
   connect();

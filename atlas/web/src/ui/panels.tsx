@@ -3,7 +3,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Trash2, Crosshair, Plus, ExternalLink, RefreshCw } from 'lucide-react';
 import { useStore, useT, type Quality, type Theme, type Settings } from '../app/store';
 import { getJson } from '../app/api';
-import { useEvents } from '../app/events';
+import { useEvents, useAnomalies } from '../app/events';
+import { AnomalyList, DetectorList } from './Anomalies';
 import { age, coord, dist, num, utcDateTime, statusLabel } from '../app/format';
 import { engineOrNull } from '../globe/engine';
 import { Win } from './Win';
@@ -147,10 +148,18 @@ export function ViewsWin() {
 export function EventsWin() {
   const t = useT();
   const evs = useEvents((s) => s.events), state = useEvents((s) => s.state), loaded = useEvents((s) => s.loaded);
+  const nAnom = useAnomalies((s) => s.list.filter((a) => a.active).length);
+  const [tab, setTab] = useState<'anom' | 'feed' | 'det'>('anom');
   const [f, setF] = useState<'all' | 2 | 3>('all');
   const list = evs.filter((e) => f === 'all' || e.sev >= f);
+  const tabs: [typeof tab, string][] = [['anom', t(`Auffälligkeiten (${nAnom})`, `Anomalies (${nAnom})`)], ['feed', t('Meldungen', 'Reports')], ['det', t('Detektoren', 'Detectors')]];
   return (
-    <Win id="events" title={t('Ereignisse', 'Events')} count={list.length}>
+    <Win id="events" title={t('Ereignisse', 'Events')} count={tab === 'feed' ? list.length : nAnom} className="fill">
+      <div className="win-tabs">{tabs.map(([id, label]) => <button key={id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>{label}</button>)}</div>
+      <div style={{ flex: 1, minHeight: 0, overflow: 'auto' }}>
+      {tab === 'anom' && <AnomalyList />}
+      {tab === 'det' && <DetectorList />}
+      {tab === 'feed' && <>
       <div className="sec row" style={{ padding: 6, position: 'sticky', top: 0, background: 'var(--panel)', zIndex: 1 }}>
         <div className="seg"><button className={f === 'all' ? 'on' : ''} onClick={() => setF('all')}>{t('alle', 'all')}</button><button className={f === 2 ? 'on' : ''} onClick={() => setF(2)}>{t('erhöht', 'elevated')}</button><button className={f === 3 ? 'on' : ''} onClick={() => setF(3)}>{t('schwer', 'severe')}</button></div>
         <span className="grow" />
@@ -163,6 +172,8 @@ export function EventsWin() {
           <div className="grow"><div className="ti">{e.title}</div><div className="me">{age(e.t)} · {e.sub} · {e.src}{e.url && <> · <a href={e.url} target="_blank" rel="noreferrer" onClick={(x) => x.stopPropagation()}>{t('Quelle', 'source')}</a></>}</div></div>
         </div>
       ))}
+      </>}
+      </div>
     </Win>
   );
 }

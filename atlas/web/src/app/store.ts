@@ -46,7 +46,7 @@ interface State {
 export const DEFAULT_WINS: Record<string, WinState> = {
   layers: { open: true, x: 10, y: 10, w: 336, h: 620, collapsed: false, z: 1, anchor: 'l' },
   inspector: { open: false, x: 392, y: 10, w: 372, h: 560, collapsed: false, z: 2, anchor: 'r' },
-  events: { open: true, x: 10, y: 10, w: 372, h: 430, collapsed: false, z: 1, anchor: 'r' },
+  events: { open: true, x: 10, y: 10, w: 392, h: 560, collapsed: false, z: 1, anchor: 'r' },
   legend: { open: true, x: 356, y: 10, w: 262, h: 300, collapsed: false, z: 1, anchor: 'l', vanchor: 'b' },
   dossier: { open: false, x: 392, y: 10, w: 520, h: 680, collapsed: false, z: 3, anchor: 'r' },
   sources: { open: false, x: 360, y: 40, w: 900, h: 600, collapsed: false, z: 3, anchor: 'l' },

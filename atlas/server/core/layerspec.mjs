@@ -4,6 +4,7 @@
 
 export const CATEGORIES = [
   { id: 'base', letter: '·', de: 'Basis & Referenz', en: 'Base & reference' },
+  { id: 'anomaly', letter: '!', de: 'Auffälligkeiten (Event Engine)', en: 'Anomalies (event engine)' },
   { id: 'space', letter: 'A', de: 'Weltraum', en: 'Space' },
   { id: 'aviation', letter: 'B', de: 'Zivile Luftfahrt', en: 'Civil aviation' },
   { id: 'maritime', letter: 'C', de: 'Schifffahrt & Handel', en: 'Shipping & trade' },

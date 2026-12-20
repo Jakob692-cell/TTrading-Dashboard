@@ -1,6 +1,6 @@
 // Shared live event feed (USGS, GDACS, EONET): raw source events, newest first — used by the event window and the ticker.
 import { create } from 'zustand';
-import { getData } from './api';
+import { getData, getJson, sendJson, openStream } from './api';
 import { num } from './format';
 import { tr, useStore } from './store';
 import { vocab } from './vocab';
@@ -18,6 +18,48 @@ async function run() {
   out.sort((a, b) => b.t - a.t);
   useEvents.setState({ events: out.slice(0, 500), state: st, loaded: true });
 }
-let timer: any = null;
-export function startEvents() { if (timer) return; run(); timer = setInterval(() => { if (document.visibilityState === 'visible') run(); }, 120_000); }
-export function stopEvents() { clearInterval(timer); timer = null; }
+
+// ---- findings of the server's event engine (statistical anomalies, see server/events/) --------------------------
+export interface AnomalySource { dataset?: string; name?: string; url?: string; license?: string; status?: string; fetchedAt?: number; dataTime?: number | null; role?: string }
+export interface Anomaly {
+  id: string; ts: number; category: string; kind: string; title: string; titleEn?: string; body: string; bodyEn?: string;
+  lat: number | null; lon: number | null; region: string | null; regionEn?: string; iso3?: string | null; relevance: number;
+  firstSeen: number; lastSeen: number; active: boolean; endedAt?: number; subject: string; detector: string;
+  metric?: { de: string; en: string; unit: string; value: number };
+  baseline?: { de: string; en: string; period?: string; n?: number; median?: number; max?: number; value?: number; unit?: string; [k: string]: any };
+  deviation?: { de: string; en: string; [k: string]: any };
+  quality?: { status: string; de: string; en: string }; uncertainty?: { de: string; en: string };
+  sources?: AnomalySource[]; window?: { from: number; to: number };
+  items?: { t: number; value: number | null; unit: string; title: string; lon?: number; lat?: number; url?: string }[];
+}
+export interface Detector {
+  id: string; category: string; name: { de: string; en: string }; method: { de: string; en: string }; datasets: string[]; everyMs: number;
+  lastRun: number | null; lastOk: number | null; ok: boolean | null; error: string | null; ms: number | null; found: number; notes: string[]; running: boolean;
+}
+export const useAnomalies = create<{ list: Anomaly[]; detectors: Detector[]; loaded: boolean; error: string | null; busy: string | null }>(() => ({ list: [], detectors: [], loaded: false, error: null, busy: null }));
+export async function loadAnomalies() {
+  try {
+    const r = await getJson<{ events: Anomaly[]; detectors: Detector[] }>('/api/events', { days: 14 });
+    useAnomalies.setState({ list: r.events, detectors: r.detectors, loaded: true, error: null });
+  } catch (e: any) { useAnomalies.setState({ loaded: true, error: String(e?.message ?? e) }); }
+}
+export async function runDetectors(id?: string) {
+  useAnomalies.setState({ busy: id ?? '*' });
+  try { await sendJson('POST', '/api/events/run', id ? { detector: id } : {}); } catch (e: any) { useStore.getState().toast(String(e?.message ?? e), 'err'); }
+  useAnomalies.setState({ busy: null });
+  await loadAnomalies();
+}
+
+let timer: any = null, unsub: (() => void) | null = null;
+export function startEvents() {
+  if (timer) return;
+  run(); loadAnomalies();
+  timer = setInterval(() => { if (document.visibilityState === 'visible') { run(); loadAnomalies(); } }, 120_000);
+  unsub = openStream((type, d) => {
+    if (type !== 'anomaly') return;
+    loadAnomalies();
+    const s = useStore.getState();
+    s.toast(tr('Neue Auffälligkeit: ', 'New anomaly: ') + (s.lang === 'de' ? d.title : d.titleEn ?? d.title));
+  });
+}
+export function stopEvents() { clearInterval(timer); timer = null; unsub?.(); unsub = null; }
