@@ -138,13 +138,13 @@ export const datasets = [
     staleOkMs: 30 * 24 * 3600e3,
     sourceUrl: 'https://www.mediawiki.org/wiki/Extension:GeoData#API',
     params: {
-      lat: { type: 'number', min: -90, max: 90 },
-      lon: { type: 'number', min: -180, max: 180 },
+      lat: { type: 'number', min: -90, max: 90, round: 0.02 },       // Raster ≈ 2 km: nahe beieinanderliegende Abfragen teilen sich den Zwischenspeicher
+      lon: { type: 'number', min: -180, max: 180, round: 0.02 },
       radius: { type: 'number', default: 10000, min: 10, max: 10000 },
       lang: LANG,
     },
     async load(ctx, p) {
-      const lat = +p.lat, lon = +p.lon, radius = Math.round(+p.radius);
+      const lat = +(+p.lat).toFixed(4), lon = +(+p.lon).toFixed(4), radius = Math.round(+p.radius);
       const q = new URLSearchParams({
         action: 'query', format: 'json', formatversion: '2', generator: 'geosearch', ggscoord: `${lat}|${lon}`, ggsradius: String(radius), ggslimit: '50',
         prop: 'coordinates|description|pageimages', colimit: '50', piprop: 'thumbnail', pithumbsize: '160', pilimit: '50',
@@ -163,7 +163,7 @@ export const datasets = [
       features.sort((a, b) => a.dist - b.dist);
       return {
         data: { features }, dataTime: Date.now(), count: features.length,
-        note: `Wikipedia-Artikel (${p.lang}) mit Koordinaten im Umkreis von ${radius >= 1000 ? `${+(radius / 1000).toFixed(1)} km` : `${radius} m`} (höchstens 50); Stand = Abrufzeitpunkt. Text: Wikipedia, CC BY-SA 4.0`,
+        note: `Wikipedia-Artikel (${p.lang}) mit Koordinaten im Umkreis von ${radius >= 1000 ? `${+(radius / 1000).toFixed(1)} km` : `${radius} m`} um ${lat}°, ${lon}° (höchstens 50, Suchmittelpunkt auf 0,02° gerundet); Stand = Abrufzeitpunkt. Text: Wikipedia, CC BY-SA 4.0`,
         extra: { center: { lat, lon }, radius, truncated: Boolean(r.data?.continue) },
       };
     },
@@ -213,7 +213,7 @@ export const layers = [{
   legend: { type: 'classes', title: { de: 'Wikipedia', en: 'Wikipedia' }, items: [{ color: '#c9d1d9', de: 'Artikel mit Koordinaten (CC BY-SA 4.0)', en: 'Article with coordinates (CC BY-SA 4.0)' }] },
   fields: [
     { key: 'description', de: 'Kurzbeschreibung', en: 'Short description', fmt: 'text' },
-    { key: 'dist', de: 'Entfernung zur Bildmitte', en: 'Distance from view centre', unit: 'm', fmt: 'int' },
+    { key: 'dist', de: 'Entfernung zum Suchmittelpunkt (≈ Bildmitte)', en: 'Distance from search centre (≈ view centre)', unit: 'm', fmt: 'int' },
     { key: 'lang', de: 'Sprachversion', en: 'Language edition', fmt: 'text' },
     { key: 'url', de: 'Artikel (Quelle: Wikipedia)', en: 'Article (source: Wikipedia)', fmt: 'url' },
   ],

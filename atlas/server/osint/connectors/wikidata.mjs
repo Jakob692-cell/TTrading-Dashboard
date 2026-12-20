@@ -5,24 +5,76 @@
 //
 // Persons: only the public function is read (positions held, party, occupation, official website). Dates of birth,
 // family relations, residences and images are never requested from the record and never stored.
+import { setHostPolicy } from '../../lib/fetcher.mjs';
+
 const API = 'https://www.wikidata.org/w/api.php';
+/**
+ * Wikimedia API rules (2026): clients that do not identify themselves get 10 requests a minute per network address,
+ * clients whose User-Agent names a contact get 200. ATLAS never sends personal data on its own, so the contact is an
+ * optional setting the owner fills in; without it the connector simply works slowly (one request every 6.5 s).
+ */
+let fast = false;
+function opts(ctx, extra = {}) {
+  const contact = String(ctx.config?.get?.('wikimedia.contact') ?? '').trim();
+  if (contact && !fast) { setHostPolicy('www.wikidata.org', { minIntervalMs: 400, concurrency: 1 }); fast = true; }
+  if (!contact && fast) { setHostPolicy('www.wikidata.org', { minIntervalMs: 6500, concurrency: 1 }); fast = false; }
+  return contact ? { ...extra, headers: { 'User-Agent': `ATLAS/0.1 (local personal dashboard; ${contact})` } } : extra;
+}
 const page = (q) => `https://www.wikidata.org/wiki/${q}`;
 
-/** instance-of classes → entity type (most specific first; unknown classes fall back to heuristics) */
+/**
+ * instance-of classes → entity type. Every identifier below was checked against the label Wikidata returned for it
+ * on 2026-12-20 (the English label stands in the comment of each group); identifiers are never taken from memory
+ * without that check. Records whose classes are not listed are typed by the properties they carry (typeOf below).
+ */
 const CLASS = {
-  person: ['Q5'],
-  company: ['Q4830453', 'Q6881511', 'Q891723', 'Q783794', 'Q43229x', 'Q161726', 'Q18388277', 'Q1589009', 'Q22687', 'Q848507', 'Q134161', 'Q219577', 'Q658255', 'Q1616075', 'Q157031x', 'Q210167', 'Q4387609', 'Q46970', 'Q270791', 'Q1058914', 'Q2085381', 'Q1331793', 'Q778575', 'Q5621421', 'Q1762059', 'Q728646', 'Q1341478', 'Q16917', 'Q613142', 'Q279014', 'Q1320047', 'Q166280', 'Q740752', 'Q17377208', 'Q2401749', 'Q1664720x', 'Q18127', 'Q3477381', 'Q7397', 'Q1589009', 'Q11812394', 'Q3966', 'Q22687', 'Q15711870', 'Q25447939', 'Q5225895', 'Q1002697', 'Q1194970', 'Q19692072', 'Q567521', 'Q20202352', 'Q1114515', 'Q14941854', 'Q26936509', 'Q4173137'],
-  institution: ['Q3918', 'Q875538', 'Q902104', 'Q31855', 'Q38723', 'Q23002054', 'Q1664720', 'Q2385804', 'Q189004', 'Q15936437', 'Q1371037', 'Q3914', 'Q7075', 'Q33506', 'Q1663017', 'Q15407956', 'Q2467461', 'Q62078547', 'Q16735822', 'Q265662', 'Q3354859', 'Q1365560'],
-  authority: ['Q327333', 'Q192350', 'Q2659904', 'Q35749', 'Q11204', 'Q7188', 'Q20901295', 'Q4358176', 'Q1752346', 'Q7210356x', 'Q22698', 'Q1802419', 'Q1639780', 'Q637846', 'Q17505024', 'Q23670565', 'Q11691', 'Q41487', 'Q190752', 'Q2061186', 'Q4508', 'Q47913', 'Q15925165', 'Q262166', 'Q1289426', 'Q42744322', 'Q5621421x', 'Q107046226', 'Q10864048', 'Q1221156', 'Q13218805', 'Q106517174', 'Q1802963x', 'Q829080', 'Q1251441', 'Q35798'],
-  organisation: ['Q43229', 'Q163740', 'Q157031', 'Q7278', 'Q48204', 'Q15911314', 'Q79913', 'Q484652', 'Q245065', 'Q1335818', 'Q708676', 'Q2659904x', 'Q178790', 'Q4438121', 'Q15343039', 'Q1127126', 'Q431603', 'Q7210356', 'Q431289x', 'Q6138528', 'Q1156831', 'Q20639856', 'Q11032', 'Q1110794', 'Q847017', 'Q476028', 'Q155271', 'Q18325436', 'Q17149090', 'Q11422536', 'Q1802963', 'Q33685', 'Q938236', 'Q2738074'],
-  building: ['Q41176', 'Q11303', 'Q12570', 'Q16970', 'Q33506x', 'Q1244442', 'Q16560', 'Q23413', 'Q44613', 'Q483110', 'Q1248784', 'Q55488', 'Q1195942', 'Q18674739', 'Q174782x', 'Q27686', 'Q13402009', 'Q19844914', 'Q811979', 'Q1021645', 'Q4989906', 'Q570116', 'Q24354', 'Q12518', 'Q39614x', 'Q44782', 'Q131734', 'Q3947', 'Q11707', 'Q1307276', 'Q2977', 'Q1088552', 'Q15548045', 'Q200334', 'Q109607'],
-  place: ['Q515', 'Q6256', 'Q3624078', 'Q1549591', 'Q5119', 'Q1093829', 'Q22865', 'Q42744322x', 'Q262166x', 'Q1221156x', 'Q486972', 'Q3957', 'Q532', 'Q15284', 'Q1637706', 'Q200250', 'Q253030', 'Q116457956', 'Q747074', 'Q82794', 'Q35657', 'Q107390', 'Q10864048x', 'Q1907114', 'Q4835091', 'Q123705', 'Q5107', 'Q23442'],
-  project: ['Q170584', 'Q1554231', 'Q11344x', 'Q811430', 'Q65943', 'Q1318469'],
-  patent: ['Q253623'],
-  publication: ['Q13442814', 'Q571', 'Q191067', 'Q7725634', 'Q5633421', 'Q41298', 'Q11032x', 'Q1002697x'],
+  person: ['Q5'], // human
+  // business, enterprise, public company, company, multinational corporation, technology company, privately held company, bank,
+  // commercial bank, joint-stock company, holding company, subsidiary company, video game developer, architectural firm, airline,
+  // state-owned enterprise, software company, publishing house, media company, conglomerate, private company, film production company,
+  // partnership, energy company, law firm, Societas Europaea, book publisher, S.A., transport company, railway undertaking,
+  // telecommunications company, record label, automotive supplier, public limited company, dot-com company, commercial company,
+  // comics publishing company, oil company, limited company, professional services firm, brewery
+  company: ['Q4830453', 'Q6881511', 'Q891723', 'Q783794', 'Q161726', 'Q18388277', 'Q1589009', 'Q22687', 'Q848507', 'Q134161', 'Q219577', 'Q658255', 'Q210167', 'Q4387609', 'Q46970',
+    'Q270791', 'Q1058914', 'Q2085381', 'Q1331793', 'Q778575', 'Q5621421', 'Q1762059', 'Q728646', 'Q1341478', 'Q613142', 'Q279014', 'Q1320047', 'Q166280', 'Q740752', 'Q17377208',
+    'Q2401749', 'Q18127', 'Q3477381', 'Q5225895', 'Q1194970', 'Q567521', 'Q1114515', 'Q14941854', 'Q33685', 'Q23670565', 'Q131734'],
+  // university, public university, private university, research institute, higher education institution, private not-for-profit educational
+  // institution, institute, educational institution, college, research university, university of technology, school, library, museum,
+  // engineering school, university college, academic department, public research university, history museum, national university,
+  // collegiate university, university of applied sciences, hospital
+  institution: ['Q3918', 'Q875538', 'Q902104', 'Q31855', 'Q38723', 'Q23002054', 'Q1664720', 'Q2385804', 'Q189004', 'Q15936437', 'Q1371037', 'Q3914', 'Q7075', 'Q33506', 'Q1663017',
+    'Q15407956', 'Q2467461', 'Q62078547', 'Q16735822', 'Q265662', 'Q3354859', 'Q1365560', 'Q16917'],
+  // government agency, ministry, government organization, parliament, legislature, government, foreign affairs ministry, council,
+  // state government, regulatory agency, upper house, space agency, court, supreme court, navy, intelligence agency, executive branch
+  authority: ['Q327333', 'Q192350', 'Q2659904', 'Q35749', 'Q11204', 'Q7188', 'Q20901295', 'Q4358176', 'Q1802419', 'Q1639780', 'Q637846', 'Q17505024', 'Q41487', 'Q190752', 'Q4508', 'Q47913', 'Q35798'],
+  // organization, nonprofit organization, foundation, political party, voluntary association, association, non-governmental organization,
+  // international organization, intergovernmental organization, supranational union, charitable organization, labor union,
+  // sports organization, établissement public, military alliance, advocacy group, political organization, political coalition,
+  // umbrella organization, professional sports team, sports club, association football club, think tank, 501(c)(3) organization,
+  // armed organization, international sport governing body, political movement, professional association, specialized agency of the
+  // United Nations, stock exchange, religious order, theatre company, television station
+  organisation: ['Q43229', 'Q163740', 'Q157031', 'Q7278', 'Q48204', 'Q15911314', 'Q79913', 'Q484652', 'Q245065', 'Q1335818', 'Q708676', 'Q178790', 'Q4438121', 'Q15343039', 'Q1127126',
+    'Q431603', 'Q7210356', 'Q6138528', 'Q1156831', 'Q20639856', 'Q847017', 'Q476028', 'Q155271', 'Q18325436', 'Q17149090', 'Q11422536', 'Q2738074', 'Q829080', 'Q15925165', 'Q11691',
+    'Q2061186', 'Q11812394', 'Q1616075'],
+  // building, skyscraper, suspension bridge, church building, school building, palace, castle, monastery, stadium, airport,
+  // railway station, fire station, event venue, hotel, apartment building, university building, built structure, office building,
+  // monument, theatre building, tower, port, house, single-family detached home, cathedral, Catholic church building, almshouse,
+  // bell tower, ruins, mansion, fixed construction, parking garage
+  building: ['Q41176', 'Q11303', 'Q12570', 'Q16970', 'Q1244442', 'Q16560', 'Q23413', 'Q44613', 'Q483110', 'Q1248784', 'Q55488', 'Q1195942', 'Q18674739', 'Q27686', 'Q13402009', 'Q19844914',
+    'Q811979', 'Q1021645', 'Q4989906', 'Q24354', 'Q12518', 'Q44782', 'Q3947', 'Q1307276', 'Q2977', 'Q1088552', 'Q15548045', 'Q200334', 'Q109607', 'Q1802963', 'Q811430', 'Q13218805'],
+  // city, country, sovereign state, big city, capital city, city in the United States, independent city of Germany, urban municipality in
+  // Germany, municipality in Germany, federated state of Germany, human settlement, town, village, municipality, million city, metropolis,
+  // major regional center, municipality without town privileges in Germany, comune of Italy, region, U.S. state, federated state,
+  // first-level administrative division, metropolitan area, territory, neighborhood, continent, island, county of China
+  place: ['Q515', 'Q6256', 'Q3624078', 'Q1549591', 'Q5119', 'Q1093829', 'Q22865', 'Q42744322', 'Q262166', 'Q1221156', 'Q486972', 'Q3957', 'Q532', 'Q15284', 'Q1637706', 'Q200250', 'Q253030',
+    'Q116457956', 'Q747074', 'Q82794', 'Q35657', 'Q107390', 'Q10864048', 'Q1907114', 'Q4835091', 'Q123705', 'Q5107', 'Q23442', 'Q1289426'],
+  project: ['Q170584'], // project
+  patent: ['Q253623'], // patent
+  // scholarly article, book, article, literary work, scientific journal, magazine, newspaper, daily newspaper, periodical
+  publication: ['Q13442814', 'Q571', 'Q191067', 'Q7725634', 'Q5633421', 'Q41298', 'Q11032', 'Q1110794', 'Q1002697'],
 };
 const TYPE_OF = new Map();
-for (const [type, list] of Object.entries(CLASS)) for (const q of list) if (!q.endsWith('x') && !TYPE_OF.has(q)) TYPE_OF.set(q, type);
+for (const [type, list] of Object.entries(CLASS)) for (const q of list) if (!TYPE_OF.has(q)) TYPE_OF.set(q, type);
 
 /** relation statements: property → [type, direction as seen from the record, type guess of the other side, note] */
 const REL = {
@@ -83,7 +135,7 @@ const publicPerson = (e) => live(e.claims, 'P39').length > 0 || live(e.claims, '
 async function entities(ctx, ids, props = 'labels|descriptions|claims|aliases|sitelinks') {
   const out = {};
   for (let i = 0; i < ids.length; i += 50) {
-    const j = await ctx.fetchJson(`${API}?action=wbgetentities&format=json&ids=${ids.slice(i, i + 50).join('|')}&props=${encodeURIComponent(props)}&languages=de|en&sitefilter=dewiki|enwiki`, { timeoutMs: 30_000 });
+    const j = await ctx.fetchJson(`${API}?action=wbgetentities&format=json&ids=${ids.slice(i, i + 50).join('|')}&props=${encodeURIComponent(props)}&languages=de|en&sitefilter=dewiki|enwiki`, opts(ctx, { timeoutMs: 30_000 }));
     for (const [k, v] of Object.entries(j.entities ?? {})) if (!v.missing) out[k] = v;
   }
   return out;
@@ -101,7 +153,9 @@ export const connector = {
   schemes: ['wikidata'],
   personal: true,
   note: 'Sekundärquelle, von Freiwilligen gepflegt: Angaben mit Einzelnachweis gelten als „berichtet", ohne Nachweis als „unbestätigt". Von Personen werden nur öffentliche Funktionen gelesen.',
-  hosts: { 'www.wikidata.org': { minIntervalMs: 200, concurrency: 2 } },
+  hosts: { 'www.wikidata.org': { minIntervalMs: 6500, concurrency: 1 } },
+  config: [{ key: 'wikimedia.contact', secret: false, de: 'Kontaktangabe für die Wikimedia-Schnittstellen (E-Mail oder Webseite, optional): mit Kontakt erlaubt Wikimedia 200 statt 10 Abfragen je Minute' }],
+  searchTimeoutMs: 45_000,
 
   async search(ctx, q, { limit = 10, types } = {}) {
     const term = q.trim();
@@ -109,10 +163,11 @@ export const connector = {
     if (/^Q\d+$/i.test(term)) ids = [term.toUpperCase()];
     else {
       const got = new Map();
+      // one request as a rule: the German search also matches labels of the fallback languages; English only if nothing was found
       for (const lang of ['de', 'en']) {
-        const j = await ctx.fetchJson(`${API}?action=wbsearchentities&format=json&type=item&limit=${Math.min(20, limit + 6)}&language=${lang}&uselang=de&search=${encodeURIComponent(term)}`, { timeoutMs: 20_000 });
+        const j = await ctx.fetchJson(`${API}?action=wbsearchentities&format=json&type=item&limit=${Math.min(20, limit + 6)}&language=${lang}&uselang=de&search=${encodeURIComponent(term)}`, opts(ctx, { timeoutMs: 20_000 }));
         for (const s of j.search ?? []) if (!got.has(s.id)) got.set(s.id, s);
-        if (got.size >= limit + 4) break;
+        if (got.size) break;
       }
       ids = [...got.keys()].slice(0, 24);
     }

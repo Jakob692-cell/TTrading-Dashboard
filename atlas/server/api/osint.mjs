@@ -48,7 +48,7 @@ export async function register(app) {
       const hit = searchCache.get(key);
       if (hit && Date.now() - hit.at < 10 * 60e3) return hit.v;
       try {
-        const { ok, problems } = checkHits(c, await withTimeout(c.search(ctx, q, { limit, types }), 20_000, c.name));
+        const { ok, problems } = checkHits(c, await withTimeout(c.search(ctx, q, { limit, types }), c.searchTimeoutMs ?? 20_000, c.name));
         if (problems.length) log.warn(`Recherche ${c.id}: ${problems.length} Treffer verworfen (${problems[0]})`);
         const v = { source: c.id, hits: ok.map((h) => ({ ...h, id: store.byXref(h.ref.scheme, h.ref.value) })) };
         mark(c.id, null);

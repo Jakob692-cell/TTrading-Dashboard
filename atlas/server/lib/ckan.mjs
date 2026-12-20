@@ -21,7 +21,8 @@ const LICENSE_LABELS = {
 export function licenseLabel(v) {
   if (!v) return null;
   const s = String(v).trim();
-  const tail = s.replace(/^https?:\/\/dcat-ap\.de\/def\/licenses\//i, '').replace(/^https?:\/\/www\.govdata\.de\//i, '');
+  const tail = s.replace(/^https?:\/\/dcat-ap\.de\/def\/licenses\//i, '').replace(/^https?:\/\/www\.govdata\.de\//i, '')
+    .replace(/\/(\d+)_(\d+)$/, '/$1.$2');   // some records write ".../dl-zero-de/2_0"
   return LICENSE_LABELS[tail] ?? LICENSE_LABELS[tail.replace('dl-de/by-2-0', 'dl-by-de/2.0').replace('dl-de/zero-2-0', 'dl-zero-de/2.0')] ?? tail.slice(0, 80);
 }
 

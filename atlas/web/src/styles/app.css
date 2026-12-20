@@ -51,7 +51,7 @@
   --accent: #ffa726;
   --accent-dim: #8a5a12;
   --accent-bg: rgba(255, 167, 38, 0.09);
-  --warn: #ffd34d;
+  --warn: #e9ef55; /* lemon: kept apart from the amber accent (see docs/DESIGN_REVIEW.md) */
   --info: #5ab0ff;
   --radius: 0px;
   --font-ui: 'JetBrains Mono Variable', 'IBM Plex Mono', ui-monospace, monospace;
@@ -192,7 +192,7 @@ input[type='range']::-moz-range-thumb { width: 8px; height: 8px; background: var
 .win-head { display: flex; align-items: center; gap: 8px; height: 30px; flex: none; padding: 0 4px 0 var(--pad); border-bottom: 1px solid var(--line); cursor: grab; user-select: none; }
 .win.collapsed .win-head { border-bottom: 0; }
 .win-head:active { cursor: grabbing; }
-.win-title { font: 600 var(--label-size)/1 var(--font-label); letter-spacing: var(--label-tracking); text-transform: var(--label-transform); color: var(--text-2); }
+.win-title { font: 600 var(--label-size)/1.5 var(--font-label); letter-spacing: var(--label-tracking); text-transform: var(--label-transform); color: var(--text-2); }
 .win-title .n { color: var(--text-3); font-family: var(--font-mono); margin-left: 6px; letter-spacing: 0; }
 .win-body { flex: 1 1 auto; min-height: 0; overflow: auto; }
 /* window whose content manages its own scrolling (tab bar on top, panes below) */

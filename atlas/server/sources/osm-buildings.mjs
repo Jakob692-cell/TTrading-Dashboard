@@ -56,6 +56,10 @@ const Z_BUILD = 15, Z_POI = 14;
 const DAY = 24 * 3600e3;
 const FRESH_MS = 45 * DAY;
 
+// an instance that failed (network error, 5xx, broken answer) is not asked again for 10 minutes: saves one useless request per tile
+const downUntil = new Map();
+const DOWN_MS = 10 * 60e3;
+
 const inside = (box, region) => box[0] >= region[0] && box[1] >= region[1] && box[2] <= region[2] && box[3] <= region[3];
 
 /**
@@ -67,8 +71,10 @@ async function overpass(ctx, ql, { box = null, accept = null } = {}) {
   const endpoints = /^https:\/\/\S+$/.test(custom) ? [{ url: custom, region: null }] : ENDPOINTS;
   let lastErr = null, best = null;
   const skipped = [];
-  for (const ep of endpoints) {
-    if (ep.region && box && !inside(box, ep.region)) continue;
+  const usable = endpoints.filter((ep) => !(ep.region && box && !inside(box, ep.region)));
+  const awake = usable.filter((ep) => (downUntil.get(new URL(ep.url).host) ?? 0) <= Date.now());
+  for (const ep of usable) if (awake.length && !awake.includes(ep)) skipped.push(`${new URL(ep.url).host} (nach Fehler pausiert)`);
+  for (const ep of awake.length ? awake : usable) {   // every instance paused: ask them anyway
     const host = new URL(ep.url).host;
     try {
       const j = await ctx.fetchJson(`${ep.url}?data=${encodeURIComponent(ql)}`, { timeoutMs: 45_000, retries: 0 });
@@ -76,6 +82,7 @@ async function overpass(ctx, ql, { box = null, accept = null } = {}) {
       if (j.remark && /error|timed out|out of memory/i.test(j.remark)) throw new Error(`Overpass meldet: ${String(j.remark).slice(0, 160)}`);
       const base = Date.parse(j.osm3s?.timestamp_osm_base ?? '');
       if (!Number.isFinite(base)) throw new Error('Overpass: Antwort ohne Datenstand (osm3s.timestamp_osm_base)');
+      downUntil.delete(host);
       const r = { elements: j.elements, base, host, skipped: skipped.slice() };
       const complete = !accept || accept(j.elements);
       if (complete && Date.now() - base <= FRESH_MS) return r;
@@ -84,6 +91,7 @@ async function overpass(ctx, ql, { box = null, accept = null } = {}) {
     } catch (err) {
       lastErr = err;
       if (err?.status === 429 || err?.status === 400) break;   // rate limit: wait (hub backs off); bad query: no other server helps
+      downUntil.set(host, Date.now() + DOWN_MS);
       skipped.push(`${host} (nicht erreichbar)`);
     }
   }
