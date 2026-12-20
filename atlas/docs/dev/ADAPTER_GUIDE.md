@@ -164,6 +164,12 @@ Stil je `kind`:
     Zeitraum laut Anbieter – daraus zeigt die Oberfläche den tatsächlichen Datenstand).
   - Bildfolgen (z. B. Radar): statt `url` → `frames: '<datasetId>'`; der Datensatz liefert
     `{ frames: [{ t, url: 'https://…/{z}/{x}/{y}.png' }] }` (aufsteigend nach Zeit).
+  - Sendet der Kachelserver keinen CORS-Header (`Access-Control-Allow-Origin`), zusätzlich `proxy: true` setzen –
+    dann lädt der Client die Kacheln über den lokalen ATLAS-Server. Prüfen mit
+    `curl -sI -H 'Origin: http://localhost:8484' '<kachel-url>' | grep -i access-control`.
+- **grid (binär)**: Große Felder dürfen als Binärdatensatz geliefert werden: Loader gibt `data: Buffer` zurück
+  (Float32 little-endian, zeilenweise, NaN = fehlend; mehrere Komponenten hintereinander) und beschreibt das Gitter
+  in `extra: { nx, ny, lon0, lat0, dx, dy, unit, components: ['value'] | ['u','v'], validTime, refTime }`.
 - **custom**: `custom: '<renderer>'` – nur nach Absprache.
 
 Legende: `{type:'ramp', title, unit, stops}` | `{type:'classes', title, items:[{color, de, en}]}` | `{type:'sizes', title, unit, items:[{size, de, en}]}`.

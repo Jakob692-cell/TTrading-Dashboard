@@ -42,6 +42,7 @@
     "echarts": "^6.1.0",
     "flag-icons": "^7.9.0",
     "h3-js": "^4.5.0",
+    "lucide-react": "^1.94.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "satellite.js": "^7.2.0",
