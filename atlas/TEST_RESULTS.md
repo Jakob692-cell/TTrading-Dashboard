@@ -1,0 +1,64 @@
+# TEST_RESULTS — Was geprüft wurde, mit welchem Ergebnis
+
+Alle Läufe in der Cloud-Entwicklungsumgebung (Linux, Headless-Chromium ohne GPU, Netzzugang uneingeschränkt, aber von
+einzelnen Quellen gesperrt). „nicht getestet" heißt: nicht ausgeführt – nicht „funktioniert vermutlich".
+
+## Statische Prüfungen
+| Datum | Prüfung | Ergebnis |
+|---|---|---|
+| 20.12.2026 21:00 | `npm run typecheck` | bestanden (0 Fehler) |
+| 20.12.2026 21:00 | `npm run build` | bestanden; `index-*.js` 4,39 MB (gzip 1,20 MB), `Intel-*.js` 682 KB (gzip 209 KB, nachgeladen) |
+| 20.12.2026 21:00 | `node scripts/try.mjs --layers` | 284 Ebenen-Spezifikationen, 0 ungültig |
+| 20.12.2026 21:00 | `npm test` (Server-Unit-Tests, `tests/server/`) | 4/4 bestanden: Statistikfunktionen; Ereignis öffnen/aktualisieren/schließen; veraltete Daten bestätigen/schließen nichts |
+
+## Ebenen im Browser (`tests/e2e/smoke.mjs`)
+Getestet werden alle Ebenen außer den Länderkennzahl-Karten, von denen eine Stichprobe läuft. Ergebnis je Ebene in
+`tests/e2e/out/smoke.json`.
+| Datum | Umfang | Ergebnis |
+|---|---|---|
+| 20.12.2026 ~20:30 | Volllauf, 156 Ebenen (Katalog 281) | **150 OK, 6 Fehler, 0 Seitenfehler** |
+| 20.12.2026 (früher) | nur Bildebenen (`--kind raster`) | 93/94 OK; der eine Fehler (Himawari, neuester Zeitschritt unvollständig) ist seitdem behoben – im Volllauf OK |
+
+Die 6 Fehler des Volllaufs – alle mit korrekt angezeigtem Status „NICHT VERFÜGBAR":
+| Ebene | Ursache |
+|---|---|
+| openmeteo-staedtewetter | Zeitüberschreitung bei api.open-meteo.com (Cloud-Adresse gedrosselt) |
+| openmeteo-seegang | HTTP 429 von marine-api.open-meteo.com |
+| opensky-weltflugverkehr | Zeitüberschreitung; OpenSky sperrt Rechenzentrumsadressen |
+| osm-einrichtungen | Overpass: overpass-api.de bricht Verbindungen ab, overpass.private.coffee liefert eine Fehlerseite, die dritte Instanz deckt nur Europa ab |
+| reliefweb-katastrophen, reliefweb-berichte | HTTP 403 der Firewall von reliefweb.int (sperrt Kennungen mit dem Wort „harvesting"; wird nicht umgangen) |
+
+## Event Engine (Live-Daten, 20.12.2026 20:44 UTC, Server-Lauf)
+| Detektor | Ergebnis |
+|---|---|
+| quake-rate | OK – 11 Beben ≥ M 6 in 30 Tagen; Median der 30-Tage-Fenster seit 2000: 11, 95. Perzentil: 22 → kein Befund |
+| quake-cluster | OK – 67 Felder geprüft, 2 Befunde (Kamtschatka nahe Ossora: 9 Beben ≥ M 4,5, keine Vergleichswoche 2021–2025 so hoch; Guatemala: 6 Beben, 0,38 % der Wochen) |
+| chokepoint-traffic | OK – 28 Meerengen, 10 vorausgewählt, 6 Befunde (u. a. Straße von Hormus −95 % ggü. Vorjahr, Kertsch −98 %, Bosporus −54 %) |
+| geomagnetic-storm | OK – höchster Kp der letzten 72 h: 3− → kein Befund |
+| water-level | OK – 690 Pegel, 3 Gewässer mit Niedrigwasser unter MNW (Main, Obere Havel-Wasserstraße, Weser) |
+| air-quality | OK – 400 Stationen, keine Schwellenüberschreitung |
+Neue Quelle `gfz.kp.history`: OK (95 Jahreszeilen 1932–2026, 274 672 Drei-Stunden-Werte bis Ende 2025).
+Browserprüfung: Fenster „Ereignisse" mit aufgeklapptem Befund und pulsierender Markierung auf dem Globus – Screenshot
+gesichtet, korrekt.
+
+## Recherche-Modul (`tests/e2e/intel.mjs`, echte Quellen)
+| Datum | Suchbegriff | Ergebnis |
+|---|---|---|
+| 20.12.2026 | „Hapag-Lloyd" | 9/9 Schritte OK, 0 Seitenfehler; GLEIF 10 Treffer, Wikidata HTTP 429 (ehrlich angezeigt) |
+| 20.12.2026 | „Hapag-Lloyd Aktiengesellschaft" (3 Läufe) | 9/9 OK; Dossier 10 Fakten (LEI HD52L5PJVBXJUUX8I539), Tochtergesellschaften 6 Beziehungen, Graph 7 Knoten/6 Kanten, Bericht 17 Zeilen mit 17 Quellenverweisen |
+
+## Quelladapter (Einzelprüfungen mit `scripts/try.mjs`, 20.12.2026)
+Gebäude/Geodaten (Hilfsagent): `osm.buildings`, `osm.building`, `osm.pois`, `hh.buildings`, `hh.landvalues(.years)`,
+`hh.landvalue.point`, `hh.monuments`, `hh.bplans`, `sh.buildings`, `sh.building`, `sh.monuments(.index)`,
+`sh.search`, `geo.reverse`, `geo.lookup`, `govdata.search` – alle OK. Fehlgeschlagen (Quelle aus der Cloud gesperrt):
+`geo.search` (Photon), `dataeuropa.search` (403); `hh.search` lief nur über den GovData-Ausweichweg
+(Transparenzportal 503).
+
+## Nicht getestet
+| Was | Warum |
+|---|---|
+| Windows-Startdatei (`.bat`/`.ps1`), macOS-Startdatei (`.command`) | Entwicklungsumgebung ist Linux; Linux-Startdatei getestet |
+| Bildrate/Speicher auf echter Grafikkarte, 4K, Mehrmonitorbetrieb | keine GPU in der Umgebung (Software-Rendering, 2–10 FPS sind kein Maßstab) |
+| OpenSky, Open-Meteo, Photon-Suche, data.europa.eu, ReliefWeb | aus der Cloud-Umgebung gesperrt/gedrosselt |
+| Wikidata-Konnektor Ende-zu-Ende mit Personen/Gebäuden | Wikidata antwortet der Cloud-Adresse meist mit HTTP 429; Klassen-IDs wurden gegen echte Wikidata-Beschriftungen geprüft |
+| 3D-Gebäude | Renderer in Arbeit; Ebenen bis dahin ausgeblendet |

@@ -1,11 +1,11 @@
 # DATA_SOURCES — DATA_SOURCE_REGISTRY
 
-> Automatisch erzeugt am 2026-12-20 12:17 UTC aus dem laufenden ATLAS-Server (`node scripts/gen-layer-registry.mjs`).
+> Automatisch erzeugt am 2026-12-20 20:49 UTC aus dem laufenden ATLAS-Server (`node scripts/gen-layer-registry.mjs`).
 > Teil 1 stammt aus den Quellenadaptern (`server/sources/*.mjs`), Teil 2 aus `server/core/registry.mjs`.
 
 Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit dem jeweils aktuellen Stand.
 
-## Teil 1 — Eingebundene Quellen (28)
+## Teil 1 — Eingebundene Quellen (43)
 
 ### adsb.fi Open Data
 
@@ -22,12 +22,57 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | 1 Anfrage/Sekunde, Radius ≤ 250 NM, keine kommerzielle Nutzung |
 | Authentifizierung | keine |
 | Zuverlässigkeit | mittel bis hoch: Community-Empfängernetz, Lücken über Ozeanen und dünn besiedelten Gebieten; MLAT-Positionen ungenauer als ADS-B |
-| Letzter erfolgreicher Abruf | 2026-12-20 12:02 UTC |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:17 UTC |
 | Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
-| Flugzeuge im Umkreis eines Punktes (adsb.fi)<br>`adsbfi.area` | LIVE | 2026-12-20 12:02 UTC | – |
+| Flugzeuge im Umkreis eines Punktes (adsb.fi)<br>`adsbfi.area` | LIVE | 2026-12-20 20:17 UTC | – |
+
+### ATLAS Event Engine (berechnet aus integrierten Quellen)
+
+| | |
+|---|---|
+| Kennung | `atlas-events` |
+| URL | /api/events |
+| Lizenz / Nutzungsbedingungen | abgeleitet; es gelten die Lizenzen der jeweils genannten Quellen |
+| Kategorien | Auffälligkeiten (Event Engine) |
+| Räumliche Auflösung | Ort der stärksten Einzelbeobachtung; globale Befunde ohne Ort erscheinen nur in der Liste |
+| Zeitliche Auflösung | je Detektor 20 Minuten bis 6 Stunden |
+| Aktualisierungsfrequenz | laufend, solange der Server läuft |
+| Historische Verfügbarkeit | 120 Tage (Liste) |
+| API-Beschränkungen | keine |
+| Authentifizierung | keine |
+| Zuverlässigkeit | so gut wie die zugrunde liegenden Quellen; Methoden je Detektor dokumentiert |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:48 UTC |
+| Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
+
+| Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
+|---|---|---|---|
+| Auffälligkeiten (Event Engine)<br>`atlas.anomalies` | PERIODISCH AKTUALISIERT | 2026-12-20 20:48 UTC | – |
+
+### Basiskarten und thematische Kacheldienste (offene Dienste ohne Schlüssel)
+
+| | |
+|---|---|
+| Kennung | `basemaps` |
+| URL | https://wiki.openstreetmap.org/wiki/Raster_tile_providers |
+| Lizenz / Nutzungsbedingungen | je Dienst verschieden – siehe Ebenenbeschreibung und Quellenvermerk (u. a. ODbL, CC BY 4.0, CC BY-SA, CC BY-NC-SA 4.0, dl-de/by-2-0, EUMETSAT-Nutzungsbedingungen, US-Gemeinfreiheit) |
+| Kategorien | Basis & Referenz, Schifffahrt & Handel, Wetter, Immobilien & Bauen, Umwelt, Bevölkerung |
+| Räumliche Auflösung | global (OSM, EOX, TopPlusOpen, GEBCO, EUMETSAT/NOAA-Satellitenbilder) bzw. regional: Deutschland, Hamburg, Schleswig-Holstein, europäische Meere, USA (Radar) |
+| Zeitliche Auflösung | Karten laufend bis jährlich aktualisiert; Satellitenbilder 5 Minuten bis 3 Stunden; Luftbilder jahrgangsweise |
+| Aktualisierungsfrequenz | je Dienst (siehe Ebenen) |
+| Historische Verfügbarkeit | Hamburg-Luftbilder ab 2001 (lückenhaft), EOX-Mosaike 2016–2025, EUMETSAT-Bilder ab 2020/2024 |
+| API-Beschränkungen | freiwillige Community-Dienste (OpenStreetMap, OpenTopoMap, OpenSeaMap): kein Massenabruf, kein Vorausladen, Zwischenspeichern laut HTTP-Headern; Behördendienste ohne veröffentlichte Limits |
+| Authentifizierung | keine |
+| Zuverlässigkeit | gemischt: Behördendienste hoch; Community-Kachelserver ohne Verfügbarkeitszusage (Zugang kann jederzeit eingeschränkt werden) |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:29 UTC |
+| Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
+
+| Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
+|---|---|---|---|
+| Verfügbare Zeiträume der zeitabhängigen WMS-Ebenen (Hamburg-Luftbilder, EUMETSAT, NOAA nowCOAST)<br>`basemaps.times` | VERZÖGERT | 2026-12-20 20:16 UTC | – |
+| Bildfolge der letzten Zeitpunkte einer WMS-Satellitenebene (EUMETSAT, NOAA nowCOAST)<br>`basemaps.frames` | VERZÖGERT | 2026-12-20 20:29 UTC | – |
 
 ### CelesTrak (Dr. T.S. Kelso) — GP-Bahnelemente
 
@@ -44,12 +89,12 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | jede Gruppe höchstens alle 2 Stunden abrufen (sonst HTTP 403) |
 | Authentifizierung | keine |
 | Zuverlässigkeit | hoch; Positionsgenauigkeit ~1 km bei frischen Elementen, nimmt mit Elementalter ab |
-| Letzter erfolgreicher Abruf | 2026-12-20 11:57 UTC |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:19 UTC |
 | Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
-| Satelliten-Bahnelemente<br>`celestrak.gp` | PERIODISCH AKTUALISIERT | 2026-12-20 11:57 UTC | – |
+| Satelliten-Bahnelemente<br>`celestrak.gp` | PERIODISCH AKTUALISIERT | 2026-12-20 20:19 UTC | – |
 
 ### Deutscher Wetterdienst (DWD) – amtliche Warnungen
 
@@ -66,12 +111,12 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | keine dokumentierten; GeoServer maßvoll abfragen (hier höchstens alle 5 Minuten) |
 | Authentifizierung | keine |
 | Zuverlässigkeit | hoch (amtliche Primärquelle) |
-| Letzter erfolgreicher Abruf | 2026-12-20 12:10 UTC |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:29 UTC |
 | Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
-| Amtliche Wetterwarnungen Deutschland (DWD)<br>`dwd.warnings` | LIVE | 2026-12-20 12:10 UTC | – |
+| Amtliche Wetterwarnungen Deutschland (DWD)<br>`dwd.warnings` | LIVE | 2026-12-20 20:29 UTC | – |
 
 ### EMODnet Human Activities – Meeresnutzung in Europa
 
@@ -115,12 +160,12 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | keine dokumentierten; hier höchstens 1 Abruf je 3 Minuten und Abfrage, höchstens 2000 Ereignisse je Abruf |
 | Authentifizierung | keine |
 | Zuverlässigkeit | hoch; erste Meldungen sind automatische Lösungen und können sich ändern |
-| Letzter erfolgreicher Abruf | – |
-| Integrationsstatus | eingebunden, in dieser Sitzung noch nicht abgerufen |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:26 UTC |
+| Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
-| Erdbeben (EMSC, aktuell)<br>`emsc.quakes` | noch nicht abgerufen | – | – |
+| Erdbeben (EMSC, aktuell)<br>`emsc.quakes` | LIVE | 2026-12-20 20:26 UTC | – |
 
 ### Fintraffic Digitraffic – AIS-Schiffspositionen (Ostsee/Finnland)
 
@@ -137,13 +182,41 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | Accept-Encoding: gzip Pflicht; ohne Digitraffic-User-Header 60 Anfragen/Minute je IP |
 | Authentifizierung | keine |
 | Zuverlässigkeit | hoch (amtliches Empfängernetz); Ziel, Name und Schiffstyp sind Eigenangaben der Besatzung |
-| Letzter erfolgreicher Abruf | 2026-12-20 12:03 UTC |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:21 UTC |
 | Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
-| AIS-Schiffsstammdaten (Digitraffic)<br>`digitraffic-ais.metadata` | VERZÖGERT | 2026-12-20 12:00 UTC | – |
-| Schiffspositionen Ostsee/Finnland (AIS, letzte 60 Minuten)<br>`digitraffic-ais.vessels` | LIVE | 2026-12-20 12:03 UTC | – |
+| AIS-Schiffsstammdaten (Digitraffic)<br>`digitraffic-ais.metadata` | VERZÖGERT | 2026-12-20 20:19 UTC | – |
+| Schiffspositionen Ostsee/Finnland (AIS, letzte 60 Minuten)<br>`digitraffic-ais.vessels` | LIVE | 2026-12-20 20:21 UTC | – |
+
+### Freie und Hansestadt Hamburg – Geodaten (LGV, Urban Data Platform)
+
+| | |
+|---|---|
+| Kennung | `hamburg` |
+| URL | https://api.hamburg.de/datasets/v1 |
+| Lizenz / Nutzungsbedingungen | Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0) |
+| Kategorien | Immobilien & Bauen |
+| Räumliche Auflösung | Hamburg; Einzelgebäude, Bodenrichtwertzonen, Denkmalflächen, Plangebiete |
+| Zeitliche Auflösung | Kataster und Fachdaten laufend fortgeführt; Bodenrichtwerte je Jahrgang (Stichtag 01.01., bis Jahrgang 2020 31.12.) |
+| Aktualisierungsfrequenz | ALKIS, Denkmalkartierung, Bebauungspläne: laufend; Bodenrichtwerte: jährlich |
+| Historische Verfügbarkeit | Bodenrichtwerte zoniert je Jahrgang (Dienst liefert alle vorhandenen Jahrgänge); übrige Daten nur aktueller Stand |
+| API-Beschränkungen | keine veröffentlichten Abruflimits; ATLAS fragt nur kleine Ausschnitte ab (Gebäude ≤ 1,1 km², Zonen/Denkmäler/Pläne ≤ 9,5 km²) |
+| Authentifizierung | keine |
+| Zuverlässigkeit | hoch (amtliche Daten) |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:37 UTC |
+| Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
+
+| Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
+|---|---|---|---|
+| Hamburg: Gebäude aus dem Liegenschaftskataster (ALKIS vereinfacht)<br>`hh.buildings` | PERIODISCH AKTUALISIERT | 2026-12-20 20:35 UTC | – |
+| Hamburg: vorhandene Jahrgänge der zonierten Bodenrichtwerte<br>`hh.landvalues.years` | PERIODISCH AKTUALISIERT | 2026-12-20 20:26 UTC | – |
+| Hamburg: Bodenrichtwertzonen mit Wert je Nutzungsart<br>`hh.landvalues` | PERIODISCH AKTUALISIERT | 2026-12-20 20:37 UTC | – |
+| Hamburg: Bodenrichtwerte der Zone an einem Punkt (alle Nutzungsarten, Zeitreihe der Jahrgänge)<br>`hh.landvalue.point` | PERIODISCH AKTUALISIERT | 2026-12-20 20:37 UTC | – |
+| Hamburg: Denkmalkartierung (Baudenkmäler, Ensembles, Gartendenkmäler)<br>`hh.monuments` | PERIODISCH AKTUALISIERT | 2026-12-20 20:37 UTC | – |
+| Hamburg: Bebauungspläne (festgestellt und im Verfahren)<br>`hh.bplans` | PERIODISCH AKTUALISIERT | 2026-12-20 20:37 UTC | – |
+| Hamburg: Suche im Transparenzportal (Datensätze und Dokumente)<br>`hh.search` | noch nicht abgerufen | – | – |
 
 ### GDACS – Tropische Wirbelstürme (Zugbahnen, Prognosekegel, Windfelder)
 
@@ -160,17 +233,17 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | keine dokumentierten; hier 1 Listenabruf je 20 min und höchstens 8 Geometrieabrufe je Stunde, nacheinander |
 | Authentifizierung | keine |
 | Zuverlässigkeit | mittel bis hoch – automatische Auswertung amtlicher Lagemeldungen; Windfelder und Kegel sind Modellrechnungen |
-| Letzter erfolgreicher Abruf | 2026-12-20 12:16 UTC |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:20 UTC |
 | Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
-| Tropische Wirbelstürme weltweit – Ereignisliste (GDACS)<br>`gdacs-geo.storms` | VERZÖGERT | 2026-12-20 12:16 UTC | – |
-| Tropische Wirbelstürme – Geometriebündel laufender Stürme (GDACS, intern)<br>`gdacs-geo.geometry` | PROGNOSE | 2026-12-20 07:24 UTC | – |
-| Tropische Wirbelstürme – bisherige Zugbahnen (GDACS)<br>`gdacs-geo.track.observed` | VERZÖGERT | 2026-12-20 12:01 UTC | – |
-| Tropische Wirbelstürme – prognostizierte Zugbahnen (GDACS)<br>`gdacs-geo.track.forecast` | PROGNOSE | 2026-12-20 12:01 UTC | – |
-| Tropische Wirbelstürme – Positionen entlang der Zugbahn (GDACS)<br>`gdacs-geo.trackpoints` | PROGNOSE | 2026-12-20 07:24 UTC | – |
-| Tropische Wirbelstürme – Unsicherheitskegel und Windfelder (GDACS)<br>`gdacs-geo.areas` | PROGNOSE | 2026-12-20 12:01 UTC | – |
+| Tropische Wirbelstürme weltweit – Ereignisliste (GDACS)<br>`gdacs-geo.storms` | VERZÖGERT | 2026-12-20 20:20 UTC | – |
+| Tropische Wirbelstürme – Geometriebündel laufender Stürme (GDACS, intern)<br>`gdacs-geo.geometry` | PROGNOSE | 2026-12-20 20:20 UTC | – |
+| Tropische Wirbelstürme – bisherige Zugbahnen (GDACS)<br>`gdacs-geo.track.observed` | VERZÖGERT | 2026-12-20 20:20 UTC | – |
+| Tropische Wirbelstürme – prognostizierte Zugbahnen (GDACS)<br>`gdacs-geo.track.forecast` | PROGNOSE | 2026-12-20 20:20 UTC | – |
+| Tropische Wirbelstürme – Positionen entlang der Zugbahn (GDACS)<br>`gdacs-geo.trackpoints` | PROGNOSE | 2026-12-20 20:20 UTC | – |
+| Tropische Wirbelstürme – Unsicherheitskegel und Windfelder (GDACS)<br>`gdacs-geo.areas` | PROGNOSE | 2026-12-20 20:20 UTC | – |
 
 ### GDACS (Global Disaster Alert and Coordination System)
 
@@ -187,12 +260,99 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | keine dokumentierten; moderat abfragen |
 | Authentifizierung | keine |
 | Zuverlässigkeit | hoch (automatisierte Alarmierung, Modellabschätzung der Betroffenheit) |
-| Letzter erfolgreicher Abruf | 2026-12-20 12:16 UTC |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:45 UTC |
 | Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
-| Katastrophenalarme (GDACS)<br>`gdacs.events` | LIVE | 2026-12-20 12:16 UTC | – |
+| Katastrophenalarme (GDACS)<br>`gdacs.events` | LIVE | 2026-12-20 20:45 UTC | – |
+
+### GDELT Project
+
+| | |
+|---|---|
+| Kennung | `gdelt` |
+| URL | https://www.gdeltproject.org/ |
+| Lizenz / Nutzungsbedingungen | frei nutzbar ohne Gebühr für jeden Zweck; Bedingung: Nennung „GDELT Project“ mit Link auf gdeltproject.org |
+| Kategorien | Nachrichten |
+| Räumliche Auflösung | global; Orte automatisch aus Nachrichtentexten abgeleitet (Land, Region oder Ort) |
+| Zeitliche Auflösung | 15 Minuten |
+| Aktualisierungsfrequenz | alle 15 Minuten |
+| Historische Verfügbarkeit | Ereignisdatei: jeweils nur die neueste 15-Minuten-Datei; DOC-API: letzte 24 Stunden bis 7 Tage |
+| API-Beschränkungen | DOC-API: höchstens 1 Anfrage alle 5 Sekunden (HTTP 429 bei Überschreitung); Antworten werden 15 Minuten zwischengespeichert |
+| Authentifizierung | keine |
+| Zuverlässigkeit | gering bis mittel: vollautomatische Kodierung, nicht redaktionell geprüft; Verortung und Zuordnung fehleranfällig |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:35 UTC |
+| Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
+
+| Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
+|---|---|---|---|
+| GDELT: Artikel zu einem Suchbegriff<br>`gdelt.articles` | noch nicht abgerufen | – | – |
+| GDELT: Berichtsmenge zu einem Suchbegriff (Zeitreihe)<br>`gdelt.timeline` | noch nicht abgerufen | – | – |
+| GDELT: neueste 15-Minuten-Ereignisdatei (je Land und verortete Ereignisse)<br>`gdelt.events.latest` | GESCHÄTZT | 2026-12-20 20:35 UTC | – |
+
+### Geländehöhen-Kacheln (Terrarium, Mapterhorn) – nur dokumentiert, keine Ebene
+
+| | |
+|---|---|
+| Kennung | `terrain` |
+| URL | https://registry.opendata.aws/terrain-tiles/ |
+| Lizenz / Nutzungsbedingungen | Terrarium (Mapzen/Tilezen „Terrain Tiles" im AWS Open Data Registry): offene Daten verschiedener Urheber, Namensnennung laut Liste erforderlich. Mapterhorn: offene Höhendaten verschiedener Urheber laut Attributionsliste |
+| Kategorien | Basis & Referenz |
+| Räumliche Auflösung | global; Terrarium https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png (Web Mercator, Zoom 0–15, PNG 256 px); Mapterhorn https://tiles.mapterhorn.com/{z}/{x}/{y}.webp (Web Mercator, WebP 512 px) |
+| Zeitliche Auflösung | statisch (Höhenmodell) |
+| Aktualisierungsfrequenz | unregelmäßig |
+| Historische Verfügbarkeit | keine |
+| API-Beschränkungen | keine veröffentlichten Limits; beide Dienste antworten mit Access-Control-Allow-Origin: * (geprüft 2026-12-20, je eine Kachel Zoom 12 über Hamburg: HTTP 200) |
+| Authentifizierung | keine |
+| Zuverlässigkeit | Terrarium: hoch (AWS Open Data); Mapterhorn: junges Community-Projekt ohne Verfügbarkeitszusage |
+| Letzter erfolgreicher Abruf | – |
+| Integrationsstatus | eingebunden, in dieser Sitzung noch nicht abgerufen |
+
+### GFZ Helmholtz-Zentrum für Geoforschung – geomagnetischer Kp-Index seit 1932
+
+| | |
+|---|---|
+| Kennung | `gfz` |
+| URL | https://kp.gfz.de/ |
+| Lizenz / Nutzungsbedingungen | CC BY 4.0 (Kp, ap, Ap laut Dateikopf; die ebenfalls enthaltenen Sonnenfleckenzahlen, CC BY-NC 4.0, werden nicht übernommen) |
+| Kategorien | Weltraum |
+| Räumliche Auflösung | planetar (ein globaler Index) |
+| Zeitliche Auflösung | 3 Stunden (8 Werte je UT-Tag) |
+| Aktualisierungsfrequenz | Nowcast laufend; endgültige Werte werden nachgereicht |
+| Historische Verfügbarkeit | ab 1. Januar 1932 |
+| API-Beschränkungen | keine dokumentierten; hier höchstens ein Abruf der Gesamtdatei je Tag |
+| Authentifizierung | keine |
+| Zuverlässigkeit | hoch (Herausgeber des Kp-Index: Geomagnetisches Observatorium Niemegk, GFZ) |
+| Letzter erfolgreicher Abruf | – |
+| Integrationsstatus | eingebunden, in dieser Sitzung noch nicht abgerufen |
+
+| Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
+|---|---|---|---|
+| Kp-Index seit 1932 – Jahresstatistik und Überschreitungshäufigkeiten<br>`gfz.kp.history` | noch nicht abgerufen | – | – |
+
+### GovData und data.europa.eu (Katalogsuche offener Daten)
+
+| | |
+|---|---|
+| Kennung | `govdata` |
+| URL | https://www.govdata.de/ |
+| Lizenz / Nutzungsbedingungen | Katalogdaten von GovData: Datenlizenz Deutschland – Zero – Version 2.0; Lizenz der nachgewiesenen Daten je Eintrag laut Feld „license“ |
+| Kategorien | Organisationen & Register, Immobilien & Bauen |
+| Räumliche Auflösung | Deutschland (GovData: Bund, Länder, Kommunen) und Europa (data.europa.eu); Nachweis von Datensätzen, keine Geometrien |
+| Zeitliche Auflösung | Stand der Kataloge zum Abrufzeitpunkt |
+| Aktualisierungsfrequenz | Kataloge werden laufend aus den angeschlossenen Portalen aktualisiert |
+| Historische Verfügbarkeit | keine |
+| API-Beschränkungen | faire Nutzung: eine Anfrage zur Zeit, ≥ 1 s Abstand, höchstens 20 Treffer je Suche, Ergebnis-Cache 6 Stunden |
+| Authentifizierung | keine |
+| Zuverlässigkeit | hoch (amtliche Portale); Vollständigkeit der Angaben je Eintrag unterschiedlich |
+| Letzter erfolgreicher Abruf | – |
+| Integrationsstatus | eingebunden, in dieser Sitzung noch nicht abgerufen |
+
+| Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
+|---|---|---|---|
+| GovData: Suche nach offenen Datensätzen in Deutschland<br>`govdata.search` | noch nicht abgerufen | – | – |
+| data.europa.eu: Suche nach offenen Datensätzen in Europa<br>`dataeuropa.search` | noch nicht abgerufen | – | – |
 
 ### IMF PortWatch – Meerengen und Häfen
 
@@ -209,13 +369,13 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | ArcGIS-Abfragen: Meerengen-Tabelle ≤ 10.000 Zeilen, Hafen-Tabelle ≤ 1.000 Zeilen je Abfrage; kein Massenabruf |
 | Authentifizierung | keine |
 | Zuverlässigkeit | mittel bis hoch: Zählungen aus AIS-Signalen; Ladungsmengen sind modellierte Schätzungen (keine amtliche Statistik) |
-| Letzter erfolgreicher Abruf | 2026-12-20 07:27 UTC |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:42 UTC |
 | Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
-| Meerengen und Kanäle: Schiffstransite (letzter Tageswert, 7-Tage-Mittel, Vergleiche)<br>`portwatch.chokepoints` | VERZÖGERT | 2026-12-20 07:27 UTC | – |
-| Meerenge: Tageszeitreihe der Transite und Ladungsmenge<br>`portwatch.chokepoint.series` | noch nicht abgerufen | – | – |
+| Meerengen und Kanäle: Schiffstransite (letzter Tageswert, 7-Tage-Mittel, Vergleiche)<br>`portwatch.chokepoints` | VERZÖGERT | 2026-12-20 20:19 UTC | – |
+| Meerenge: Tageszeitreihe der Transite und Ladungsmenge<br>`portwatch.chokepoint.series` | VERZÖGERT | 2026-12-20 20:42 UTC | – |
 | Häfen weltweit (PortWatch-Hafendatenbank)<br>`portwatch.ports` | PERIODISCH AKTUALISIERT | 2026-12-20 07:27 UTC | – |
 | Hafen: Tageszeitreihe der Schiffsanläufe und Import-/Exportmengen<br>`portwatch.port.series` | noch nicht abgerufen | – | – |
 
@@ -234,13 +394,37 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | 15 Anfragen/Stunde je IP ohne Schlüssel |
 | Authentifizierung | keine |
 | Zuverlässigkeit | mittel bis hoch: von Freiwilligen redaktionell gepflegt; Termine ändern sich häufig (NET = frühestmöglicher Zeitpunkt) |
-| Letzter erfolgreicher Abruf | 2026-12-20 07:26 UTC |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:27 UTC |
 | Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
-| Bevorstehende Raketenstarts (nächste 40)<br>`ll2.upcoming` | VERZÖGERT | 2026-12-20 07:26 UTC | – |
-| Letzte Raketenstarts (letzte 40)<br>`ll2.previous` | VERZÖGERT | 2026-12-20 07:26 UTC | – |
+| Bevorstehende Raketenstarts (nächste 40)<br>`ll2.upcoming` | VERZÖGERT | 2026-12-20 20:27 UTC | – |
+| Letzte Raketenstarts (letzte 40)<br>`ll2.previous` | VERZÖGERT | 2026-12-20 20:27 UTC | – |
+
+### Nachrichten-Feeds (RSS/Atom, kuratiert)
+
+| | |
+|---|---|
+| Kennung | `rss` |
+| URL | https://www.rssboard.org/rss-specification |
+| Lizenz / Nutzungsbedingungen | Urheberrecht bei den jeweiligen Anbietern; übernommen werden nur Überschrift, Anreißer und Link (RSS-Syndikation). Überwiegend nur für private, nicht-kommerzielle Nutzung – Bedingungen je Feed siehe Datensatz rss.sources |
+| Kategorien | Nachrichten |
+| Räumliche Auflösung | global; automatische Verortung auf Länderebene über ein Ortsverzeichnis (keine Koordinaten der Anbieter) |
+| Zeitliche Auflösung | einzelne Meldungen (Minuten) |
+| Aktualisierungsfrequenz | alle 5 Minuten; je Feed höchstens gemäß dessen TTL (5–30 Minuten), bedingte Abrufe (ETag/If-Modified-Since) |
+| Historische Verfügbarkeit | letzte 48 Stunden |
+| API-Beschränkungen | keine dokumentierten Kontingente; je Feed höchstens ein Abruf pro 5–30 Minuten, ein Abruf gleichzeitig je Anbieter |
+| Authentifizierung | keine |
+| Zuverlässigkeit | hoch für die Meldungen selbst (etablierte Redaktionen und Institutionen); die Verortung ist automatisch und fehleranfällig |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:38 UTC |
+| Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
+
+| Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
+|---|---|---|---|
+| Aktuelle Meldungen (RSS, 48 h, automatisch verortet)<br>`rss.items` | LIVE | 2026-12-20 20:38 UTC | – |
+| Nachrichten-Feeds: Liste, Bedingungen und Abrufstatus<br>`rss.sources` | noch nicht abgerufen | – | – |
+| Meldungen zu einem Land (48 h, automatisch zugeordnet)<br>`rss.country` | noch nicht abgerufen | – | – |
 
 ### NASA DONKI – Weltraumwetter-Ereignisse (CCMC)
 
@@ -282,12 +466,12 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | keine dokumentierten; moderat abfragen |
 | Authentifizierung | keine |
 | Zuverlässigkeit | hoch (kuratiert aus IRWIN, GDACS, SIVolcano, JTWC u. a.) |
-| Letzter erfolgreicher Abruf | 2026-12-20 12:12 UTC |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:48 UTC |
 | Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
-| Naturereignisse (EONET)<br>`eonet.events` | VERZÖGERT | 2026-12-20 12:12 UTC | – |
+| Naturereignisse (EONET)<br>`eonet.events` | VERZÖGERT | 2026-12-20 20:48 UTC | – |
 
 ### NASA FIRMS (Fire Information for Resource Management System)
 
@@ -304,12 +488,12 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | globale Dateien bis ~10 MB; höchstens alle 30 Minuten laden |
 | Authentifizierung | keine |
 | Zuverlässigkeit | hoch; thermische Anomalien ≠ bestätigte Brände (auch Gasfackeln, Vulkane, Industrie) |
-| Letzter erfolgreicher Abruf | 2026-12-20 11:59 UTC |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:20 UTC |
 | Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
-| Aktive Feuer / thermische Anomalien<br>`firms.fires` | VERZÖGERT | 2026-12-20 11:59 UTC | – |
+| Aktive Feuer / thermische Anomalien<br>`firms.fires` | VERZÖGERT | 2026-12-20 20:20 UTC | – |
 
 ### NASA GIBS – Global Imagery Browse Services
 
@@ -323,16 +507,16 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | Zeitliche Auflösung | je Produkt: 10 Minuten (geostationär), 30 Minuten (IMERG), täglich, 5-/8-Tage, jährlich oder statisch |
 | Aktualisierungsfrequenz | NRT-Tagesprodukte meist 3–5 Stunden nach dem Überflug, geostationäre Bilder etwa 30–60 Minuten verzögert |
 | Historische Verfügbarkeit | je Produkt, teils ab 1992/2000; geostationäre Ebenen nur als rollierendes Archiv von einigen Monaten |
-| API-Beschränkungen | keine festen Limits veröffentlicht; Kacheln werden vom Browser direkt geladen, der Server ruft nur Capabilities, DescribeDomains und Colormaps ab |
+| API-Beschränkungen | keine festen Limits veröffentlicht; Kacheln werden vom Browser direkt geladen, der Server ruft nur Capabilities, DescribeDomains, Colormaps und wenige 1-kB-Prüfkacheln ab |
 | Authentifizierung | keine |
 | Zuverlässigkeit | hoch (amtlicher NASA-Dienst); einzelne Produkte enden mit ihren Missionen (Terra, Suomi NPP) |
-| Letzter erfolgreicher Abruf | – |
-| Integrationsstatus | eingebunden, in dieser Sitzung noch nicht abgerufen |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:33 UTC |
+| Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
-| NASA GIBS – verfügbare Zeiträume der verwendeten Ebenen (aus den WMTS-Capabilities)<br>`gibs.layers` | noch nicht abgerufen | – | – |
-| NASA GIBS – Bildfolge der letzten Zeitpunkte (geostationäre Satelliten, IMERG halbstündlich)<br>`gibs.geo.frames` | noch nicht abgerufen | – | – |
+| NASA GIBS – verfügbare Zeiträume der verwendeten Ebenen (aus den WMTS-Capabilities)<br>`gibs.layers` | VERZÖGERT | 2026-12-20 20:20 UTC | – |
+| NASA GIBS – Bildfolge der letzten Zeitpunkte (geostationäre Satelliten, IMERG halbstündlich)<br>`gibs.geo.frames` | VERZÖGERT | 2026-12-20 20:33 UTC | – |
 | NASA GIBS – Farbskala einer Ebene (aus der GIBS-Colormap-XML)<br>`gibs.legend` | noch nicht abgerufen | – | – |
 
 ### NASA/JPL – Boliden und erdnahe Vorbeiflüge (SSD/CNEOS)
@@ -350,12 +534,12 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | keine veröffentlichten festen Grenzen; laut Doku höchstens eine Anfrage gleichzeitig |
 | Authentifizierung | keine |
 | Zuverlässigkeit | hoch (Primärquelle); Bolidenliste unvollständig (nur von US-Regierungssensoren gemeldete Ereignisse) |
-| Letzter erfolgreicher Abruf | 2026-12-20 07:26 UTC |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:27 UTC |
 | Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
-| Boliden (Feuerkugeln) mit gemeldeter Position<br>`jpl.fireballs` | HISTORISCH | 2026-12-20 07:26 UTC | – |
+| Boliden (Feuerkugeln) mit gemeldeter Position<br>`jpl.fireballs` | HISTORISCH | 2026-12-20 20:27 UTC | – |
 | Erdnahe Vorbeiflüge von Asteroiden und Kometen (nächste 60 Tage, bis 0,05 au)<br>`jpl.closeapproaches` | noch nicht abgerufen | – | – |
 
 ### NOAA National Hurricane Center (NHC)
@@ -373,12 +557,12 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | keine dokumentierten; hier ein Abruf je 10 Minuten |
 | Authentifizierung | keine |
 | Zuverlässigkeit | hoch (amtlich) |
-| Letzter erfolgreicher Abruf | 2026-12-20 12:16 UTC |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:27 UTC |
 | Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
-| Aktive tropische Wirbelstürme (NHC: Atlantik, Ost- und Zentralpazifik)<br>`nhc.storms` | PERIODISCH AKTUALISIERT | 2026-12-20 12:16 UTC | – |
+| Aktive tropische Wirbelstürme (NHC: Atlantik, Ost- und Zentralpazifik)<br>`nhc.storms` | PERIODISCH AKTUALISIERT | 2026-12-20 20:27 UTC | – |
 
 ### NOAA Space Weather Prediction Center (SWPC)
 
@@ -395,17 +579,17 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | keine dokumentierten |
 | Authentifizierung | keine |
 | Zuverlässigkeit | hoch (amtliche Primärquelle) |
-| Letzter erfolgreicher Abruf | 2026-12-20 12:16 UTC |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:49 UTC |
 | Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
-| Weltraumwetter – Lage<br>`swpc.summary` | LIVE | 2026-12-20 12:16 UTC | – |
-| Planetarer Kp-Index (7 Tage + Vorhersage)<br>`swpc.kp` | LIVE | 2026-12-19 23:33 UTC | – |
-| Polarlicht-Wahrscheinlichkeit (OVATION)<br>`swpc.aurora` | PROGNOSE | 2026-12-20 12:10 UTC | – |
+| Weltraumwetter – Lage<br>`swpc.summary` | LIVE | 2026-12-20 20:48 UTC | – |
+| Planetarer Kp-Index (7 Tage + Vorhersage)<br>`swpc.kp` | LIVE | 2026-12-20 20:42 UTC | – |
+| Polarlicht-Wahrscheinlichkeit (OVATION)<br>`swpc.aurora` | PROGNOSE | 2026-12-20 20:39 UTC | – |
 | GOES Röntgenfluss (24 h)<br>`swpc.xray` | LIVE | 2026-12-19 23:33 UTC | – |
 | Sonnenwind in Echtzeit (L1)<br>`swpc.solarwind` | LIVE | 2026-12-19 23:33 UTC | – |
-| Weltraumwetter-Warnungen<br>`swpc.alerts` | LIVE | 2026-12-20 12:13 UTC | – |
+| Weltraumwetter-Warnungen<br>`swpc.alerts` | LIVE | 2026-12-20 20:49 UTC | – |
 | Sonnenfleckenrelativzahl (monatlich, ab 1749)<br>`swpc.sunspots` | HISTORISCH | 2026-12-19 23:33 UTC | – |
 
 ### Open-Meteo (Wettermodelle, CAMS-Luftqualität, Wellenmodelle, ERA5, GloFAS)
@@ -423,14 +607,14 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | Freie Nutzung: < 10.000 Aufrufe/Tag, 5.000/Stunde, 600/Minute, 300.000/Monat je IP (beobachtet: getrennte Zähler je API-Host). Gewichtete Zählung: jede Koordinate = 1 Aufruf, > 10 Variablen bzw. > 14 Tage zählen anteilig mehrfach. ATLAS-Planung: Städtewetter 250 Orte × max. 24/Tag = 6.000; Luftqualität Städte 250 × 8/Tag = 2.000; Seegang ca. 400 Punkte × 8/Tag = 3.200; Standortwetter ca. 3 je Abruf; Klimahistorie 1950–heute ca. 2.000 je neuem Ort (30 Tage Cache, Raster 0,25°). |
 | Authentifizierung | keine |
 | Zuverlässigkeit | mittel bis hoch (Modellwerte amtlicher Wetterdienste, keine Messung; lokale Abweichungen möglich) |
-| Letzter erfolgreicher Abruf | 2026-12-20 07:29 UTC |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:28 UTC |
 | Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
 | Städtewetter weltweit (Modellwerte, aktuell)<br>`openmeteo.cities` | GESCHÄTZT | 2026-12-20 07:29 UTC | – |
 | Standortwetter: aktuell, 48 Stunden, 7 Tage (Modell)<br>`openmeteo.point` | noch nicht abgerufen | – | – |
-| Luftqualität in Städten (CAMS-Modell, aktuell)<br>`openmeteo.air.cities` | GESCHÄTZT | 2026-12-20 07:27 UTC | – |
+| Luftqualität in Städten (CAMS-Modell, aktuell)<br>`openmeteo.air.cities` | GESCHÄTZT | 2026-12-20 20:28 UTC | – |
 | Luftqualität am Standort: aktuell + 48 Stunden (CAMS-Modell)<br>`openmeteo.air.point` | noch nicht abgerufen | – | – |
 | Seegang auf Ozean-Punktgitter (Wellenmodelle, aktuell)<br>`openmeteo.marine.grid` | GESCHÄTZT | 2026-12-20 07:27 UTC | – |
 | Klimahistorie am Standort: Jahresmitteltemperatur und Jahresniederschlag (ERA5)<br>`openmeteo.archive.point` | noch nicht abgerufen | – | – |
@@ -458,6 +642,57 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
 | Weltweiter Flugverkehr (OpenSky-Schnappschuss)<br>`opensky.states` | noch nicht abgerufen | – | – |
+
+### OpenStreetMap (Overpass API)
+
+| | |
+|---|---|
+| Kennung | `osm` |
+| URL | https://www.openstreetmap.org/copyright |
+| Lizenz / Nutzungsbedingungen | Open Data Commons Open Database License (ODbL) 1.0 |
+| Kategorien | Immobilien & Bauen, Basis & Referenz |
+| Räumliche Auflösung | Einzelgebäude (Umrisse) und Einrichtungen, weltweit; Vollständigkeit regional unterschiedlich |
+| Zeitliche Auflösung | laufende Bearbeitung durch Freiwillige; Datenstand je Antwort (osm_base) |
+| Aktualisierungsfrequenz | je nach Overpass-Instanz minütlich bis täglich; der Datenstand steht in jeder Antwort |
+| Historische Verfügbarkeit | keine (aktueller Stand) |
+| API-Beschränkungen | öffentliche Overpass-Instanzen, faire Nutzung: eine Abfrage zur Zeit, ≥ 1,5 s Abstand, kein Massenabruf, Kachel-Cache 7 Tage; HTTP 429 wird abgewartet |
+| Authentifizierung | keine |
+| Zuverlässigkeit | mittel bis hoch (Community-Daten; Höhe und Geschosszahl nur bei einem Teil der Gebäude erfasst) |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:35 UTC |
+| Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
+
+| Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
+|---|---|---|---|
+| OSM-Gebäude je Kachel (z = 15)<br>`osm.buildings` | PERIODISCH AKTUALISIERT | 2026-12-20 20:35 UTC | – |
+| OSM-Gebäude im Umkreis eines Punktes (aus z-15-Kacheln)<br>`osm.buildings.near` | PERIODISCH AKTUALISIERT | 2026-12-20 20:35 UTC | – |
+| OSM-Gebäude (Einzelobjekt mit Sachangaben und Umriss)<br>`osm.building` | noch nicht abgerufen | – | – |
+| OSM: ausgewählte öffentliche Einrichtungen je Kachel (z = 14)<br>`osm.pois` | noch nicht abgerufen | – | – |
+| OSM: ausgewählte öffentliche Einrichtungen im Umkreis von 3 km<br>`osm.pois.near` | noch nicht abgerufen | – | – |
+
+### Ortssuche: Photon und Nominatim (OpenStreetMap)
+
+| | |
+|---|---|
+| Kennung | `geocode` |
+| URL | https://www.openstreetmap.org/copyright |
+| Lizenz / Nutzungsbedingungen | Open Data Commons Open Database License (ODbL) 1.0 |
+| Kategorien | Basis & Referenz, Immobilien & Bauen |
+| Räumliche Auflösung | weltweit; Adressen, Straßen, Orte und Einrichtungen als Punkt mit Ausdehnung |
+| Zeitliche Auflösung | aktueller Stand der Suchindizes (Photon: Datenstand laut /status; Nominatim: laufend aus OpenStreetMap fortgeführt) |
+| Aktualisierungsfrequenz | Nominatim laufend; Photon in Abständen, der Datenstand des Index wird abgefragt |
+| Historische Verfügbarkeit | keine |
+| API-Beschränkungen | Photon-Demoserver: nur gelegentliche Suchen (eine Anfrage zur Zeit, ≥ 0,5 s Abstand, ab 3 Zeichen, Ergebnis-Cache 7 Tage); Nominatim: höchstens 1 Anfrage je Sekunde, keine Suche während des Tippens, keine Reihen- oder Rasterabfragen, Ergebnis-Cache 30 Tage |
+| Authentifizierung | keine |
+| Zuverlässigkeit | hoch für Adressen und Orte in Europa; beide Dienste ohne Verfügbarkeitszusage |
+| Letzter erfolgreicher Abruf | – |
+| Integrationsstatus | eingebunden, in dieser Sitzung noch nicht abgerufen |
+
+| Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
+|---|---|---|---|
+| Ortssuche: Datenstand des Photon-Suchindex<br>`geo.photon.status` | noch nicht abgerufen | – | – |
+| Ortssuche (Suchvorschläge während der Eingabe, Photon)<br>`geo.search` | noch nicht abgerufen | – | – |
+| Adresse zu einem Punkt (Nominatim; nur auf ausdrückliche Nutzeraktion)<br>`geo.reverse` | noch nicht abgerufen | – | – |
+| Adresse und Einordnung eines OpenStreetMap-Objekts (Nominatim; nur auf ausdrückliche Nutzeraktion)<br>`geo.lookup` | noch nicht abgerufen | – | – |
 
 ### OurAirports – offene Flughafendatenbank
 
@@ -496,12 +731,12 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | keine dokumentierten; Stationsliste (1,5 MB) hier höchstens alle 10 Minuten |
 | Authentifizierung | keine |
 | Zuverlässigkeit | hoch (amtliche Messwerte, jedoch ungeprüfte Rohdaten) |
-| Letzter erfolgreicher Abruf | 2026-12-20 07:42 UTC |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:43 UTC |
 | Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
-| Wasserstände an Bundeswasserstraßen (PEGELONLINE)<br>`pegelonline.levels` | LIVE | 2026-12-20 07:42 UTC | – |
+| Wasserstände an Bundeswasserstraßen (PEGELONLINE)<br>`pegelonline.levels` | LIVE | 2026-12-20 20:43 UTC | – |
 
 ### RainViewer – Regenradar-Komposit
 
@@ -518,12 +753,62 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | keine festen Limits veröffentlicht; Anbieter verlangt Caching und maßvolle Abrufe (bei Missbrauch IP-Sperre) |
 | Authentifizierung | keine |
 | Zuverlässigkeit | mittel (Drittanbieter-Komposit ohne Verfügbarkeitsgarantie; Radarartefakte und Abdeckungslücken möglich) |
-| Letzter erfolgreicher Abruf | 2026-12-20 12:14 UTC |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:39 UTC |
 | Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
-| Regenradar – Bildfolge der letzten 2 Stunden<br>`rainviewer.frames` | LIVE | 2026-12-20 12:14 UTC | – |
+| Regenradar – Bildfolge der letzten 2 Stunden<br>`rainviewer.frames` | LIVE | 2026-12-20 20:39 UTC | – |
+
+### ReliefWeb (UN OCHA)
+
+| | |
+|---|---|
+| Kennung | `reliefweb` |
+| URL | https://reliefweb.int/ |
+| Lizenz / Nutzungsbedingungen | ReliefWeb-Nutzungsbedingungen: persönliche, nicht-kommerzielle Nutzung mit Quellenangabe; Rechte an Berichten bei den jeweiligen Organisationen. Übernommen werden nur Titel, Datum, Link und Länderzuordnung |
+| Kategorien | Naturereignisse, Nachrichten |
+| Räumliche Auflösung | global; Zuordnung auf Länderebene (betroffene Länder laut ReliefWeb) |
+| Zeitliche Auflösung | Katastrophen: Ereignisbeginn (Tag); Berichte: Veröffentlichungszeit |
+| Aktualisierungsfrequenz | Katastrophenregister unregelmäßig (Tage bis Wochen); Berichte laufend |
+| Historische Verfügbarkeit | jeweils die 20 neuesten Einträge des Feeds |
+| API-Beschränkungen | keine dokumentierten Kontingente für RSS; hier höchstens ein Abruf je Feed pro 30–60 Minuten |
+| Authentifizierung | keine |
+| Zuverlässigkeit | hoch (redaktionell gepflegtes Register der Vereinten Nationen); Länderzuordnung laut ReliefWeb, Punkt nur am Landesmittelpunkt |
+| Letzter erfolgreicher Abruf | – |
+| Integrationsstatus | eingebunden, in dieser Sitzung noch nicht abgerufen |
+
+| Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
+|---|---|---|---|
+| ReliefWeb: Katastrophenregister (neueste Einträge)<br>`reliefweb.disasters` | noch nicht abgerufen | – | – |
+| ReliefWeb: neueste Lageberichte und Meldungen<br>`reliefweb.updates` | noch nicht abgerufen | – | – |
+
+### Schleswig-Holstein – Geobasisdaten (LVermGeo SH) und Open-Data-Portal
+
+| | |
+|---|---|
+| Kennung | `sh` |
+| URL | https://opendata.schleswig-holstein.de/ |
+| Lizenz / Nutzungsbedingungen | Creative Commons Namensnennung 4.0 International (CC BY 4.0) |
+| Kategorien | Immobilien & Bauen |
+| Räumliche Auflösung | Schleswig-Holstein; Einzelgebäude, Denkmalliste je Kreis |
+| Zeitliche Auflösung | Kataster laufend fortgeführt; Denkmalliste wöchentlich neu veröffentlicht |
+| Aktualisierungsfrequenz | Gebäude: laufend; Denkmalliste: wöchentlich |
+| Historische Verfügbarkeit | keine (aktueller Stand); ältere Wochenausgaben der Denkmalliste liegen im Open-Data-Portal |
+| API-Beschränkungen | keine veröffentlichten Abruflimits; der Gebäudedienst antwortet langsam (ab etwa 6 s je Abfrage), ATLAS fragt nur kleine Ausschnitte ab (≤ 0,6 km²) |
+| Authentifizierung | keine |
+| Zuverlässigkeit | hoch (amtliche Daten) |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:38 UTC |
+| Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
+
+| Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
+|---|---|---|---|
+| Schleswig-Holstein: Gebäude aus dem Liegenschaftskataster (INSPIRE-Dienst)<br>`sh.buildings` | PERIODISCH AKTUALISIERT | 2026-12-20 20:35 UTC | – |
+| Schleswig-Holstein: Einzelgebäude aus ALKIS vereinfacht (Funktion, Geschosse, Lagebezeichnung)<br>`sh.building` | PERIODISCH AKTUALISIERT | 2026-12-20 20:38 UTC | – |
+| Schleswig-Holstein: neueste Ausgaben der Denkmalliste je Kreis (Verzeichnis)<br>`sh.monuments.index` | PERIODISCH AKTUALISIERT | 2026-12-20 20:38 UTC | – |
+| Schleswig-Holstein: Denkmalliste eines Kreises (vollständige Tabelle)<br>`sh.monuments.list` | PERIODISCH AKTUALISIERT | 2026-12-20 20:38 UTC | – |
+| Schleswig-Holstein: Kulturdenkmale laut Denkmalliste (Tabelle, je Kreis oder Volltextsuche)<br>`sh.monuments` | PERIODISCH AKTUALISIERT | 2026-12-20 20:38 UTC | – |
+| Schleswig-Holstein: Suche im Open-Data-Portal<br>`sh.search` | noch nicht abgerufen | – | – |
 
 ### Sensor.Community – Feinstaub-Bürgermessnetz
 
@@ -540,12 +825,12 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | keine festen Limits dokumentiert; große Datei (ca. 4–5 MB) – hier höchstens 1 Abruf je 10 Minuten |
 | Authentifizierung | keine |
 | Zuverlässigkeit | niedrig bis mittel – preiswerte, nicht geeichte Sensoren (meist SDS011); bei hoher Luftfeuchte und Nebel deutlich überhöhte Werte; nicht amtlich |
-| Letzter erfolgreicher Abruf | – |
-| Integrationsstatus | eingebunden, in dieser Sitzung noch nicht abgerufen |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:39 UTC |
+| Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
-| Feinstaub aus Bürgermessungen (Sensor.Community, Zellmittel)<br>`sensorcommunity.dust` | noch nicht abgerufen | – | – |
+| Feinstaub aus Bürgermessungen (Sensor.Community, Zellmittel)<br>`sensorcommunity.dust` | LIVE | 2026-12-20 20:39 UTC | – |
 
 ### Smithsonian Global Volcanism Program (GVP)
 
@@ -562,14 +847,36 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | keine dokumentierten; GeoServer-WFS maßvoll abfragen |
 | Authentifizierung | keine |
 | Zuverlässigkeit | hoch (wissenschaftliche Referenzdatenbank); Wochenbericht vorläufig und nicht vollständig |
-| Letzter erfolgreicher Abruf | 2026-12-20 11:57 UTC |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:26 UTC |
 | Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
 | Vulkane des Holozäns (GVP Volcanoes of the World)<br>`gvp.volcanoes` | PERIODISCH AKTUALISIERT | 2026-12-20 11:57 UTC | – |
-| Laufende Vulkanausbrüche (GVP, „continuing eruptions")<br>`gvp.eruptions` | noch nicht abgerufen | – | – |
-| Wöchentlicher Vulkanaktivitätsbericht (Smithsonian / USGS)<br>`gvp.weekly` | PERIODISCH AKTUALISIERT | 2026-12-20 07:25 UTC | – |
+| Laufende Vulkanausbrüche (GVP, „continuing eruptions")<br>`gvp.eruptions` | PERIODISCH AKTUALISIERT | 2026-12-20 12:25 UTC | – |
+| Wöchentlicher Vulkanaktivitätsbericht (Smithsonian / USGS)<br>`gvp.weekly` | PERIODISCH AKTUALISIERT | 2026-12-20 20:26 UTC | – |
+
+### U.S. Department of State – Travel Advisories
+
+| | |
+|---|---|
+| Kennung | `usgov-travel` |
+| URL | https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html |
+| Lizenz / Nutzungsbedingungen | Werk der US-Bundesregierung, gemeinfrei (17 U.S.C. § 105); Quellenangabe erbeten. Lizenzseite nicht live abrufbar (HTTP 403) – nicht gegengelesen |
+| Kategorien | Geopolitik |
+| Räumliche Auflösung | global, je Land/Gebiet (eine Stufe je Ziel; Teilgebiete mit abweichender Stufe stehen nur im Originaltext) |
+| Zeitliche Auflösung | Stand je Hinweis (Tagesdatum) |
+| Aktualisierungsfrequenz | unregelmäßig, bei Neubewertung; hier alle 6 Stunden geprüft |
+| Historische Verfügbarkeit | nur der jeweils aktuelle Hinweis je Ziel |
+| API-Beschränkungen | keine dokumentierten Kontingente; ein Abruf (ca. 0,6 MB) alle 6 Stunden |
+| Authentifizierung | keine |
+| Zuverlässigkeit | amtliche Einschätzung einer Regierung (USA) für ihre Staatsangehörigen – politisch geprägt, nicht neutral; Zuordnung zum Land über den ISO-Code im Link |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:29 UTC |
+| Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
+
+| Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
+|---|---|---|---|
+| Reisehinweise der US-Regierung je Land (Stufe 1–4)<br>`usgov-travel.advisories` | PERIODISCH AKTUALISIERT | 2026-12-20 20:29 UTC | – |
 
 ### Umweltbundesamt – Luftmessnetze der Länder und des UBA
 
@@ -586,14 +893,14 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | keine dokumentierten; hier ein Abruf je 20 Minuten |
 | Authentifizierung | keine |
 | Zuverlässigkeit | hoch (amtliche Messung), aktuelle Werte jedoch vorläufig und ungeprüft |
-| Letzter erfolgreicher Abruf | 2026-12-20 07:27 UTC |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:43 UTC |
 | Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
 | Luftmessstationen (Stammdaten, UBA)<br>`uba-air.stationlist` | PERIODISCH AKTUALISIERT | 2026-12-20 07:27 UTC | – |
-| Luftqualität an Messstationen – letzter Stundenwert aller Schadstoffe (UBA)<br>`uba-air.hourly` | VERZÖGERT | 2026-12-20 07:27 UTC | – |
-| Luftqualität an Messstationen nach Schadstoff (UBA)<br>`uba-air.stations` | VERZÖGERT | 2026-12-20 07:27 UTC | – |
+| Luftqualität an Messstationen – letzter Stundenwert aller Schadstoffe (UBA)<br>`uba-air.hourly` | VERZÖGERT | 2026-12-20 20:28 UTC | – |
+| Luftqualität an Messstationen nach Schadstoff (UBA)<br>`uba-air.stations` | VERZÖGERT | 2026-12-20 20:43 UTC | – |
 
 ### US National Weather Service (NOAA/NWS) – aktive Warnungen
 
@@ -610,12 +917,12 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | kein festes Limit veröffentlicht („angemessene Nutzung"); aussagekräftiger User-Agent verlangt; hier höchstens alle 3 Minuten |
 | Authentifizierung | keine |
 | Zuverlässigkeit | hoch (amtliche Primärquelle) |
-| Letzter erfolgreicher Abruf | 2026-12-20 07:32 UTC |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:34 UTC |
 | Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
-| Aktive Wetterwarnungen USA (NWS)<br>`nws.alerts` | LIVE | 2026-12-20 07:32 UTC | – |
+| Aktive Wetterwarnungen USA (NWS)<br>`nws.alerts` | LIVE | 2026-12-20 20:34 UTC | – |
 
 ### USGS Earthquake Hazards Program
 
@@ -632,13 +939,60 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | Feeds: Abruf höchstens 1×/Minute sinnvoll; FDSN: max. 20.000 Ereignisse je Abfrage |
 | Authentifizierung | keine |
 | Zuverlässigkeit | hoch (amtliche Primärquelle) |
-| Letzter erfolgreicher Abruf | 2026-12-20 12:16 UTC |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:49 UTC |
 | Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
-| Erdbeben (aktuell)<br>`usgs.quakes` | LIVE | 2026-12-20 12:16 UTC | – |
-| Erdbeben (historische Abfrage)<br>`usgs.quakes.query` | HISTORISCH | 2026-12-19 23:33 UTC | – |
+| Erdbeben (aktuell)<br>`usgs.quakes` | LIVE | 2026-12-20 20:49 UTC | – |
+| Erdbeben (historische Abfrage)<br>`usgs.quakes.query` | HISTORISCH | 2026-12-20 20:42 UTC | – |
+
+### WHO – Disease Outbreak News
+
+| | |
+|---|---|
+| Kennung | `who` |
+| URL | https://www.who.int/emergencies/disease-outbreak-news |
+| Lizenz / Nutzungsbedingungen | CC BY-NC-SA 3.0 IGO (WHO-Veröffentlichungen; nicht-kommerziell, Namensnennung); übernommen werden nur Titel, Datum und Link |
+| Kategorien | Nachrichten |
+| Räumliche Auflösung | global; Zuordnung auf Länderebene aus dem Titel der Meldung |
+| Zeitliche Auflösung | einzelne Meldungen (etwa 1–2 pro Woche) |
+| Aktualisierungsfrequenz | unregelmäßig, bei neuen Ausbruchsmeldungen |
+| Historische Verfügbarkeit | die 60 neuesten Meldungen (über ein Jahr) |
+| API-Beschränkungen | keine dokumentierten Kontingente; hier höchstens ein Abruf pro Stunde |
+| Authentifizierung | keine |
+| Zuverlässigkeit | hoch (amtliche Meldungen der WHO); Länderzuordnung hier automatisch aus dem Titel, Punkt nur am Landesmittelpunkt |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:29 UTC |
+| Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
+
+| Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
+|---|---|---|---|
+| WHO-Ausbruchsmeldungen (Disease Outbreak News)<br>`who.don` | PERIODISCH AKTUALISIERT | 2026-12-20 20:29 UTC | – |
+
+### Wikipedia
+
+| | |
+|---|---|
+| Kennung | `wiki` |
+| URL | https://www.wikipedia.org/ |
+| Lizenz / Nutzungsbedingungen | Texte: CC BY-SA 4.0 (Namensnennung „Wikipedia“ mit Link zum Artikel); Vorschaubilder: Lizenz der jeweiligen Datei (Wikimedia Commons) |
+| Kategorien | Basis & Referenz |
+| Räumliche Auflösung | global (Artikel mit Koordinaten) |
+| Zeitliche Auflösung | laufend von Freiwilligen bearbeitet |
+| Aktualisierungsfrequenz | fortlaufend; hier 1–24 Stunden zwischengespeichert |
+| Historische Verfügbarkeit | aktueller Artikelstand; „Was geschah am …“ für jeden Kalendertag |
+| API-Beschränkungen | ohne Kontaktangabe im User-Agent niedriges Kontingent (HTTP 429 bei Überschreitung); höchstens 3 gleichzeitige Anfragen laut Richtlinie – hier 1 je Sprachversion |
+| Authentifizierung | keine |
+| Zuverlässigkeit | mittel: frei bearbeitbare Enzyklopädie, Qualität je Artikel unterschiedlich |
+| Letzter erfolgreicher Abruf | 2026-12-20 20:29 UTC |
+| Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
+
+| Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
+|---|---|---|---|
+| Wikipedia: Kurzfassung eines Artikels<br>`wiki.summary` | noch nicht abgerufen | – | – |
+| Wikipedia: Was geschah am … (Ereignisse eines Kalendertags)<br>`wiki.onthisday` | noch nicht abgerufen | – | – |
+| Wikipedia: Artikel in der Umgebung eines Punktes<br>`wiki.geosearch` | PERIODISCH AKTUALISIERT | 2026-12-20 20:29 UTC | – |
+| Wikipedia: Titelsuche<br>`wiki.search` | noch nicht abgerufen | – | – |
 
 ### World Bank Open Data (WDI / WGI)
 
@@ -655,13 +1009,13 @@ Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit de
 | API-Beschränkungen | keine Schlüssel; große Abfragen seitenweise (per_page ≤ 20.000) |
 | Authentifizierung | keine |
 | Zuverlässigkeit | hoch (amtliche Statistik, teils modellierte Schätzwerte – gekennzeichnet) |
-| Letzter erfolgreicher Abruf | 2026-12-20 12:01 UTC |
+| Letzter erfolgreicher Abruf | 2026-12-20 12:26 UTC |
 | Integrationsstatus | eingebunden, zuletzt erfolgreich abgerufen |
 
 | Datensatz | Status | Zuletzt erfolgreich | Letzter Fehler |
 |---|---|---|---|
 | Staatenliste (World Bank)<br>`wb.countries` | PERIODISCH AKTUALISIERT | 2026-12-19 23:33 UTC | – |
-| Länderindikatoren (Zeitreihen)<br>`indicator.series` | PERIODISCH AKTUALISIERT | 2026-12-20 12:01 UTC | – |
+| Länderindikatoren (Zeitreihen)<br>`indicator.series` | PERIODISCH AKTUALISIERT | 2026-12-20 12:26 UTC | – |
 
 ## Teil 2 — Geprüfte, nicht (oder noch nicht) eingebundene Quellen (83)
 
@@ -718,27 +1072,28 @@ Keine dieser Quellen liefert derzeit Daten in ATLAS. Die Spalte „Zugang" nennt
 | [RIPEstat](https://stat.ripe.net/) | Internet & Digitales | geprüft, noch nicht eingebunden | Schlüssellose API für Routing-/Adressraumdaten. |
 | [TeleGeography Submarine Cable Map](https://www.submarinecablemap.com/) | Internet & Digitales | Lizenz erlaubt die Nutzung nicht | Endpunkte erreichbar, Daten aber nicht offen lizenziert – nicht eingebunden. Seekabel europäischer Gewässer kommen über EMODnet. |
 | [Ookla Open Data (Speedtest)](https://github.com/teamookla/ookla-open-data) | Internet & Digitales | geprüft, noch nicht eingebunden | CC BY-NC-SA 4.0, sehr große Parquet-Dateien – Einbindung offen. |
-| [GDELT Project](https://www.gdeltproject.org/) | Nachrichten | geprüft, noch nicht eingebunden | Schlüssellose DOC/GEO-API; Adapter in Arbeit. |
-| [ReliefWeb (OCHA)](https://reliefweb.int/) | Nachrichten, Naturereignisse | geprüft, noch nicht eingebunden | Öffentliche API (App-Name erforderlich); Adapter in Arbeit. |
 | [Wikipedia / Wikimedia (aktuelle Ereignisse, Zusammenfassungen)](https://www.wikipedia.org/) | Nachrichten | geprüft, noch nicht eingebunden | Öffentliche API (CC BY-SA); Adapter in Arbeit. |
-| [WHO Global Health Observatory / Disease Outbreak News](https://www.who.int/data/gho) | Nachrichten, Bevölkerung | geprüft, noch nicht eingebunden | Schlüssellose OData-API; Adapter in Arbeit. |
-| [Öffentliche RSS-Feeds von Nachrichtenanbietern](https://www.rssboard.org/rss-specification) | Nachrichten | geprüft, noch nicht eingebunden | Nur Titel, Kurztext und Link gemäß Feed; Adapter in Arbeit. |
 | [Handelsregister (Registerportal der Länder)](https://www.handelsregister.de/) | Organisationen & Register | nur Quellenverweis (automatisierte Nutzung nicht zulässig) | Automatisierte Abrufe sind laut Nutzungsordnung nicht zulässig – ATLAS verlinkt nur auf die Suche. |
 | [Unternehmensregister](https://www.unternehmensregister.de/) | Organisationen & Register | nur Quellenverweis (automatisierte Nutzung nicht zulässig) | Keine offene Programmierschnittstelle; nur direkter Quellenverweis. |
 | [Bundesanzeiger](https://www.bundesanzeiger.de/) | Organisationen & Register | nur Quellenverweis (automatisierte Nutzung nicht zulässig) | Automatisierte Auslese ist untersagt bzw. durch CAPTCHA geschützt – nur direkter Quellenverweis. |
 | [Lobbyregister des Deutschen Bundestages](https://www.lobbyregister.bundestag.de/) | Organisationen & Register, Geopolitik | geprüft, noch nicht eingebunden | Öffentliche JSON-Schnittstelle geprüft; Adapter Teil der OSINT-Erweiterung. |
 | [Bundestag DIP (Dokumentations- und Informationssystem)](https://dip.bundestag.de/) | Organisationen & Register, Geopolitik | geprüft, noch nicht eingebunden | API mit öffentlich dokumentiertem Schlüssel; Adapter Teil der OSINT-Erweiterung. |
 | [abgeordnetenwatch.de API v2](https://www.abgeordnetenwatch.de/api) | Organisationen & Register, Geopolitik | geprüft, noch nicht eingebunden | Schlüssellos, CC0; nur Mandate und öffentliche Funktionen. |
-| [GovData – Datenportal für Deutschland](https://www.govdata.de/) | Organisationen & Register | geprüft, noch nicht eingebunden | Schlüssellose CKAN-API (Katalogsuche). |
-| [Transparenzportal / Geoportal Hamburg (LGV)](https://transparenz.hamburg.de/) | Organisationen & Register, Immobilien & Bauen | geprüft, noch nicht eingebunden | Offene WFS/WMS/3D-Tiles (Datenlizenz Deutschland – Namensnennung 2.0); Adapter in Arbeit. |
 | [Open Data / GDI Schleswig-Holstein](https://opendata.schleswig-holstein.de/) | Organisationen & Register, Immobilien & Bauen | geprüft, noch nicht eingebunden | Offene WFS-Dienste; Adapter in Arbeit. |
 | [BORIS-D (Bodenrichtwerte der Länder)](https://www.bodenrichtwerte-boris.de/) | Immobilien & Bauen | nur Quellenverweis (automatisierte Nutzung nicht zulässig) | Länderweise unterschiedliche Lizenzen, kein einheitlicher offener Dienst – Verweis; Hamburg/SH werden über die Landesdienste geprüft. |
 | [Geoportal.de (GDI-DE)](https://www.geoportal.de/) | Organisationen & Register | nur Quellenverweis (automatisierte Nutzung nicht zulässig) | Katalog/Viewer; die einzelnen Dienste werden direkt eingebunden. |
 | [DPMAregister (Patente, Marken)](https://register.dpma.de/) | Organisationen & Register | nur Quellenverweis (automatisierte Nutzung nicht zulässig) | Automatischer Zugang nur über das kostenpflichtige DPMAconnect – ATLAS verlinkt auf die Recherche. |
 | [Deutsche Digitale Bibliothek](https://www.deutsche-digitale-bibliothek.de/) | Organisationen & Register | Registrierung/Schlüssel nötig (optional) | API-Schlüssel nach kostenloser Registrierung. |
 | [Nationale Vergabeportale (service.bund.de, Länderportale)](https://www.service.bund.de/) | Organisationen & Register | nur Quellenverweis (automatisierte Nutzung nicht zulässig) | Uneinheitlich, meist ohne offene API. EU-weite Vergaben über TED. |
-| [Wikidata](https://www.wikidata.org/) | Organisationen & Register | geprüft, noch nicht eingebunden | Schlüssellose API/SPARQL (CC0); Adapter Teil der OSINT-Erweiterung. |
-| [GLEIF – Global LEI Index](https://www.gleif.org/) | Organisationen & Register | geprüft, noch nicht eingebunden | Schlüssellose API (CC0): Rechtsträger, LEI, Mutter-/Tochterbeziehungen. |
+| [BORIS-SH – Bodenrichtwerte Schleswig-Holstein](https://danord.gdi-sh.de/viewer/resources/apps/VBORIS/index.html?lang=de) | Immobilien & Bauen | Lizenz erlaubt die Nutzung nicht | Weiterverwendung nur mit schriftlicher Zustimmung (Nutzungsbedingungen des Dienstes) – ATLAS verlinkt nur. |
+| [CARTO Basemaps (Positron, Dark Matter)](https://carto.com/basemaps) | Basis & Referenz | Lizenz erlaubt die Nutzung nicht | Kacheln ohne Schlüssel lieferten bei der Prüfung am 20.12.2026 ein Wasserzeichen – nicht eingebunden. |
+| [OpenRailwayMap](https://www.openrailwaymap.org/) | Basis & Referenz | Lizenz erlaubt die Nutzung nicht | Kachelserver antwortete am 20.12.2026 mit HTTP 403; Nutzungsbedingungen vor einer Einbindung prüfen. |
+| [OSM France – Humanitarian (HOT)](https://www.openstreetmap.fr/) | Basis & Referenz | Lizenz erlaubt die Nutzung nicht | Nutzungsbedingungen des Kachelservers von OSM France sprechen gegen eine Einbindung in Anwendungen (Prüfung 20.12.2026) – nicht eingebunden. |
+| [Wikimedia Maps](https://maps.wikimedia.org/) | Basis & Referenz | technisch nicht erreichbar | Kacheln nur für Wikimedia-Projekte; Abruf antwortete mit HTTP 403. |
+| [ESA WorldCover 10 m (Terrascope)](https://esa-worldcover.org/) | Umwelt | technisch nicht erreichbar | WMTS von Terrascope aus der Cloud-Umgebung nicht prüfbar; erneut testen. |
+| [Global Forest Watch – Baumverlust (Hansen)](https://www.globalforestwatch.org/) | Umwelt | Registrierung/Schlüssel nötig (optional) | Kacheln kodiert bzw. nur mit Schlüssel nutzbar. |
+| [GHSL – offizieller WMS (GHS-POP, GHS-BUILT)](https://ghsl.jrc.ec.europa.eu/) | Bevölkerung | technisch nicht erreichbar | WMS antwortete am 20.12.2026 mit HTTP 404/500. |
+| [Esri, Google, Bing, Mapbox (Luftbild/Karten)](https://www.esri.com/) | Basis & Referenz | kostenpflichtig – nicht verwendet | Nur mit Schlüssel/Vertrag – nicht verwendet. |
 | [OpenCorporates](https://opencorporates.com/) | Organisationen & Register | Registrierung/Schlüssel nötig (optional) | API nur mit Schlüssel (Antrag nötig) – ATLAS verlinkt auf die Suche. |
 | [UK Companies House](https://developer.company-information.service.gov.uk/) | Organisationen & Register | Registrierung/Schlüssel nötig (optional) | Kostenloser API-Schlüssel nötig. |
 | [SEC EDGAR](https://www.sec.gov/edgar) | Organisationen & Register, Wirtschaft | Registrierung/Schlüssel nötig (optional) | Schlüssellos, verlangt aber eine deklarierte Kontaktangabe im User-Agent – wird erst aktiv, wenn du in den Einstellungen eine Kontaktadresse einträgst. |
@@ -750,6 +1105,5 @@ Keine dieser Quellen liefert derzeit Daten in ATLAS. Die Spalte „Zugang" nennt
 | [OpenAlex](https://openalex.org/) | Organisationen & Register | geprüft, noch nicht eingebunden | Schlüssellose API (CC0): Forschungseinrichtungen, Publikationen. |
 | [Crossref](https://www.crossref.org/) | Organisationen & Register | geprüft, noch nicht eingebunden | Schlüssellose API für Publikationsmetadaten. |
 | [Research Organization Registry (ROR)](https://ror.org/) | Organisationen & Register | geprüft, noch nicht eingebunden | Schlüssellose API (CC0). |
-| [OpenStreetMap (Overpass, Nominatim)](https://www.openstreetmap.org/) | Basis & Referenz, Organisationen & Register | geprüft, noch nicht eingebunden | ODbL; Nutzungsregeln der öffentlichen Server (max. 1 Anfrage/s, Cache-Pflicht) – Adapter in Arbeit. |
 | [GeoNames](https://www.geonames.org/) | Basis & Referenz | Registrierung/Schlüssel nötig (optional) | Webdienste verlangen einen Benutzernamen. Die offenen Städtedaten (CC BY 4.0) sind als Offline-Bestand gebündelt. |
 

@@ -91,6 +91,16 @@ export const CANDIDATE_SOURCES = [
   C('dpma', 'DPMAregister (Patente, Marken)', 'https://register.dpma.de/', ['osint'], 'link-only', 'Automatischer Zugang nur über das kostenpflichtige DPMAconnect – ATLAS verlinkt auf die Recherche.'),
   C('ddb', 'Deutsche Digitale Bibliothek', 'https://www.deutsche-digitale-bibliothek.de/', ['osint'], 'registration', 'API-Schlüssel nach kostenloser Registrierung.'),
   C('vergabe-de', 'Nationale Vergabeportale (service.bund.de, Länderportale)', 'https://www.service.bund.de/', ['osint'], 'link-only', 'Uneinheitlich, meist ohne offene API. EU-weite Vergaben über TED.'),
+  C('boris-sh', 'BORIS-SH – Bodenrichtwerte Schleswig-Holstein', 'https://danord.gdi-sh.de/viewer/resources/apps/VBORIS/index.html?lang=de', ['realestate'], 'licence', 'Weiterverwendung nur mit schriftlicher Zustimmung (Nutzungsbedingungen des Dienstes) – ATLAS verlinkt nur.'),
+  // ---- imagery / base maps checked 20.12.2026, not integrated ----------------------------------------
+  C('carto-basemaps', 'CARTO Basemaps (Positron, Dark Matter)', 'https://carto.com/basemaps', ['base'], 'licence', 'Kacheln ohne Schlüssel lieferten bei der Prüfung am 20.12.2026 ein Wasserzeichen – nicht eingebunden.'),
+  C('openrailwaymap', 'OpenRailwayMap', 'https://www.openrailwaymap.org/', ['base'], 'licence', 'Kachelserver antwortete am 20.12.2026 mit HTTP 403; Nutzungsbedingungen vor einer Einbindung prüfen.'),
+  C('osm-fr-hot', 'OSM France – Humanitarian (HOT)', 'https://www.openstreetmap.fr/', ['base'], 'licence', 'Nutzungsbedingungen des Kachelservers von OSM France sprechen gegen eine Einbindung in Anwendungen (Prüfung 20.12.2026) – nicht eingebunden.'),
+  C('wikimedia-maps', 'Wikimedia Maps', 'https://maps.wikimedia.org/', ['base'], 'blocked', 'Kacheln nur für Wikimedia-Projekte; Abruf antwortete mit HTTP 403.'),
+  C('esa-worldcover', 'ESA WorldCover 10 m (Terrascope)', 'https://esa-worldcover.org/', ['environment'], 'blocked', 'WMTS von Terrascope aus der Cloud-Umgebung nicht prüfbar; erneut testen.'),
+  C('gfw-treecover', 'Global Forest Watch – Baumverlust (Hansen)', 'https://www.globalforestwatch.org/', ['environment'], 'registration', 'Kacheln kodiert bzw. nur mit Schlüssel nutzbar.'),
+  C('ghsl-wms', 'GHSL – offizieller WMS (GHS-POP, GHS-BUILT)', 'https://ghsl.jrc.ec.europa.eu/', ['population'], 'blocked', 'WMS antwortete am 20.12.2026 mit HTTP 404/500.'),
+  C('commercial-imagery', 'Esri, Google, Bing, Mapbox (Luftbild/Karten)', 'https://www.esri.com/', ['base'], 'paid', 'Nur mit Schlüssel/Vertrag – nicht verwendet.'),
   // ---- public registers: international ----------------------------------------------------------------
   C('wikidata', 'Wikidata', 'https://www.wikidata.org/', ['osint'], 'planned', 'Schlüssellose API/SPARQL (CC0); Adapter Teil der OSINT-Erweiterung.'),
   C('gleif', 'GLEIF – Global LEI Index', 'https://www.gleif.org/', ['osint'], 'planned', 'Schlüssellose API (CC0): Rechtsträger, LEI, Mutter-/Tochterbeziehungen.'),

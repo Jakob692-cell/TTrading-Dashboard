@@ -1,6 +1,6 @@
 # BUGS — Bekannte Fehler und Einschränkungen
 
-Stand 20.12.2026. Schweregrad: **hoch** = Funktion unbrauchbar · **mittel** = stört · **niedrig** = Schönheitsfehler.
+Stand 20.12.2026, 21 Uhr UTC. Schweregrad: **hoch** = Funktion unbrauchbar · **mittel** = stört · **niedrig** = Schönheitsfehler.
 
 ## Offen
 | Nr. | Schwere | Beschreibung | Ursache / Idee |
@@ -13,8 +13,13 @@ Stand 20.12.2026. Schweregrad: **hoch** = Funktion unbrauchbar · **mittel** = s
 | B-06 | niedrig | Auf Qualitätsstufe „niedrig" wirkt das Satellitenbild beim Hineinzoomen grob. | Absicht der Stufe (weniger Kacheln); auf echter Hardware greift „mittel" oder höher. |
 | B-07 | niedrig | Länder ohne Wert bleiben in Flächenkarten uneingefärbt (Satellitenbild scheint durch). | Hinweis steht in der Legende; eine Schraffur wäre deutlicher. |
 | B-08 | niedrig | Ein großes JavaScript-Bündel (4,4 MB) – längerer Erststart über langsame Datenträger. | Aufteilen in nachladbare Teile. |
-| B-09 | mittel | Kein Höhenmodell: Gebirge sind flach, Kippen der Kamera zeigt kein Relief. | Terrarium-Höhenkacheln über den lokalen Server einbinden. |
 | B-10 | niedrig | Die Zeitleiste wirkt nur auf Ebenen mit Zeitbezug; andere Ebenen zeigen weiter den aktuellen Stand, ohne das deutlich zu sagen. | Im Katalog kennzeichnen, welche Ebenen der Zeitleiste folgen. |
+| B-11 | mittel | ReliefWeb-Ebenen (Katastrophen, Berichte) aus der Cloud-Umgebung „nicht verfügbar": HTTP 403. | Die Firewall von reliefweb.int sperrt User-Agent-Kennungen mit dem Wort „harvesting" (zentrale ATLAS-Kennung: „… no bulk harvesting"). Wird bewusst nicht umgangen. Sauberer Weg: offizieller API-Zugang mit genehmigtem `appname` (siehe `OWNER_ACTIONS.md`). |
+| B-12 | mittel | OSM-Einrichtungen außerhalb Europas nicht verfügbar. | overpass-api.de bricht Verbindungen aus der Cloud ab, overpass.private.coffee liefert eine Fehlerseite, ovp.dresel.systems deckt nur Europa ab. Eigene Instanz über Einstellung `osm.overpassUrl`. |
+| B-13 | niedrig | Ortssuche über Photon aus der Cloud nicht erreichbar; data.europa.eu antwortet 403; Transparenzportal Hamburg 503. | Netzseitig; auf einem Heimanschluss erneut prüfen. |
+| B-14 | niedrig | Wikidata antwortet der Cloud-Adresse häufig mit HTTP 429. | Gemeinsame Adresse vieler Nutzer; ATLAS taktet langsam (6,5 s) und zeigt den Fehler. Mit Kontaktangabe `wikimedia.contact` erlaubt Wikimedia mehr Anfragen. |
+| B-15 | mittel | 3D-Gebäude-Ebenen (OSM, Hamburg, Schleswig-Holstein) ausgeblendet. | Renderer `custom: 'buildings'` in Arbeit. |
+| B-16 | niedrig | Ortsnamen in Erdbeben-Befunden teils englisch („46 km ENE of Ossora, Russia"). | Originaltext des USGS-Katalogs; Region und Land werden übersetzt. |
 
 ## Behoben
 | Nr. | Beschreibung | Behoben in |
@@ -26,3 +31,6 @@ Stand 20.12.2026. Schweregrad: **hoch** = Funktion unbrauchbar · **mittel** = s
 | F-05 | Einheit fehlte in der Legende der Flächenkarten; Farben wurden durch Tag/Nacht verfälscht. | `c72a7b3` |
 | F-06 | Ticker-Text lief unter die „LIVE"-Marke. | `d8644d0` |
 | F-07 | Bündel ließ sich nicht bauen (WASM-Variante von satellite.js im Worker). | `d8644d0` |
+| F-08 | Kein Höhenmodell (Gebirge flach). | Höhenmodell aus Terrarium-Kacheln, Sitzung 3 |
+| F-09 | GIBS-Bildebenen leer für noch nicht veröffentlichte Tage bzw. unvollständige neueste Zeitschritte. | Probe + Rückfall, `9f076c7` |
+| F-10 | Großbuchstaben-Umlaute in Fenstertiteln abgeschnitten. | `cf6dae4` |

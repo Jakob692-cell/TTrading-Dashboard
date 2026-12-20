@@ -16,11 +16,14 @@ Keine dieser Angaben ist nötig. Sie werden in ATLAS unter Einstellungen eingetr
 | Was | Wozu | Wo |
 |---|---|---|
 | Kontaktadresse für SEC EDGAR | US-Unternehmensmeldungen (die SEC verlangt eine Kontaktangabe im Abruf) | Einstellungen |
+| Kontaktadresse für Wikimedia | schnellere Wikidata-Abfragen im Recherche-Modul (Wikimedia erlaubt Abrufen mit Kontaktangabe deutlich mehr Anfragen) | Einstellungen → `wikimedia.contact` |
+| ReliefWeb-App-Name | UN-Katastrophenregister und Lageberichte über die offizielle API (die RSS-Feeds sperren derzeit die ATLAS-Kennung) | auf reliefweb.int einen `appname` beantragen; danach muss der Adapter auf die API umgestellt werden (noch nicht gebaut) |
+| Eigene Overpass-Instanz (optional) | OSM-Einrichtungen weltweit, falls die öffentlichen Instanzen ausfallen | Einstellungen → `osm.overpassUrl` |
 | OpenSky-Zugang (Client-ID/Secret) | häufigere weltweite Flugdaten | opensky-network.org |
 | NASA FIRMS MAP_KEY | Brandherde für beliebige Gebiete und Zeiträume | firms.modaps.eosdis.nasa.gov |
 | OpenAQ-Schlüssel | weltweite Luftmessstationen | openaq.org |
 | Global Fishing Watch, AISStream, ENTSO-E, Companies House | Fischerei, weltweites AIS, Strommarkt, britisches Register | siehe `DATA_SOURCES.md`, Teil 2 |
-Für diese optionalen Quellen sind die Adapter noch nicht geschrieben (Stand siehe `DATA_SOURCES.md`).
+Für OpenSky (Zugangsdaten), FIRMS, OpenAQ, Global Fishing Watch, AISStream, ENTSO-E und Companies House sind die Adapter mit Schlüssel noch nicht geschrieben (Stand siehe `DATA_SOURCES.md`); die Kontaktangabe für Wikimedia wird bereits verwendet, sobald sie eingetragen ist; die für SEC erst mit dem geplanten SEC-Konnektor.
 
 ## Zur Kenntnis
 - **Nur private Nutzung:** Mehrere Quellen erlauben ausschließlich persönliche, nicht-kommerzielle Nutzung (u. a.

@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 2026-12-20 (Sitzung 3)
+- **Event Engine:** sechs Detektoren mit Vergleichsbasis aus echten Daten (Erdbebenrate seit 2000, regionale
+  Erdbebenhäufungen, Meerengen-Verkehr, geomagnetische Stürme mit Kp-Reihe seit 1932, Pegel, Luftqualität), Ebene
+  „Auffälligkeiten", Ereignisfenster mit Reitern, `/api/events`, Server-Unit-Tests (`npm test`).
+- **Recherche-Modul (Vorgabe B):** Entitätsdatenbank, GLEIF- und Wikidata-Konnektor, Dossiers, Beziehungsgraph,
+  Projekte, Bericht, Beobachtungsliste mit Änderungserkennung, Stecknadeln; Ende-zu-Ende-Test `tests/e2e/intel.mjs`.
+- **Neue Quellen:** NASA GIBS (56 Bildprodukte), weitere Basiskarten (34), OSM-Gebäude/Einrichtungen, Hamburg
+  (Gebäude, Bodenrichtwerte, Denkmäler, Bebauungspläne), Schleswig-Holstein (Gebäude, Denkmalliste), Geokodierung,
+  GovData, RSS-Nachrichten, GDELT, Wikipedia, WHO, US-Reisehinweise, ReliefWeb (aus der Cloud gesperrt), GFZ-Kp.
+- Höhenmodell (Terrarium), Kachel-Proxy für Bildebenen, Rückfall auf vorhandene Zeitschritte bei GIBS-Bildern.
+- Design-Bewertung der drei Richtungen (`docs/DESIGN_REVIEW.md`); Fenstertitel schneiden Umlaute nicht mehr ab;
+  Terminal-Thema mit eigener Warnfarbe.
+- Wikidata: Klassentabelle gegen echte Wikidata-Beschriftungen geprüft und korrigiert; höfliche Taktung, optionale
+  Kontaktangabe `wikimedia.contact`.
+- Katalog: 284 Ebenen, 43 Quellmodule, 110 Datensätze. Neue Dokumente `PROJECT_STATE.md`, `TEST_RESULTS.md`.
+
 ## 2026-12-20 (Sitzung 2)
 - Startdateien für Windows, macOS, Linux mit automatischem Laden einer portablen Node.js-Laufzeit (Prüfsumme geprüft).
 - Quellenregister Teil 2: 83 geprüfte, nicht eingebundene Quellen mit Zugangsart; Register-Dokumente werden

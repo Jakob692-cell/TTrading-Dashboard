@@ -1,48 +1,43 @@
 # NEXT_STEPS — Priorisierte nächste Arbeit
 
-Für die nächste Sitzung. Reihenfolge = Priorität. Vor Beginn `PROJECT_STATE.md` lesen, Server starten, Rauchtest laufen lassen.
+Reihenfolge = Priorität. Vor Beginn `PROJECT_STATE.md` lesen, Server starten, `npm test` und Rauchtest laufen lassen.
+Stand 20.12.2026, 21 Uhr UTC.
 
-## 1 · Globus vervollständigen
-- **Höhenmodell:** `CustomHeightmapTerrainProvider` mit Terrarium-Kacheln (Mapterhorn oder AWS Open Data). Kacheln ohne
-  CORS über eine Serverroute `/api/tiles/...` holen (feste Vorlagen, kein offener Proxy). Einstellung „Gelände" existiert.
-- **Kachel-Proxy:** Der Client erzeugt für Raster mit `style.proxy: true` bereits `/api/tiles/<ebene>/{z}/{x}/{y}` –
-  die Serverroute fehlt. Zieladresse aus der Ebenen-Spec bilden, Antwort cachen.
-- **Gebäude:** Renderer `custom: 'buildings'` (extrudierte Grundrisse) und Hamburg LoD2 als `Cesium3DTileset`
-  (`https://www.daten-hamburg.de/gdi3d/datasource-data/LoD2/tileset.json`, CORS prüfen).
-- **Messwerkzeug** (Strecke, Fläche), **Touren**, **Orbitmodus**.
-- **Wind-Animation:** Renderer `custom: 'wind'` + GFS-Adapter (GRIB2-Dekoder in `server/lib/grib2.mjs` begonnen? – prüfen).
+## 0 · Ergebnisse der laufenden Hilfsagenten übernehmen
+Prüfen, testen, einchecken: 3D-Gebäude-Renderer + Gebäudeinspektor; Recherche-Konnektoren abgeordnetenwatch,
+Lobbyregister, DIP, TED, Registerverweise; Länderdossier-Diagramme, Ländervergleich, Ortsdossier.
+Danach `node scripts/gen-layer-registry.mjs` (Register-Dokumente) und Rauchtest.
 
-## 2 · Dossiers und Zeit
-- Länderdossier: Zeitreihen-Diagramme (ECharts; vorher Skill `dataviz` lesen), Wetter der Hauptstadt, Ereignisse im
-  Land, Nachrichten, Vergleich mit Weltwert, Quellenliste, CSV-/PDF-Export.
-- Städte-Dossier (Ortszeit, Sonne, Wetter, Luftqualität, Bevölkerung, nächste Pegel/Flughäfen).
-- Vergleich bis sechs Länder (Fenster `compare` ist im Zustand vorgesehen).
-- Time Machine: Vorher/Nachher-Schieberegler für Bildebenen (`ImageryLayer.splitDirection`), Vergleich zweier
-  Zeitpunkte, historische Grenzen (Quelle und Lizenz prüfen, als „REKONSTRUIERT" kennzeichnen).
+## 1 · Sichtbare Hauptfunktionen der Vorgabe
+- **Cinematic Live Mode** (zweiter Monitor): langsame Rotation, automatische Kameraflüge zu offenen Befunden der Event
+  Engine und frischen Ereignissen (Erdbeben, GDACS), Info-Tafel mit Vergleichswerten, UTC-Uhr, Ticker, Kennzahlen,
+  konfigurierbare Touren; optional leiser Ton und Sprachansage (Web Speech API, ohne Cloud-Dienst).
+- **ORION** – ohne kostenpflichtige API nutzbar: regelbasierte Fragen über die integrierten Daten („stärkste Beben diese
+  Woche", „Pegel Elbe", „Auffälligkeiten Schifffahrt", „Dossier Japan"), Antworten mit Quellen, schaltet Ebenen,
+  fliegt die Kamera. Optional lokal Ollama; optional Anthropic-API (vorher Skill `claude-api` lesen).
+- **Time Machine:** Vorher/Nachher-Schieberegler für Bildebenen (`ImageryLayer.splitDirection`), zwei Zeitpunkte
+  nebeneinander, Kennzeichnung GEMESSEN / REKONSTRUIERT / GESCHÄTZT / PROGNOSE in der Zeitleiste.
+- **Messwerkzeug** (Strecke, Fläche, geodätisch), **Touren**, **Orbitmodus**.
 
-## 3 · Intelligenz
-- **Event Engine** (Server): Auffälligkeiten mit echter Statistik – z. B. Erdbebenrate je Region gegen Mehrjahresmittel,
-  Brandherde je Land gegen saisonalen Verlauf (Verlauf in SQLite aufbauen), PortWatch-Durchfahrten gegen 90-Tage-Mittel
-  und Vorjahr, Pegel gegen Kennwerte, Kp-Index, Luftgrenzwerte. Jedes Ereignis mit Abweichung, Datenqualität, Quellen,
-  Unsicherheit; keine Ursachenbehauptungen.
-- **Cinematic Live Mode:** langsame Rotation, Kameraflüge zu Ereignissen, UTC-Uhr, Ticker, Kennzahlen.
-- **ORION:** regelbasierte Abfragen über die integrierten Daten (ohne kostenpflichtige API nutzbar); optional Ollama
-  lokal oder Anthropic-API (vorher Skill `claude-api` lesen). Antworten mit Quellen, Ebenen schalten, Kamera steuern.
+## 2 · Event Engine ausbauen
+Weitere Detektoren mit echter Vergleichsbasis: Brandherde je Land gegen saisonalen Verlauf (FIRMS-Verlauf in SQLite
+aufbauen), Temperatur-/Niederschlagsanomalien (Open-Meteo-Archiv, sobald erreichbar), Wechselkurs-Tagesbewegungen gegen
+historische Volatilität (EZB-Referenzkurse), GDELT-Berichtsvolumen je Land. Befunde ins Länderdossier und in den Live Mode.
 
-## 4 · OSINT-Erweiterung (Vorgabe B)
-Zuerst `docs/dev/OSINT_SPEC.md` schreiben (Tabellen, IDs, Regeln für Entity Resolution, Datenschutzprüfung). Dann:
-Entitäts- und Kantentabellen in SQLite (FTS5 für Suche) → Konnektoren (Wikidata, GLEIF, Lobbyregister, Bundestag DIP,
-abgeordnetenwatch, TED, OpenAlex, ROR; Handelsregister/Unternehmensregister/Bundesanzeiger nur als Verweis) →
-Knowledge Graph (Cytoscape) → universelle Suche → Building Intelligence Hamburg/SH → Document Intelligence
-(pdf.js, tesseract.js) → Investigation Workspace → Änderungserkennung.
+## 3 · Recherche-Modul (Vorgabe B)
+- Entitäten in der Befehlspalette/Universalsuche.
+- Weitere Konnektoren: SEC EDGAR (Kontakt-Einstellung `sec.contact` vorhanden), ROR, OpenAlex, Crossref,
+  USAspending; OpenCorporates/Companies House nur mit Schlüssel bzw. als Verweis.
+- Document Intelligence: pdf.js + tesseract.js im Browser, Volltextsuche, Tabellen, Kennzahlen; jede Aussage mit
+  Fundstelle (Seite/Abschnitt) im Originaldokument.
+- Geokodierung von Geschäftsadressen (Nominatim nur auf Klick) für Stecknadeln.
 
-## 5 · Weitere Quellen (Adapter)
-Wirtschaft (ECB, Eurostat, OECD, BIS, Frankfurter, UNHCR, WITS), Energie/Digital/Konflikt (Energy-Charts, Kraftwerke,
-PeeringDB, IODA, UCDP), Nachrichten (GDELT, ReliefWeb, Wikipedia, WHO, RSS), Wetter (MeteoAlarm, Tsunami).
-Zugangsart je Quelle: `DATA_SOURCES.md`, Teil 2.
+## 4 · Weitere Quellen
+Wirtschaft (EZB, Eurostat, OECD, BIS, UNHCR, WITS), Energie/Digital/Konflikt (Energy-Charts, Kraftwerke, PeeringDB,
+IODA, UCDP), Wetter (MeteoAlarm, Tsunami-Warnungen), Wind-Animation (GFS). Zugangsart je Quelle: `DATA_SOURCES.md`.
 
-## 6 · Qualität
-- Server-Tests (`tests/server/`, `node --test`): Hub-Cache, Statuslogik, Ebenen-Validierung, Parser.
-- Schriftliche Bewertung der drei Designrichtungen (`docs/DESIGN_REVIEW.md`) anhand der Tour-Screenshots.
-- Messung auf echter Hardware (Bildrate, Speicher), Windows-/macOS-Startdatei ausführen.
-- Bündel aufteilen, Antwortkompression.
+## 5 · Qualität und Betrieb
+- Unit-Tests für Hub-Cache, Statuslogik, Ebenen-Validierung, Parser.
+- Bündel aufteilen (4,4 MB), Antwortkompression.
+- Messung auf echter Hardware, Windows-/macOS-Startdatei ausführen (siehe `TEST_RESULTS.md`, „nicht getestet").
+- Observatory-Thema: Hierarchie der Beschriftungen nachschärfen (`docs/DESIGN_REVIEW.md`).
