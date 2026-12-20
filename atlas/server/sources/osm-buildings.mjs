@@ -1,11 +1,18 @@
 // OpenStreetMap — buildings and selected public facilities through the Overpass API.
 // Licence: ODbL 1.0, attribution "© OpenStreetMap-Mitwirkende" (https://www.openstreetmap.org/copyright).
-// Overpass etiquette (https://wiki.openstreetmap.org/wiki/Overpass_API#Public_Overpass_API_instances): few, small queries,
-// one at a time, >= 1.5 s apart, query timeout set, HTTP 429 is never answered by switching servers. Buildings are
-// fetched per Web-Mercator tile (z = 15) and cached for 7 days, so moving the camera re-uses tiles.
-// Main instance: overpass-api.de (FOSSGIS). If it cannot be reached (network error, timeout, 5xx) the query is sent once to
-// overpass.private.coffee (public instance, "free and unlimited ... share resources fairly"); its data can lag behind,
-// which is why every answer carries the data time reported by the answering server (osm3s.timestamp_osm_base).
+//
+// Overpass instances (https://wiki.openstreetmap.org/wiki/Overpass_API#Public_Overpass_API_instances, read 2026-12-20):
+// 1. overpass.private.coffee — "Feel free to use our service in any project, there is no rate limit in place."
+// 2. ovp.dresel.systems      — Europe extract, updated nightly: "Free to use, no API key. Limit of 4 parallel queries per IP ...
+//                              Please send a User-Agent or Referer that identifies your app." (used for areas inside Europe only)
+// 3. overpass-api.de         — main instance of FOSSGIS e.V.; its terms (fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen)
+//                              allow non-commercial, non-bulk use with an identifying User-Agent and a single connection, but the
+//                              instance is meant for the OSM community first and discourages data-only apps. It is therefore the
+//                              last one asked. The terms also recommend not to hard-code server URLs: config key osm.overpassUrl.
+// The first instance that answers with data not older than 45 days wins; older answers are only used when nothing fresher can be
+// had. HTTP 429 is never answered by switching servers (the hub backs off). ATLAS sends one query at a time, >= 1.5 s apart, with
+// a query timeout, and caches building tiles (z = 15) for 7 days, so moving the camera re-uses tiles.
+// Every answer carries the data time reported by the answering server (osm3s.timestamp_osm_base).
 //
 // Privacy rules implemented here:
 // - only a fixed whitelist of factual building tags leaves the adapter; contact data (phone, e-mail, fax), "owner" and
@@ -15,7 +22,7 @@
 // - operator is passed on only when it does not look like a personal name.
 import {
   tileBBox, tilesForBBox, bboxAround, convertRing, polygonsCenter, polygonsAreaM2, pointInPolygons,
-  LEVEL_HEIGHT_M, BUILDING_CLASSES, buildingStyle, buildingLegend, compact,
+  LEVEL_HEIGHT_M, buildingStyle, buildingLegend, compact, keepLoopAlive,
 } from '../lib/geo-util.mjs';
 
 export const source = {
@@ -28,44 +35,67 @@ export const source = {
   auth: 'none',
   spatial: 'Einzelgebäude (Umrisse) und Einrichtungen, weltweit; Vollständigkeit regional unterschiedlich',
   temporal: 'laufende Bearbeitung durch Freiwillige; Datenstand je Antwort (osm_base)',
-  update: 'Hauptinstanz minütlich; Ausweichinstanz kann Wochen bis Monate zurückliegen',
+  update: 'je nach Overpass-Instanz minütlich bis täglich; der Datenstand steht in jeder Antwort',
   history: 'keine (aktueller Stand)',
-  limits: 'Overpass-Hauptinstanz: unter 10.000 Abfragen und 1 GB je Tag; ATLAS: eine Abfrage zur Zeit, ≥ 1,5 s Abstand, Kachel-Cache 7 Tage',
+  limits: 'öffentliche Overpass-Instanzen, faire Nutzung: eine Abfrage zur Zeit, ≥ 1,5 s Abstand, kein Massenabruf, Kachel-Cache 7 Tage; HTTP 429 wird abgewartet',
   reliability: 'mittel bis hoch (Community-Daten; Höhe und Geschosszahl nur bei einem Teil der Gebäude erfasst)',
   hosts: {
-    'overpass-api.de': { minIntervalMs: 1500, concurrency: 1 },
     'overpass.private.coffee': { minIntervalMs: 1500, concurrency: 1 },
+    'ovp.dresel.systems': { minIntervalMs: 1500, concurrency: 1 },
+    'overpass-api.de': { minIntervalMs: 1500, concurrency: 1 },
   },
   config: [{ key: 'osm.overpassUrl', secret: false, de: 'Eigene Overpass-Instanz (optional; vollständige https-URL des interpreter-Endpunkts)' }],
 };
 
-const MAIN = 'https://overpass-api.de/api/interpreter';
-const ALT = 'https://overpass.private.coffee/api/interpreter';
+const ENDPOINTS = [
+  { url: 'https://overpass.private.coffee/api/interpreter', region: null },
+  { url: 'https://ovp.dresel.systems/api/interpreter', region: [-9.5, 36, 30, 70] },   // Geofabrik Europe extract; conservative box
+  { url: 'https://overpass-api.de/api/interpreter', region: null },
+];
 const Z_BUILD = 15, Z_POI = 14;
 const DAY = 24 * 3600e3;
+const FRESH_MS = 45 * DAY;
 
-async function overpass(ctx, ql) {
+const inside = (box, region) => box[0] >= region[0] && box[1] >= region[1] && box[2] <= region[2] && box[3] <= region[3];
+
+/**
+ * Runs one Overpass QL query. box = [w, s, e, n] of the query (null: unknown, e.g. lookup by id);
+ * accept(elements) = false marks an answer as incomplete (regional extract without the object), then the next instance is asked.
+ */
+async function overpass(ctx, ql, { box = null, accept = null } = {}) {
   const custom = String(ctx.config.get('osm.overpassUrl') || '').trim();
-  const endpoints = /^https:\/\/\S+$/.test(custom) ? [custom] : [MAIN, ALT];
-  let lastErr = null;
-  for (const [i, ep] of endpoints.entries()) {
+  const endpoints = /^https:\/\/\S+$/.test(custom) ? [{ url: custom, region: null }] : ENDPOINTS;
+  let lastErr = null, best = null;
+  const skipped = [];
+  for (const ep of endpoints) {
+    if (ep.region && box && !inside(box, ep.region)) continue;
+    const host = new URL(ep.url).host;
     try {
-      const j = await ctx.fetchJson(`${ep}?data=${encodeURIComponent(ql)}`, { timeoutMs: 45_000, retries: 0 });
+      const j = await ctx.fetchJson(`${ep.url}?data=${encodeURIComponent(ql)}`, { timeoutMs: 45_000, retries: 0 });
       if (!j || !Array.isArray(j.elements)) throw new Error('Overpass: unerwartete Antwort (Feld "elements" fehlt)');
       if (j.remark && /error|timed out|out of memory/i.test(j.remark)) throw new Error(`Overpass meldet: ${String(j.remark).slice(0, 160)}`);
       const base = Date.parse(j.osm3s?.timestamp_osm_base ?? '');
       if (!Number.isFinite(base)) throw new Error('Overpass: Antwort ohne Datenstand (osm3s.timestamp_osm_base)');
-      return { elements: j.elements, base, host: new URL(ep).host, fallback: i > 0 };
+      const r = { elements: j.elements, base, host, skipped: skipped.slice() };
+      const complete = !accept || accept(j.elements);
+      if (complete && Date.now() - base <= FRESH_MS) return r;
+      if (!best || (complete && !best.complete) || (complete === best.complete && base > best.base)) best = { ...r, complete };
+      skipped.push(`${host} (${complete ? `Datenstand ${new Date(base).toISOString().slice(0, 10)}` : 'Objekt nicht enthalten'})`);
     } catch (err) {
       lastErr = err;
       if (err?.status === 429 || err?.status === 400) break;   // rate limit: wait (hub backs off); bad query: no other server helps
+      skipped.push(`${host} (nicht erreichbar)`);
     }
   }
-  throw lastErr;
+  if (best) return best;
+  throw lastErr ?? new Error('Keine Overpass-Instanz für dieses Gebiet verfügbar');
 }
-const instanceNote = (r) => (r.fallback
-  ? `Hauptinstanz overpass-api.de nicht erreichbar – Antwort von ${r.host}, OSM-Datenstand ${new Date(r.base).toISOString().slice(0, 10)}`
-  : null);
+const instanceNote = (r) => {
+  const parts = [`Overpass-Instanz ${r.host}`];
+  if (Date.now() - r.base > FRESH_MS) parts.push(`OSM-Datenstand veraltet (${new Date(r.base).toISOString().slice(0, 10)})`);
+  if (r.skipped.length) parts.push(`übersprungen: ${r.skipped.join(', ')}`);
+  return parts.join('; ');
+};
 
 // ---------------------------------------------------------------- vocabulary
 const KIND = {
@@ -253,7 +283,7 @@ function polygonsOf(el) {
 /** detail = true adds the remaining factual tags for the single-building dossier */
 function buildingFeature(el, detail = false) {
   const tags = el.tags ?? {};
-  const kind = tags.building && tags.building !== 'no' ? tags.building : tags['building:part'] ? 'yes' : null;
+  const kind = tags.building && tags.building !== 'no' ? String(tags.building).slice(0, 40) : tags['building:part'] ? 'yes' : null;
   if (!kind) return null;
   const polygons = polygonsOf(el);
   if (!polygons.length) return null;
@@ -271,7 +301,7 @@ function buildingFeature(el, detail = false) {
   const f = {
     id, title: (open && clip(tags.name, 120)) || k?.[0] || 'Gebäude',
     polygons, height: ht.height, h: ht.h, hSource: ht.hSource, heightSource: ht.hSource, levels: ht.levels,
-    kind, kindDe: k?.[0] ?? null, kindEn: k?.[1] ?? null, cls,
+    kind, kindDe: k?.[0] ?? `Gebäude (${kind.replace(/_/g, ' ')})`, kindEn: k?.[1] ?? `Building (${kind.replace(/_/g, ' ')})`, cls,
     roofShape: clip(tags['roof:shape'], 30), start,
     year: start && /^\d{4}/.test(start) ? +start.slice(0, 4) : null,
     url: `https://www.openstreetmap.org/${el.type}/${el.id}`,
@@ -314,7 +344,7 @@ const r6 = (v) => Math.round(v * 1e6) / 1e6;
 async function loadBuildingTile(ctx, x, y) {
   const box = tileBBox(Z_BUILD, x, y);
   const ql = `[out:json][timeout:25][maxsize:33554432];way["building"](${bb(box)})->.w;relation["building"]["type"="multipolygon"](${bb(box)})->.r;.w out tags geom qt;.r out body geom qt;`;
-  const r = await overpass(ctx, ql);
+  const r = await overpass(ctx, ql, { box });
   const features = [];
   let restricted = 0;
   for (const el of r.elements) {
@@ -337,7 +367,7 @@ const POI_CLASSES = Object.keys(POI_QL);
 
 async function loadPois(ctx, box, cls) {
   const ql = `[out:json][timeout:25][maxsize:16777216];(${POI_QL[cls](bb(box))});out tags center qt;`;
-  const r = await overpass(ctx, ql);
+  const r = await overpass(ctx, ql, { box });
   const features = [], seen = new Set();
   for (const el of r.elements) {
     const tags = el.tags ?? {};
@@ -368,7 +398,7 @@ async function loadPois(ctx, box, cls) {
 // ---------------------------------------------------------------- datasets
 const TILE_MAX = 2 ** Z_BUILD - 1, POI_TILE_MAX = 2 ** Z_POI - 1;
 
-export const datasets = [
+export const datasets = keepLoopAlive([
   {
     id: 'osm.buildings',
     title: 'OSM-Gebäude je Kachel (z = 15)',
@@ -407,7 +437,7 @@ export const datasets = [
     params: {
       lat: { type: 'number', min: -85, max: 85, round: 0.005 },
       lon: { type: 'number', min: -180, max: 180, round: 0.005 },
-      radius: { default: '500', enum: ['250', '350', '500'] },
+      radius: { default: '350', enum: ['250', '350', '500'] },
     },
     async load(ctx, p) {
       const lat = +(+p.lat).toFixed(4), lon = +(+p.lon).toFixed(4), radius = +p.radius;
@@ -429,7 +459,7 @@ export const datasets = [
       const known = features.filter((f) => f.hSource !== 'default').length;
       const notes = [`${tiles.length} Kacheln (z = ${Z_BUILD}); ${known} von ${features.length} Gebäuden mit Höhe oder Geschosszahl in OSM, übrige mit angenommener Darstellungshöhe`];
       if (stale) notes.push(`${stale} Kacheln aus dem Zwischenspeicher (Quelle derzeit nicht erreichbar)`);
-      if (!hosts.has('overpass-api.de') && hosts.size) notes.push(`Antwort von ${[...hosts].join(', ')} (Ausweichinstanz, Datenstand siehe Zeitangabe)`);
+      if (hosts.size) notes.push(`Overpass-Instanz ${[...hosts].join(', ')}`);
       return {
         data: { features, center: [lon, lat], radiusM: radius, bbox: [w, s, e, n], tiles: tiles.map(([x, y]) => `${Z_BUILD}/${x}/${y}`) },
         dataTime: Number.isFinite(oldest) ? oldest : null, count: features.length, note: notes.join('; '),
@@ -449,7 +479,8 @@ export const datasets = [
       id: { pattern: /^\d{1,12}$/ },
     },
     async load(ctx, p) {
-      const r = await overpass(ctx, `[out:json][timeout:25];${p.type}(${p.id});out ${p.type === 'relation' ? 'body' : 'tags'} geom;`);
+      const r = await overpass(ctx, `[out:json][timeout:25];${p.type}(${p.id});out ${p.type === 'relation' ? 'body' : 'tags'} geom;`,
+        { accept: (els) => els.some((x) => x.type === p.type && String(x.id) === p.id) });
       const el = r.elements.find((x) => x.type === p.type && String(x.id) === p.id);
       if (!el) throw new Error(`OSM-Objekt ${p.type}/${p.id} nicht gefunden`);
       const f = buildingFeature(el, true);
@@ -504,26 +535,26 @@ export const datasets = [
       };
     },
   },
-];
+]);
 
 // ---------------------------------------------------------------- layers
 const POI_COLORS = { public: '#ffb020', transport: '#4c8dff', energy: '#b08968', culture: '#bc8cff' };
-const OSM_NOTE_DE = ' Quelle: © OpenStreetMap-Mitwirkende (ODbL), Abruf über die Overpass API; Datenstand laut antwortender Instanz.';
-const OSM_NOTE_EN = ' Source: © OpenStreetMap contributors (ODbL), queried through the Overpass API; data time as reported by the answering instance.';
+const OSM_NOTE_DE = ' Quelle: © OpenStreetMap-Mitwirkende (ODbL), Abruf über eine öffentliche Overpass-Instanz; Datenstand laut antwortender Instanz. Fehler in den Daten melden oder beheben: https://www.openstreetmap.org/fixthemap';
+const OSM_NOTE_EN = ' Source: © OpenStreetMap contributors (ODbL), queried through a public Overpass instance; data time as reported by the answering instance. Report or fix errors in the data: https://www.openstreetmap.org/fixthemap';
 
 export const layers = [
   {
     id: 'osm-buildings-3d', cat: 'realestate',
     title: { de: 'Gebäude 3D (OpenStreetMap)', en: 'Buildings 3D (OpenStreetMap)' },
     desc: {
-      de: 'Gebäudeumrisse aus OpenStreetMap im Umkreis von bis zu 500 m um die Bildmitte, als Blöcke extrudiert und nach Nutzung eingefärbt. Höhe: OSM-Tag height; fehlt er, Geschosszahl × 3,2 m zuzüglich Dach; fehlt beides, eine Annahme nach Gebäudetyp (1–3 Geschosse, im Inspektor als „Annahme“ gekennzeichnet – kein Messwert). Wohn- und Nebengebäude sowie Gebäude ohne ausgewiesene Nutzung werden nur mit Geometrie, Höhe, Typ und Baujahr gezeigt; Name, Adresse, Betreiber und Website erscheinen nur bei gewerblich oder öffentlich genutzten Gebäuden. Keine Eigentümer- oder Bewohnerdaten. Einschränkungen: Community-Daten unterschiedlicher Vollständigkeit; Gebäudeteile (building:part) und Dachformen werden nicht modelliert.' + OSM_NOTE_DE,
-      en: 'Building footprints from OpenStreetMap within up to 500 m of the view centre, extruded as blocks and coloured by use. Height: OSM tag height; if missing, storeys × 3.2 m plus roof; if both are missing, an assumption by building type (1–3 storeys, marked as "assumption" in the inspector – not a measurement). Residential and ancillary buildings and buildings without a stated use are shown with geometry, height, type and year of construction only; name, address, operator and website appear only for commercially or publicly used buildings. No owner or resident data. Limitations: community data of varying completeness; building parts and roof shapes are not modelled.' + OSM_NOTE_EN,
+      de: 'Gebäudeumrisse aus OpenStreetMap rund um die Bildmitte (alle Kacheln der Zoomstufe 15, die den gewählten Umkreis von 250–500 m berühren), als Blöcke extrudiert und nach Nutzung eingefärbt. Höhe: OSM-Tag height; fehlt er, Geschosszahl × 3,2 m zuzüglich Dach; fehlt beides, eine Annahme nach Gebäudetyp (1–3 Geschosse, im Inspektor als „Annahme“ gekennzeichnet – kein Messwert). Wohn- und Nebengebäude sowie Gebäude ohne ausgewiesene Nutzung werden nur mit Geometrie, Höhe, Typ und Baujahr gezeigt; Name, Adresse, Betreiber und Website erscheinen nur bei gewerblich oder öffentlich genutzten Gebäuden. Keine Eigentümer- oder Bewohnerdaten. Einschränkungen: Community-Daten unterschiedlicher Vollständigkeit; Gebäudeteile (building:part) und Dachformen werden nicht modelliert.' + OSM_NOTE_DE,
+      en: 'Building footprints from OpenStreetMap around the view centre (all zoom-15 tiles touching the chosen radius of 250–500 m), extruded as blocks and coloured by use. Height: OSM tag height; if missing, storeys × 3.2 m plus roof; if both are missing, an assumption by building type (1–3 storeys, marked as "assumption" in the inspector – not a measurement). Residential and ancillary buildings and buildings without a stated use are shown with geometry, height, type and year of construction only; name, address, operator and website appear only for commercially or publicly used buildings. No owner or resident data. Limitations: community data of varying completeness; building parts and roof shapes are not modelled.' + OSM_NOTE_EN,
     },
     kind: 'custom', custom: 'buildings',
     dataset: 'osm.buildings.near', follow: 'camera', maxZoomKm: 6,
-    params: { lat: 53.55, lon: 9.99, radius: '500' },      // lat/lon are placeholders: the client inserts the camera centre
+    params: { lat: 53.55, lon: 9.99, radius: '350' },      // lat/lon are placeholders: the client inserts the camera centre
     options: [
-      { key: 'radius', de: 'Umkreis', en: 'Radius', type: 'select', param: true, default: '500',
+      { key: 'radius', de: 'Umkreis', en: 'Radius', type: 'select', param: true, default: '350',
         choices: [{ v: '250', de: '250 m', en: '250 m' }, { v: '350', de: '350 m', en: '350 m' }, { v: '500', de: '500 m', en: '500 m' }] },
       { key: 'minHeight', de: 'Mindesthöhe (m)', en: 'Min. height (m)', type: 'range', min: 0, max: 150, step: 5, default: 0, filter: { field: 'height', op: '>=' } },
     ],
@@ -600,5 +631,3 @@ export const layers = [
     defaultOn: false,
   },
 ];
-
-export { BUILDING_CLASSES };

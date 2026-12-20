@@ -195,6 +195,8 @@ input[type='range']::-moz-range-thumb { width: 8px; height: 8px; background: var
 .win-title { font: 600 var(--label-size)/1 var(--font-label); letter-spacing: var(--label-tracking); text-transform: var(--label-transform); color: var(--text-2); }
 .win-title .n { color: var(--text-3); font-family: var(--font-mono); margin-left: 6px; letter-spacing: 0; }
 .win-body { flex: 1 1 auto; min-height: 0; overflow: auto; }
+/* window whose content manages its own scrolling (tab bar on top, panes below) */
+.win.fill .win-body { display: flex; flex-direction: column; overflow: hidden; }
 .win-resize { position: absolute; right: 0; bottom: 0; width: 14px; height: 14px; cursor: nwse-resize; z-index: 2; }
 .win-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); padding: 0 6px; flex: none; overflow-x: auto; scrollbar-width: none; }
 .win-tabs button { height: 28px; padding: 0 9px; border: 0; border-bottom: 1.5px solid transparent; background: none; color: var(--text-3); cursor: pointer; white-space: nowrap; font: 500 var(--label-size)/1 var(--font-label); letter-spacing: var(--label-tracking); text-transform: var(--label-transform); }

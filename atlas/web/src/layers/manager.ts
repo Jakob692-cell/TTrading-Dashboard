@@ -182,6 +182,7 @@ export class LayerManager {
   private onClick(e: PickEvent) {
     const st = useStore.getState();
     if ((window as any).__atlasClickCapture?.(e)) return;
+    if (e.picked?.id?.intel) return; // pin of the research module: handled there
     const hit = this.resolve(e.picked);
     if (hit) { st.select({ kind: 'feature', layerId: hit.layerId, feature: hit.feature, meta: hit.meta ?? undefined }); return; }
     if (e.lon === null || e.lat === null) { st.select(null); return; }

@@ -184,6 +184,28 @@ const MIGRATIONS = [
   `
   ALTER TABLE event ADD COLUMN data TEXT NOT NULL DEFAULT '{}';
   `,
+  // 7 — facts with provenance and document references per entity
+  `
+  CREATE TABLE entity_fact (
+    id INTEGER PRIMARY KEY,
+    entity_id TEXT NOT NULL REFERENCES entity(id) ON DELETE CASCADE,
+    prop TEXT NOT NULL,
+    value TEXT NOT NULL,
+    unit TEXT, lang TEXT,
+    source TEXT NOT NULL,
+    source_url TEXT,
+    stated_on TEXT, valid_from TEXT, valid_to TEXT,
+    retrieved_at INTEGER NOT NULL,
+    UNIQUE (entity_id, prop, value, source)
+  );
+  CREATE INDEX entity_fact_e ON entity_fact(entity_id);
+  CREATE TABLE entity_doc (
+    entity_id TEXT NOT NULL REFERENCES entity(id) ON DELETE CASCADE,
+    url TEXT NOT NULL, title TEXT NOT NULL, kind TEXT, date TEXT,
+    source TEXT NOT NULL, retrieved_at INTEGER NOT NULL,
+    PRIMARY KEY (entity_id, url)
+  ) WITHOUT ROWID;
+  `,
 ];
 
 export function openDb(dataDir) {

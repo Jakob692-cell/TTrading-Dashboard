@@ -1,7 +1,7 @@
 // End-to-end smoke test: boots the real app in headless Chromium, switches every
 // layer on in turn and records what the layer manager reports for it.
 //
-//   node tests/e2e/smoke.mjs [--url http://localhost:8484/] [--only <substring>]
+//   node tests/e2e/smoke.mjs [--url http://localhost:8484/] [--only <substring>] [--kind raster]
 //                            [--ind 6] [--shots] [--timeout 25000] [--w 1600] [--h 900]
 //
 // Nothing here fakes data: a layer counts as OK only if its real source answered
@@ -21,6 +21,7 @@ const opt = (name, def) => { const i = args.indexOf('--' + name); return i >= 0 
 const flag = (name) => args.includes('--' + name);
 const url = opt('url', 'http://localhost:8484/');
 const only = opt('only', '');
+const kind = opt('kind', '');
 const indN = Number(opt('ind', 6));
 const timeout = Number(opt('timeout', 25000));
 const W = Number(opt('w', 1600)), H = Number(opt('h', 900));
@@ -57,6 +58,7 @@ const step = Math.max(1, Math.floor(indicators.length / Math.max(1, indN)));
 const pickedInd = new Set(indicators.filter((_, i) => i % step === 0).slice(0, indN).map((l) => l.id));
 let list = catalog.filter((l) => l.custom !== 'choropleth' || pickedInd.has(l.id));
 if (only) list = catalog.filter((l) => l.id.includes(only));
+if (kind) list = list.filter((l) => l.kind === kind || l.custom === kind);
 
 const results = [];
 for (const l of list) {
@@ -82,7 +84,7 @@ for (const l of list) {
   const res = { ...l, ...rt, ms: Date.now() - t0, pageErrors: [...new Set(errs)] };
   results.push(res);
   const ok = rt.state === 'ok' && !res.pageErrors.length;
-  console.log(`${ok ? 'OK  ' : 'FAIL'} ${l.id.padEnd(36)} ${String(l.kind + (l.custom ? ':' + l.custom : '')).padEnd(18)} ${String(rt.state).padEnd(8)} ${String(rt.status ?? '-').padEnd(12)} n=${String(rt.count ?? '-').padEnd(7)} shown=${String(rt.shown ?? '-').padEnd(6)} ${res.ms} ms${rt.error ? '  ERR ' + rt.error.slice(0, 140) : ''}${res.pageErrors.length ? '  PAGE ' + res.pageErrors[0].slice(0, 160) : ''}`);
+  console.log(`${ok ? 'OK  ' : 'FAIL'} ${l.id.padEnd(36)} ${String(l.kind + (l.custom ? ':' + l.custom : '')).padEnd(18)} ${String(rt.state).padEnd(8)} ${String(rt.status ?? '-').padEnd(12)} n=${String(rt.count ?? '-').padEnd(7)} shown=${String(rt.shown ?? '-').padEnd(6)} ${res.ms} ms${rt.error ? '  ERR ' + rt.error.slice(0, 140) : ''}${l.kind === 'raster' && rt.note ? '  · ' + rt.note.slice(0, 90) : ''}${res.pageErrors.length ? '  PAGE ' + res.pageErrors[0].slice(0, 160) : ''}`);
 }
 
 const okN = results.filter((r) => r.state === 'ok' && !r.pageErrors.length).length;

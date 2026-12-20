@@ -7,7 +7,8 @@
 //   of its period (P1Y, P5D, …). Dates outside the valid intervals → HTTP 404 (without CORS header).
 // - Sub-daily layers (geostationary PT10M, IMERG PT30M) need YYYY-MM-DDThh:mm:ssZ; a date alone means 00:00Z.
 //   They are therefore offered as image sequences (dataset gibs.geo.frames); their plain `url` uses the GIBS
-//   keyword "default" (= latest image) and needs no time at all.
+//   keyword "default" (= latest image) and needs no time at all. GIBS lists a new time step before all of its
+//   servers deliver it; gibs.geo.frames therefore leaves out the newest steps until sample tiles load (see there).
 // - Tile matrix: 512-px tiles, top-left corner 180°W/90°N, level 0 = 2x1 tiles of 288° (client scheme 'wmts-gibs').
 // - A valid tile without data is HTTP 200 (transparent/black) and carries no "layer-time-actual" header.
 const HOST = 'https://gibs.earthdata.nasa.gov';
@@ -30,9 +31,9 @@ export const source = {
   temporal: 'je Produkt: 10 Minuten (geostationär), 30 Minuten (IMERG), täglich, 5-/8-Tage, jährlich oder statisch',
   update: 'NRT-Tagesprodukte meist 3–5 Stunden nach dem Überflug, geostationäre Bilder etwa 30–60 Minuten verzögert',
   history: 'je Produkt, teils ab 1992/2000; geostationäre Ebenen nur als rollierendes Archiv von einigen Monaten',
-  limits: 'keine festen Limits veröffentlicht; Kacheln werden vom Browser direkt geladen, der Server ruft nur Capabilities, DescribeDomains und Colormaps ab',
+  limits: 'keine festen Limits veröffentlicht; Kacheln werden vom Browser direkt geladen, der Server ruft nur Capabilities, DescribeDomains, Colormaps und wenige 1-kB-Prüfkacheln ab',
   reliability: 'hoch (amtlicher NASA-Dienst); einzelne Produkte enden mit ihren Missionen (Terra, Suomi NPP)',
-  hosts: { 'gibs.earthdata.nasa.gov': { minIntervalMs: 400, concurrency: 2 } },
+  hosts: { 'gibs.earthdata.nasa.gov': { minIntervalMs: 150, concurrency: 2 } },
 };
 
 // ---- colormap XML (v1.3) → legend ---------------------------------------------------------------------------
@@ -375,11 +376,18 @@ const FIRES = [
 const GEO_LAYERS = PRODUCTS.filter((p) => p.time.mode === 'geo');
 const LEGEND_LAYERS = PRODUCTS.filter((p) => p.cm);
 const USED = [...new Set([...PRODUCTS.map((p) => p.layer), ...FIRES.map((f) => f[1])])];
+// The capabilities list a last day without any imagery (checked 2026-12-20: Terra 2026-12-02 is empty worldwide, 2026-12-01 is complete).
+const SAMPLES = 6; // sample tiles per time step in gibs.geo.frames
+const EMPTY_LAST_DAY = { MODIS_Terra_CorrectedReflectance_TrueColor: { listed: '2026-12-02', last: '2026-12-01' } };
 
 // ---- time helpers -----------------------------------------------------------------------------------------------
 const isoZ = (t) => new Date(t).toISOString().slice(0, 19) + 'Z';
 const fullIso = (s) => (/T/.test(s) ? s : `${s}T00:00:00Z`);
 const stepMs = (p) => { const m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(p); return m ? ((+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0)) * 1000 : 0; };
+
+/** The per-host rate limiter waits on an unref'ed timer; a one-shot run (scripts/try.mjs) would exit while a loader waits for its
+ *  second request to the same host. This keeps the event loop alive for the duration of a loader. No effect inside the server. */
+const keepAlive = async (fn) => { const k = setInterval(() => {}, 250); try { return await fn(); } finally { clearInterval(k); } };
 
 /** last n timestamps (ascending, ms) of a list of [start, end, period] intervals */
 function lastTimes(intervals, n) {
@@ -430,6 +438,10 @@ export const datasets = [
         const info = layerBlock(xml, name);
         if (info) layers[name] = info; else missing.push(name);
       }
+      for (const [name, fix] of Object.entries(EMPTY_LAST_DAY)) {
+        const i = layers[name];
+        if (i?.end === fix.listed) Object.assign(i, { listedEnd: i.end, end: fix.last, endTime: fullIso(fix.last) });
+      }
       for (const p of PRODUCTS) {
         const i = layers[p.layer];
         if (i && (i.matrixSet !== p.tms || !String(i.format).includes(p.ext === 'jpg' ? 'jpeg' : p.ext))) changed.push(`${p.layer}: ${i.matrixSet} ${i.format}`);
@@ -447,7 +459,9 @@ export const datasets = [
           timeFormat: 'YYYY-MM-DD (täglich und länger; GIBS rastet auf den Periodenbeginn ein) bzw. YYYY-MM-DDThh:mm:ssZ (PT10M/PT30M)',
           missing,
         },
-        dataTime: ends.length ? Math.max(...ends) : null,
+        // daily products are dated 00:00Z and GIBS lists a new day as soon as its first swath exists, which can be a few
+        // hours before that UTC day begins: the latest product time is never reported as lying in the future
+        dataTime: ends.length ? Math.min(Math.max(...ends), Date.now()) : null,
         count: n,
         note: notes.length ? notes.join(' | ') : null,
       };
@@ -466,7 +480,7 @@ export const datasets = [
       layer: { default: 'GOES-East_ABI_GeoColor', enum: GEO_LAYERS.map((p) => p.layer) },
       n: { default: '12', type: 'number', min: 2, max: 36 },
     },
-    async load(ctx, p) {
+    load: (ctx, p) => keepAlive(async () => {
       const prod = GEO_LAYERS.find((g) => g.layer === p.layer);
       if (!prod) throw new Error(`unbekannte Ebene ${p.layer}`);
       const n = Math.min(36, Math.max(2, Math.round(Number(p.n) || 12)));
@@ -484,15 +498,33 @@ export const datasets = [
         via = 'capabilities';
         note = `DescribeDomains nicht verfügbar (${e.message}); Zeitpunkte aus den Capabilities abgeleitet.`;
       }
-      const frames = lastTimes(intervals, n).map((t) => ({ t, time: isoZ(t), url: `${WMTS}/${prod.layer}/default/${isoZ(t)}/${prod.tms}/{z}/{y}/{x}.${prod.ext}` }));
+      const tileAt = (t) => `${WMTS}/${prod.layer}/default/${isoZ(t)}/${prod.tms}/{z}/{y}/{x}.${prod.ext}`;
+      // GIBS lists a time step before all of its servers deliver it: for 10–30 minutes a share of the tile requests for the
+      // newest one or two steps ends in HTTP 404 (measured 2026-12-20: 3 of 8 for the newest, 1 of 8 for the one before).
+      // Such steps are left out: a step counts as served when SAMPLES small tiles (highest level, top row – about 1 kB
+      // each) all load; at most three steps are dropped.
+      const served = async (t) => {
+        for (let x = 0; x < SAMPLES; x++) {
+          const check = tileAt(t).replace('{z}', LEVELS[prod.tms]).replace('{y}', 0).replace('{x}', x);
+          if ((await ctx.fetchUp(check, { as: 'buffer', timeoutMs: 15_000, retries: 0, okStatuses: [200, 404] })).status !== 200) return false;
+        }
+        return true;
+      };
+      const times = lastTimes(intervals, n + 3);
+      let pending = 0;
+      try {
+        while (times.length > 1 && pending < 3 && !(await served(times[times.length - 1]))) { times.pop(); pending++; }
+      } catch { /* check not possible: keep the list, the client probes the tiles itself */ }
+      if (pending) note = [note, `${pending} neueste(r) gemeldete(r) Zeitpunkt(e) wird/werden von GIBS noch nicht vollständig ausgeliefert und ist/sind ausgelassen.`].filter(Boolean).join(' ');
+      const frames = times.slice(-n).map((t) => ({ t, time: isoZ(t), url: tileAt(t) }));
       if (!frames.length) throw new Error(`GIBS meldet keine Zeitpunkte für ${prod.layer}`);
       return {
-        data: { layer: prod.layer, frames, period: intervals[intervals.length - 1][2], scheme: 'wmts-gibs', tiling: 'geographic', matrixSet: prod.tms, maxLevel: LEVELS[prod.tms], format: prod.ext, via },
+        data: { layer: prod.layer, frames, period: intervals[intervals.length - 1][2], scheme: 'wmts-gibs', tiling: 'geographic', matrixSet: prod.tms, maxLevel: LEVELS[prod.tms], format: prod.ext, via, pending },
         dataTime: frames[frames.length - 1].t,
         count: frames.length,
         note,
       };
-    },
+    }),
   },
   {
     id: 'gibs.legend',

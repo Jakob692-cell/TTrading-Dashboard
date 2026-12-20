@@ -348,3 +348,56 @@ export function compact(o) {
   for (const k of Object.keys(o)) if (o[k] === null || o[k] === undefined || o[k] === '') delete o[k];
   return o;
 }
+
+// ---------------------------------------------------------------- ALKIS building function (German plain text) -> class / height
+// "funktion" is the plain-text building function of the AdV product "ALKIS vereinfacht" (Hamburg, Schleswig-Holstein).
+const ALKIS_RULES = [
+  ['residential', /^wohn|wohnhaus|wohngebäude|wohnheim|ferienhaus|wochenendhaus|gartenhaus|laube/i],
+  ['health', /krankenhaus|klinik|gesundheit|pflege|heilanstalt|sanatorium|ärzte|kur(haus|mittel)|rettung/i],
+  ['education', /schule|universität|forschung|kinder|bildung|kita|institut/i],
+  ['culture', /kirche|kapelle|religi|gottes|synagoge|moschee|tempel|kloster|museum|theater|oper|konzert|kultur|bibliothek|bücherei|gemeindehaus|schloss|burg|veranstaltung|kino/i],
+  ['public', /verwaltung|rathaus|gericht|polizei|feuerwehr|zoll|botschaft|konsulat|justiz|öffentlich|kaserne|parlament|post|rundfunk|fernseh|sozial|jugend|senioren|friedhof|bestattung|krematorium|sport|turnhalle|schwimm|hallenbad|stadion|schutz|bunker|militär|sicherheit|ordnung|vollzug/i],
+  ['transport', /bahnhof|empfangsgebäude|parkhaus|parken|tiefgarage|sammelgarage|verkehr|flug|hafen|schiff|stellwerk|wartehalle|straßenmeisterei|lokschuppen|fahrzeughalle|schleuse/i],
+  ['industrial', /fabrik|werkstatt|lager|industrie|gewerbe|produktion|betriebsgebäude|speicher|silo|tank(?!stelle)|kraftwerk|umspann|umformer|versorgung|entsorgung|heiz|pump|wasser|klär|müll|gas|elektrizität|werft|dock|forstwirtschaft|landwirtschaft|scheune|stall|gewächshaus/i],
+  ['commercial', /büro|geschäft|handel|dienstleistung|bank|kredit|versicherung|hotel|motel|pension|bewirtung|gaststätte|restaurant|kaufhaus|laden|einkauf|messe|kiosk|markt|spielbank|freizeit|vergnügung|tankstelle|beherbergung/i],
+];
+/** use class (key of BUILDING_CLASSES) for an ALKIS building function text */
+export function alkisClass(funktion) {
+  const f = String(funktion ?? '');
+  for (const [cls, re] of ALKIS_RULES) if (re.test(f)) return cls;
+  return 'other';
+}
+/** true when the function text mentions dwellings (pure or mixed use): such buildings carry no name and no address in ATLAS */
+export const alkisHasDwellings = (funktion) => /wohn|ferienhaus|wochenendhaus|gartenhaus|laube/i.test(String(funktion ?? ''));
+
+const ALKIS_ONE_LEVEL = /garage|schuppen|überdachung|gartenhaus|laube|stall|scheune|gewächshaus|kiosk|toilette|wartehalle|umformer|trafo|pump|carport|unterstand|container|baracke/i;
+/**
+ * extrusion height from the number of storeys above ground (x LEVEL_HEIGHT_M, hSource 'levels');
+ * without that number an assumption by function (1 or 2 storeys, hSource 'default', h = null)
+ */
+export function levelsHeight(levels, funktion = '', oneLevel = false) {
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const n = Number(levels);
+  if (levels !== null && levels !== undefined && levels !== '' && Number.isFinite(n) && n > 0 && n < 200) {
+    return { height: r1(n * LEVEL_HEIGHT_M), h: r1(n * LEVEL_HEIGHT_M), hSource: 'levels', levels: n };
+  }
+  const assumed = oneLevel || ALKIS_ONE_LEVEL.test(String(funktion)) ? 1 : 2;
+  return { height: r1(assumed * LEVEL_HEIGHT_M), h: null, hSource: 'default', levels: null };
+}
+
+// ---------------------------------------------------------------- loader wrapper
+/**
+ * Wraps the load() of every dataset so that the Node event loop stays alive while a loader runs.
+ * Reason: the fetcher spaces requests to one host with an unref'ed timer; a loader that sends several spaced requests
+ * (pages, feature types, tiles) would let a stand-alone script such as scripts/try.mjs exit in the gap between two requests
+ * ("unsettled top-level await"). Inside the server the HTTP listener keeps the loop alive, there the wrapper changes nothing.
+ */
+export function keepLoopAlive(datasets) {
+  return datasets.map((d) => ({
+    ...d,
+    async load(ctx, p, previous) {
+      const t = setInterval(() => {}, 250);
+      try { return await d.load(ctx, p, previous); } finally { clearInterval(t); }
+    },
+  }));
+}

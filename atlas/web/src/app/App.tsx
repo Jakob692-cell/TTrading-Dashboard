@@ -1,5 +1,6 @@
 // Application shell: boots the globe, reference data and layer manager, lays out chrome and windows.
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Waypoints } from 'lucide-react';
 import { useStore } from './store';
 import { GlobeEngine, setEngine, engineOrNull } from '../globe/engine';
 import { Reference, countryIndex } from '../globe/reference';
@@ -13,7 +14,10 @@ import { EventsWin, SettingsWin, SourcesWin, ViewsWin } from '../ui/panels';
 import { Palette } from '../ui/Palette';
 import { Dossier } from '../features/Dossier';
 
-const AVAILABLE = new Set(['layers', 'legend', 'inspector', 'events', 'views', 'sources', 'settings', 'dossier']);
+const AVAILABLE = new Set(['layers', 'legend', 'inspector', 'events', 'views', 'sources', 'settings', 'dossier', 'workspace']);
+// the research module (with the graph library) is loaded when its window is first opened
+const IntelWin = lazy(() => import('../intel/Intel').then((m) => ({ default: m.IntelWin })));
+const RAIL_EXTRA = [{ id: 'workspace', icon: Waypoints, de: 'Recherche: Unternehmen, Organisationen, Beziehungen', en: 'Research: companies, organisations, relations', sep: true }];
 
 export function App() {
   const host = useRef<HTMLDivElement>(null);
@@ -21,6 +25,9 @@ export function App() {
   const theme = useStore((s) => s.theme), lang = useStore((s) => s.lang), cinematic = useStore((s) => s.cinematic);
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  const intelOpen = useStore((s) => s.wins.workspace?.open);
+  const [intelUsed, setIntelUsed] = useState(false);
+  useEffect(() => { if (intelOpen) setIntelUsed(true); }, [intelOpen]);
 
   useEffect(() => {
     let eng: GlobeEngine | null = null, mgr: LayerManager | null = null, hl: Highlight | null = null, unsub: (() => void) | null = null, dead = false;
@@ -86,9 +93,10 @@ export function App() {
       <div className="globe" ref={host} />
       <div className="vignette" />
       <TopBar />
-      <Rail available={AVAILABLE} />
+      <Rail available={AVAILABLE} extra={RAIL_EXTRA} />
       <div className="wins">
         <LayerPanel /><Legend /><Inspector /><EventsWin /><Dossier /><ViewsWin /><SourcesWin /><SettingsWin />
+        {intelUsed && boot.done && <Suspense fallback={null}><IntelWin /></Suspense>}
       </div>
       <Credits />
       <Ticker />

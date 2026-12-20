@@ -32,7 +32,8 @@ export class RasterRenderer implements Renderer {
       setTimeout(go, 3500);
       getData(ti.dataset).then((e) => { if (this.dead) return; this.info = e.data?.layers?.[ti.key] ?? null; if (this.ready) this.sync(); else go(); }).catch(go);
     }
-    if (!c.spec.dataset) queueMicrotask(() => this.sync());
+    // layers without a dataset: the manager has just marked them as ready – say that the image is still being looked up
+    if (!c.spec.dataset) queueMicrotask(() => { if (this.dead) return; this.c.report({ state: 'loading', error: undefined }); this.sync(); });
   }
   setData(data: any, _meta: Meta | null) {
     if (Array.isArray(data?.frames)) this.frames = data.frames.filter((f: any) => f && typeof f.url === 'string');
@@ -79,6 +80,9 @@ export class RasterRenderer implements Renderer {
       const pick = styleVal<string>(this.c, 'frame', 'latest');
       if (sel !== null) { i = 0; for (let k = 0; k < this.frames.length; k++) if (this.frames[k].t <= sel) i = k; else break; }
       else if (pick === 'latest-observed') { const now = Date.now(); i = 0; for (let k = 0; k < this.frames.length; k++) if (this.frames[k].t <= now) i = k; }
+      // geostationary images are published tile by tile: the newest listed frame is often still incomplete,
+      // so the live view starts one frame earlier (the image time is always stated)
+      if (sel === null) i = Math.max(0, i - (st.frameLag ?? (st.scheme === 'wmts-gibs' ? 1 : 0)));
       const out: Cand[] = [];
       for (let k = i; k >= Math.max(0, i - 4); k--) out.push({ url: this.frames[k].url, timeStr: '', t: this.frames[k].t });
       return out;
@@ -144,6 +148,7 @@ export class RasterRenderer implements Renderer {
     this.key = wantKey;
     clearTimeout(this.retryT);
     const my = ++this.seq;
+    if (!this.layer) this.c.report({ state: 'loading', error: undefined });
     let chosen: Cand | null = null, stepped = 0;
     for (let k = 0; k < cands.length; k++) {
       const ok = await this.probe(cands[k]);
