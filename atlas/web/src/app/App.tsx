@@ -1,0 +1,109 @@
+// Application shell: boots the globe, reference data and layer manager, lays out chrome and windows.
+import { useEffect, useRef, useState } from 'react';
+import { useStore } from './store';
+import { GlobeEngine, setEngine, engineOrNull } from '../globe/engine';
+import { Reference, countryIndex } from '../globe/reference';
+import { Highlight } from '../globe/highlight';
+import { LayerManager, setManager } from '../layers/manager';
+import { BottomBar, BrandMark, Credits, Rail, Ticker, Toasts, Tooltip, TopBar } from '../ui/chrome';
+import { startEvents, stopEvents } from './events';
+import { LayerPanel } from '../ui/LayerPanel';
+import { Inspector, Legend } from '../ui/Inspector';
+import { EventsWin, SettingsWin, SourcesWin, ViewsWin } from '../ui/panels';
+import { Palette } from '../ui/Palette';
+import { Dossier } from '../features/Dossier';
+
+const AVAILABLE = new Set(['layers', 'legend', 'inspector', 'events', 'views', 'sources', 'settings', 'dossier']);
+
+export function App() {
+  const host = useRef<HTMLDivElement>(null);
+  const [boot, setBoot] = useState<{ done: boolean; msg: string; err?: string }>({ done: false, msg: 'Initialisiere Darstellung' });
+  const theme = useStore((s) => s.theme), lang = useStore((s) => s.lang), cinematic = useStore((s) => s.cinematic);
+  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+
+  useEffect(() => {
+    let eng: GlobeEngine | null = null, mgr: LayerManager | null = null, hl: Highlight | null = null, unsub: (() => void) | null = null, dead = false;
+    (async () => {
+      try {
+        await Promise.all(['500 12px "IBM Plex Sans"', '600 12px "IBM Plex Sans Condensed"', '500 11px "IBM Plex Mono"'].map((f) => document.fonts?.load(f))).catch(() => {});
+        if (dead) return;
+        eng = new GlobeEngine(host.current!); setEngine(eng);
+        setBoot({ done: false, msg: 'Lade Referenzdaten' });
+        const ref = new Reference(eng);
+        await Promise.all([countryIndex(), ref.init()]);
+        hl = new Highlight(eng, host.current!.parentElement!);
+        setBoot({ done: false, msg: 'Verbinde Datenquellen' });
+        mgr = new LayerManager(eng); setManager(mgr);
+        await mgr.init();
+        startEvents();
+        unsub = useStore.subscribe((s, p) => {
+          if (s.settings !== p.settings) { eng!.applySettings(); ref.apply(); }
+          if (s.lang !== p.lang) ref.apply();
+        });
+        eng.applySettings();
+        if (!useStore.getState().live) eng.setTime(useStore.getState().time);
+        setBoot({ done: true, msg: '' });
+      } catch (e: any) {
+        console.error(e);
+        setBoot({ done: false, msg: '', err: String(e?.message ?? e) });
+      }
+    })();
+    return () => { dead = true; stopEvents(); unsub?.(); hl?.destroy(); mgr?.destroy(); setManager(null); eng?.destroy(); setEngine(null); };
+  }, []);
+
+  // keyboard control
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const st = useStore.getState(), eng = engineOrNull();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); st.set({ palette: !st.palette }); return; }
+      const el = e.target as HTMLElement;
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      switch (e.key) {
+        case '/': e.preventDefault(); st.set({ palette: true }); break;
+        case 'Escape': if (st.palette) st.set({ palette: false }); else if (st.cinematic) st.set({ cinematic: false }); else st.select(null); break;
+        case 'h': case 'H': eng?.home(); break;
+        case 'n': case 'N': eng?.north(); break;
+        case 'l': case 'L': st.set({ live: true, playing: false }); eng?.setTime(null); break;
+        case ' ': e.preventDefault(); st.set({ playing: !st.playing }); break;
+        case '+': case '=': eng?.zoom(0.6); break;
+        case '-': case '_': eng?.zoom(1.7); break;
+        case 'f': case 'F': if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); break;
+        case 'e': case 'E': st.toggleWin('layers'); break;
+        case 'i': case 'I': st.toggleWin('inspector'); break;
+        case 'g': case 'G': st.setSetting('graticule', !st.settings.graticule); break;
+        case 'b': case 'B': st.setSetting('borders', !st.settings.borders); break;
+        case 'r': case 'R': st.setSetting('autoRotate', !st.settings.autoRotate); break;
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  return (
+    <div className={`app ${cinematic ? 'cinematic' : ''}`}>
+      <div className="globe" ref={host} />
+      <div className="vignette" />
+      <TopBar />
+      <Rail available={AVAILABLE} />
+      <div className="wins">
+        <LayerPanel /><Legend /><Inspector /><EventsWin /><Dossier /><ViewsWin /><SourcesWin /><SettingsWin />
+      </div>
+      <Credits />
+      <Ticker />
+      <BottomBar />
+      <Tooltip />
+      <Toasts />
+      <Palette />
+      <div className={`boot ${boot.done ? 'done' : ''}`}>
+        <div className="boot-in">
+          <div style={{ width: 54, height: 54, margin: '0 auto 16px' }}><BrandMark /></div>
+          <div className="brand-name" style={{ fontSize: 22 }}>ATLAS</div>
+          <div className="brand-sub" style={{ fontSize: 10, marginTop: 8 }}>Global Intelligence System</div>
+          {boot.err ? <div className="err" style={{ marginTop: 22, maxWidth: 520 }}>Start fehlgeschlagen: {boot.err}</div> : <><div className="boot-bar" /><div className="lbl">{boot.msg}</div></>}
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -76,3 +76,42 @@ export const datasets = [
     },
   },
 ];
+
+const DEPTH_STOPS = [[0, '#ffd166'], [35, '#ffa64d'], [70, '#ff7a3d'], [300, '#ff4d3d'], [700, '#b0306a']];
+export const layers = [{
+  id: 'earthquakes', cat: 'natural',
+  title: { de: 'Erdbeben', en: 'Earthquakes' },
+  desc: {
+    de: 'Erdbeben aus dem Echtzeitkatalog des U.S. Geological Survey. Kreisgröße = Magnitude, Farbe = Herdtiefe; Beben der letzten zwei Stunden pulsieren. Der Katalog wird minütlich neu veröffentlicht; kleine Beben außerhalb der USA fehlen häufig.',
+    en: 'Earthquakes from the U.S. Geological Survey real-time catalogue. Circle size = magnitude, colour = focal depth; events of the last two hours pulse. The feed is republished every minute; small events outside the US are often missing.',
+  },
+  kind: 'points', dataset: 'usgs.quakes', defaultOn: true, z: 50,
+  options: [
+    { key: 'window', de: 'Zeitraum', en: 'Period', type: 'select', param: true, default: 'week', choices: [{ v: 'hour', de: 'letzte Stunde', en: 'past hour' }, { v: 'day', de: 'letzte 24 Stunden', en: 'past 24 hours' }, { v: 'week', de: 'letzte 7 Tage', en: 'past 7 days' }, { v: 'month', de: 'letzte 30 Tage', en: 'past 30 days' }] },
+    { key: 'minmag', de: 'Mindestmagnitude', en: 'Minimum magnitude', type: 'select', param: true, default: '2.5', choices: [{ v: 'all', de: 'alle', en: 'all' }, { v: '1.0', de: 'M 1.0+', en: 'M 1.0+' }, { v: '2.5', de: 'M 2.5+', en: 'M 2.5+' }, { v: '4.5', de: 'M 4.5+', en: 'M 4.5+' }, { v: 'significant', de: 'nur bedeutende', en: 'significant only' }] },
+  ],
+  style: {
+    shape: 'circle', opacity: 0.88,
+    color: { field: 'depth', stops: DEPTH_STOPS },
+    size: { field: 'mag', stops: [[0, 1.6], [3, 3], [5, 6.5], [6, 10], [7, 15], [8, 21], [9, 28]] },
+    pulse: { field: 't', withinMs: 2 * 3600e3 }, fade: { field: 't', overMs: 30 * 24 * 3600e3, min: 0.4 },
+  },
+  legend: [
+    { type: 'ramp', title: { de: 'Herdtiefe', en: 'Focal depth' }, unit: 'km', stops: DEPTH_STOPS },
+    { type: 'sizes', title: { de: 'Magnitude', en: 'Magnitude' }, items: [{ size: 3, de: 'M 3', en: 'M 3' }, { size: 6.5, de: 'M 5', en: 'M 5' }, { size: 15, de: 'M 7', en: 'M 7' }] },
+  ],
+  fields: [
+    { key: 'mag', de: 'Magnitude', en: 'Magnitude', fmt: '0.0' },
+    { key: 'magType', de: 'Magnitudentyp', en: 'Magnitude type', fmt: 'text' },
+    { key: 'depth', de: 'Herdtiefe', en: 'Depth', unit: 'km', fmt: '0.0' },
+    { key: 't', de: 'Zeitpunkt', en: 'Origin time', fmt: 'datetime' },
+    { key: 'felt', de: 'Wahrnehmungsmeldungen', en: 'Felt reports', fmt: 'int' },
+    { key: 'mmi', de: 'Max. Intensität (ShakeMap, MMI)', en: 'Max. intensity (ShakeMap, MMI)', fmt: '0.0' },
+    { key: 'alert', de: 'PAGER-Warnstufe', en: 'PAGER alert level', fmt: 'text' },
+    { key: 'tsunami', de: 'Tsunami-Hinweis', en: 'Tsunami flag', fmt: 'bool' },
+    { key: 'sig', de: 'Signifikanz (0–1000+)', en: 'Significance (0–1000+)', fmt: 'int' },
+    { key: 'status', de: 'Prüfstatus', en: 'Review status', fmt: 'text' },
+    { key: 'net', de: 'Meldendes Netz', en: 'Reporting network', fmt: 'text' },
+  ],
+  titleField: 'title', linkField: 'url', timeField: 't',
+}];

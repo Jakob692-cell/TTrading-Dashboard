@@ -1,17 +1,16 @@
-import { CesiumWidget, TileMapServiceImageryProvider, ImageryLayer, buildModuleUrl, Ion } from 'cesium';
+import './app/cesium-base';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-sans-condensed/500.css';
+import '@fontsource/ibm-plex-sans-condensed/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import 'flag-icons/css/flag-icons.min.css';
+import './styles/app.css';
+import { createRoot } from 'react-dom/client';
+import { App } from './app/App';
 
-declare const CESIUM_BASE_URL: string;
-(window as any).CESIUM_BASE_URL = CESIUM_BASE_URL;
-Ion.defaultAccessToken = '';
-
-const el = document.getElementById('root')!;
-el.style.cssText = 'position:fixed;inset:0;background:#000';
-const widget = new CesiumWidget(el, {
-  baseLayer: ImageryLayer.fromProviderAsync(
-    TileMapServiceImageryProvider.fromUrl(buildModuleUrl('Assets/Textures/NaturalEarthII')),
-    {},
-  ),
-  creditContainer: document.createElement('div'),
-});
-widget.scene.globe.enableLighting = true;
-(window as any).__atlas = { widget };
+createRoot(document.getElementById('root')!).render(<App />);

@@ -50,3 +50,34 @@ export const datasets = [
     },
   },
 ];
+
+const ALERT = { Green: '#5fbf6b', Orange: '#ffb020', Red: '#ff4d3d' };
+export const layers = [{
+  id: 'gdacs-alerts', cat: 'natural',
+  title: { de: 'Katastrophenwarnungen (GDACS)', en: 'Disaster alerts (GDACS)' },
+  desc: {
+    de: 'Globales Katastrophen-Warnsystem von UN und EU-Kommission: Erdbeben, tropische Wirbelstürme, Überschwemmungen, Vulkane, Dürren und Waldbrände mit automatisch abgeschätzter humanitärer Auswirkung (Grün/Orange/Rot).',
+    en: 'Global Disaster Alert and Coordination System (UN / European Commission): earthquakes, tropical cyclones, floods, volcanoes, droughts and wildfires with an automatically estimated humanitarian impact (green/orange/red).',
+  },
+  kind: 'points', dataset: 'gdacs.events', defaultOn: true, z: 60,
+  options: [
+    { key: 'level', de: 'Warnstufe ab', en: 'Minimum alert level', type: 'select', default: '1', filter: { field: 'sev', op: '>=' }, choices: [{ v: '1', de: 'Grün', en: 'Green' }, { v: '2', de: 'Orange', en: 'Orange' }, { v: '3', de: 'Rot', en: 'Red' }] },
+    { key: 'type', de: 'Ereignisart', en: 'Event type', type: 'select', default: 'all', filter: { field: 'type', op: '==' },
+      choices: [{ v: 'all', de: 'alle', en: 'all' }, { v: 'EQ', de: 'Erdbeben', en: 'Earthquake' }, { v: 'TC', de: 'Tropischer Wirbelsturm', en: 'Tropical cyclone' }, { v: 'FL', de: 'Überschwemmung', en: 'Flood' }, { v: 'VO', de: 'Vulkan', en: 'Volcano' }, { v: 'DR', de: 'Dürre', en: 'Drought' }, { v: 'WF', de: 'Waldbrand', en: 'Wildfire' }] },
+    { key: 'current', de: 'Nur laufende Ereignisse', en: 'Current events only', type: 'toggle', default: false, filter: { field: 'current', op: '==' } },
+  ],
+  style: { shape: 'triangle', opacity: 0.95, color: { field: 'alert', map: ALERT, default: '#5fbf6b' }, size: { field: 'sev', stops: [[1, 5.5], [2, 8], [3, 11]] }, pulse: { field: 'tMod', withinMs: 24 * 3600e3 }, label: { field: 'title', max: 24, maxKm: 9000 } },
+  legend: { type: 'classes', title: { de: 'Warnstufe', en: 'Alert level' }, items: [{ color: ALERT.Red, de: 'Rot – internationale Hilfe wahrscheinlich nötig', en: 'Red – international assistance likely needed' }, { color: ALERT.Orange, de: 'Orange – mittlere Auswirkung', en: 'Orange – moderate impact' }, { color: ALERT.Green, de: 'Grün – geringe Auswirkung', en: 'Green – low impact' }] },
+  fields: [
+    { key: 'typeTitle', de: 'Ereignisart', en: 'Event type', fmt: 'text' },
+    { key: 'alert', de: 'Warnstufe', en: 'Alert level', fmt: 'text' },
+    { key: 'score', de: 'Warn-Score', en: 'Alert score', fmt: '0.0' },
+    { key: 'severity', de: 'Schwere (Angabe GDACS)', en: 'Severity (as reported)', fmt: 'text' },
+    { key: 'country', de: 'Betroffene Länder', en: 'Affected countries', fmt: 'text' },
+    { key: 't', de: 'Beginn', en: 'Start', fmt: 'datetime' },
+    { key: 'tEnd', de: 'Ende / letzte Gültigkeit', en: 'End / valid until', fmt: 'datetime' },
+    { key: 'tMod', de: 'Zuletzt geändert', en: 'Last modified', fmt: 'datetime' },
+    { key: 'current', de: 'Laufend', en: 'Ongoing', fmt: 'bool' },
+  ],
+  titleField: 'title', linkField: 'url', timeField: 't',
+}];

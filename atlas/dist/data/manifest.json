@@ -1,0 +1,38 @@
+{
+  "generated": "2026-12-19T23:38:45.413Z",
+  "source": "Natural Earth (naturalearthdata.com), public domain",
+  "files": {
+    "countries.json": {
+      "from": "ne_50m_admin_0_countries",
+      "features": 242,
+      "bytes": 1776493
+    },
+    "borders.json": {
+      "from": "ne_50m_admin_0_boundary_lines_land, ne_50m_coastline, ne_50m_admin_1_states_provinces_lines",
+      "bytes": 1426211
+    },
+    "borders-10m.json": {
+      "from": "ne_10m_admin_0_boundary_lines_land",
+      "bytes": 1253007
+    },
+    "places.json": {
+      "from": "ne_10m_populated_places",
+      "features": 7342,
+      "bytes": 643051
+    },
+    "timezones.json": {
+      "from": "ne_10m_time_zones",
+      "features": 120,
+      "bytes": 2100746
+    },
+    "marine.json": {
+      "from": "ne_50m_geography_marine_polys",
+      "features": 118,
+      "bytes": 6645
+    },
+    "hydro.json": {
+      "from": "ne_50m_rivers_lake_centerlines, ne_50m_lakes",
+      "bytes": 632869
+    }
+  }
+}

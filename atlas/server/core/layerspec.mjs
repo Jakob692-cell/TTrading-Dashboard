@@ -119,9 +119,10 @@ export function validateLayer(l, datasets) {
     if (typeof f.key !== 'string' || typeof f.de !== 'string' || typeof f.en !== 'string') e.push(`fields[${i}]: {key, de, en} required`);
     if (f.fmt && !FMTS.includes(f.fmt)) e.push(`fields[${i}].fmt: one of ${FMTS.join(', ')}`);
   }
-  if (l.legend) {
-    if (!['ramp', 'classes', 'sizes'].includes(l.legend.type)) e.push('legend.type: ramp | classes | sizes');
-    if (l.legend.type === 'classes' && !(Array.isArray(l.legend.items) && l.legend.items.every((x) => isColor(x.color) && x.de && x.en))) e.push('legend.items: [{color, de, en}]');
+  for (const lg of l.legend ? (Array.isArray(l.legend) ? l.legend : [l.legend]) : []) {
+    if (!['ramp', 'classes', 'sizes'].includes(lg?.type)) e.push('legend.type: ramp | classes | sizes');
+    if (lg?.type === 'classes' && !(Array.isArray(lg.items) && lg.items.every((x) => isColor(x.color) && x.de && x.en))) e.push('legend.items: [{color, de, en}]');
+    if (lg?.type === 'ramp' && !(Array.isArray(lg.stops) && lg.stops.length >= 2)) e.push('legend.stops: [[value, color], …]');
   }
   return e;
 }

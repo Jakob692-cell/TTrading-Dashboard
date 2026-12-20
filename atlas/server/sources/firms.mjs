@@ -56,14 +56,40 @@ export const datasets = [
         conf.push(cv === 'low' || cv === 'l' ? 20 : cv === 'nominal' || cv === 'n' ? 60 : cv === 'high' || cv === 'h' ? 95 : +cv || 0);
         const tm = c[tIdx].padStart(4, '0');
         const ms = Date.parse(`${c[dIdx]}T${tm.slice(0, 2)}:${tm.slice(2)}:00Z`);
-        t.push(Math.round(ms / 60000)); if (ms > newest) newest = ms;
+        t.push(ms); if (ms > newest) newest = ms;
         dn.push(c[nIdx]?.trim() === 'D' ? 1 : 0);
       }
       return {
-        data: { n: lat.length, lat, lon, frp, conf, tMin: t, day: dn, sensor: p.sensor, window: p.window },
+        data: { n: lat.length, lat, lon, frp, conf, t, day: dn, sensor: p.sensor, window: p.window },
         dataTime: newest || Date.now(), count: lat.length,
         note: lat.length === 0 ? 'Datei enthält derzeit keine Detektionen (Sensor liefert evtl. nicht mehr).' : null,
       };
     },
   },
 ];
+
+const FRP_STOPS = [[0, '#ffd166'], [20, '#ff9a3d'], [100, '#ff5a2a'], [500, '#ff2d55'], [2000, '#ffffff']];
+export const layers = [{
+  id: 'fires', cat: 'natural',
+  title: { de: 'Aktive Feuer (Satellitendetektion)', en: 'Active fires (satellite detections)' },
+  desc: {
+    de: 'Thermische Anomalien aus NASA FIRMS (MODIS bzw. VIIRS), wenige Stunden nach dem Überflug. Jeder Punkt ist ein Bildelement mit erhöhter Wärmestrahlung – meist Vegetationsbrände, aber auch Gasfackeln, Vulkane oder Industrieanlagen. Farbe = Strahlungsleistung (FRP).',
+    en: 'Thermal anomalies from NASA FIRMS (MODIS or VIIRS), a few hours after the overpass. Each dot is a pixel with elevated thermal radiation – mostly vegetation fires, but also gas flares, volcanoes or industrial sites. Colour = fire radiative power (FRP).',
+  },
+  kind: 'points', dataset: 'firms.fires', defaultOn: false, z: 20,
+  options: [
+    { key: 'sensor', de: 'Sensor', en: 'Sensor', type: 'select', param: true, default: 'viirs-noaa20', choices: [{ v: 'viirs-noaa20', de: 'VIIRS NOAA-20 (375 m)', en: 'VIIRS NOAA-20 (375 m)' }, { v: 'viirs-noaa21', de: 'VIIRS NOAA-21 (375 m)', en: 'VIIRS NOAA-21 (375 m)' }, { v: 'viirs-snpp', de: 'VIIRS Suomi NPP (375 m)', en: 'VIIRS Suomi NPP (375 m)' }, { v: 'modis', de: 'MODIS Terra/Aqua (1 km)', en: 'MODIS Terra/Aqua (1 km)' }] },
+    { key: 'window', de: 'Zeitraum', en: 'Period', type: 'select', param: true, default: '24h', choices: [{ v: '24h', de: '24 Stunden', en: '24 hours' }, { v: '48h', de: '48 Stunden', en: '48 hours' }, { v: '7d', de: '7 Tage', en: '7 days' }] },
+    { key: 'minFrp', de: 'Mindest-Strahlungsleistung', en: 'Minimum radiative power', type: 'range', min: 0, max: 200, step: 5, default: 0, filter: { field: 'frp', op: '>=' } },
+    { key: 'minConf', de: 'Mindest-Konfidenz', en: 'Minimum confidence', type: 'range', min: 0, max: 95, step: 5, default: 0, filter: { field: 'conf', op: '>=' } },
+  ],
+  style: { shape: 'circle', gpu: true, opacity: 0.85, color: { field: 'frp', stops: FRP_STOPS }, size: { field: 'frp', stops: [[0, 1.1], [50, 1.8], [500, 3.2], [3000, 5]] } },
+  legend: { type: 'ramp', title: { de: 'Strahlungsleistung (FRP)', en: 'Fire radiative power (FRP)' }, unit: 'MW', stops: FRP_STOPS },
+  fields: [
+    { key: 'frp', de: 'Strahlungsleistung (FRP)', en: 'Fire radiative power (FRP)', unit: 'MW', fmt: '0.0' },
+    { key: 'conf', de: 'Konfidenz der Detektion', en: 'Detection confidence', unit: '%', fmt: 'int' },
+    { key: 't', de: 'Aufnahmezeit', en: 'Acquisition time', fmt: 'datetime' },
+    { key: 'day', de: 'Tagüberflug', en: 'Daytime overpass', fmt: 'bool' },
+  ],
+  timeField: 't',
+}];

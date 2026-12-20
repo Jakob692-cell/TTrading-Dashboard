@@ -7,6 +7,7 @@ export default defineConfig({
   root: path.resolve(import.meta.dirname, 'web'),
   base: './',
   plugins: [react()],
+  worker: { format: 'es' },
   define: {
     CESIUM_BASE_URL: JSON.stringify('./cesium/'),
   },

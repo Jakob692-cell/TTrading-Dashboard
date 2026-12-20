@@ -179,3 +179,25 @@ export const datasets = [
     },
   },
 ];
+
+// ---- one choropleth layer per indicator (rendered by the client's country-surface renderer) -------------
+const FMT = { usd: 'si', pct: '0.0', num: '0.00', int: 'si' };
+export const layers = INDICATORS.map((ind) => ({
+  id: `ind-${ind.id.replace(/_/g, '-')}`, cat: ind.cat,
+  title: { de: ind.de, en: ind.en },
+  desc: {
+    de: `Länderkarte „${ind.de}" (${ind.unit}). Quelle: ${PROVIDERS[ind.p].name}${ind.kindAll === 'e' ? ' – modellierte Schätzwerte' : ''}. Gezeigt wird je Land der jüngste verfügbare Jahreswert; über die Zeitleiste lassen sich frühere Jahre${ind.p === 'imf' ? ' und IWF-Projektionen' : ''} wählen.`,
+    en: `Country map "${ind.en}" (${ind.unit}). Source: ${PROVIDERS[ind.p].name}${ind.kindAll === 'e' ? ' – modelled estimates' : ''}. Shows each country's most recent annual value; earlier years${ind.p === 'imf' ? ' and IMF projections' : ''} can be selected on the timeline.`,
+  },
+  kind: 'custom', custom: 'choropleth', dataset: 'indicator.series', params: { id: ind.id },
+  style: { indicator: ind.id, scale: ind.scale, pal: ind.pal, dir: ind.dir, unit: ind.unit, fmt: FMT[ind.fmt] ?? '0.00' },
+  fields: [
+    { key: 'value', de: ind.de, en: ind.en, unit: ind.unit, fmt: FMT[ind.fmt] ?? '0.00' },
+    { key: 'year', de: 'Bezugsjahr', en: 'Reference year', fmt: 'text' },
+    { key: 'kind', de: 'Art des Werts', en: 'Kind of value', fmt: 'text' },
+    { key: 'rank', de: 'Rang (absteigend)', en: 'Rank (descending)', fmt: 'text' },
+    { key: 'world', de: 'Welt (gleiches Jahr)', en: 'World (same year)', unit: ind.unit, fmt: FMT[ind.fmt] ?? '0.00' },
+    { key: 'provider', de: 'Datenanbieter', en: 'Data provider', fmt: 'text' },
+  ],
+  titleField: 'title', linkField: 'url',
+}));

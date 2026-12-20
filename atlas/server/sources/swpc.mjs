@@ -89,7 +89,7 @@ export const datasets = [
         grid[li * 360 + lo] = v; if (v > max) max = v;
       }
       return {
-        data: { width: 360, height: 181, lon0: 0, lat0: -90, step: 1, values: grid, max, observed: ts(j['Observation Time']), forecast: ts(j['Forecast Time']) },
+        data: { nx: 360, ny: 181, lon0: 0, lat0: -90, dx: 1, dy: 1, values: grid, unit: '%', validTime: ts(j['Forecast Time']), max, observed: ts(j['Observation Time']), forecast: ts(j['Forecast Time']) },
         dataTime: ts(j['Forecast Time']) ?? Date.now(),
       };
     },
@@ -173,3 +173,16 @@ export const datasets = [
 ];
 
 function num(v) { if (v === null || v === undefined || v === '') return null; const n = Number(v); return Number.isFinite(n) ? n : null; }
+
+export const layers = [{
+  id: 'aurora', cat: 'space',
+  title: { de: 'Polarlicht-Wahrscheinlichkeit', en: 'Aurora probability' },
+  desc: {
+    de: 'Wahrscheinlichkeit, Polarlicht im Zenit zu sehen (NOAA-SWPC-Modell OVATION Prime). Kurzfristvorhersage für die nächsten 30–90 Minuten, gespeist aus Sonnenwind-Messungen am Lagrange-Punkt L1 – eine Modellprognose, keine Beobachtung.',
+    en: 'Probability of visible aurora at zenith (NOAA SWPC OVATION Prime model). Nowcast for the next 30–90 minutes driven by solar-wind measurements at L1 – a model forecast, not an observation.',
+  },
+  kind: 'grid', dataset: 'swpc.aurora', defaultOn: false, z: 30,
+  style: { colormap: 'aurora', domain: [0, 100], opacity: 0.9, altitude: 110000 },
+  legend: { type: 'ramp', title: { de: 'Sichtwahrscheinlichkeit', en: 'Viewing probability' }, unit: '%', stops: [[5, '#39ff88'], [30, '#4dffa0'], [60, '#c8ff5f'], [85, '#ffb347'], [100, '#ff5a4d']] },
+  fields: [],
+}];
