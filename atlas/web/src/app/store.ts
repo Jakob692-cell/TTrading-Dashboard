@@ -23,7 +23,7 @@ interface State {
   catalog: LayerSpec[]; categories: Category[]; sources: Record<string, SourceInfo>; catalogLoaded: boolean;
   layers: Record<string, LayerUser>; runtime: Record<string, LayerRuntime>;
   selection: Selection | null; hover: Hover | null;
-  camera: CameraView; cursor: { lon: number; lat: number } | null; fps: number; tier: string;
+  camera: CameraView; cursor: { lon: number; lat: number; h?: number } | null; fps: number; tier: string;
   live: boolean; time: number; playing: boolean; speed: number;
   toasts: Toast[]; palette: boolean; cinematic: boolean;
   server: { ok: boolean; version?: string; datasets?: number; sources?: number };

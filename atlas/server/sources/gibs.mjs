@@ -377,7 +377,7 @@ const LEGEND_LAYERS = PRODUCTS.filter((p) => p.cm);
 const USED = [...new Set([...PRODUCTS.map((p) => p.layer), ...FIRES.map((f) => f[1])])];
 
 // ---- time helpers -----------------------------------------------------------------------------------------------
-const isoZ = (t) => new Date(t).toISOString().replace('.000Z', 'Z');
+const isoZ = (t) => new Date(t).toISOString().slice(0, 19) + 'Z';
 const fullIso = (s) => (/T/.test(s) ? s : `${s}T00:00:00Z`);
 const stepMs = (p) => { const m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(p); return m ? ((+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0)) * 1000 : 0; };
 
@@ -524,7 +524,7 @@ export const datasets = [
 // ---- layer specs --------------------------------------------------------------------------------------------------
 function gibsLayer(p) {
   const base = `${WMTS}/${p.layer}/default`, tail = `${p.tms}/{z}/{y}/{x}.${p.ext}`, t = p.time;
-  const style = { scheme: 'wmts-gibs', tiling: 'geographic', minLevel: 0, maxLevel: LEVELS[p.tms], format: p.ext, matrixSet: p.tms, tileSize: 512, opacity: p.opacity ?? 1, credit: CREDIT + (p.credit ?? '') };
+  const style = { scheme: 'wmts-gibs', tiling: 'geographic', minLevel: 0, maxLevel: LEVELS[p.tms], format: p.ext === 'png' ? 'png' : 'jpg', matrixSet: p.tms, tileSize: 512, opacity: p.opacity ?? 1, credit: CREDIT + (p.credit ?? '') };
   const preview = { z: 3, x: p.pv[0], y: p.pv[1] };
   if (t.mode === 'geo') Object.assign(style, { url: `${base}/default/${tail}`, frames: 'gibs.geo.frames', timeMode: 'none', timeInfo: { dataset: 'gibs.layers', key: p.layer } });
   else if (t.mode === 'none') Object.assign(style, { url: `${base}/${tail}`, timeMode: 'none' });

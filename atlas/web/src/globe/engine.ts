@@ -6,6 +6,7 @@ import {
   buildModuleUrl, ScreenSpaceEventHandler, ScreenSpaceEventType, SceneMode as CSceneMode, Rectangle, ClockStep,
   EasingFunction, Scene, Camera, Globe, EllipsoidTerrainProvider, KeyboardEventModifier, Ellipsoid,
 } from 'cesium';
+import { createTerrain, TERRAIN_CREDIT } from './terrain';
 import { useStore, type BaseStyle, type CameraView, type Quality, type SceneMode } from '../app/store';
 
 Ion.defaultAccessToken = '';
@@ -218,6 +219,7 @@ export class GlobeEngine {
     const s = this.baseStyle;
     const parts = s === 'auto' ? [BASE_CREDITS.bluemarble, BASE_CREDITS.sentinel] : s === 'offline' ? [BASE_CREDITS.offline] : s === 'live' ? [BASE_CREDITS.live] : [BASE_CREDITS[s]];
     if (this.base.night?.show) parts.push(BASE_CREDITS.night);
+    if (this.terrainOn) parts.push(TERRAIN_CREDIT);
     return parts.join(' · ');
   }
   private analytic = 0;
@@ -229,9 +231,21 @@ export class GlobeEngine {
     this.globe.enableLighting = st.lighting && !flat;
     if (this.base.night) this.base.night.show = st.lighting && st.nightLights && !flat;
   }
+  private terrainOn: boolean | null = null;
+  /** real elevation (open terrain tiles) or the smooth ellipsoid */
+  private syncTerrain() {
+    const st = useStore.getState().settings;
+    const want = !!st.terrain;
+    if (want !== this.terrainOn) {
+      this.terrainOn = want;
+      this.scene.terrainProvider = want ? createTerrain() : new EllipsoidTerrainProvider();
+    }
+    this.scene.verticalExaggeration = want ? Math.max(1, st.exaggeration || 1) : 1;
+  }
   applySettings() {
     const st = useStore.getState().settings;
     this.syncNight();
+    this.syncTerrain();
     this.globe.showGroundAtmosphere = st.atmosphere;
     if (this.scene.skyAtmosphere) this.scene.skyAtmosphere.show = st.atmosphere;
     if (this.scene.skyBox) this.scene.skyBox.show = st.stars;
@@ -295,7 +309,8 @@ export class GlobeEngine {
   // ---------------------------------------------------------------------------------------------------
   private scratch2 = new Cartesian2();
   /** surface coordinate under a window position (degrees) or null */
-  pickGlobe(pos: Cartesian2): { lon: number; lat: number } | null {
+  get terrainActive() { return this.terrainOn === true && this.scene.mode === CSceneMode.SCENE3D; }
+  pickGlobe(pos: Cartesian2): { lon: number; lat: number; h?: number } | null {
     let cart: Cartesian3 | undefined;
     if (this.scene.mode === CSceneMode.SCENE3D) {
       const ray = this.camera.getPickRay(pos);
@@ -304,7 +319,9 @@ export class GlobeEngine {
     } else cart = this.camera.pickEllipsoid(pos, Ellipsoid.WGS84);
     if (!cart) return null;
     const c = Cartographic.fromCartesian(cart);
-    return { lon: CMath.toDegrees(c.longitude), lat: CMath.toDegrees(c.latitude) };
+    // with the elevation model on, the pick hits the terrain surface: its height is the ground elevation (exaggeration removed)
+    const h = this.terrainActive ? c.height / (this.scene.verticalExaggeration || 1) : undefined;
+    return { lon: CMath.toDegrees(c.longitude), lat: CMath.toDegrees(c.latitude), ...(h !== undefined && Number.isFinite(h) ? { h } : {}) };
   }
   private pickAt(pos: Cartesian2, shift: boolean): PickEvent {
     let picked: any = null;

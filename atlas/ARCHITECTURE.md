@@ -1,0 +1,89 @@
+# ARCHITECTURE — ATLAS
+
+## Überblick
+```
+Browser (dist/)  ── HTTP/SSE ──  lokaler Server (Node.js, 127.0.0.1:8484)  ── HTTPS ──  öffentliche Quellen
+  CesiumJS-Globus                  Datenhub + SQLite-Cache                               (NASA, USGS, NOAA, …)
+  Ebenenmanager + Renderer         Quellenadapter (server/sources/*.mjs)
+  Fenster/Oberfläche (React)       API (server/api.mjs, server/api/*.mjs)
+```
+Der Browser spricht für Daten ausschließlich mit dem lokalen Server (Ausnahme: Bildkacheln von Anbietern mit
+CORS-Freigabe werden direkt geladen). Der Server ist die einzige Stelle, die Quellen abruft, prüft, vereinheitlicht,
+zwischenspeichert und ihren Zustand misst.
+
+## Verzeichnisse
+| Pfad | Inhalt |
+|---|---|
+| `server/index.mjs` | Start: HTTP-Server (nur 127.0.0.1, Host-Header- und Origin-Prüfung), statische Auslieferung von `dist/`, Browser öffnen |
+| `server/core/hub.mjs` | **Datenhub**: Datensatz-Registrierung, TTL-Cache (Speicher + SQLite), Stale-While-Revalidate, Zeitplaner, Statusmessung, Ereignisse |
+| `server/core/layerspec.mjs` | Prüfung der Ebenen-Deklarationen |
+| `server/core/indicators.mjs` | Katalog der 131 Länderkennzahlen (Weltbank, IMF, OWID) |
+| `server/core/registry.mjs` | Geprüfte, nicht eingebundene Quellen (Teil 2 des Quellenregisters) |
+| `server/core/config.mjs` | Einstellungen und optionale Schlüssel (lokal in `var/`, in der API maskiert) |
+| `server/lib/` | `fetcher` (Zeitlimit, Wiederholung, Ratenbegrenzung je Host, Netzstatistik), `db` (node:sqlite), `http` (Router, SSE), `parse` (CSV/XML), `log`, `geo-util` |
+| `server/sources/*.mjs` | **Quellenadapter**, werden automatisch entdeckt |
+| `server/api.mjs`, `server/api/*.mjs` | HTTP-Schnittstelle (weitere Module werden automatisch registriert) |
+| `web/src/globe/` | `engine.ts` (Cesium: Basisbilder, Beleuchtung, Qualitätsstufen, Picking, Kamera), `reference.ts` (Grenzen, Beschriftung mit Kollisionsvermeidung, Gradnetz), `highlight.ts` |
+| `web/src/layers/` | `manager.ts` (Katalog, Laden, Aktualisieren, Auswahl), `renderers/` (je Darstellungsart), `expr.ts` (Stilausdrücke, Farbskalen, Symbole), `sat.worker.ts` (SGP4 im Web Worker) |
+| `web/src/ui/`, `web/src/features/` | Fenstersystem, Leisten, Ebenenkatalog, Inspektor, Legende, Quellenregister, Befehlspalette, Dossier |
+| `web/src/app/` | Zustand (`store.ts`, Zustand in localStorage), API-Client, Formatierung, Ereignisstrom, Vokabular |
+| `web/public/data/` | Gebündelte Offline-Referenzdaten (Natural Earth, GeoNames-Städte, Zeitzonen) |
+| `scripts/` | Datenaufbereitung, Startskripte, `try.mjs` (Datensatz/Ebenen testen), `gen-layer-registry.mjs`, `shot.mjs` |
+| `tests/e2e/` | `smoke.mjs` (jede Ebene gegen echte Quelle), `tour.mjs` (Bildschirmfotos) |
+| `var/` | Laufzeitdaten: SQLite-Cache, Einstellungen (nicht im Repository) |
+| `dist/` | Gebaute Oberfläche (im Repository, damit kein Bauen nötig ist) |
+
+## Datenmodell
+Ein **Datensatz** wird von einem Adapter deklariert:
+```js
+{ id: 'usgs.quakes', nominal: 'LIVE', ttlMs, refreshMs, staleOkMs, params: {...}, async load(ctx, params, prev) { … } }
+```
+`load` liefert `{ data, dataTime, count, note, extra }`. Der Hub verpackt das in einen **Umschlag**:
+```json
+{ "meta": { "dataset", "key", "source", "sourceName", "sourceUrl", "license", "attribution", "nominal", "status",
+            "fetchedAt", "dataTime", "count", "note", "ttlMs", "stale", "revalidating", "error", "unit" },
+  "data": … }
+```
+- `nominal` ist die Art der Daten (LIVE, DELAYED, PERIODIC, HISTORICAL, ESTIMATED, FORECAST).
+- `status` ist der **gemessene** Zustand: gleich `nominal`, solange frisch; `OFFLINE`, wenn die Quelle ausfällt und
+  korrekt gekennzeichnete Cache-Daten gezeigt werden; `UNAVAILABLE` (HTTP 503), wenn nichts vorliegt.
+- `fetchedAt` = Zeitpunkt des Abrufs, `dataTime` = Zeitstempel der Daten selbst.
+- Binäre Raster kommen als Bytes mit den Metadaten im Kopf `X-Atlas-Meta`.
+- Änderungen meldet der Server über `GET /api/stream` (Server-Sent Events); aktive Ebenen laden dann nach.
+
+## Ebenen
+Adapter exportieren zusätzlich `layers` (geprüft von `layerspec.mjs`, ausgeliefert über `GET /api/layers`):
+```js
+{ id, cat, title:{de,en}, desc:{de,en}, kind, dataset, params, options, style, legend, fields, defaultOn, follow, … }
+```
+`kind`: `points`, `tracks` (bewegte Objekte), `lines`, `polygons`, `arcs`, `raster` (Kacheln, auch Bildfolgen),
+`grid` (Werteraster), `heat`, `custom` (`choropleth`, `satellites`, `astro`; vorgesehen: `wind`, `buildings`).
+Unbekannte Darstellungsarten werden im Katalog nicht angezeigt (keine funktionslosen Schalter).
+Stil-, Options- und Datenformate: `docs/dev/ADAPTER_GUIDE.md`.
+
+Besonderheiten des Clients:
+- `follow: 'camera'` – der Datensatz wird für die Kameramitte abgefragt und beim Verschieben nachgeladen.
+- Optionen mit `param: true` ändern die Abfrage, mit `filter` filtern sie im Client, mit `style` den Stil.
+- Es ist immer nur eine Flächenkarte (Choroplethe) aktiv; dabei wird die Tag-/Nachtschattierung ausgesetzt.
+- NASA-GIBS-Kacheln (EPSG:4326) brauchen ein eigenes Kachelraster (`gibsScheme()` in `engine.ts`).
+
+## Schnittstelle des lokalen Servers
+`/api/health`, `/api/data/:datensatz?param=…`, `/api/datasets`, `/api/layers`, `/api/sources`, `/api/indicators`,
+`/api/stream`, `/api/logs`, `/api/settings` (GET/POST). Nur von `localhost` erreichbar.
+
+## Eine Quelle hinzufügen
+1. `server/sources/<name>.mjs` anlegen: `export const source`, `export const datasets`, optional `export const layers`.
+2. `node scripts/try.mjs <datensatz>` (echter Abruf) und `node scripts/try.mjs --layers` (Spec-Prüfung).
+3. Server neu starten – die Ebene erscheint im Katalog. `node tests/e2e/smoke.mjs --only <id>` prüft sie im Browser.
+4. `node scripts/gen-layer-registry.mjs` aktualisiert die Register-Dokumente.
+Regeln für Adapter: `docs/dev/AGENT_RULES.md` (u. a. nichts erfinden, Lizenz angeben, Ratenlimits einhalten).
+
+## Sicherheit
+- Server bindet nur an 127.0.0.1; Host-Header-Prüfung gegen DNS-Rebinding; Origin-Prüfung für schreibende Aufrufe.
+- Keine Fremdskripte: alle Bibliotheken sind lokal gebündelt.
+- Schlüssel liegen nur lokal in `var/` und werden in API-Antworten maskiert.
+- Kein offener Proxy: Der Server ruft nur Adressen ab, die in Adaptern fest deklariert sind.
+
+## Technik
+CesiumJS 1.148 · React 19 · TypeScript 7 · Vite 8 · Zustand 5 · ECharts 6 · Cytoscape 3.35 · satellite.js 7 ·
+astronomy-engine · Node.js ≥ 22.13 (`node:sqlite`, eingebautes `fetch`). Lizenzen: `SKILLS.md`.

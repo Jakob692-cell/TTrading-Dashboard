@@ -1,0 +1,7 @@
+# start files must keep the line endings their interpreters expect
+*.bat      text eol=crlf
+*.cmd      text eol=crlf
+*.ps1      text eol=crlf
+*.sh       text eol=lf
+*.command  text eol=lf
+*.mjs      text eol=lf

@@ -12,6 +12,12 @@ import { StatusChip } from './LayerPanel';
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (<div className="row" style={{ minHeight: 30, justifyContent: 'space-between' }}><span className="dim">{label}</span>{children}</div>);
 }
+const ACCESS: Record<string, [string, string]> = {
+  planned: ['geprüft, noch nicht eingebunden', 'verified, not integrated yet'], registration: ['Registrierung/Schlüssel nötig (optional)', 'registration/key required (optional)'],
+  'link-only': ['nur Quellenverweis', 'link only'], licence: ['Lizenz erlaubt die Nutzung nicht', 'licence does not permit use'],
+  paid: ['kostenpflichtig – nicht verwendet', 'paid – not used'], blocked: ['technisch nicht erreichbar', 'technically unreachable'],
+};
+
 export function SettingsWin() {
   const t = useT();
   const s = useStore();
@@ -110,7 +116,7 @@ export function SourcesWin() {
       {tab === 'cand' && (
         <table className="t">
           <thead><tr><th>{t('Quelle', 'Source')}</th><th>{t('Grund', 'Reason')}</th><th>{t('Zugang', 'Access')}</th></tr></thead>
-          <tbody>{(d?.candidates ?? []).filter((c: any) => !q || JSON.stringify(c).toLowerCase().includes(q.toLowerCase())).map((c: any) => (<tr key={c.id ?? c.name}><td><a href={c.url} target="_blank" rel="noreferrer">{c.name}</a><div className="dim2" style={{ fontSize: 10.5 }}>{(c.categories ?? []).join(' · ')}</div></td><td className="dim">{c.reason}</td><td className="dim">{c.access}</td></tr>))}</tbody>
+          <tbody>{(d?.candidates ?? []).filter((c: any) => !q || JSON.stringify(c).toLowerCase().includes(q.toLowerCase())).map((c: any) => (<tr key={c.id ?? c.name}><td><a href={c.url} target="_blank" rel="noreferrer">{c.name}</a><div className="dim2" style={{ fontSize: 10.5 }}>{(c.categories ?? []).join(' · ')}</div></td><td className="dim">{c.note ?? c.reason}</td><td className="dim">{ACCESS[c.access]?.[lang === 'de' ? 0 : 1] ?? c.access}</td></tr>))}</tbody>
         </table>
       )}
     </Win>

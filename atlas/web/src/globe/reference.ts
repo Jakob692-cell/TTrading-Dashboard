@@ -52,6 +52,13 @@ export class Reference {
   private tick(now: number) {
     if (now < this.nextPass || !this.items.length) return;
     const c = this.eng.scene.camera, p = c.positionWC, d = c.directionWC;
+    // Reference lines lie at sea level. In a low, tilted view over real terrain they would cut through the relief,
+    // so they are hidden there (they return as soon as the view is steeper or higher).
+    if (this.lines) {
+      const low = this.eng.terrainActive && (c.positionCartographic?.height ?? 1e9) < 250_000 && c.pitch > -0.96;
+      const show = useStore.getState().settings.borders && !low;
+      if (this.lines.show !== show) this.lines.show = show;
+    }
     const sig = `${p.x.toFixed(0)},${p.y.toFixed(0)},${p.z.toFixed(0)},${d.x.toFixed(3)},${d.y.toFixed(3)},${d.z.toFixed(3)},${this.eng.scene.mode},${this.items.length}`;
     if (sig !== this.camSig) { this.camSig = sig; this.settle = 2; }
     else if (this.settle > 0) this.settle--;

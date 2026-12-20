@@ -1,25 +1,45 @@
 // Tiled imagery layers (satellite products, radar, map services). Tiles are fetched by the browser from the provider
 // or — when the provider sends no CORS header — through the local ATLAS tile proxy.
-import { ImageryLayer, UrlTemplateImageryProvider, WebMapServiceImageryProvider, GeographicTilingScheme, WebMercatorTilingScheme, Rectangle, type ImageryProvider } from 'cesium';
+//
+// Honest time handling: the product time that is really shown is reported as the layer's data time. If the image for
+// the wanted day (or frame) is not published yet, the renderer steps back to the latest one that actually loads and
+// says so, instead of showing an empty layer under a "current" label.
+import {
+  ImageryLayer, UrlTemplateImageryProvider, WebMapServiceImageryProvider, GeographicTilingScheme, WebMercatorTilingScheme, Rectangle, Cartographic,
+  type ImageryProvider, type TilingScheme,
+} from 'cesium';
 import { getData } from '../../app/api';
-import type { Meta } from '../../app/types';
+import type { LayerRuntime, Meta } from '../../app/types';
 import { styleVal, type RCtx, type Renderer } from '../base';
 import { gibsScheme, WORLD } from '../../globe/engine';
 
 const DAY = 86400e3;
 const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
+interface Cand { url: string; timeStr: string; t: number | null }
 
 export class RasterRenderer implements Renderer {
   private layer: ImageryLayer | null = null; private key = '';
   private frames: { t: number; url: string }[] = [];
   private info: { start?: string; end?: string; period?: string } | null = null;
-  private dead = false; private shownTime: number | null = null;
+  private dead = false; private seq = 0; private ready = true; private retryT: any = null;
+  private last: Partial<LayerRuntime> | null = null;
   constructor(private c: RCtx) {
     const ti = c.spec.style?.timeInfo;
-    if (ti) getData(ti.dataset).then((e) => { if (this.dead) return; this.info = e.data?.layers?.[ti.key] ?? null; this.sync(); }).catch(() => { /* fall back to the default lag */ });
+    if (ti) {
+      // the provider's own statement about which dates exist; do not wait for it for ever
+      this.ready = false;
+      const go = () => { if (this.ready || this.dead) return; this.ready = true; this.sync(); };
+      setTimeout(go, 3500);
+      getData(ti.dataset).then((e) => { if (this.dead) return; this.info = e.data?.layers?.[ti.key] ?? null; if (this.ready) this.sync(); else go(); }).catch(go);
+    }
     if (!c.spec.dataset) queueMicrotask(() => this.sync());
   }
-  setData(data: any, _meta: Meta | null) { if (Array.isArray(data?.frames)) this.frames = data.frames.filter((f: any) => f && typeof f.url === 'string'); this.sync(); }
+  setData(data: any, _meta: Meta | null) {
+    if (Array.isArray(data?.frames)) this.frames = data.frames.filter((f: any) => f && typeof f.url === 'string');
+    // the manager has just written the dataset's state; the image that is really shown may be an earlier frame
+    if (this.last) this.c.report(this.last);
+    this.sync();
+  }
   apply() { if (this.layer) { this.layer.alpha = this.alpha(); this.styleLayer(this.layer); } this.sync(); }
   setTime() { this.sync(); }
   private alpha() { return (this.c.spec.style?.opacity ?? 1) * this.c.user().opacity; }
@@ -31,59 +51,131 @@ export class RasterRenderer implements Renderer {
     if (st.gamma !== undefined) l.gamma = st.gamma;
     if (st.nightOnly) { l.dayAlpha = 0; l.nightAlpha = this.alpha(); }
   }
-  /** the product time actually requested, honouring provider availability */
-  private timeFor(): { str: string; t: number } | null {
+  /** wanted product time and the earlier fall-backs, honouring what the provider says is available */
+  private times(): { str: string; t: number }[] {
     const st = this.c.spec.style ?? {};
     const mode = st.timeMode;
-    if (!mode || mode === 'none') return null;
+    if (!mode || mode === 'none') return [];
     const sel = this.c.time();
     let t = (sel ?? Date.now()) - (sel === null ? (st.timeLagDays ?? 1) * DAY : 0);
     const off = +styleVal(this.c, 'dayOffset', 0); if (off) t -= off * DAY;
-    if (this.info?.end) t = Math.min(t, Date.parse(this.info.end + 'T00:00:00Z'));
-    if (this.info?.start) t = Math.max(t, Date.parse(this.info.start + 'T00:00:00Z'));
+    const end = this.info?.end ?? st.timeEnd, start = this.info?.start ?? st.timeStart;
+    if (end) t = Math.min(t, Date.parse(String(end).slice(0, 10) + 'T00:00:00Z'));
+    const t0 = start ? Date.parse(String(start).slice(0, 10) + 'T00:00:00Z') : -Infinity;
+    if (t < t0) t = t0;
+    const out: { str: string; t: number }[] = [];
     const d = new Date(t);
-    if (mode === 'year') return { str: `${d.getUTCFullYear()}-01-01`, t: Date.UTC(d.getUTCFullYear(), 0, 1) };
-    if (mode === 'month') return { str: `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-01`, t: Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) };
-    return { str: iso(t), t: Date.parse(iso(t) + 'T00:00:00Z') };
+    if (mode === 'year') { for (let k = 0; k < 5; k++) { const y = d.getUTCFullYear() - k; out.push({ str: `${y}-01-01`, t: Date.UTC(y, 0, 1) }); } }
+    else if (mode === 'month') { for (let k = 0; k < 6; k++) { const m = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - k, 1)); out.push({ str: iso(m.getTime()), t: m.getTime() }); } }
+    else { for (let k = 0; k < 8; k++) { const x = t - k * DAY; out.push({ str: iso(x), t: Date.parse(iso(x) + 'T00:00:00Z') }); } }
+    return out.filter((x) => x.t >= t0 - DAY);
   }
-  private sync() {
-    if (this.dead) return;
-    const { spec, eng } = this.c, st = spec.style ?? {};
-    let url: string | undefined = st.url, tShown: number | null = null, timeStr = '';
+  private candidates(): Cand[] {
+    const st = this.c.spec.style ?? {};
     if (st.frames) {
-      if (!this.frames.length) return;
+      if (!this.frames.length) return [];
       const sel = this.c.time();
-      let f = this.frames[this.frames.length - 1];
+      let i = this.frames.length - 1;
       const pick = styleVal<string>(this.c, 'frame', 'latest');
-      if (sel !== null) { for (const x of this.frames) if (x.t <= sel) f = x; else break; if (this.frames[0].t > sel) f = this.frames[0]; }
-      else if (pick === 'latest-observed') { const now = Date.now(); for (const x of this.frames) if (x.t <= now) f = x; }
-      url = f.url; tShown = f.t;
-    } else {
-      const tm = this.timeFor();
-      if (tm) { timeStr = tm.str; tShown = tm.t; }
+      if (sel !== null) { i = 0; for (let k = 0; k < this.frames.length; k++) if (this.frames[k].t <= sel) i = k; else break; }
+      else if (pick === 'latest-observed') { const now = Date.now(); i = 0; for (let k = 0; k < this.frames.length; k++) if (this.frames[k].t <= now) i = k; }
+      const out: Cand[] = [];
+      for (let k = i; k >= Math.max(0, i - 4); k--) out.push({ url: this.frames[k].url, timeStr: '', t: this.frames[k].t });
+      return out;
     }
-    if (!url) return;
-    const key = `${url}|${timeStr}`;
-    if (key === this.key) return;
-    this.key = key;
-    const full = url.replace(/\{time\}/gi, timeStr);
+    if (!st.url) return [];
+    const ts = this.times();
+    if (!ts.length) return [{ url: st.url, timeStr: '', t: null }];
+    return ts.map((x) => ({ url: st.url, timeStr: x.str, t: x.t }));
+  }
+  private tiling(): { tiling: TilingScheme; rectangle: Rectangle | undefined; gibs: boolean } {
+    const st = this.c.spec.style ?? {};
     const gibs = st.scheme === 'wmts-gibs' && st.tiling === 'geographic';
     const tiling = gibs ? gibsScheme() : st.tiling === 'geographic' ? new GeographicTilingScheme() : new WebMercatorTilingScheme();
     const rectangle = Array.isArray(st.bounds) ? Rectangle.fromDegrees(st.bounds[0], st.bounds[1], st.bounds[2], st.bounds[3]) : gibs ? WORLD() : undefined;
+    return { tiling, rectangle, gibs };
+  }
+  /** parameters of the frame dataset, as the layer manager sends them */
+  private dsParams(): string {
+    const { spec } = this.c;
+    const p: Record<string, any> = { ...(spec.params ?? {}) };
+    for (const o of spec.options ?? []) if (o.param) p[o.key] = this.c.opt(o.key);
+    return Object.entries(p).filter(([, v]) => v !== undefined && v !== null).map(([k, v]) => `p.${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`).join('&');
+  }
+  private query(cd: Cand): string {
+    const st = this.c.spec.style ?? {};
+    return [cd.timeStr ? `time=${encodeURIComponent(cd.timeStr)}` : '', st.frames && cd.t !== null ? `ft=${cd.t}` : '', st.frames ? this.dsParams() : ''].filter(Boolean).join('&');
+  }
+  private template(cd: Cand): string {
+    const { spec } = this.c, st = spec.style ?? {};
+    if (st.proxy === true) { const q = this.query(cd); return `/api/tiles/${spec.id}/{z}/{x}/{y}${q ? '?' + q : ''}`; }
+    const full = cd.url.replace(/\{time\}/gi, cd.timeStr);
+    return st.scheme === 'tms' ? full.replace('{y}', '{reverseY}') : full;
+  }
+  /** Does one representative tile of this candidate really exist? Asked through the local server, which rebuilds the
+   *  provider address from the layer specification (null = could not be checked). */
+  private async probe(cd: Cand): Promise<boolean | null> {
+    const { spec } = this.c, st = spec.style ?? {};
+    let z: number, x: number, y: number;
+    const pv = (spec as any).preview;
+    if (pv && Number.isInteger(pv.z) && Number.isInteger(pv.x) && Number.isInteger(pv.y)) { z = pv.z; x = pv.x; y = pv.y; }
+    else {
+      const { tiling } = this.tiling();
+      const b = Array.isArray(st.bounds) ? st.bounds : null;
+      const level = Math.min(st.maxLevel ?? 3, Math.max(st.minLevel ?? 0, 3));
+      const xy = tiling.positionToTileXY(Cartographic.fromDegrees(b ? (b[0] + b[2]) / 2 : 10, b ? (b[1] + b[3]) / 2 : 30), level);
+      if (!xy) return null;
+      z = level; x = xy.x; y = xy.y;
+    }
+    const q = this.query(cd);
+    try {
+      const r = await fetch(`/api/tiles/${spec.id}/probe?z=${z}&x=${x}&y=${y}${q ? '&' + q : ''}`);
+      if (!r.ok) return null;
+      const j = await r.json();
+      return typeof j?.ok === 'boolean' ? j.ok : null;
+    } catch { return null; }
+  }
+  private async sync() {
+    if (this.dead || !this.ready) return;
+    const cands = this.candidates();
+    if (!cands.length) return;
+    const wantKey = cands.map((x) => `${x.url}|${x.timeStr}|${x.t}`).join('§');
+    if (wantKey === this.key) return;
+    this.key = wantKey;
+    clearTimeout(this.retryT);
+    const my = ++this.seq;
+    let chosen: Cand | null = null, stepped = 0;
+    for (let k = 0; k < cands.length; k++) {
+      const ok = await this.probe(cands[k]);
+      if (this.dead || my !== this.seq) return;
+      if (ok !== false) { chosen = cands[k]; stepped = k; break; }
+    }
+    if (chosen) { this.show(chosen, stepped); return; }
+    // No candidate loads. A layer without a time dimension is still added (the browser may reach the provider even
+    // if the local server cannot); a dated layer keeps what it shows. Either way the failure is stated, and retried.
+    if (cands.length === 1 && cands[0].t === null && !cands[0].timeStr) this.show(cands[0], 0);
+    this.last = { state: 'error', status: 'UNAVAILABLE', error: cands.length === 1 ? 'Der Kacheldienst des Anbieters antwortet derzeit nicht' : 'Für den gewählten Zeitraum ist beim Anbieter kein Bild abrufbar' };
+    this.c.report(this.last);
+    this.retryT = setTimeout(() => { this.key = ''; this.sync(); }, 120_000);
+  }
+  private show(cd: Cand, stepped: number) {
+    const { spec, eng } = this.c, st = spec.style ?? {};
+    const { tiling, rectangle } = this.tiling();
     let provider: ImageryProvider;
     const tile = st.tileSize ?? (st.scheme === 'wmts-gibs' ? 512 : 256);
-    const viaProxy = st.proxy === true;
     if (st.scheme === 'wms') {
+      const full = cd.url.replace(/\{time\}/gi, cd.timeStr);
+      const [base, query = ''] = full.split('?');
+      const extra: Record<string, string> = {};
+      for (const [k, v] of new URLSearchParams(query)) extra[k.toLowerCase()] = v;
       provider = new WebMapServiceImageryProvider({
-        url: viaProxy ? `/api/tiles/${spec.id}/wms` : full.split('?')[0], layers: st.wmsLayers ?? '', tilingScheme: tiling, rectangle, maximumLevel: st.maxLevel, minimumLevel: st.minLevel ?? 0, credit: st.credit,
-        parameters: { transparent: true, format: st.format === 'jpg' ? 'image/jpeg' : 'image/png', ...(st.wmsParams ?? {}), ...(timeStr ? { time: timeStr } : {}) }, tileWidth: tile, tileHeight: tile, enablePickFeatures: false,
+        url: st.proxy === true ? `/api/tiles/${spec.id}/wms` : base, layers: st.wmsLayers ?? '', tilingScheme: tiling, rectangle, maximumLevel: st.maxLevel, minimumLevel: st.minLevel ?? 0, credit: st.credit,
+        parameters: { transparent: true, format: st.format === 'jpg' ? 'image/jpeg' : 'image/png', ...(st.wmsParams ?? {}), ...extra, ...(cd.timeStr ? { time: cd.timeStr } : {}), ...(st.proxy === true && st.frames && cd.t !== null ? { ft: String(cd.t), ...Object.fromEntries(new URLSearchParams(this.dsParams())) } : {}) },
+        tileWidth: tile, tileHeight: tile, enablePickFeatures: false,
       });
     } else {
-      let tpl = full;
-      if (viaProxy) { const q = [timeStr ? `time=${timeStr}` : '', st.frames ? `ft=${tShown}` : ''].filter(Boolean).join('&'); tpl = `/api/tiles/${spec.id}/{z}/{x}/{y}${q ? '?' + q : ''}`; }
-      else if (st.scheme === 'tms') tpl = tpl.replace('{y}', '{reverseY}');
       provider = new UrlTemplateImageryProvider({
-        url: tpl, tilingScheme: tiling, rectangle, maximumLevel: st.maxLevel, minimumLevel: st.minLevel ?? 0, credit: st.credit, tileWidth: tile, tileHeight: tile,
+        url: this.template(cd), tilingScheme: tiling, rectangle, maximumLevel: st.maxLevel, minimumLevel: st.minLevel ?? 0, credit: st.credit, tileWidth: tile, tileHeight: tile,
         subdomains: typeof st.subdomains === 'string' ? st.subdomains.split('') : st.subdomains, enablePickFeatures: false,
       });
     }
@@ -94,9 +186,13 @@ export class RasterRenderer implements Renderer {
     this.layer = next;
     // remove the previous frame a moment later so that the swap does not flash
     if (prev) setTimeout(() => eng.removeRaster(prev), st.frames ? 900 : 1500);
-    this.shownTime = tShown;
-    this.c.report({ dataTime: tShown ?? undefined, note: timeStr ? `${timeStr}` : undefined });
+    const label = cd.timeStr || (cd.t !== null ? new Date(cd.t).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : '');
+    this.last = {
+      state: 'ok', error: undefined, ...(cd.t !== null ? { dataTime: cd.t } : {}),
+      ...(label ? { note: `Bildstand ${label}${stepped ? ' – jüngere Aufnahme beim Anbieter noch nicht abrufbar' : ''}` } : {}),
+    };
+    this.c.report(this.last);
   }
   credit() { return this.c.spec.style?.credit ?? null; }
-  destroy() { this.dead = true; if (this.layer) this.c.eng.removeRaster(this.layer); this.layer = null; }
+  destroy() { this.dead = true; clearTimeout(this.retryT); if (this.layer) this.c.eng.removeRaster(this.layer); this.layer = null; }
 }

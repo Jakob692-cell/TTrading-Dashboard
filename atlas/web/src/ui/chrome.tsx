@@ -205,7 +205,7 @@ function Hud() {
   return (
     <div className="bt-sec end" title={tier}>
       <div className="hud">
-        <span>{t('Zeiger', 'Cursor')}</span><b className="ell" style={{ fontWeight: 400 }}>{cursor ? coord(cursor.lat, cursor.lon) : '–'}{country ? <span className="dim2"> · {lang === 'de' ? country.nameDe : country.name}</span> : null}</b>
+        <span>{t('Zeiger', 'Cursor')}</span><b className="ell" style={{ fontWeight: 400 }}>{cursor ? coord(cursor.lat, cursor.lon) : '–'}{cursor && cursor.h !== undefined ? <span className="dim2" title={t('Geländehöhe laut Höhenmodell', 'Ground elevation from the terrain model')}> · {num(Math.max(0, cursor.h), 0)} m</span> : null}{country ? <span className="dim2"> · {lang === 'de' ? country.nameDe : country.name}</span> : null}</b>
         <span>{t('Kamerahöhe', 'Eye altitude')}</span><b style={{ fontWeight: 400 }}>{dist(cam.height)} · {num(((cam.heading % 360) + 360) % 360, 0)}° · {num(cam.pitch, 0)}°</b>
         {samples.slice(0, 1).map((s) => { const sp = catalog.find((c) => c.id === s.layerId); return (<span key={s.layerId} style={{ display: 'contents' }}><span className="ell" style={{ maxWidth: 110 }}>{sp ? sp.title[lang] : s.layerId}</span><b style={{ fontWeight: 400, color: 'var(--accent)' }}>{fmtField(s.value, '0.0')} {s.unit ?? ''}</b></span>); })}
       </div>

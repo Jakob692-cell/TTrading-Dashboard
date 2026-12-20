@@ -279,3 +279,72 @@ export function pointInPolygons(polygons, lon, lat) {
 }
 /** number of vertices (for size accounting) */
 export const polygonsVertexCount = (polygons) => polygons.reduce((n, rings) => n + rings.reduce((m, r) => m + r.length / 2, 0), 0);
+
+// ---------------------------------------------------------------- area parameters shared by building/cadastre datasets
+/**
+ * Parameter block for datasets that answer for a small area. Exactly one way of naming the area is used:
+ * bbox="west,south,east,north" (WGS84) | Web-Mercator tile x/y at the dataset's fixed zoom | lat/lon (+ radius in metres).
+ * All values are optional strings so that layers can use any of the three (the loader rejects requests without an area).
+ */
+export function areaParams({ radii = ['250', '350', '500'], radius = '500' } = {}) {
+  return {
+    bbox: { default: '', pattern: /^$|^-?\d+(\.\d+)?(,-?\d+(\.\d+)?){3}$/ },
+    x: { default: '', pattern: /^\d{0,7}$/ },
+    y: { default: '', pattern: /^\d{0,7}$/ },
+    lat: { default: '', pattern: /^$|^-?\d{1,2}(\.\d+)?$/ },
+    lon: { default: '', pattern: /^$|^-?\d{1,3}(\.\d+)?$/ },
+    radius: { default: radius, enum: radii },
+  };
+}
+/** resolves the area parameters -> { mode, bbox: [w, s, e, n], center: [lon, lat], km2, tile?, radiusM? } */
+export function resolveArea(p, { z, maxKm2 }) {
+  let mode, bbox, extra = {};
+  if (p.bbox) { mode = 'bbox'; bbox = parseBBox(p.bbox, maxKm2); }
+  else if (p.x !== '' && p.y !== '' && p.x !== undefined && p.y !== undefined) {
+    const n = 2 ** z, x = +p.x, y = +p.y;
+    if (!(x >= 0 && x < n && y >= 0 && y < n)) throw new Error(`Kachel x/y außerhalb des Bereichs für z=${z}`);
+    mode = 'tile'; bbox = tileBBox(z, x, y); extra = { tile: { z, x, y } };
+  } else if (p.lat !== '' && p.lon !== '' && p.lat !== undefined && p.lon !== undefined) {
+    const lat = +p.lat, lon = +p.lon, r = +p.radius || 500;
+    if (!(Math.abs(lat) <= 90 && Math.abs(lon) <= 180)) throw new Error('lat/lon außerhalb des gültigen Bereichs');
+    mode = 'near'; bbox = bboxAround(lon, lat, r); extra = { radiusM: r };
+  } else throw new Error(`Gebiet fehlt: bbox=west,süd,ost,nord (WGS84-Grad) oder Kachel x/y (z=${z}) oder lat/lon (+radius)`);
+  const km2 = bboxAreaKm2(bbox);
+  if (maxKm2 && km2 > maxKm2) throw new Error(`Gebiet zu groß: ${km2.toFixed(2)} km² (höchstens ${maxKm2} km² je Abfrage)`);
+  const r5 = (v) => Math.round(v * 1e5) / 1e5;
+  return { mode, bbox: bbox.map(r5), center: [r5((bbox[0] + bbox[2]) / 2), r5((bbox[1] + bbox[3]) / 2)], km2: Math.round(km2 * 1000) / 1000, ...extra };
+}
+
+// ---------------------------------------------------------------- shared presentation of building layers
+/** storey height assumed when only the number of storeys is known (rendering assumption, flagged via hSource = 'levels') */
+export const LEVEL_HEIGHT_M = 3.2;
+/** use classes shared by all building layers (colour scheme by use) */
+export const BUILDING_CLASSES = {
+  residential: { color: '#8b9bb4', de: 'Wohnen', en: 'Residential' },
+  commercial: { color: '#39c5cf', de: 'Büro, Handel, Dienstleistung', en: 'Office, retail, services' },
+  industrial: { color: '#b08968', de: 'Industrie, Gewerbe, Lager', en: 'Industry, trade, storage' },
+  public: { color: '#ffb020', de: 'Verwaltung, öffentliche Einrichtungen', en: 'Administration, public facilities' },
+  education: { color: '#5fbf6b', de: 'Bildung, Forschung', en: 'Education, research' },
+  health: { color: '#ff7b72', de: 'Gesundheit', en: 'Health' },
+  culture: { color: '#bc8cff', de: 'Kultur, Religion', en: 'Culture, religion' },
+  transport: { color: '#4c8dff', de: 'Verkehr', en: 'Transport' },
+  other: { color: '#6e7681', de: 'Sonstige / ohne Angabe', en: 'Other / unspecified' },
+};
+/** style block for kind 'custom' / custom 'buildings' (extrusion by field "height" in metres, colour by field "cls") */
+export function buildingStyle(extra = {}) {
+  return {
+    height: { field: 'height', stops: [[0, 0], [1000, 1000]] },
+    fill: { field: 'cls', map: Object.fromEntries(Object.entries(BUILDING_CLASSES).map(([k, v]) => [k, v.color])), default: BUILDING_CLASSES.other.color },
+    fillOpacity: 0.9, stroke: '#21262d', strokeWidth: 1,
+    ...extra,
+  };
+}
+export const buildingLegend = () => ({
+  type: 'classes', title: { de: 'Nutzung laut Quelle', en: 'Use as stated by the source' },
+  items: Object.values(BUILDING_CLASSES).map((c) => ({ color: c.color, de: c.de, en: c.en })),
+});
+/** removes null/undefined/'' properties (keeps tile answers compact) */
+export function compact(o) {
+  for (const k of Object.keys(o)) if (o[k] === null || o[k] === undefined || o[k] === '') delete o[k];
+  return o;
+}

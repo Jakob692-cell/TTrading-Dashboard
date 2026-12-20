@@ -60,7 +60,7 @@ export async function registerApi(app) {
       };
     });
     const hosts = [...netStats.byHost.entries()].map(([host, h]) => ({ host, ...h }));
-    sendJson(res, 200, { sources, candidates: CANDIDATE_SOURCES, net: { requests: netStats.requests, failures: netStats.failures, bytes: netStats.bytes, hosts } });
+    sendJson(res, 200, { sources, candidates: CANDIDATE_SOURCES.filter((c) => !hub.sources.has(c.id)), net: { requests: netStats.requests, failures: netStats.failures, bytes: netStats.bytes, hosts } });
   });
 
   router.get('/api/indicators', ({ res }) => sendJson(res, 200, { indicators: INDICATORS, categories: INDICATOR_CATEGORIES }));
