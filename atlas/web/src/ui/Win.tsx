@@ -4,9 +4,9 @@ import { Minus, X, ChevronDown } from 'lucide-react';
 import { useStore } from '../app/store';
 
 export const FRAME = { rail: 46, top: 42, bottom: 66, ticker: 24 };
-interface Props { id: string; title: string; count?: ReactNode; tools?: ReactNode; children: ReactNode; minW?: number; minH?: number; className?: string }
+interface Props { id: string; title: string; count?: ReactNode; tools?: ReactNode; children: ReactNode; minW?: number; minH?: number; className?: string; /** height follows the content (up to the free space) */ fit?: boolean }
 
-export function Win({ id, title, count, tools, children, minW = 240, minH = 110, className }: Props) {
+export function Win({ id, title, count, tools, children, minW = 240, minH = 110, className, fit }: Props) {
   const w = useStore((s) => s.wins[id]);
   const zTop = useStore((s) => s.zTop);
   const ticker = useStore((s) => s.settings.ticker);
@@ -18,7 +18,7 @@ export function Win({ id, title, count, tools, children, minW = 240, minH = 110,
   const style: React.CSSProperties = {
     [left ? 'left' : 'right']: (left ? FRAME.rail : 0) + w.x,
     [top ? 'top' : 'bottom']: (top ? FRAME.top : bottomOff) + w.y,
-    width: w.w, height: w.collapsed ? undefined : w.h,
+    width: w.w, height: w.collapsed || fit ? undefined : w.h,
     maxHeight: `calc(100% - ${FRAME.top + bottomOff + w.y + 8}px)`, maxWidth: `calc(100% - ${FRAME.rail + w.x + 8}px)`,
     zIndex: w.z,
   };

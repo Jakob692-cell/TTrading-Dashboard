@@ -103,11 +103,13 @@ function LegendBlock({ lg, title }: { lg: LegendSpec; title: string }) {
   const stops = lg.stops ?? [];
   return (
     <div style={{ marginTop: 5 }}>
-      {lg.title && lg.title[lang] !== title && <div className="dim" style={{ fontSize: 11 }}>{lg.title[lang]}{lg.unit ? <span className="dim2"> · {lg.unit}</span> : null}</div>}
+      {lg.title && lg.title[lang] !== title
+        ? <div className="dim" style={{ fontSize: 11 }}>{lg.title[lang]}{lg.unit ? <span className="dim2"> · {lg.unit}</span> : null}</div>
+        : lg.unit ? <div className="dim2" style={{ fontSize: 11 }}>{lg.unit}</div> : null}
       {lg.type === 'ramp' && stops.length > 1 && (
         <>
           <div className="legend-ramp" style={{ background: lg.even ? `linear-gradient(90deg, ${stops.map((s, i) => `${s[1]} ${(i / (stops.length - 1)) * 100}%`).join(', ')})` : stopsCss(stops) }} />
-          <div className="legend-ax">{(lg.even ? stops : [stops[0], stops[Math.floor(stops.length / 2)], stops[stops.length - 1]]).map((s, i) => <span key={i}>{fmtField(s[0], lg.fmt ?? (Math.abs(s[0]) >= 10000 ? 'si' : undefined))}</span>)}{!lg.title && lg.unit ? <span>{lg.unit}</span> : null}</div>
+          <div className="legend-ax">{(lg.even ? stops : [stops[0], stops[Math.floor(stops.length / 2)], stops[stops.length - 1]]).map((s, i) => <span key={i}>{fmtField(s[0], lg.fmt ?? (Math.abs(s[0]) >= 10000 ? 'si' : undefined))}</span>)}</div>
         </>
       )}
       {lg.type === 'classes' && <div className="legend-items">{(lg.items ?? []).map((it, i) => <span key={i}><i style={{ background: it.color }} />{it[lang]}</span>)}</div>}
@@ -121,7 +123,7 @@ export function Legend() {
   const catalog = useStore((s) => s.catalog), layers = useStore((s) => s.layers), runtime = useStore((s) => s.runtime);
   const act = catalog.filter((l) => layers[l.id]?.on);
   return (
-    <Win id="legend" title={t('Legende', 'Legend')} count={act.length} minH={60}>
+    <Win id="legend" title={t('Legende', 'Legend')} count={act.length} minH={60} fit>
       {!act.length && <div className="empty">{t('Keine Datenebene eingeschaltet.', 'No data layer active.')}</div>}
       {act.map((l) => {
         const lg = runtime[l.id]?.legend ?? l.legend;

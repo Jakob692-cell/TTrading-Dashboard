@@ -7,6 +7,7 @@ import { useStore, useT } from '../app/store';
 import { getData, getJson } from '../app/api';
 import type { Meta } from '../app/types';
 import { fmtField, num, si } from '../app/format';
+import { vocab } from '../app/vocab';
 import { engineOrNull } from '../globe/engine';
 import { countryByIso, loadPlaces, type Place } from '../globe/reference';
 import { Win } from '../ui/Win';
@@ -77,7 +78,7 @@ export function Dossier() {
           <div className="grow">
             <div className="h1" style={{ fontSize: 19 }}>{lang === 'de' ? p.nameDe : p.name}</div>
             <div className="dim" style={{ marginTop: 2 }}>{p.formal ?? p.nameLong}</div>
-            <div className="mono dim2" style={{ fontSize: 10.5, marginTop: 4 }}>{p.iso3}{p.iso2 ? ` · ${p.iso2}` : ''} · {p.continent} · {p.subregion}</div>
+            <div className="mono dim2" style={{ fontSize: 10.5, marginTop: 4 }}>{p.iso3}{p.iso2 ? ` · ${p.iso2}` : ''} · {vocab(p.continent, lang)} · {vocab(p.subregion, lang)}</div>
           </div>
         </div>
         <div className="row" style={{ marginTop: 10, flexWrap: 'wrap' }}>
@@ -90,9 +91,9 @@ export function Dossier() {
         <div>{t('Hauptstadt', 'Capital')}</div><div>{capital ? <a style={{ cursor: 'pointer' }} onClick={() => engineOrNull()?.flyTo({ lon: capital.lon, lat: capital.lat, height: 90_000, duration: 2 })}>{(lang === 'de' && capital.nameDe) || capital.name}</a> : '–'}{capital?.pop ? <span className="u">{si(capital.pop)} {t('Einw. (Ballungsraum, Natural Earth)', 'inh. (urban area, Natural Earth)')}</span> : null}</div>
         <div>{t('Ortszeit Hauptstadt', 'Local time (capital)')}</div><div>{localTime ?? '–'}{capital?.tz ? <span className="u">{capital.tz}</span> : null}</div>
         <div>{t('Sonnenauf-/-untergang', 'Sunrise / sunset')}</div><div>{sun ? `${sun.rise} / ${sun.set}` : '–'}{sun?.len ? <span className="u">{t('Tageslänge', 'day length')} {Math.floor(sun.len / 3600e3)} h {Math.round((sun.len % 3600e3) / 60e3)} min · {t('berechnet', 'computed')}</span> : null}</div>
-        <div>{t('Statustyp', 'Status type')}</div><div>{p.type}{p.sovereign && p.sovereign !== p.name ? <span className="u">{t('zugehörig zu', 'part of')} {p.sovereign}</span> : null}</div>
-        <div>{t('Einkommensgruppe', 'Income group')}</div><div>{p.income?.replace(/^\d\.\s*/, '') ?? '–'}<span className="u">World Bank</span></div>
-        <div>{t('Wirtschaftstyp', 'Economy type')}</div><div>{p.economy?.replace(/^\d\.\s*/, '') ?? '–'}</div>
+        <div>{t('Statustyp', 'Status type')}</div><div>{vocab(p.type, lang)}{p.sovereign && p.sovereign !== p.name ? <span className="u">{t('zugehörig zu', 'part of')} {p.sovereign}</span> : null}</div>
+        <div>{t('Einkommensgruppe', 'Income group')}</div><div>{vocab(p.income, lang)}<span className="u">Natural Earth (Weltbank-Klassen)</span></div>
+        <div>{t('Wirtschaftstyp', 'Economy type')}</div><div>{vocab(p.economy, lang)}<span className="u">Natural Earth</span></div>
       </div>
       {cats.map((cat) => (
         <div key={cat}>

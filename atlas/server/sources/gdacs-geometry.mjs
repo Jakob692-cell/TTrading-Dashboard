@@ -117,7 +117,8 @@ const WIND = { Green: 60, Orange: 90, Red: 120 };
 function parseGeometry(ev, g, out) {
   const segs = [[], []];
   let issued = null;
-  for (const f of g?.features ?? []) { const t = utc(f.properties?.polygondate); if (t && (!issued || t > issued)) issued = t; }
+  // polygondate is the advisory time, except for timed wind radii where it is the time the radii apply to
+  for (const f of g?.features ?? []) { const t = f.properties?.featuretype === 'WindRadii' ? null : utc(f.properties?.polygondate); if (t && (!issued || t > issued)) issued = t; }
   issued ??= ev.t;
   const common = { storm: ev.name, issued, level: ev.level, agency: ev.agency, url: ev.url };
   for (const f of g?.features ?? []) {
@@ -135,7 +136,7 @@ function parseGeometry(ev, g, out) {
       if (cls === 'Poly_Cones') {
         out.areas.push({ id: `gdacs-tc-${ev.eventid}-cone`, title: `${ev.name} – Unsicherheitskegel der Zugbahnprognose`, kind: 'cone', cls: 0, kmh: null, t: null, forecast: 1, polygons, ...common });
       } else if (col) {
-        const timed = p.featuretype === 'WindRadii', t = timed ? labelTime(p.polygonlabel, issued) : null;
+        const timed = p.featuretype === 'WindRadii', t = timed ? utc(p.polygondate) ?? labelTime(p.polygonlabel, issued) : null;
         const kmh = (!timed && Number(/(\d+)\s*km\/h/.exec(p.polygonlabel ?? '')?.[1])) || WIND[col];
         out.areas.push({
           id: `gdacs-tc-${ev.eventid}-${timed ? `r${p.key ?? t}` : 'w'}-${kmh}`, kind: timed ? 'radii' : 'wind', cls: LEVEL[col], kmh, t, forecast: timed ? (t && t > issued ? 1 : 0) : null,
@@ -183,7 +184,7 @@ export const datasets = [
     ttlMs: 20 * 60e3, refreshMs: 30 * 60e3, staleOkMs: 24 * 3600e3,
     unit: 'Wind km/h',
     sourceUrl: `${API}/events/geteventlist/SEARCH?eventlist=TC`,
-    params: { days: { default: '14', enum: ['7', '14', '30', '90'] } },
+    params: { days: { default: '14', enum: ['7', '14', '30', '90'] }, scope: { default: 'all', enum: ['all', 'current'] } },
     async load(ctx, p) {
       const day = (ms) => new Date(ms).toISOString().slice(0, 10), now = Date.now();
       const j = await ctx.fetchJson(`${API}/events/geteventlist/SEARCH?eventlist=TC&alertlevel=Green;Orange;Red&fromDate=${day(now - Number(p.days) * 86400e3)}&toDate=${day(now + 86400e3)}`, { timeoutMs: 40_000 });
@@ -200,11 +201,13 @@ export const datasets = [
           modified: utc(q.datemodified), eventid: String(q.eventid), episodeid: String(q.episodeid), url: q.url?.report ?? `https://www.gdacs.org/report.aspx?eventtype=TC&eventid=${q.eventid}`,
         });
       }
+      const all = features.length, running = features.filter((f) => f.current).length;
+      if (p.scope === 'current') features.splice(0, all, ...features.filter((f) => f.current));
       features.sort((a, b) => (b.t ?? 0) - (a.t ?? 0));
       const newest = features.reduce((m, f) => Math.max(m, f.modified ?? f.t ?? 0), 0);
       return {
         data: { features }, dataTime: newest || now, count: features.length,
-        note: `Tropische Wirbelstürme der letzten ${p.days} Tage laut GDACS (${features.filter((f) => f.current).length} laufend). Position = letzte gemeldete Lage; die Warnstufe (grün/orange/rot) schätzt die humanitäre Auswirkung, nicht die Sturmstärke; Wind = höchste gemeldete Windgeschwindigkeit des Sturms.`,
+        note: `Tropische Wirbelstürme der letzten ${p.days} Tage laut GDACS (${all} insgesamt, ${running} laufend${p.scope === 'current' ? '; nur laufende ausgegeben' : ''}). Position = letzte gemeldete Lage; die Warnstufe (grün/orange/rot) schätzt die humanitäre Auswirkung, nicht die Sturmstärke; Wind = höchste gemeldete Windgeschwindigkeit des Sturms.`,
       };
     },
   },
@@ -218,7 +221,7 @@ export const datasets = [
       const out = { tracks: [], areas: [], points: [], storms: [], failed: [] };
       // The fetcher's pacing timers are unref'd; this interval keeps one-shot scripts (scripts/try.mjs) alive between the sequential requests.
       const keep = setInterval(() => {}, 1000);
-      let skipped = 0;
+      let skipped = 0, cause = null;
       try {
         const { value } = await ctx.dataset('gdacs-geo.storms');
         const current = value.features.filter((f) => f.current).sort((a, b) => (b.modified ?? 0) - (a.modified ?? 0));
@@ -228,10 +231,10 @@ export const datasets = [
             const g = await ctx.fetchJson(`${API}/polygons/getgeometry?eventtype=TC&eventid=${encodeURIComponent(ev.eventid)}&episodeid=${encodeURIComponent(ev.episodeid)}`, { timeoutMs: 40_000 });
             parseGeometry(ev, g, out);
             out.storms.push(ev.name);
-          } catch { out.failed.push(ev.name); }
+          } catch (e) { out.failed.push(ev.name); cause ??= String(e?.message ?? e).slice(0, 160); }
         }
       } finally { clearInterval(keep); }
-      if (out.failed.length && !out.storms.length) throw new Error(`GDACS: Geometrie für ${out.failed.join(', ')} nicht abrufbar`);
+      if (out.failed.length && !out.storms.length) throw new Error(`GDACS: Geometrie für ${out.failed.join(', ')} nicht abrufbar (${cause})`);
       out.areas.sort((a, b) => (a.kmh ?? 0) - (b.kmh ?? 0));
       out.points.sort((a, b) => a.t - b.t);
       const issued = [...out.tracks, ...out.areas].reduce((m, f) => Math.max(m, f.issued ?? 0), 0);
@@ -292,10 +295,10 @@ export const layers = [
       de: 'Tropische Wirbelstürme aller Ozeanbecken aus dem Katastrophenwarnsystem GDACS (EU-Kommission / UN): letzte gemeldete Position, höchste Windgeschwindigkeit und Warnstufe. Die Warnstufe schätzt die humanitäre Auswirkung, nicht die Sturmstärke. Daten folgen den Lagemeldungen der Warnzentren mit Verzug.',
       en: 'Tropical cyclones in all ocean basins from the disaster alert system GDACS (European Commission / UN): last reported position, maximum wind speed and alert level. The alert level estimates humanitarian impact, not storm intensity. Data follow the advisories of the warning centres with a delay.',
     },
-    kind: 'points', dataset: 'gdacs-geo.storms', params: { days: '14' },
+    kind: 'points', dataset: 'gdacs-geo.storms', params: { days: '14', scope: 'all' },
     options: [
       { key: 'days', de: 'Zeitraum', en: 'Period', type: 'select', param: true, default: '14', choices: [{ v: '7', de: '7 Tage', en: '7 days' }, { v: '14', de: '14 Tage', en: '14 days' }, { v: '30', de: '30 Tage', en: '30 days' }, { v: '90', de: '90 Tage', en: '90 days' }] },
-      { key: 'currentOnly', de: 'Nur laufende Stürme', en: 'Current storms only', type: 'toggle', default: false, filter: { field: 'current', op: '==' } },
+      { key: 'scope', de: 'Auswahl', en: 'Selection', type: 'select', param: true, default: 'all', choices: [{ v: 'all', de: 'Alle Stürme im Zeitraum', en: 'All storms in period' }, { v: 'current', de: 'Nur laufende Stürme', en: 'Current storms only' }] },
     ],
     style: { shape: 'star', size: { field: 'maxWind', stops: [[60, 9], [120, 13], [250, 21]] }, color: { field: 'level', map: ALERT_COL, default: '#8b949e' }, label: { field: 'name' } },
     legend: { type: 'classes', title: { de: 'GDACS-Warnstufe (humanitäre Auswirkung)', en: 'GDACS alert level (humanitarian impact)' },
@@ -341,7 +344,7 @@ export const layers = [
       en: 'Forecast track of current tropical cyclones according to the latest advisory of the warning centres (via GDACS). Forecast, not observation – the uncertainty is shown by the “uncertainty cone” layer.',
     },
     kind: 'lines', dataset: 'gdacs-geo.track.forecast',
-    style: { color: '#f0f6fc', width: 2, dash: [8, 6], opacity: 0.9 },
+    style: { color: '#f0f6fc', width: 2, dash: true, opacity: 0.9 },
     legend: { type: 'classes', items: [{ color: '#f0f6fc', de: 'Prognostizierte Zugbahn (gestrichelt)', en: 'Forecast track (dashed)' }] },
     fields: [{ key: 'segments', de: 'Bahnabschnitte', en: 'Track segments', fmt: 'int' }, ...F_COMMON],
     titleField: 'title', linkField: 'url', timeField: 'issued', defaultOn: false,
@@ -385,7 +388,7 @@ export const layers = [
     },
     kind: 'polygons', dataset: 'gdacs-geo.areas', params: { kind: 'wind' },
     options: [{ key: 'kind', de: 'Darstellung', en: 'View', type: 'select', param: true, default: 'wind', choices: [{ v: 'wind', de: 'Entlang der gesamten Zugbahn', en: 'Along the whole track' }, { v: 'radii', de: 'Windradien zu einzelnen Zeitpunkten', en: 'Wind radii at single times' }] }],
-    style: { fill: { field: 'cls', map: ALERT_COL, default: '#8b949e' }, fillOpacity: 0.22, stroke: { field: 'cls', map: ALERT_COL, default: '#8b949e' }, strokeWidth: 1 },
+    style: { fill: { field: 'cls', map: ALERT_COL, default: '#8b949e' }, fillOpacity: 0.22, stroke: '#30363d', strokeWidth: 1 },
     legend: { type: 'classes', title: { de: 'Windgeschwindigkeit mindestens', en: 'Wind speed at least' },
       items: [{ color: ALERT_COL[1], de: '60 km/h', en: '60 km/h' }, { color: ALERT_COL[2], de: '90 km/h', en: '90 km/h' }, { color: ALERT_COL[3], de: '120 km/h', en: '120 km/h' }] },
     fields: [

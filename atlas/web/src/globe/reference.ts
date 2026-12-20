@@ -3,7 +3,8 @@
 import {
   Primitive, GeometryInstance, PolylineGeometry, PolylineColorAppearance, ColorGeometryInstanceAttribute, Color, Cartesian3,
   ArcType, LabelCollection, LabelStyle, DistanceDisplayCondition, NearFarScalar, VerticalOrigin, HorizontalOrigin, Cartesian2,
-  PointPrimitiveCollection, DistanceDisplayConditionGeometryInstanceAttribute,
+  PointPrimitiveCollection, DistanceDisplayConditionGeometryInstanceAttribute, EllipsoidalOccluder, Ellipsoid, SceneTransforms, SceneMode,
+  type Label, type PointPrimitive,
 } from 'cesium';
 import type { GlobeEngine } from './engine';
 import { getStatic } from '../app/api';
@@ -28,6 +29,8 @@ export async function loadPlaces(): Promise<Place[]> {
 }
 
 const spaced = (s: string) => s.toUpperCase().split('').join('\u200A');
+interface LItem { l: Label; dot?: PointPrimitive; pos: Cartesian3; near: number; far: number; w: number; h: number; left: boolean; prio: number }
+const scratchWin = new Cartesian2();
 
 export class Reference {
   private lines: Primitive | null = null;
@@ -37,7 +40,64 @@ export class Reference {
   private cityDots: PointPrimitiveCollection | null = null;
   private seaLabels: LabelCollection | null = null;
   private lang = '';
-  constructor(private eng: GlobeEngine) {}
+  /** label placement candidates, most important first (see declutter) */
+  private items: LItem[] = [];
+  private itemsDirty = false;
+  private camSig = '';
+  private nextPass = 0;
+  private settle = 0;
+  constructor(private eng: GlobeEngine) { eng.onTick((_dt, now) => this.tick(now)); }
+
+  /** Re-run label placement a few times per second while the camera moves, and once more after it stops. */
+  private tick(now: number) {
+    if (now < this.nextPass || !this.items.length) return;
+    const c = this.eng.scene.camera, p = c.positionWC, d = c.directionWC;
+    const sig = `${p.x.toFixed(0)},${p.y.toFixed(0)},${p.z.toFixed(0)},${d.x.toFixed(3)},${d.y.toFixed(3)},${d.z.toFixed(3)},${this.eng.scene.mode},${this.items.length}`;
+    if (sig !== this.camSig) { this.camSig = sig; this.settle = 2; }
+    else if (this.settle > 0) this.settle--;
+    else if (!this.itemsDirty) return;
+    this.nextPass = now + 280;
+    this.declutter();
+  }
+  /** Greedy screen-space placement: important labels first, later ones only where they do not overlap. */
+  private declutter() {
+    const scene = this.eng.scene, cam = scene.camera, camPos = cam.positionWC;
+    if (this.itemsDirty) { this.items.sort((a, b) => a.prio - b.prio); this.itemsDirty = false; }
+    const is3d = scene.mode === SceneMode.SCENE3D;
+    const occ = is3d ? new EllipsoidalOccluder(Ellipsoid.WGS84, camPos) : null;
+    const h2d = cam.positionCartographic?.height ?? 1e7;
+    const W = scene.canvas.clientWidth, H = scene.canvas.clientHeight;
+    const CW = 96, CH = 28, cols = Math.ceil(W / CW) + 2;
+    const grid = new Map<number, number[]>();
+    const rects: number[] = [];
+    const free = (x0: number, y0: number, x1: number, y1: number) => {
+      for (let cy = Math.floor(y0 / CH); cy <= Math.floor(y1 / CH); cy++) for (let cx = Math.floor(x0 / CW); cx <= Math.floor(x1 / CW); cx++) {
+        const cell = grid.get(cy * cols + cx); if (!cell) continue;
+        for (const r of cell) if (x0 < rects[r + 2] && x1 > rects[r] && y0 < rects[r + 3] && y1 > rects[r + 1]) return false;
+      }
+      return true;
+    };
+    const occupy = (x0: number, y0: number, x1: number, y1: number) => {
+      const r = rects.length; rects.push(x0, y0, x1, y1);
+      for (let cy = Math.floor(y0 / CH); cy <= Math.floor(y1 / CH); cy++) for (let cx = Math.floor(x0 / CW); cx <= Math.floor(x1 / CW); cx++) {
+        const k = cy * cols + cx; const cell = grid.get(k); if (cell) cell.push(r); else grid.set(k, [r]);
+      }
+    };
+    for (const it of this.items) {
+      let show = false;
+      const d = is3d ? Cartesian3.distance(camPos, it.pos) : h2d;
+      if (d >= it.near && d <= it.far && (!occ || occ.isPointVisible(it.pos))) {
+        const w = SceneTransforms.worldToWindowCoordinates(scene, it.pos, scratchWin);
+        if (w && w.x > -60 && w.x < W + 60 && w.y > -20 && w.y < H + 20) {
+          const x0 = it.left ? w.x - 4 : w.x - it.w / 2, x1 = it.left ? w.x + 8 + it.w : w.x + it.w / 2;
+          const y0 = w.y - it.h / 2, y1 = w.y + it.h / 2;
+          if (free(x0, y0, x1, y1)) { occupy(x0, y0, x1, y1); show = true; }
+        }
+      }
+      if (it.l.show !== show) it.l.show = show;
+      if (it.dot && it.dot.show !== show) it.dot.show = show;
+    }
+  }
 
   async init() {
     const st = useStore.getState();
@@ -97,6 +157,7 @@ export class Reference {
     this.lang = lang;
     const prims = this.eng.scene.primitives;
     for (const k of ['countryLabels', 'cityLabels', 'cityDots', 'seaLabels'] as const) { const c = this[k]; if (c) { prims.remove(c); (this as any)[k] = null; } }
+    this.items = [];
     const [countries, places, marine] = await Promise.all([loadCountries(), loadPlaces(), getStatic<{ rows: any[][] }>('marine.json').catch(() => ({ rows: [] }))]);
     const de = lang === 'de';
     const outline = Color.fromCssColorString('#02060a').withAlpha(0.85);
@@ -106,28 +167,35 @@ export class Reference {
       const p = f.properties;
       if (!p.lx && !p.ly) continue;
       const minL = p.minLabel ?? 3, maxL = p.maxLabel ?? 7;
-      cl.add({
-        position: Cartesian3.fromDegrees(p.lx, p.ly, 0), text: spaced((de ? p.nameDe : p.name) || p.name),
+      const cname = (de ? p.nameDe : p.name) || p.name, cpos = Cartesian3.fromDegrees(p.lx, p.ly, 0);
+      const cnear = 4.2e7 / 2 ** (maxL + 1.6), cfar = 4.6e7 / 2 ** Math.max(0.4, minL - 0.5);
+      const cLabel = cl.add({
+        position: cpos, text: spaced(cname),
         font: '600 13px "IBM Plex Sans Condensed", sans-serif', fillColor: Color.fromCssColorString('#f2f6f9').withAlpha(0.92), outlineColor: outline, outlineWidth: 3, style: LabelStyle.FILL_AND_OUTLINE,
         horizontalOrigin: HorizontalOrigin.CENTER, verticalOrigin: VerticalOrigin.CENTER,
         distanceDisplayCondition: new DistanceDisplayCondition(4.2e7 / 2 ** (maxL + 1.6), 4.6e7 / 2 ** Math.max(0.4, minL - 0.5)),
         scaleByDistance: new NearFarScalar(8e5, 1.25, 2.4e7, 0.82),
       });
+      this.items.push({ l: cLabel, pos: cpos, near: cnear, far: cfar, w: cname.length * 10.5 + 8, h: 18, left: false, prio: minL * 10 - Math.min(9, Math.log10(Math.max(1, p.pop)) ) });
     }
     this.countryLabels = prims.add(cl);
 
     const sl = new LabelCollection({ scene: this.eng.scene });
     for (const r of marine.rows) {
       const rank = r[4] ?? 5;
-      sl.add({
-        position: Cartesian3.fromDegrees(r[2], r[3], 0), text: spaced((de && r[1]) || r[0]),
+      const sname = (de && r[1]) || r[0], spos = Cartesian3.fromDegrees(r[2], r[3], 0);
+      const snear = rank <= 1 ? 3e6 : 6e5, sfar = rank <= 0 ? 4e7 : rank <= 1 ? 2.2e7 : rank <= 2 ? 1.1e7 : rank <= 3 ? 6e6 : 3e6;
+      const sLabel = sl.add({
+        position: spos, text: spaced(sname),
         font: 'italic 400 12px "IBM Plex Sans", sans-serif', fillColor: Color.fromCssColorString('#8fc4dd').withAlpha(0.7), outlineColor: outline, outlineWidth: 2, style: LabelStyle.FILL_AND_OUTLINE,
         horizontalOrigin: HorizontalOrigin.CENTER, verticalOrigin: VerticalOrigin.CENTER,
         distanceDisplayCondition: new DistanceDisplayCondition(rank <= 1 ? 3e6 : 6e5, rank <= 0 ? 4e7 : rank <= 1 ? 2.2e7 : rank <= 2 ? 1.1e7 : rank <= 3 ? 6e6 : 3e6),
         scaleByDistance: new NearFarScalar(1e6, 1.2, 2.4e7, 0.85),
       });
+      this.items.push({ l: sLabel, pos: spos, near: snear, far: sfar, w: String(sname).length * 9.5 + 8, h: 16, left: false, prio: 60 + rank * 6 });
     }
     this.seaLabels = prims.add(sl);
+    this.itemsDirty = true;
 
     // cities: far distance by rank; added in slices so the first frame is not blocked
     const far = [1.5e7, 1.0e7, 6.5e6, 4.2e6, 2.6e6, 1.6e6, 1.0e6, 6.5e5, 4.2e5, 2.8e5, 2.0e5];
@@ -146,15 +214,19 @@ export class Reference {
         const f = far[Math.min(10, Math.max(0, p.rank))] * (p.capital === 1 ? 1.5 : 1);
         const pos = Cartesian3.fromDegrees(p.lon, p.lat, 0);
         const ddc = new DistanceDisplayCondition(1500, f);
-        dots.add({ position: pos, pixelSize: p.capital === 1 ? 5 : p.rank <= 2 ? 4.5 : 3.5, color: p.capital === 1 ? capCol : dotCol, outlineColor: dotOut, outlineWidth: 1.5, distanceDisplayCondition: ddc });
-        lc.add({
-          position: pos, text: (de && p.nameDe) || p.name,
+        const dot = dots.add({ position: pos, pixelSize: p.capital === 1 ? 5 : p.rank <= 2 ? 4.5 : 3.5, color: p.capital === 1 ? capCol : dotCol, outlineColor: dotOut, outlineWidth: 1.5, distanceDisplayCondition: ddc, show: false });
+        const pname = String((de && p.nameDe) || p.name);
+        const pl = lc.add({
+          show: false,
+          position: pos, text: pname,
           font: `${p.capital === 1 || p.rank <= 1 ? 500 : 400} ${p.rank <= 1 ? 13 : 12}px "IBM Plex Sans", sans-serif`,
           fillColor: Color.fromCssColorString(p.capital === 1 ? '#ffe2a6' : '#e6edf3').withAlpha(0.95), outlineColor: outline, outlineWidth: 3, style: LabelStyle.FILL_AND_OUTLINE,
           horizontalOrigin: HorizontalOrigin.LEFT, verticalOrigin: VerticalOrigin.CENTER, pixelOffset: new Cartesian2(7, 0),
           distanceDisplayCondition: ddc, scaleByDistance: new NearFarScalar(2e5, 1.1, 1.2e7, 0.85),
         });
+        this.items.push({ l: pl, dot, pos, near: 1500, far: f, w: pname.length * 7.4 + 6, h: 16, left: true, prio: 24 + p.rank * 6 - (p.capital === 1 ? 9 : 0) - Math.min(5, Math.log10(Math.max(1, p.pop)) * 0.6) });
       }
+      this.itemsDirty = true;
       if (i < sorted.length) setTimeout(slice, 30);
     };
     slice();

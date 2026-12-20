@@ -14,7 +14,7 @@ export interface PickEvent { x: number; y: number; picked: any; lon: number | nu
 type Listener<T> = (e: T) => void;
 
 const TIERS: Record<Exclude<Quality, 'auto'>, { px: number; sse: number; msaa: number; fxaa: boolean; fog: boolean; cache: number }> = {
-  low: { px: 0.8, sse: 3.2, msaa: 1, fxaa: false, fog: false, cache: 60 },
+  low: { px: 0.85, sse: 2.6, msaa: 1, fxaa: false, fog: false, cache: 80 },
   medium: { px: 1.0, sse: 2.2, msaa: 1, fxaa: true, fog: true, cache: 120 },
   high: { px: 1.5, sse: 1.6, msaa: 4, fxaa: false, fog: true, cache: 220 },
   ultra: { px: 2.0, sse: 1.25, msaa: 4, fxaa: false, fog: true, cache: 400 },
@@ -220,9 +220,12 @@ export class GlobeEngine {
     if (this.base.night?.show) parts.push(BASE_CREDITS.night);
     return parts.join(' · ');
   }
+  private analytic = 0;
+  /** Analytic surface layers (choropleths) need uniform colours: day/night shading is suspended while one is shown. */
+  setAnalytic(on: boolean) { this.analytic = Math.max(0, this.analytic + (on ? 1 : -1)); this.syncNight(); }
   private syncNight() {
     const st = useStore.getState().settings;
-    const flat = this.baseStyle === 'dark' || this.baseStyle === 'streets';
+    const flat = this.baseStyle === 'dark' || this.baseStyle === 'streets' || this.analytic > 0;
     this.globe.enableLighting = st.lighting && !flat;
     if (this.base.night) this.base.night.show = st.lighting && st.nightLights && !flat;
   }

@@ -1,0 +1,281 @@
+// Geometry helpers for cadastral/building adapters (no dependencies):
+// - ETRS89 / UTM zone 32N (EPSG:25832) <-> geographic coordinates (Krüger series on GRS80, error < 1 mm inside the zone)
+// - Web-Mercator tile <-> bounding box
+// - polygon readers for GML (nodes of parseXml), WKT and GeoJSON -> ATLAS polygon form
+//   polygons = [[outerRing, hole, …], …], every ring a flat array [lon, lat, lon, lat, …]
+// ETRS89 is treated as WGS84: the two frames differ by the motion of the Eurasian plate since 1989
+// (about 0.8 m in 2026), which is below the accuracy needed for display.
+
+const A_GRS80 = 6378137, F_GRS80 = 1 / 298.257222101, K0 = 0.9996, E0 = 500000;
+const N3 = F_GRS80 / (2 - F_GRS80), N3_2 = N3 * N3, N3_3 = N3_2 * N3, N3_4 = N3_3 * N3;
+const A_BAR = (A_GRS80 / (1 + N3)) * (1 + N3_2 / 4 + N3_4 / 64);
+const ALPHA = [
+  N3 / 2 - (2 * N3_2) / 3 + (5 * N3_3) / 16 + (41 * N3_4) / 180,
+  (13 * N3_2) / 48 - (3 * N3_3) / 5 + (557 * N3_4) / 1440,
+  (61 * N3_3) / 240 - (103 * N3_4) / 140,
+  (49561 * N3_4) / 161280,
+];
+const BETA = [
+  N3 / 2 - (2 * N3_2) / 3 + (37 * N3_3) / 96 - N3_4 / 360,
+  N3_2 / 48 + N3_3 / 15 - (437 * N3_4) / 1440,
+  (17 * N3_3) / 480 - (37 * N3_4) / 840,
+  (4397 * N3_4) / 161280,
+];
+const DELTA = [
+  2 * N3 - (2 * N3_2) / 3 - 2 * N3_3 + (116 * N3_4) / 45,
+  (7 * N3_2) / 3 - (8 * N3_3) / 5 - (227 * N3_4) / 45,
+  (56 * N3_3) / 15 - (136 * N3_4) / 35,
+  (4279 * N3_4) / 630,
+];
+const RAD = Math.PI / 180;
+const C_CONF = (2 * Math.sqrt(N3)) / (1 + N3);
+
+/** UTM (ETRS89, default zone 32 = EPSG:25832) -> [lon, lat] in degrees */
+export function utmToLonLat(e, n, zone = 32) {
+  const xi = n / (K0 * A_BAR), eta = (e - E0) / (K0 * A_BAR);
+  let xi1 = xi, eta1 = eta;
+  for (let j = 0; j < 4; j++) {
+    const k = 2 * (j + 1);
+    xi1 -= BETA[j] * Math.sin(k * xi) * Math.cosh(k * eta);
+    eta1 -= BETA[j] * Math.cos(k * xi) * Math.sinh(k * eta);
+  }
+  const chi = Math.asin(Math.sin(xi1) / Math.cosh(eta1));
+  let phi = chi;
+  for (let j = 0; j < 4; j++) phi += DELTA[j] * Math.sin(2 * (j + 1) * chi);
+  const lam = Math.atan2(Math.sinh(eta1), Math.cos(xi1));
+  return [zone * 6 - 183 + lam / RAD, phi / RAD];
+}
+
+/** [lon, lat] degrees -> UTM [easting, northing] (ETRS89, default zone 32 = EPSG:25832) */
+export function lonLatToUtm(lon, lat, zone = 32) {
+  const phi = lat * RAD, lam = (lon - (zone * 6 - 183)) * RAD;
+  const s = Math.sin(phi);
+  const t = Math.sinh(Math.atanh(s) - C_CONF * Math.atanh(C_CONF * s));
+  const xi1 = Math.atan2(t, Math.cos(lam)), eta1 = Math.atanh(Math.sin(lam) / Math.sqrt(1 + t * t));
+  let xi = xi1, eta = eta1;
+  for (let j = 0; j < 4; j++) {
+    const k = 2 * (j + 1);
+    xi += ALPHA[j] * Math.sin(k * xi1) * Math.cosh(k * eta1);
+    eta += ALPHA[j] * Math.cos(k * xi1) * Math.sinh(k * eta1);
+  }
+  return [E0 + K0 * A_BAR * eta, K0 * A_BAR * xi];
+}
+
+/** WGS84 bbox [west, south, east, north] -> enclosing EPSG:25832 envelope [minE, minN, maxE, maxN] (metres, rounded outward) */
+export function bboxToUtm([w, s, e, n], zone = 32) {
+  const c = [lonLatToUtm(w, s, zone), lonLatToUtm(e, s, zone), lonLatToUtm(w, n, zone), lonLatToUtm(e, n, zone)];
+  return [
+    Math.floor(Math.min(...c.map((p) => p[0]))), Math.floor(Math.min(...c.map((p) => p[1]))),
+    Math.ceil(Math.max(...c.map((p) => p[0]))), Math.ceil(Math.max(...c.map((p) => p[1]))),
+  ];
+}
+
+// ---------------------------------------------------------------- Web-Mercator tiles
+/** tile (z, x, y) -> [west, south, east, north] in degrees */
+export function tileBBox(z, x, y) {
+  const n = 2 ** z;
+  const lat = (yy) => Math.atan(Math.sinh(Math.PI * (1 - (2 * yy) / n))) / RAD;
+  return [(x / n) * 360 - 180, lat(y + 1), ((x + 1) / n) * 360 - 180, lat(y)];
+}
+/** lon/lat -> [x, y] of the tile containing the point */
+export function lonLatToTile(lon, lat, z) {
+  const n = 2 ** z, la = Math.max(-85.0511, Math.min(85.0511, lat)) * RAD;
+  const x = Math.floor(((lon + 180) / 360) * n);
+  const y = Math.floor(((1 - Math.log(Math.tan(la) + 1 / Math.cos(la)) / Math.PI) / 2) * n);
+  return [Math.max(0, Math.min(n - 1, x)), Math.max(0, Math.min(n - 1, y))];
+}
+/** all tiles [x, y] of zoom z touching the bbox */
+export function tilesForBBox([w, s, e, n], z) {
+  const [x0, y0] = lonLatToTile(w, n, z), [x1, y1] = lonLatToTile(e, s, z);
+  const out = [];
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) out.push([x, y]);
+  return out;
+}
+
+// ---------------------------------------------------------------- bounding boxes
+/** bbox [w, s, e, n] of a circle (radius in metres) around a point */
+export function bboxAround(lon, lat, radiusM) {
+  const dLat = radiusM / 111320, dLon = radiusM / (111320 * Math.cos(lat * RAD));
+  return [lon - dLon, lat - dLat, lon + dLon, lat + dLat];
+}
+export function bboxAreaKm2([w, s, e, n]) {
+  return Math.max(0, (e - w) * 111.32 * Math.cos(((s + n) / 2) * RAD)) * Math.max(0, (n - s) * 110.574);
+}
+/** "w,s,e,n" -> [w, s, e, n]; throws a readable error for malformed or oversized boxes */
+export function parseBBox(text, maxKm2) {
+  const v = String(text).split(',').map(Number);
+  if (v.length !== 4 || v.some((x) => !Number.isFinite(x))) throw new Error('bbox muss vier Zahlen "west,süd,ost,nord" (WGS84-Grad) enthalten');
+  const [w, s, e, n] = v;
+  if (!(w < e && s < n) || w < -180 || e > 180 || s < -90 || n > 90) throw new Error('bbox ungültig: west < ost und süd < nord erwartet (WGS84-Grad)');
+  const km2 = bboxAreaKm2(v);
+  if (maxKm2 && km2 > maxKm2) throw new Error(`bbox zu groß: ${km2.toFixed(2)} km² (höchstens ${maxKm2} km² je Abfrage)`);
+  return v;
+}
+export const bboxIntersects = (a, b) => a[0] <= b[2] && a[2] >= b[0] && a[1] <= b[3] && a[3] >= b[1];
+
+// ---------------------------------------------------------------- rings and polygons
+const rnd = (v, d) => { const f = 10 ** d; return Math.round(v * f) / f; };
+
+/** flat [x, y, x, y, …] in source CRS -> flat [lon, lat, …] rounded; conv = (x, y) => [lon, lat] or null for lon/lat input */
+export function convertRing(flat, conv, decimals = 6) {
+  const out = [];
+  for (let i = 0; i + 1 < flat.length; i += 2) {
+    const p = conv ? conv(flat[i], flat[i + 1]) : [flat[i], flat[i + 1]];
+    const lon = rnd(p[0], decimals), lat = rnd(p[1], decimals);
+    const k = out.length;
+    if (k >= 2 && out[k - 2] === lon && out[k - 1] === lat) continue;   // drop points that collapse after rounding
+    out.push(lon, lat);
+  }
+  return out;
+}
+const validRing = (r) => r.length >= 8;   // at least 3 distinct points + closing point
+
+/** GeoJSON Polygon/MultiPolygon geometry -> polygons; conv converts source coordinates (null = already lon/lat) */
+export function geojsonPolygons(geom, conv = null, decimals = 6) {
+  if (!geom) return [];
+  const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? geom.coordinates : [];
+  const out = [];
+  for (const poly of polys) {
+    const rings = [];
+    for (const [i, ring] of (poly ?? []).entries()) {
+      const flat = [];
+      for (const c of ring) flat.push(+c[0], +c[1]);
+      const r = convertRing(flat, conv, decimals);
+      if (validRing(r)) rings.push(r); else if (i === 0) break;
+    }
+    if (rings.length) out.push(rings);
+  }
+  return out;
+}
+
+/** WKT POLYGON / MULTIPOLYGON -> polygons */
+export function wktPolygons(wkt, conv = null, decimals = 6) {
+  const s = String(wkt ?? '').trim();
+  const m = /^(MULTIPOLYGON|POLYGON)\s*(?:Z\s*)?\(/i.exec(s);
+  if (!m) return [];
+  const body = s.slice(m[0].length - 1);
+  const polyTexts = m[1].toUpperCase() === 'POLYGON' ? [body] : (body.match(/\(\([^()]*\)(?:\s*,\s*\([^()]*\))*\)/g) ?? []);
+  const out = [];
+  for (const pt of polyTexts) {
+    const rings = [];
+    for (const [i, rt] of (pt.match(/\([^()]+\)/g) ?? []).entries()) {
+      const flat = [];
+      for (const pair of rt.slice(1, -1).split(',')) { const c = pair.trim().split(/\s+/); flat.push(+c[0], +c[1]); }
+      const r = convertRing(flat, conv, decimals);
+      if (validRing(r)) rings.push(r); else if (i === 0) break;
+    }
+    if (rings.length) out.push(rings);
+  }
+  return out;
+}
+
+/** WKT POINT -> [x, y] or null */
+export function wktPoint(wkt) {
+  const m = /^POINT\s*(?:Z\s*)?\(\s*(-?[\d.]+)\s+(-?[\d.]+)/i.exec(String(wkt ?? '').trim());
+  return m ? [+m[1], +m[2]] : null;
+}
+
+const local = (name) => { const k = name.indexOf(':'); return k >= 0 ? name.slice(k + 1) : name; };
+function collect(node, names, out = []) {
+  for (const c of node.children) { if (names.has(local(c.name))) out.push(c); else collect(c, names, out); }
+  return out;
+}
+const POS_NAMES = new Set(['posList', 'pos', 'coordinates']);
+/** coordinates of one GML ring (LinearRing or Ring built from curve segments) as flat [x, y, …] */
+function gmlRingCoords(ringNode, dimHint) {
+  const flat = [];
+  for (const p of collect(ringNode, POS_NAMES)) {
+    const name = local(p.name);
+    const txt = p.text.trim();
+    if (!txt) continue;
+    let nums, dim;
+    if (name === 'coordinates') {     // GML 2 / 3.1: "x,y x,y" (tuple separator blank, coordinate separator comma)
+      nums = []; dim = 2;
+      for (const tup of txt.split(/\s+/)) { const c = tup.split(','); nums.push(+c[0], +c[1]); }
+    } else {
+      nums = txt.split(/\s+/).map(Number);
+      dim = Number(p.attrs.srsDimension) || dimHint || 2;
+    }
+    for (let i = 0; i + dim - 1 < nums.length; i += dim) {
+      const x = nums[i], y = nums[i + 1], k = flat.length;
+      if (k >= 2 && flat[k - 2] === x && flat[k - 1] === y) continue;   // shared end/start point of consecutive segments
+      flat.push(x, y);
+    }
+  }
+  return flat;
+}
+const POLY_NAMES = new Set(['Polygon', 'PolygonPatch']);
+/**
+ * All polygons below a parsed GML node (gml:Polygon, gml:MultiSurface, gml:Surface/PolygonPatch, rings from curve members).
+ * conv = (x, y) => [lon, lat]; the axis order of the document is taken as given (EPSG:25832: easting, northing).
+ */
+export function gmlPolygons(node, conv = null, decimals = 6) {
+  const out = [];
+  if (!node) return out;
+  const start = POLY_NAMES.has(local(node.name)) ? [node] : collect(node, POLY_NAMES);
+  for (const poly of start) {
+    const dim = Number(poly.attrs.srsDimension) || Number(node.attrs?.srsDimension) || 0;
+    const rings = [];
+    const ext = poly.children.find((c) => local(c.name) === 'exterior' || local(c.name) === 'outerBoundaryIs');
+    if (!ext) continue;
+    const outer = convertRing(gmlRingCoords(ext, dim), conv, decimals);
+    if (!validRing(outer)) continue;
+    rings.push(outer);
+    for (const c of poly.children) {
+      if (local(c.name) !== 'interior' && local(c.name) !== 'innerBoundaryIs') continue;
+      const hole = convertRing(gmlRingCoords(c, dim), conv, decimals);
+      if (validRing(hole)) rings.push(hole);
+    }
+    out.push(rings);
+  }
+  return out;
+}
+
+/** signed area of a flat lon/lat ring in m² (equirectangular approximation around the ring; fine for buildings and zones) */
+export function ringAreaM2(ring) {
+  if (ring.length < 6) return 0;
+  const lat0 = ring[1] * RAD, kx = 111320 * Math.cos(lat0), ky = 110574;
+  let a = 0;
+  for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) a += (ring[j] * kx) * (ring[i + 1] * ky) - (ring[i] * kx) * (ring[j + 1] * ky);
+  return a / 2;
+}
+/** area of polygons (outer rings minus holes) in m² */
+export function polygonsAreaM2(polygons) {
+  let a = 0;
+  for (const rings of polygons) rings.forEach((r, i) => { a += (i === 0 ? 1 : -1) * Math.abs(ringAreaM2(r)); });
+  return a;
+}
+/** [w, s, e, n] of polygons */
+export function polygonsBBox(polygons) {
+  let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity;
+  for (const rings of polygons) { const r = rings[0]; for (let i = 0; i < r.length; i += 2) { if (r[i] < w) w = r[i]; if (r[i] > e) e = r[i]; if (r[i + 1] < s) s = r[i + 1]; if (r[i + 1] > n) n = r[i + 1]; } }
+  return [w, s, e, n];
+}
+/** representative point: centre of the bounding box of the largest outer ring */
+export function polygonsCenter(polygons, decimals = 6) {
+  let best = null, bestA = -1;
+  for (const rings of polygons) { const a = Math.abs(ringAreaM2(rings[0])); if (a > bestA) { bestA = a; best = rings; } }
+  if (!best) return null;
+  const [w, s, e, n] = polygonsBBox([best]);
+  return [rnd((w + e) / 2, decimals), rnd((s + n) / 2, decimals)];
+}
+function inRing(ring, lon, lat) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) {
+    const xi = ring[i], yi = ring[i + 1], xj = ring[j], yj = ring[j + 1];
+    if ((yi > lat) !== (yj > lat) && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+/** point-in-polygon test for the ATLAS polygon form (holes respected) */
+export function pointInPolygons(polygons, lon, lat) {
+  for (const rings of polygons) {
+    if (!inRing(rings[0], lon, lat)) continue;
+    let hole = false;
+    for (let i = 1; i < rings.length; i++) if (inRing(rings[i], lon, lat)) { hole = true; break; }
+    if (!hole) return true;
+  }
+  return false;
+}
+/** number of vertices (for size accounting) */
+export const polygonsVertexCount = (polygons) => polygons.reduce((n, rings) => n + rings.reduce((m, r) => m + r.length / 2, 0), 0);

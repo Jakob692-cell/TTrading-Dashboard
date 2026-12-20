@@ -44,6 +44,8 @@ export class LayerManager {
     for (const l of [...CLIENT_LAYERS, ...(remote?.layers ?? [])]) {
       if (l.kind === 'custom' ? !CUSTOM[l.custom ?? ''] : !KIND[l.kind]) { console.warn(`[layers] ${l.id}: no renderer for ${l.kind}/${l.custom ?? ''} – hidden`); continue; }
       if (this.specs.has(l.id)) continue;
+      // image sequences name their frame list in style.frames: load it like any other dataset (status, refresh, errors)
+      if (!l.dataset && typeof l.style?.frames === 'string') l.dataset = l.style.frames;
       this.specs.set(l.id, l); all.push(l);
     }
     const st = useStore.getState();
@@ -210,10 +212,17 @@ export class LayerManager {
     }
     return [...out];
   }
+  /** select the i-th feature of an active layer (used by lists, tours and tests) */
+  selectIndex(layerId: string, i: number): boolean {
+    const hit = this.resolve({ id: { L: layerId, i } });
+    if (!hit) return false;
+    useStore.getState().select({ kind: 'feature', layerId: hit.layerId, feature: hit.feature, meta: hit.meta ?? undefined });
+    return true;
+  }
   reloadAll() { for (const id of this.active.keys()) this.load(id); }
   destroy() { for (const u of this.unsub) u(); document.removeEventListener('visibilitychange', this.onVisible); for (const id of [...this.active.keys()]) this.deactivate(id); }
 }
 
 let _mgr: LayerManager | null = null;
-export const setManager = (m: LayerManager | null) => { _mgr = m; };
+export const setManager = (m: LayerManager | null) => { _mgr = m; (window as any).__atlasManager = m; };
 export const manager = () => _mgr;

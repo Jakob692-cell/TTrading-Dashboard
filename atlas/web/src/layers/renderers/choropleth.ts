@@ -69,7 +69,7 @@ export class ChoroplethRenderer implements Renderer {
   private d: IndicatorData | null = null; private meta: Meta | null = null; private dead = false;
   private values = new Map<string, { v: number; y: number }>(); private rank = new Map<string, number>();
   private shownYear: number | null = null; private kind: 'measured' | 'estimated' | 'forecast' = 'measured';
-  constructor(private c: RCtx) { countrySurface.owner = c.spec.id; }
+  constructor(private c: RCtx) { countrySurface.owner = c.spec.id; c.eng.setAnalytic(true); }
   setData(data: any, meta: Meta | null) { this.d = data; this.meta = meta; this.paint(); }
   apply() { this.paint(); }
   setTime() { this.paint(); }
@@ -131,7 +131,7 @@ export class ChoroplethRenderer implements Renderer {
       shown: colors.size, legend,
       status: this.kind === 'forecast' ? 'FORECAST' : this.kind === 'estimated' ? 'ESTIMATED' : this.meta?.status,
       dataTime: this.shownYear ? Date.UTC(this.shownYear, 11, 31) : undefined,
-      note: selY !== null ? `Jahr ${yr}` : `Letzter verfügbarer Wert je Land (${yr})`,
+      note: `${selY !== null ? `Jahr ${yr}` : `Letzter verfügbarer Wert je Land (${yr})`} · ${colors.size} Länder · ohne Wert: nicht eingefärbt · Tag-/Nachtschattierung ausgesetzt`,
     });
   }
   resolve(id: PickId): Feature | null {
@@ -148,5 +148,5 @@ export class ChoroplethRenderer implements Renderer {
       provider: d?.provider?.name ?? null, url: d?.provider?.url ?? undefined,
     };
   }
-  destroy() { this.dead = true; if (countrySurface.owner === this.c.spec.id) { countrySurface.owner = null; countrySurface.paint(null); } }
+  destroy() { if (!this.dead) this.c.eng.setAnalytic(false); this.dead = true; if (countrySurface.owner === this.c.spec.id) { countrySurface.owner = null; countrySurface.paint(null); } }
 }
