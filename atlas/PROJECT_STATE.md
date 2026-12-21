@@ -1,6 +1,6 @@
 # PROJECT_STATE — Wo ATLAS steht
 
-Stand: **21.12.2026, ca. 16:30 Uhr UTC** · Zweig `claude/admiring-shannon-mvylsd` · letzter Stand siehe `git log -1`.
+Stand: **21.12.2026, ca. 17:25 Uhr UTC** · Zweig `claude/admiring-shannon-mvylsd` · letzter Stand siehe `git log -1`.
 Dieses Dokument ist der Einstieg für jede neue Sitzung. Danach `NEXT_STEPS.md`, dann `ARCHITECTURE.md`.
 
 ## Starten
@@ -10,7 +10,7 @@ Dieses Dokument ist der Einstieg für jede neue Sitzung. Danach `NEXT_STEPS.md`,
 | Entwicklung | `NODE_USE_ENV_PROXY=1 node server/index.mjs --port 8484` (Variable nur in der Cloud-Umgebung nötig), dann http://localhost:8484/ |
 | Client mit Neuladen | `npm run dev` (Vite, Port 5173, leitet `/api` an 8484 weiter) |
 | Bauen | `npm run typecheck` · `npm run build` (schreibt `dist/`, wird eingecheckt) |
-| Tests | `npm test` (Server-Unit-Tests) · `node tests/e2e/smoke.mjs` (alle Ebenen im Browser) · `node tests/e2e/intel.mjs` (Recherche-Modul) · `node tests/e2e/orion.mjs` (ORION) · `node tests/e2e/live.mjs` (Live Mode) · `node tests/e2e/tools.mjs` (Messen, Tour/Orbit, Zeitvergleich, Einstellungen) · `briefing.mjs`, `capture.mjs`, `userfiles.mjs`, `workspaces.mjs`, `watchlist.mjs`, `report.mjs`, `timeref.mjs`, `cams.mjs` (Tagesbriefing, Bild/Video, eigene Dateien, Arbeitsbereiche/Export, Beobachtungsliste, Länderbericht/Zwischenspeicher, Zeitbezug, Live-Kameras) |
+| Tests | `npm test` (Server-Unit-Tests) · `node tests/e2e/smoke.mjs` (alle Ebenen im Browser) · `node tests/e2e/intel.mjs` (Recherche-Modul) · `node tests/e2e/orion.mjs` (ORION) · `node tests/e2e/live.mjs` (Live Mode) · `node tests/e2e/tools.mjs` (Messen, Tour/Orbit, Zeitvergleich, Einstellungen) · `briefing.mjs`, `capture.mjs`, `userfiles.mjs`, `workspaces.mjs`, `watchlist.mjs`, `report.mjs`, `timeref.mjs`, `cams.mjs`, `docs.mjs` (Tagesbriefing, Bild/Video, eigene Dateien, Arbeitsbereiche/Export, Beobachtungsliste, Länderbericht/Zwischenspeicher, Zeitbezug, Live-Kameras, Dokumentenanalyse) |
 | Einzelprüfungen | `node scripts/try.mjs <datensatz> [k=v]` · `--layers` · `node scripts/try-osint.mjs <konnektor> search "<q>"` · `node scripts/try-events.mjs [detektor]` |
 
 Daten und Einstellungen liegen in `var/` (nicht eingecheckt): SQLite-Datenbank mit Cache, Quellenzustand, Recherche-Daten,
@@ -23,8 +23,9 @@ Ereignissen und Einstellungen. Optionale Zugangsdaten/Kontakte: Fenster „Einst
   Bildschirmfoto.
 - **Ebenen:** 289 Ebenen-Spezifikationen in 17 Kategorien (inkl. „Auffälligkeiten" und „Live-Kameras"), 48 Quellmodule, 117 Datensätze.
   Jede Ebene mit Status (LIVE … NICHT VERFÜGBAR), Datenstand, Quelle, Lizenz; Ausfälle werden angezeigt,
-  Cache-Kopien gekennzeichnet. Letzter Volltest (21.12.2026, 16 Uhr UTC): 161 von 165 getesteten Ebenen OK; die 4 Fehler sind
-  Quellen, die aus der Cloud-Umgebung gesperrt oder gedrosselt sind (siehe `BUGS.md`).
+  Cache-Kopien gekennzeichnet. Letzter Volltest (21.12.2026, 17:22 UTC): 159 von 165 getesteten Ebenen OK; 4 Fehler sind
+  Quellen, die aus der Cloud-Umgebung gesperrt oder gedrosselt sind (siehe `BUGS.md`), 2 waren einzelne NASA-GIBS-Kacheln
+  ohne CORS-Kopfzeile, die bei der Nachprüfung wieder normal kamen.
 - **Bildebenen:** 56 NASA-GIBS-Produkte (inkl. geostationärer 10-Minuten-Bilder mit Rückfall auf vollständige
   Zeitschritte), 34 weitere Basis-/Fachkarten (u. a. Hamburg/Schleswig-Holstein-Luftbilder, Bodenrichtwerte, Denkmäler).
 - **Live-Kameras (neu):** vier Ebenen mit über 5 000 Kameras von Behörden – Singapur (LTA über data.gov.sg, derzeit
@@ -46,6 +47,14 @@ Ereignissen und Einstellungen. Optionale Zugangsdaten/Kontakte: Fenster „Einst
   Belegfilter, Stichtag, Pfadsuche, PNG), Projekte mit Notizen/Quellen/Ansichten, Bericht zum Drucken/als PDF,
   Beobachtungsliste mit Änderungserkennung (alter/neuer Wert + Quelle), Kandidaten-Zusammenführung nur manuell,
   Stecknadeln auf dem Globus. Datenschutzregeln aus `docs/dev/OSINT_SPEC.md` §1.
+- **Dokumentenanalyse (neu, Vorgabe B §7/§8):** Recherche-Fenster, Reiter „Dokumente“. Veröffentlichte Dokumente als
+  Datei oder per Adresse (nur öffentliche Adressen) – PDF, HTML, CSV, XML, JSON, Text. PDF-Text mit Zeichenpositionen
+  (pdf.js) und Texterkennung für gescannte Seiten (tesseract.js, Deutsch/Englisch) laufen im Browser; Volltextsuche;
+  Unternehmen, berufliche Funktionen, Kennzahlen (in Tabellen mit Zeilenbeschriftung und Spaltenkopf), Datums- und
+  Zeitraumangaben – jede mit Fundstelle, die sich im Text und auf der gezeichneten Originalseite markiert öffnet;
+  Tabellen mit CSV-Export samt Herkunft; Überblick nur aus wörtlichen Sätzen; Vergleich zweier Dokumente; Fundstellen
+  als Projekt-Notizen. Geprüft mit zwei Bundestagsdrucksachen und einem daraus erzeugten Bild-PDF (Texterkennung fand
+  alle Wörter der Textebene wieder, die Tabelle mit denselben Beträgen und Spaltenköpfen wie in der Textebene).
 - **Oberfläche:** drei Designrichtungen (Orbital = Standard, Terminal, Observatory; Bewertung in
   `docs/DESIGN_REVIEW.md`), verschieb-/einklappbare Fenster, Befehlspalette (Strg+K), Deutsch/Englisch,
   Zeitleiste mit Abspielen, Ticker, Inspektor mit Herkunftsangabe. An der Zeitleiste zeigt „Zeitbezug“ für jede
@@ -79,8 +88,8 @@ Ereignissen und Einstellungen. Optionale Zugangsdaten/Kontakte: Fenster „Einst
   als PDF; Einstellungen → „Zwischenspeicher“ zeigt die Offline-Kopien je Datensatz und löscht sie auf Wunsch.
 
 ## Nicht gebaut (Details und Reihenfolge in `NEXT_STEPS.md`)
-Wind-Animation, Document Intelligence
-(OCR/PDF), eigene Dashboards, wirtschaftliche Szenarien.
+Wind-Animation, eigene Dashboards, wirtschaftliche Szenarien; in der Dokumentenanalyse: Office-Formate (DOCX/XLSX),
+Tabellen über Seitengrenzen, Kennzahlen in Tabellen ohne Einheit in der Zelle.
 
 ## Umgebungsbedingte Grenzen (Cloud-Container, nicht ATLAS)
 OpenSky (Zeitüberschreitung), Open-Meteo (HTTP 429), overpass-api.de und photon.komoot.io (Verbindungsabbruch),

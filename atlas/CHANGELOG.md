@@ -1,6 +1,46 @@
 # CHANGELOG
 
 ## 2026-12-21 (Sitzung 4)
+- **Dokumentenanalyse (Document Intelligence, Vorgabe B §7/§8)** – neuer Reiter „Dokumente“ im Recherche-Fenster
+  (auch Befehlspalette „Dokumente analysieren“; `server/api/docs.mjs`, `server/osint/docintel.mjs`,
+  `web/src/intel/Docs.tsx`, `web/src/intel/docproc.ts`). Veröffentlichte Dokumente als Datei (Knopf oder Ziehen in den
+  Reiter) oder per Adresse; PDF, HTML, CSV, XML, JSON und Text. Das Format wird an den Bytes erkannt, nicht am
+  Dateinamen; das Original bleibt unverändert unter seiner SHA-256 gespeichert (gleicher Inhalt = dasselbe Dokument).
+- PDF wird im Browser gelesen: Textebene mit Zeilen- und Zeichenpositionen (pdf.js 6.5); Seiten mit weniger als 25
+  Zeichen Text per Texterkennung (tesseract.js 7, Deutsch/Englisch, höchstens 60 Seiten je Durchgang, Fortschritt je
+  Seite, abbrechbar). Die Sprachdaten (tessdata_fast) lädt der lokale Server beim ersten Einsatz einmalig. Das
+  PDF-Autorenfeld wird nicht übernommen (kann private Personen nennen).
+- Auswertung nach festen Regeln, jede Angabe mit Seite und Zeichenbereich: Unternehmen (an der Rechtsform), berufliche
+  Funktionen, Kennzahlen (Betrag, Prozent, Personen; Einheit, Größenordnung, Zeitraum, Veränderung), Datums- und
+  Zeitraumangaben, Kernsätze (wörtlich, nach dem Gewicht der Begriffe). „Einstufung“ beschreibt die Regel, keine
+  Wahrscheinlichkeit. Tabellen: in PDF aus der Anordnung der Seite – Zeilen nach der Höhe auf der Seite (viele PDF
+  speichern Tabellen Zelle für Zelle), mehrzeilige Zellen und Köpfe zusammengeführt, Spalten nach Überlappung –, dazu
+  HTML-Tabellen, CSV, Datensätze aus JSON und XML (Attribute als Werte, z. B. EZB-Referenzkurse). Kennzahlen in einer
+  Tabellenzelle tragen Zeilenbeschriftung und Spaltenkopf wörtlich aus dem Dokument und den Zeitraum aus dem
+  Spaltenkopf. Auch in gescannten Seiten: Steht eine Zeile einer zweizeiligen Bezeichnung allein (so liefert die
+  Texterkennung sie), gehört sie zur nächstgelegenen Tabellenzeile; eine Notiz direkt unter der Tabelle nicht.
+- Kennzahlen: Ein von der Texterkennung als „$“ gelesenes „§“ ergibt keinen Dollar-Betrag mehr („$ 11 Absatz 1“,
+  „$ 35a“, „$ 11 AbgG“); Kurzformen wie „$35m“ gelten nur in englischen Texten; „Billion(en)“ im Deutschen ist 10¹²,
+  „billion“ im Englischen 10⁹; „euros“/„dollars“ werden erkannt.
+- Ansichten: Überblick (Kernsätze, Kennzahlen, Unternehmen, Funktionen, Zeitbezug), Angaben (Filter nach Art und Text,
+  Klick öffnet die Fundstelle), Tabellen (CSV-Export mit Dokument, Fundstelle, Quelle, Abrufzeit und Erkennungsart in
+  jeder Zeile), Seiten (Text mit markierter Fundstelle; „Originalseite“ zeichnet die PDF-Seite daneben und hebt die
+  Stelle hervor, auch auf gescannten Seiten; „Volle Breite“), Vergleich zweier Dokumente (Absätze mit Änderungen,
+  Kennzahlen mit gleicher Bezeichnung und gleichem Zeitraum, Unternehmen, Funktionen – gleicher Wortlaut belegt nicht
+  dieselbe Person), Volltextsuche über alle Dokumente.
+- Projekte: Dokument „Zum Projekt“, jede Angabe als zitierte Fundstelle (Wortlaut mit Satz, Fundstelle, Quelle) ins
+  zuletzt gewählte Projekt; „Fundstelle öffnen“ springt aus dem Projekt an die Stelle; der Projektbericht listet die
+  Dokumente. Löschen entfernt Dokument, Originaldatei (wenn kein anderes Dokument sie nutzt) und Projektverweise.
+- Sicherheit: Abruf nur öffentlicher Adressen (nicht dieser Rechner, private Netze, Link-local/Metadaten, auch nicht
+  nach Namensauflösung); Weiterleitungen werden einzeln verfolgt und jedes Ziel geprüft (`fetchUp` kann dafür
+  `redirect: 'manual'`); Originale nur als Anhang mit `Content-Security-Policy: sandbox`.
+- Datenbank-Migration 8 (Zeilenpositionen und Erkennungsgüte je Seite, Tabelle `doc_table`). `scripts/copy-vendor.mjs`
+  legt Worker, WebAssembly-Kerne, CMaps und Schriften von pdf.js und tesseract.js nach `web/public/vendor` (beim Bauen
+  nach `dist/vendor`, 12 MB) – nichts wird von einem CDN geladen.
+- Tests: `tests/server/docintel.test.mjs` (13, darunter die Tabelle der Drucksache 20/6815, wie die Texterkennung sie
+  las), `tests/server/docs.test.mjs` (8, u. a. Formaterkennung, EZB-XML,
+  Adress- und Weiterleitungsprüfung), Browsertest `tests/e2e/docs.mjs` mit zwei Bundestagsdrucksachen (20/6815,
+  20/11298), einem daraus erzeugten Bild-PDF für die Texterkennung und Dateien des USGS und der EZB.
 - **Live-Kameras von Behörden** (neue Kategorie „O · Live-Kameras (Behörden)“; `server/sources/cams.mjs`,
   `server/api/cams.mjs`, `web/src/features/Cams.tsx`). Vier Ebenen mit zusammen über 5 000 Kameras:
   Verkehrskameras Singapur (Land Transport Authority über data.gov.sg; die Schnittstelle liefert derzeit nur 8

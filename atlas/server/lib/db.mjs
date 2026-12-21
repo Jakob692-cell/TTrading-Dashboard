@@ -206,6 +206,21 @@ const MIGRATIONS = [
     PRIMARY KEY (entity_id, url)
   ) WITHOUT ROWID;
   `,
+  // 8 — document intelligence: page layout (line boxes for highlights), OCR confidence, extracted tables
+  `
+  ALTER TABLE doc_page ADD COLUMN layout TEXT;
+  ALTER TABLE doc_page ADD COLUMN conf REAL;
+  CREATE TABLE doc_table (
+    id INTEGER PRIMARY KEY,
+    doc_id TEXT NOT NULL REFERENCES doc(id) ON DELETE CASCADE,
+    page INTEGER NOT NULL,
+    start INTEGER, end INTEGER,
+    header TEXT,
+    rows TEXT NOT NULL,
+    method TEXT NOT NULL
+  );
+  CREATE INDEX doc_table_doc ON doc_table(doc_id);
+  `,
 ];
 
 export function openDb(dataDir) {

@@ -8,6 +8,7 @@ import { useStore, useT, tr } from '../app/store';
 import { engineOrNull } from '../globe/engine';
 import { Win } from '../ui/Win';
 import { Graph } from './Graph';
+import { DocsTab, useDocs } from './Docs';
 import { openReport } from './report';
 import { ensurePins } from './pins';
 import { useIntel, type Brief, type Connector, type Dossier, type Fact, type Hit, type Rel, type Tab } from './state';
@@ -41,15 +42,16 @@ export function IntelWin() {
   const tab = useIntel((s) => s.tab), error = useIntel((s) => s.error), stats = useIntel((s) => s.stats), dossier = useIntel((s) => s.dossier);
   const open = useStore((s) => s.wins.workspace?.open);
   useEffect(() => { if (open) { useIntel.getState().init(); ensurePins(engineOrNull()); } }, [open]);
-  const tabs: [Tab, string][] = [['search', t('Suche', 'Search')], ['dossier', t('Dossier', 'Dossier')], ['graph', t('Beziehungen', 'Relations')], ['project', t('Projekte', 'Projects')], ['changes', t('Änderungen', 'Changes')], ['sources', t('Quellen', 'Sources')]];
+  const tabs: [Tab, string][] = [['search', t('Suche', 'Search')], ['dossier', t('Dossier', 'Dossier')], ['graph', t('Beziehungen', 'Relations')], ['docs', t('Dokumente', 'Documents')], ['project', t('Projekte', 'Projects')], ['changes', t('Änderungen', 'Changes')], ['sources', t('Quellen', 'Sources')]];
   return (
     <Win id="workspace" title={t('Recherche', 'Research')} count={stats?.entities ? stats.entities : undefined} minW={560} minH={380} className="fill">
       <div className="win-tabs">{tabs.map(([id, label]) => <button key={id} className={tab === id ? 'on' : ''} onClick={() => { useIntel.getState().set({ tab: id }); if (id === 'graph' && !useIntel.getState().graph && dossier) useIntel.getState().loadGraph([dossier.entity.id]); }}>{label}</button>)}</div>
       {error && <div className="err" style={{ margin: 8 }}>{error}</div>}
-      <div style={{ flex: 1, minHeight: 0, overflow: tab === 'graph' ? 'hidden' : 'auto', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ flex: 1, minHeight: 0, overflow: tab === 'graph' || tab === 'docs' ? 'hidden' : 'auto', display: 'flex', flexDirection: 'column' }}>
         {tab === 'search' && <SearchTab />}
         {tab === 'dossier' && <DossierTab />}
         {tab === 'graph' && <Graph />}
+        {tab === 'docs' && <DocsTab />}
         {tab === 'project' && <ProjectTab />}
         {tab === 'changes' && <ChangesTab />}
         {tab === 'sources' && <SourcesTab />}
@@ -376,7 +378,7 @@ function AddToProject({ entity }: { entity: Brief }) {
 }
 
 // ---- projects ------------------------------------------------------------------------------------------------------
-interface PItem { id: string; kind: string; ref: string | null; title: string; body: string | null; data: any; createdAt: number; entity?: Brief | null }
+interface PItem { id: string; kind: string; ref: string | null; title: string; body: string | null; data: any; createdAt: number; entity?: Brief | null; doc?: { id: string; title: string; kind: string; url: string | null; pages: number | null } | null }
 interface Project { id: string; name: string; descr: string | null; createdAt: number; updatedAt: number; items: PItem[] }
 function ProjectTab() {
   const t = useT();
@@ -402,7 +404,7 @@ function ProjectTab() {
           <input className="inp grow" style={{ height: 24 }} placeholder={t('Neues Projekt …', 'New project …')} value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && create()} />
           <button className="btn sm icon" onClick={create} title={t('Projekt anlegen', 'Create project')}><Plus size={12} /></button>
         </div>
-        {list.length === 0 && <div className="empty">{t('Ein Projekt sammelt Einträge, Notizen, Quellen, Kartenansichten und Graphen zu einer Recherche.', 'A project collects entries, notes, sources, map views and graphs of one investigation.')}</div>}
+        {list.length === 0 && <div className="empty">{t('Ein Projekt sammelt Einträge, Dokumente, Fundstellen, Notizen, Quellen, Kartenansichten und Graphen zu einer Recherche.', 'A project collects entries, documents, locations, notes, sources, map views and graphs of one investigation.')}</div>}
         {list.map((x) => (
           <div key={x.id} className="evt" style={{ background: x.id === pid ? 'var(--accent-bg)' : undefined }} onClick={() => I.set({ projectId: x.id })}>
             <div className="grow" style={{ minWidth: 0 }}><div className="ti ell">{x.name}</div><div className="me">{x.items} {t('Elemente', 'items')} · {day(x.updatedAt)}</div></div>
@@ -436,10 +438,20 @@ function ProjectTab() {
               ))}
               {by('entity').filter((i) => i.entity).length > 1 && <button className="btn sm" style={{ marginTop: 5 }} onClick={() => { I.set({ tab: 'graph' }); I.loadGraph(by('entity').filter((i) => i.entity).map((i) => i.ref!)); }}><Share2 size={11} />{t('Gemeinsame Beziehungen zeigen', 'Show shared relations')}</button>}
             </PSection>
-            <PSection title={t('Notizen', 'Notes')} n={by('note').length}>
+            <PSection title={t('Dokumente', 'Documents')} n={by('document').length} empty={t('Im Reiter „Dokumente" über „Zum Projekt" wählen.', 'Choose "To project" in the "Documents" tab.')}>
+              {by('document').map((it) => (
+                <div key={it.id} className="row" style={{ padding: '3px 0', fontSize: 12 }}>
+                  <FileText size={11} className="dim" />
+                  <a className="ell grow" style={{ cursor: it.doc ? 'pointer' : 'default', color: 'var(--text)' }} onClick={() => { if (it.doc) { I.set({ tab: 'docs' }); void useDocs.getState().open(it.doc.id); } }}>{it.doc?.title ?? it.title}</a>
+                  {it.doc ? <span className="mono dim" style={{ fontSize: 10.5 }}>{it.doc.kind.toUpperCase()}{it.doc.pages ? ` · ${it.doc.pages}` : ''}</span> : <span className="dim2" style={{ fontSize: 10.5 }}>{t('nicht mehr vorhanden', 'no longer present')}</span>}
+                  <button className="btn ghost icon sm" onClick={() => delItem(it)}><X size={10} /></button>
+                </div>
+              ))}
+            </PSection>
+            <PSection title={t('Notizen und Fundstellen', 'Notes and locations')} n={by('note').length}>
               {by('note').map((it) => (
                 <div key={it.id} style={{ padding: '4px 0', borderBottom: '1px solid var(--line)' }}>
-                  <div className="row"><b className="ell grow" style={{ fontWeight: 500 }}>{it.title}</b><span className="mono dim" style={{ fontSize: 10.5 }}>{day(it.createdAt)}</span><button className="btn ghost icon sm" onClick={() => delItem(it)}><X size={10} /></button></div>
+                  <div className="row"><b className="ell grow" style={{ fontWeight: 500 }}>{it.title}</b>{typeof it.data?.doc === 'string' && <a className="acc" style={{ cursor: 'pointer', fontSize: 11, whiteSpace: 'nowrap' }} onClick={() => { I.set({ tab: 'docs' }); void useDocs.getState().open(it.data.doc, { page: it.data.page, start: it.data.start, end: it.data.end }); }}>{t('Fundstelle öffnen', 'Open location')}</a>}<span className="mono dim" style={{ fontSize: 10.5 }}>{day(it.createdAt)}</span><button className="btn ghost icon sm" onClick={() => delItem(it)}><X size={10} /></button></div>
                   {it.body && <div className="dim" style={{ whiteSpace: 'pre-wrap', lineHeight: 1.45, marginTop: 2 }}>{it.body}</div>}
                 </div>
               ))}

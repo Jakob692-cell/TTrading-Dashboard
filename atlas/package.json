@@ -10,8 +10,8 @@
   "scripts": {
     "start": "node server/index.mjs --open",
     "serve": "node server/index.mjs",
-    "dev": "node scripts/copy-cesium.mjs && vite",
-    "build": "node scripts/copy-cesium.mjs && vite build",
+    "dev": "node scripts/copy-cesium.mjs && node scripts/copy-vendor.mjs && vite",
+    "build": "node scripts/copy-cesium.mjs && node scripts/copy-vendor.mjs && vite build",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "node --test \"tests/server/*.test.mjs\"",
     "test:e2e": "node tests/e2e/smoke.mjs",
@@ -44,9 +44,11 @@
     "h3-js": "^4.5.0",
     "hls.js": "^1.7.5",
     "lucide-react": "^1.94.0",
+    "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "satellite.js": "^7.2.0",
+    "tesseract.js": "^7.0.0",
     "topojson-client": "^3.1.0",
     "world-atlas": "^2.0.2",
     "zustand": "^5.1.0"

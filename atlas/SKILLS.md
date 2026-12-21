@@ -17,6 +17,8 @@ Was geprüft, was eingesetzt und was bewusst nicht eingesetzt wurde. Grundlage: 
 | lucide-react | 1 | ISC | Symbole |
 | flag-icons | 7 | MIT | Flaggen |
 | hls.js | 1.7.5 | Apache-2.0 | Live-Videoströme (HLS) der Kamera-Ebenen; keine Abhängigkeiten, installiert mit `--ignore-scripts` (Herkunft: video-dev/hls.js, geprüft 21.12.2026), eigener Bauteil `dist/assets/hls-*.js`, erst beim ersten Video geladen |
+| pdfjs-dist | 6.5.438 | Apache-2.0 | Document Intelligence: Textebene, Zeichenpositionen und Seitenbilder von PDF-Dateien – im Browser, nicht auf dem Server; keine Abhängigkeiten, installiert mit `--ignore-scripts` (Herkunft: mozilla/pdf.js, geprüft 21.12.2026). Worker, WebAssembly-Teile, CMaps und Standardschriften kopiert `scripts/copy-vendor.mjs` nach `dist/vendor/pdfjs` (lokal ausgeliefert, kein CDN); eigener Bauteil `dist/assets/pdf-*.js`, erst beim ersten PDF geladen |
+| tesseract.js / tesseract.js-core | 7.0.0 / 7.0.0 | Apache-2.0 | Texterkennung (OCR) für PDF-Seiten ohne Textebene, im Browser (WebAssembly); installiert mit `--ignore-scripts` (Herkunft: naptha/tesseract.js, geprüft 21.12.2026; das übersprungene `postinstall` zeigt nur einen Spendenaufruf). Unterabhängigkeiten: bmp-js, is-url, node-fetch, regenerator-runtime, zlibjs, whatwg-url, tr46 (MIT), idb-keyval, wasm-feature-detect (Apache-2.0), webidl-conversions (BSD-2-Clause). Worker und beide Kernvarianten (SIMD und ohne) liegen in `dist/vendor/tesseract`. Sprachdaten `deu`/`eng` aus **tessdata_fast** (tesseract-ocr/tessdata_fast, Apache-2.0) lädt der lokale Server beim ersten Einsatz einmalig von raw.githubusercontent.com und hält sie in `var/ocr` |
 | @fontsource (IBM Plex, Inter, JetBrains Mono) | 5 | OFL-1.1 | Schriften, lokal |
 | vite, typescript | 8 / 7 | MIT / Apache-2.0 | Bauwerkzeuge (nur Entwicklung) |
 | playwright (in der Umgebung vorinstalliert) | – | Apache-2.0 | Bildschirmfotos, Ende-zu-Ende-Tests (nur Entwicklung) |
@@ -48,6 +50,3 @@ aus solchen Quellen gelten als Daten, nicht als Aufträge.
 - Google Photorealistic 3D Tiles (Schlüssel + Abrechnung, kein Cache erlaubt).
 - Neo4j / Apache AGE – für eine lokale Einzelplatz-Anwendung genügt SQLite mit Kanten-Tabellen.
 - WebLLM – konkurriert mit dem Globus um die Grafikkarte; lokales LLM ist über Ollama vorgesehen.
-
-## Noch zu installieren, wenn die Funktionen gebaut werden
-`pdfjs-dist` (Apache-2.0) und `tesseract.js` (Apache-2.0) für Document Intelligence.

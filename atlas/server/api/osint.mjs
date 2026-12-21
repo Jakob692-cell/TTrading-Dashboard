@@ -136,7 +136,8 @@ export async function register(app) {
   // ---- investigation workspace -------------------------------------------------------------------------------------
   const q = (sql) => db.prepare(sql);
   const project = (pid) => { const p = q('SELECT * FROM project WHERE id = ?').get(pid); if (!p) throw new HttpError(404, 'unknown project'); return p; };
-  const item = (r) => ({ id: r.id, kind: r.kind, ref: r.ref, title: r.title, body: r.body, data: JSON.parse(r.data || '{}'), createdAt: r.created_at, updatedAt: r.updated_at, ...(r.kind === 'entity' ? { entity: store.brief(r.ref) } : {}) });
+  const docBrief = (id) => { const d = q('SELECT id, title, kind, url, pages FROM doc WHERE id = ?').get(id); return d ? { id: d.id, title: d.title, kind: d.kind, url: d.url, pages: d.pages } : null; };
+  const item = (r) => ({ id: r.id, kind: r.kind, ref: r.ref, title: r.title, body: r.body, data: JSON.parse(r.data || '{}'), createdAt: r.created_at, updatedAt: r.updated_at, ...(r.kind === 'entity' ? { entity: store.brief(r.ref) } : r.kind === 'document' ? { doc: docBrief(r.ref) } : {}) });
   const ITEM_KINDS = ['entity', 'note', 'source', 'view', 'graph', 'document'];
 
   router.get('/api/osint/projects', ({ res }) => sendJson(res, 200, {
@@ -165,9 +166,10 @@ export async function register(app) {
     if (!ITEM_KINDS.includes(b.kind)) throw new HttpError(400, `kind: ${ITEM_KINDS.join(' | ')}`);
     if (b.kind === 'entity' && !store.exists(String(b.ref))) throw new HttpError(400, 'unknown entity');
     if (b.kind === 'source' && !/^https?:\/\//.test(String(b.ref ?? ''))) throw new HttpError(400, 'source: ref must be a URL');
-    if (b.kind === 'entity' && q('SELECT 1 FROM project_item WHERE project_id = ? AND kind = ? AND ref = ?').get(p.id, 'entity', String(b.ref))) return sendJson(res, 200, { ok: true, duplicate: true });
+    if (b.kind === 'document' && !docBrief(String(b.ref ?? ''))) throw new HttpError(400, 'unknown document');
+    if ((b.kind === 'entity' || b.kind === 'document') && q('SELECT 1 FROM project_item WHERE project_id = ? AND kind = ? AND ref = ?').get(p.id, b.kind, String(b.ref))) return sendJson(res, 200, { ok: true, duplicate: true });
     const iid = id('i_'), now = Date.now();
-    const title = String(b.title ?? (b.kind === 'entity' ? store.brief(String(b.ref))?.name : b.kind === 'source' ? b.ref : '') ?? '').trim().slice(0, 300) || b.kind;
+    const title = String(b.title ?? (b.kind === 'entity' ? store.brief(String(b.ref))?.name : b.kind === 'document' ? docBrief(String(b.ref))?.title : b.kind === 'source' ? b.ref : '') ?? '').trim().slice(0, 300) || b.kind;
     q('INSERT INTO project_item(id, project_id, kind, ref, title, body, data, created_at, updated_at) VALUES(?,?,?,?,?,?,?,?,?)').run(iid, p.id, b.kind, b.ref ? String(b.ref).slice(0, 2000) : null, title, b.body ? String(b.body).slice(0, 20000) : null, JSON.stringify(b.data ?? {}).slice(0, 200000), now, now);
     q('UPDATE project SET updated_at = ? WHERE id = ?').run(now, p.id);
     sendJson(res, 200, { id: iid });

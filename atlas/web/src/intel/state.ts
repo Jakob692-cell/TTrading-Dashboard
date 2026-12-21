@@ -18,7 +18,7 @@ export interface Connector { id: string; name: string; homepage: string; license
 export interface SearchResult { q: string; local: (Brief & { score: number; via: string })[]; remote: { source: string; hits: Hit[]; error?: string }[]; links: { source: string; label: string; url: string; note?: string | null }[] }
 export interface GraphData { nodes: Brief[]; edges: { id: string; type: string; src: string; dst: string; source: string; sourceUrl?: string | null; verification: string; confidence: number; validFrom?: string | null; validTo?: string | null; statedOn?: string | null; note?: string | null }[]; truncated?: boolean }
 
-export type Tab = 'search' | 'dossier' | 'graph' | 'project' | 'changes' | 'sources';
+export type Tab = 'search' | 'dossier' | 'graph' | 'docs' | 'project' | 'changes' | 'sources';
 interface IntelState {
   tab: Tab; q: string; types: string; busy: string | null; error: string | null;
   result: SearchResult | null; /** live sources whose answer to the current search is still outstanding */ pending: string[]; connectors: Connector[]; meta: { types: string[]; relationTypes: string[]; verification: string[] } | null;

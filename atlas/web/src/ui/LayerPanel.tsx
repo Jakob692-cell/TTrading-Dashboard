@@ -131,10 +131,12 @@ export function DropOverlay() {
   useEffect(() => {
     let depth = 0;
     const files = (e: DragEvent) => !!e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files');
-    const enter = (e: DragEvent) => { if (!files(e)) return; e.preventDefault(); depth++; setOver(true); };
-    const move = (e: DragEvent) => { if (!files(e)) return; e.preventDefault(); e.dataTransfer!.dropEffect = 'copy'; };
+    // the document area of the research window takes its own drops (documents, not layers)
+    const docArea = (e: DragEvent) => e.target instanceof Element && !!e.target.closest('[data-doc-drop]');
+    const enter = (e: DragEvent) => { if (!files(e)) return; e.preventDefault(); depth++; setOver(!docArea(e)); };
+    const move = (e: DragEvent) => { if (!files(e)) return; e.preventDefault(); e.dataTransfer!.dropEffect = 'copy'; setOver(!docArea(e)); };
     const leave = (e: DragEvent) => { if (!files(e)) return; depth = Math.max(0, depth - 1); if (!depth) setOver(false); };
-    const drop = (e: DragEvent) => { if (!files(e)) return; e.preventDefault(); depth = 0; setOver(false); if (e.dataTransfer!.files.length) void loadUserFiles(e.dataTransfer!.files); };
+    const drop = (e: DragEvent) => { if (!files(e)) return; e.preventDefault(); depth = 0; setOver(false); if (docArea(e)) return; if (e.dataTransfer!.files.length) void loadUserFiles(e.dataTransfer!.files); };
     window.addEventListener('dragenter', enter); window.addEventListener('dragover', move);
     window.addEventListener('dragleave', leave); window.addEventListener('drop', drop);
     return () => { window.removeEventListener('dragenter', enter); window.removeEventListener('dragover', move); window.removeEventListener('dragleave', leave); window.removeEventListener('drop', drop); };

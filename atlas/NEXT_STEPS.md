@@ -54,8 +54,11 @@ eingecheckt.
 - ~~Weitere Konnektoren ROR, OpenAlex, Crossref, USAspending; SEC EDGAR als Verweis~~ – erledigt am 21.12.2026.
   Offen: OpenCorporates/Companies House nur mit Schlüssel bzw. als Verweis; EU-Finanztransparenzsystem (FTS) und
   OECD als Recherche-Quellen.
-- Document Intelligence: pdf.js + tesseract.js im Browser, Volltextsuche, Tabellen, Kennzahlen; jede Aussage mit
-  Fundstelle (Seite/Abschnitt) im Originaldokument.
+- ~~Document Intelligence: pdf.js + tesseract.js im Browser, Volltextsuche, Tabellen, Kennzahlen; jede Aussage mit
+  Fundstelle~~ – erledigt am 21.12.2026 (Reiter „Dokumente“, `server/api/docs.mjs`, `server/osint/docintel.mjs`,
+  `web/src/intel/Docs.tsx`, `docproc.ts`). Offen: Tabellen über Seitengrenzen und Kennzahlen in Tabellen, deren Einheit
+  nur in der Überschrift steht („in Mio. €“); DOCX/XLSX; Personen-Funktionen aus Dokumenten als Vorschlag ins
+  Dossier übernehmen (nur nach Bestätigung, nie über den Namen allein); Texterkennung weiterer Sprachen.
 - Geokodierung von Geschäftsadressen (Nominatim nur auf Klick) für Stecknadeln.
 
 ## 4 · Weitere Quellen

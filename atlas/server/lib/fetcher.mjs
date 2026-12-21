@@ -106,11 +106,12 @@ function note(host, ok, bytes, ms) {
  * Fetch an upstream resource.
  * @param {string} url
  * @param {{method?:string, headers?:Record<string,string>, body?:any, timeoutMs?:number, retries?:number,
- *          as?:'json'|'text'|'buffer', maxBytes?:number, okStatuses?:number[]}} [opts]
- * @returns {Promise<{status:number, headers:Headers, data:any, ms:number, bytes:number}>}
+ *          as?:'json'|'text'|'buffer', maxBytes?:number, okStatuses?:number[], redirect?:'follow'|'manual'}} [opts]
+ * `redirect: 'manual'` returns a redirect as it is (list its status in `okStatuses`; the target is in `headers.location`).
+ * @returns {Promise<{status:number, headers:Headers, data:any, ms:number, bytes:number, url:string}>} (`url`: after redirects)
  */
 export async function fetchUp(url, opts = {}) {
-  const { method = 'GET', headers = {}, body, timeoutMs = 25_000, retries = 1, as = 'json', maxBytes = 96 * 1024 * 1024, okStatuses } = opts;
+  const { method = 'GET', headers = {}, body, timeoutMs = 25_000, retries = 1, as = 'json', maxBytes = 96 * 1024 * 1024, okStatuses, redirect = 'follow' } = opts;
   const u = new URL(url);
   const host = u.host;
   const limiter = limiterFor(host);
@@ -124,7 +125,7 @@ export async function fetchUp(url, opts = {}) {
           method,
           headers: { 'User-Agent': USER_AGENT, Accept: as === 'json' ? 'application/json, */*;q=0.5' : '*/*', ...headers },
           body,
-          redirect: 'follow',
+          redirect,
           signal: AbortSignal.timeout(timeoutMs),
         }),
       );
@@ -155,7 +156,7 @@ export async function fetchUp(url, opts = {}) {
         try { data = JSON.parse(buf.toString('utf8')); }
         catch { throw new UpstreamError(`invalid JSON from ${host}`, { status: res.status, host, url, code: 'EJSON' }); }
       }
-      return { status: res.status, headers: res.headers, data, ms, bytes: buf.length };
+      return { status: res.status, headers: res.headers, data, ms, bytes: buf.length, url: res.url || url };
     } catch (err) {
       if (err instanceof UpstreamError) throw err;
       note(host, false, 0, Date.now() - t0);

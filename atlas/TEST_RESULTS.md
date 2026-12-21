@@ -6,6 +6,9 @@ einzelnen Quellen gesperrt). „nicht getestet" heißt: nicht ausgeführt – ni
 ## Statische Prüfungen
 | Datum | Prüfung | Ergebnis |
 |---|---|---|
+| 21.12.2026 16:35 | `npm run typecheck` | bestanden (0 Fehler), Stand mit Dokumentenanalyse |
+| 21.12.2026 16:35 | `npm run build` | bestanden; `index-*.js` 5,30 MB (gzip 1,52 MB); nachgeladen: `Intel-*.js` 731 KB (gzip 224 KB), `pdf-*.js` (pdf.js) 444 KB (gzip 133 KB), `docproc-*.js` 5 KB; `dist/vendor` 12 MB (Worker, WebAssembly-Kerne, CMaps und Schriften von pdf.js und tesseract.js) |
+| 21.12.2026 17:04 | `npm test` (Server-Unit-Tests) | 35/35 bestanden (neu: `tests/server/docintel.test.mjs` 13, `tests/server/docs.test.mjs` 8) |
 | 21.12.2026 15:42 | `npm run typecheck` | bestanden (0 Fehler), Stand mit Live-Kameras; erneut 0 Fehler auf einer isolierten Kopie des Commit-Stands |
 | 21.12.2026 15:42 | `npm run build` | bestanden; `index-*.js` 5,30 MB (gzip 1,52 MB), `hls-*.js` 578 KB (gzip 180 KB, erst beim ersten Live-Video geladen) |
 | 21.12.2026 15:44 | `npm test` (Server-Unit-Tests, isolierte Kopie des Commit-Stands) | 14/14 bestanden (neu: `tests/server/cams.test.mjs`, 7) |
@@ -45,6 +48,7 @@ Getestet werden alle Ebenen außer den Länderkennzahl-Karten, von denen eine St
 `tests/e2e/out/smoke.json`.
 | Datum | Umfang | Ergebnis |
 |---|---|---|
+| 21.12.2026 17:04–17:22 | Volllauf, 165 Ebenen (Katalog 290), Stand mit Dokumentenanalyse (Server aus dem einzucheckenden Stand) | **159 OK, 6 Fehler**: OpenSky, Overpass, ReliefWeb ×2 wie bisher (Liste unten) und zwei NASA-GIBS-Bildebenen (GOES-Ost Infrarot, Niederschlag 30 min) – je eine Kachel kam als Fehlerantwort ohne CORS-Kopfzeile; dieselben drei Kacheln lieferten bei der Nachprüfung um 17:23 HTTP 200 mit `access-control-allow-origin: *`, also vorübergehend; beide Ebenen wurden mit Status VERZÖGERT und Bildstand gezeichnet |
 | 21.12.2026 15:43–16:02 | Volllauf, 165 Ebenen (Katalog 290), Stand mit Live-Kameras (Server aus dem einzucheckenden Stand) | **161 OK, 4 Fehler** (Liste unten: OpenSky, Overpass, ReliefWeb ×2); die vier Kamera-Ebenen OK – Singapur 8, Finnland 806, Hongkong 975, Kalifornien 3 457 Kameras; Open-Meteo antwortete mit HTTP 429 – Städtewetter und Städtewind mit letztem gültigem Stand als OFFLINE; PortWatch wieder „Too many requests“ – beide Meerengen-Ebenen OFFLINE mit letztem Stand |
 | 21.12.2026 14:56–15:15 | Volllauf, 161 Ebenen (Katalog 286), Stand mit Zeitbezug an der Zeitleiste | **157 OK, 4 Fehler** (Liste unten: OpenSky, Overpass, ReliefWeb ×2); PortWatch wieder „Too many requests“ – beide Meerengen-Ebenen mit letztem gültigem Stand als OFFLINE; GIBS ohne Fehler |
 | 21.12.2026 14:22–14:38 | Volllauf, 161 Ebenen (Katalog 286), Stand mit EZB-Kursen, Detektor `fx-move` und Feldformat `exact` | **157 OK, 4 Fehler** (Liste unten: OpenSky, Overpass, ReliefWeb ×2); neue Ebene „Euro-Referenzkurse (EZB)“ OK mit 29 Punkten; PortWatch meldete wieder „Too many requests“ – beide Meerengen-Ebenen zeigten den letzten gültigen Stand als OFFLINE |
@@ -56,7 +60,7 @@ Getestet werden alle Ebenen außer den Länderkennzahl-Karten, von denen eine St
 | 20.12.2026 ~20:30 | Volllauf, 156 Ebenen (Katalog 281) | **150 OK, 6 Fehler, 0 Seitenfehler** |
 | 20.12.2026 (früher) | nur Bildebenen (`--kind raster`) | 93/94 OK; der eine Fehler (Himawari, neuester Zeitschritt unvollständig) ist seitdem behoben – im Volllauf OK |
 
-Die Fehler der Vollläufe vom 21.12.2026 15:43 (4), 14:56 (4), 14:22 (4), 13:54 (4), 13:15 (5) und 12:41 (4) – bis auf GIBS alle mit korrekt angezeigtem Status „NICHT VERFÜGBAR“ und Fehlertext:
+Die Fehler der Vollläufe vom 21.12.2026 17:04 (6, davon 2 GIBS vorübergehend), 15:43 (4), 14:56 (4), 14:22 (4), 13:54 (4), 13:15 (5) und 12:41 (4) – bis auf GIBS alle mit korrekt angezeigtem Status „NICHT VERFÜGBAR“ und Fehlertext:
 | Ebene | Ursache |
 |---|---|
 | gibs-niederschlag-30min (nur 13:15) | Ebene gezeichnet (Status VERZÖGERT, Bildstand 07:00 UTC), aber eine Kachel kam von GIBS als Fehlerantwort ohne CORS-Kopfzeile zurück (Konsolenfehler); dieselbe Kachel lieferte bei zwei Nachprüfungen HTTP 200 mit `access-control-allow-origin: *` – vorübergehend, wie schon um ~10:15 (B-18) |
@@ -146,6 +150,56 @@ Ergebnisse des dritten Laufs:
 Nicht getestet: englische Texte des Fensters; Satelliten-Ebenen (berechnet) und eigene Dateien im Fenster; Linien- und
 Flächenebenen mit Zeitfeld (gleicher Weg wie bei Punkten, aber nicht im Browser geprüft); Fenstergrößen unter
 1600×900; der Zeitbezug während des Abspielens.
+
+## Dokumentenanalyse (`tests/e2e/docs.mjs`, echte Quellen, 21.12.2026)
+Quellen: die Bundestagsdrucksachen 20/6815 und 20/11298 (Bekanntmachungen der Abgeordnetenentschädigung 2023 und
+2024, amtliche Werke nach § 5 UrhG) per Adresse; ein im Browser daraus erzeugtes Bild-PDF (jede Seite als JPEG mit
+200 dpi, ohne Textebene – wie ein Scanner es liefert) als Datei; eine Pressemeldung des Bundestags (HTML), der
+Erdbeben-Feed des USGS (CSV und GeoJSON, gemeinfrei) und die Referenzkurse der EZB (XML). Was der Test einliest,
+löscht er am Ende wieder.
+
+| Zeit (UTC) | Lauf | Ergebnis |
+|---|---|---|
+| 16:55–17:03 | Lauf 4, Stand des Commits | **14/14**, 0 Seitenfehler; Einzelheiten unten |
+| 16:37–16:46 | Lauf 3 (neu: Unternehmenssuche, Weiterleitungsprüfung, Abkürzungen im Satzende) | 14/14, 0 Seitenfehler. Befund in den Ergebnisdaten: im Scan keine Tabelle, dazu 7 Dollar-Beträge, die keine sind („$ 11 Absatz 1“ – die Texterkennung las „§“ als „$“). Behoben (allein stehende Bezeichnungszeilen, Wörter einer Zelle als eine Fundstelle, „§“-Regel); der Test prüft das jetzt |
+| 16:25–16:35 | Lauf 2 | 13/13, 0 Seitenfehler |
+| bis 16:24 | Lauf 1 | 10/13, 22 Seitenfehler: Tabelle nicht erkannt (die Datei speichert die Tabelle Zelle für Zelle, „Euro“ steht in den Zellen); Markierung auf der Originalseite nicht nachlesbar (der Test las die klein gezeichnete Seite – er liest dieselbe Stelle jetzt aus der Seite in 300 dpi); „d is not a function“ bei jeder Fortschrittsmeldung der Texterkennung (`logger: undefined` ersetzte die eigene Leerfunktion von tesseract.js). Alles behoben |
+
+Ergebnisse von Lauf 4:
+- Drucksache 20/6815 per Adresse: 2 Seiten Textebene, 26 Angaben (Unternehmen 2, Datumsangaben 9, Kennzahlen 11,
+  Funktion 1, Kernsätze 3, Tabelle 1); jede Angabe zeigt exakt auf ihren Wortlaut im Seitentext. 10.591,70 Euro mit
+  Zeile „Entschädigung nach § 11 Absatz 1 AbgG“, Spalte „Neuer Betrag ab 1. Juli 2023“ und Stichtag 2023-07-01.
+- Unternehmen „Bundesanzeiger Verlag GmbH“ über die Lupe in der Recherche gesucht (nur Suche, nichts zugeordnet).
+- Angabe anklicken: Fundstelle im Seitentext markiert („10.591,70 Euro“). Originalseite: Die Markierung liegt auf der
+  gezeichneten Seite über dem Betrag – unter dem Kasten (x/y/b/h 0,758/0,686/0,110/0,014 der Seite) las die
+  Texterkennung „10.591,70 Euro“; „Volle Breite“ vergrößert die Seite von 297 auf 606 px Breite.
+- Tabelle: Kopf und drei Zeilen exakt wie gedruckt; CSV (UTF-8 mit einem BOM) mit Dokument, Fundstelle und Quelle in
+  jeder Zeile.
+- Volltextsuche „Nominallohnindex“: 1 Treffer, öffnet die Stelle markiert.
+- Vergleich mit 20/11298: Absätze gleich 3, nur A 8, nur B 8, Übereinstimmung 27,3 %; „2,6 Prozent“ → „6,0 Prozent“ als
+  Änderung; 3 Kennzahlen mit gleicher Bezeichnung und gleichem Stichtag, alle „gleich“ (die Beträge ab 1.7.2023 stehen
+  in beiden Drucksachen).
+- Projekt: Dokument und zitierte Fundstelle als Notiz; „Fundstelle öffnen“ springt zurück an die markierte Stelle.
+- Texterkennung: Bild-PDF (414 KB, 2 Seiten) in 55 s erkannt, Konfidenz 94/94 %, alle Wörter ab vier Buchstaben der
+  Textebene wiedergefunden; dieselben 26 Angaben wie aus der Textebene, die Tabelle mit denselben Beträgen und
+  Spaltenköpfen, kein Dollar-Betrag. Die Markierung auf dem Seitenbild des Scans nachgelesen: „10.591,70 Euro“.
+- HTML-Pressemeldung: 3 Abschnitte, 16 Angaben; USGS-CSV: 104 Zeilen als Tabelle; GeoJSON: 104 Datensätze; EZB-XML:
+  29 Kurse (Spalten @currency/@rate).
+- Abgewiesen: 127.0.0.1, localhost, `file://`, 169.254.169.254 (je 400), unbekanntes Dokument und unbekannte Datei (404).
+- Löschen über die Oberfläche: Dokument und Datei danach 404, der Verweis im Projekt entfernt.
+
+Unit-Tests: `tests/server/docintel.test.mjs` 13 (u. a. die Tabelle der Drucksache als Zellenfolge der Datei und so, wie
+die Texterkennung sie las; „$ 35a“ und „$ 11 Absatz 1“ sind keine Beträge; Abkürzungen von Gesetzen und Drucksachen
+beenden keinen Satz), `tests/server/docs.test.mjs` 8 (Formaterkennung an den Bytes, HTML/CSV/JSON/XML; jede
+Weiterleitung auf 127.0.0.1, 192.168.x, 169.254.169.254, [::1] oder `file://` wird nach dem ersten Abruf abgewiesen,
+mehr als 5 Weiterleitungen ebenso).
+
+Nicht getestet: englische Oberfläche; echte Papierscans (schief, fleckig, mehrspaltig) – das Bild-PDF des Tests ist aus
+der Textebene gezeichnet und damit sauberer als ein Scan; mehr als 60 Seiten Texterkennung und Dateien nahe 60 MB;
+Abbrechen der Texterkennung; Firefox und Safari; Ziehen einer Datei aus einem echten Dateimanager (der Test nutzt die
+Dateiauswahl); die Weiterleitung eines echten Servers auf eine private Adresse (nur mit nachgebildetem Abruf geprüft,
+öffentliche Prüfdienste sind aus der Cloud gesperrt); Tabellen über Seitengrenzen (B-19); eine Namensauflösung, die
+zwischen Prüfung und Abruf wechselt (B-20).
 
 ## Live-Kameras (`tests/e2e/cams.mjs`, echte Quellen, 21.12.2026)
 Einzelprüfung der Quellen (`scripts/try.mjs`): `lta-traffic-cams.list` 8 Kameras, `fintraffic-weathercams.stations`
@@ -402,4 +456,5 @@ Gebäude/Geodaten (Hilfsagent): `osm.buildings`, `osm.building`, `osm.pois`, `hh
 | Länderbericht auf Englisch, Ausdruck auf Papier bzw. über den Druckdialog des Browsers | geprüft: deutsche Oberfläche, Inhalt der Seite und PDF über `page.pdf` (A4) |
 | „Alles löschen“ auf dem echten Datenbestand und während laufender Abrufe | geprüft auf einer Kopie der Daten (zweiter Server) ohne gleichzeitige Last |
 | Live-Kameras: Safari/iPhone, Browser ohne H.264, englische Texte, Dauerbetrieb über Stunden, Fehleranzeige bei gescheitertem Bildabruf im Browser | Testbrowser ist Headless-Chromium mit H.264; Einzelheiten im Abschnitt „Live-Kameras“ |
+| Dokumentenanalyse: echte Papierscans, über 60 Seiten Texterkennung, Abbrechen, Firefox/Safari, englische Oberfläche, Weiterleitung eines echten Servers auf eine private Adresse | Einzelheiten im Abschnitt „Dokumentenanalyse“ |
 | Hamburger LoD2-Gebäudemodelle (3D Tiles) | geprüft, aber nicht eingebunden: Adressen in den Attributen, eigene Klickbehandlung nötig, Höhenbezug unbestätigt |
