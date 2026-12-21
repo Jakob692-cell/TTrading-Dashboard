@@ -9,6 +9,7 @@
 //         licence      – data exists but its licence does not allow this use
 //         paid         – commercial product, deliberately not used
 //         blocked      – technically unreachable when tested
+//         covered      – reachable, but not needed: the same data comes from an integrated (primary) source
 const C = (id, name, url, categories, access, note) => ({ id, name, url, categories, access, note });
 
 export const CANDIDATE_SOURCES = [
@@ -36,10 +37,10 @@ export const CANDIDATE_SOURCES = [
   // ---- economy ----------------------------------------------------------------------------------------
   C('oecd', 'OECD Data Explorer (SDMX)', 'https://data-explorer.oecd.org/', ['economy', 'realestate'], 'planned', 'Schlüssellose SDMX-API geprüft (u. a. Hauspreisindizes).'),
   C('eurostat', 'Eurostat', 'https://ec.europa.eu/eurostat/', ['economy', 'population'], 'planned', 'Schlüssellose API (JSON-stat/SDMX) geprüft.'),
-  C('ecb', 'Europäische Zentralbank – Data Portal', 'https://data.ecb.europa.eu/', ['economy'], 'planned', 'Schlüssellose SDMX-API (Leitzinsen, Wechselkurse).'),
+  C('ecb-key-rates', 'Europäische Zentralbank – Leitzinsen (Data Portal)', 'https://data.ecb.europa.eu/', ['economy'], 'planned', 'Schlüssellose SDMX-API; die Euro-Referenzkurse daraus sind seit 21.12.2026 eingebunden, die Leitzinsen noch nicht.'),
   C('bis', 'Bank für Internationalen Zahlungsausgleich (BIS)', 'https://data.bis.org/', ['economy', 'realestate'], 'planned', 'Schlüssellose SDMX-API geprüft (Immobilienpreise, Leitzinsen).'),
   C('bundesbank', 'Deutsche Bundesbank – Zeitreihen', 'https://www.bundesbank.de/de/statistiken/zeitreihen-datenbanken', ['economy'], 'planned', 'Schlüssellose SDMX-API.'),
-  C('frankfurter', 'Frankfurter (EZB-Referenzkurse)', 'https://frankfurter.dev/', ['economy'], 'planned', 'Schlüssellos; tägliche EZB-Referenzkurse.'),
+  C('frankfurter', 'Frankfurter (EZB-Referenzkurse)', 'https://frankfurter.dev/', ['economy'], 'covered', 'Schlüsselloser Spiegel der EZB-Referenzkurse. Nicht nötig: ATLAS ruft die Kurse seit 21.12.2026 direkt bei der EZB ab (Quelle „Europäische Zentralbank – Euro-Referenzkurse“).'),
   C('dbnomics', 'DBnomics', 'https://db.nomics.world/', ['economy'], 'planned', 'Schlüssellose Sammel-API für amtliche Statistikanbieter.'),
   C('comtrade', 'UN Comtrade', 'https://comtradeplus.un.org/', ['economy'], 'registration', 'Vorschau-API schlüssellos, aber stark begrenzt; volle API mit kostenlosem Schlüssel. Handelskennzahlen kommen über die Weltbank.'),
   C('wits', 'World Integrated Trade Solution (WITS)', 'https://wits.worldbank.org/', ['economy'], 'planned', 'Schlüssellose API für bilaterale Handelsströme.'),

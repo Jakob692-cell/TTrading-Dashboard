@@ -25,7 +25,7 @@ const CAT_IDS = new Set(CATEGORIES.map((c) => c.id));
 export const KINDS = ['points', 'lines', 'polygons', 'raster', 'grid', 'tracks', 'heat', 'arcs', 'custom'];
 export const SHAPES = ['circle', 'ring', 'square', 'diamond', 'triangle', 'cross', 'star', 'hex'];
 export const COLORMAPS = ['turbo', 'viridis', 'inferno', 'magma', 'plasma', 'blues', 'greens', 'ylorrd', 'rdbu', 'cloud', 'aurora', 'rain', 'temp'];
-const FMTS = ['int', '0.0', '0.00', '0.000', 'si', 'pct', 'datetime', 'date', 'age', 'text', 'bool', 'url', 'deg', 'duration'];
+const FMTS = ['int', '0.0', '0.00', '0.000', 'exact', 'si', 'pct', 'datetime', 'date', 'age', 'text', 'bool', 'url', 'deg', 'duration'];
 
 const isBi = (v) => v && typeof v === 'object' && typeof v.de === 'string' && typeof v.en === 'string' && v.de && v.en;
 const isColor = (v) => typeof v === 'string' && /^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/.test(v);

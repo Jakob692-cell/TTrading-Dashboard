@@ -1,6 +1,6 @@
 # PROJECT_STATE — Wo ATLAS steht
 
-Stand: **21.12.2026, ca. 13 Uhr UTC** · Zweig `claude/admiring-shannon-mvylsd` · letzter Stand siehe `git log -1`.
+Stand: **21.12.2026, ca. 15 Uhr UTC** · Zweig `claude/admiring-shannon-mvylsd` · letzter Stand siehe `git log -1`.
 Dieses Dokument ist der Einstieg für jede neue Sitzung. Danach `NEXT_STEPS.md`, dann `ARCHITECTURE.md`.
 
 ## Starten
@@ -21,16 +21,16 @@ Ereignissen und Einstellungen. Optionale Zugangsdaten/Kontakte: Fenster „Einst
   Atmosphäre, Sterne, Mond, Höhenmodell (Terrarium-Kacheln, AWS Open Data, direkt im Browser geladen), Grenzen, Ortsnamen ohne
   Überlappung, Gradnetz; 3D-Globus, 2D-Karte, 2,5D; automatische Qualitätsstufen; Kamerapositionen speichern; Vollbild;
   Bildschirmfoto.
-- **Ebenen:** 284 Ebenen-Spezifikationen in 16 Kategorien (inkl. „Auffälligkeiten"), 43 Quellmodule, 110 Datensätze.
+- **Ebenen:** 285 Ebenen-Spezifikationen in 16 Kategorien (inkl. „Auffälligkeiten"), 44 Quellmodule, 112 Datensätze.
   Jede Ebene mit Status (LIVE … NICHT VERFÜGBAR), Datenstand, Quelle, Lizenz; Ausfälle werden angezeigt,
-  Cache-Kopien gekennzeichnet. Letzter Volltest: 150 von 156 getesteten Ebenen OK; die 6 Fehler sind Quellen, die aus
-  der Cloud-Umgebung gesperrt oder gedrosselt sind (siehe `BUGS.md`).
+  Cache-Kopien gekennzeichnet. Letzter Volltest (21.12.2026): 156 von 160 getesteten Ebenen OK; die 4 Fehler sind
+  Quellen, die aus der Cloud-Umgebung gesperrt oder gedrosselt sind (siehe `BUGS.md`).
 - **Bildebenen:** 56 NASA-GIBS-Produkte (inkl. geostationärer 10-Minuten-Bilder mit Rückfall auf vollständige
   Zeitschritte), 34 weitere Basis-/Fachkarten (u. a. Hamburg/Schleswig-Holstein-Luftbilder, Bodenrichtwerte, Denkmäler).
-- **Event Engine (neu):** sechs Detektoren vergleichen Live-Daten mit dokumentierter Vergleichsbasis – weltweite Rate
+- **Event Engine (neu):** sieben Detektoren vergleichen Live-Daten mit dokumentierter Vergleichsbasis – weltweite Rate
   starker Erdbeben (seit 2000), regionale Erdbebenhäufungen (5 Jahre, 5°-Felder), Schiffsverkehr an 28 Meerengen
   (12 Monate + Vorjahr), geomagnetische Stürme (Kp seit 1932, GFZ), Pegel gegen amtliche Kennwerte, Luftqualität gegen
-  Schwellen der 39. BImSchV. Jeder Befund: Abweichung, Vergleichsbasis, Datenqualität, Unsicherheit, Quellen,
+  Schwellen der 39. BImSchV, Tagesbewegungen der Euro-Referenzkurse gegen die eigene Schwankungsbreite (730 Tage, EZB). Jeder Befund: Abweichung, Vergleichsbasis, Datenqualität, Unsicherheit, Quellen,
   zugrunde liegende Beobachtungen; keine Ursachenbehauptungen; veraltete Daten bestätigen nie einen Befund.
   Anzeige: Ebene „Auffälligkeiten" (pulsierende Rauten), Fenster „Ereignisse" mit Reitern Auffälligkeiten /
   Meldungen / Detektoren, Hinweis bei neuen Befunden.

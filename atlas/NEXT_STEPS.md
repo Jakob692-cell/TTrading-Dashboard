@@ -33,9 +33,11 @@ eingecheckt.
   Offen dort: Beobachtungsliste mit Benachrichtigung (Ton/Systemmeldung) bei neuen Einträgen; Bericht für Regionen.
 
 ## 2 · Event Engine ausbauen
-Weitere Detektoren mit echter Vergleichsbasis: Brandherde je Land gegen saisonalen Verlauf (FIRMS-Verlauf in SQLite
-aufbauen), Temperatur-/Niederschlagsanomalien (Open-Meteo-Archiv, sobald erreichbar), Wechselkurs-Tagesbewegungen gegen
-historische Volatilität (EZB-Referenzkurse), GDELT-Berichtsvolumen je Land. Befunde ins Länderdossier und in den Live Mode.
+- ~~Wechselkurs-Tagesbewegungen gegen historische Volatilität (EZB-Referenzkurse)~~ – erledigt am 21.12.2026
+  (`server/sources/ecb.mjs`, Detektor `fx-move` in `server/events/detectors.mjs`).
+- Weitere Detektoren mit echter Vergleichsbasis: Brandherde je Land gegen saisonalen Verlauf (FIRMS-Verlauf in SQLite
+  aufbauen), Temperatur-/Niederschlagsanomalien (Open-Meteo-Archiv, sobald erreichbar), GDELT-Berichtsvolumen je Land.
+  Befunde ins Länderdossier und in den Live Mode.
 
 ## 3 · Recherche-Modul (Vorgabe B)
 - ~~Entitäten in der Befehlspalette/Universalsuche~~ – erledigt am 21.12.2026 (`web/src/ui/Palette.tsx`).
@@ -47,7 +49,7 @@ historische Volatilität (EZB-Referenzkurse), GDELT-Berichtsvolumen je Land. Bef
 - Geokodierung von Geschäftsadressen (Nominatim nur auf Klick) für Stecknadeln.
 
 ## 4 · Weitere Quellen
-Wirtschaft (EZB, Eurostat, OECD, BIS, UNHCR, WITS), Energie/Digital/Konflikt (Energy-Charts, Kraftwerke, PeeringDB,
+Wirtschaft (EZB-Leitzinsen, Eurostat, OECD, BIS, UNHCR, WITS), Energie/Digital/Konflikt (Energy-Charts, Kraftwerke, PeeringDB,
 IODA, UCDP), Wetter (MeteoAlarm, Tsunami-Warnungen), Wind-Animation (GFS). Zugangsart je Quelle: `DATA_SOURCES.md`.
 
 ## 5 · Qualität und Betrieb

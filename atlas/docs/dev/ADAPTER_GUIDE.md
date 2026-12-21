@@ -145,7 +145,8 @@ export const layers = [{
 ```
 
 Ausdrücke: Farbe = `'#rrggbb'` | `{field, stops:[[wert,farbe],…]}` (linear interpoliert) | `{field, map:{wert:farbe}, default}`.
-Zahl analog. Formate `fmt`: `int 0.0 0.00 0.000 si pct datetime date age text bool url deg duration`.
+Zahl analog. Formate `fmt`: `int 0.0 0.00 0.000 exact si pct datetime date age text bool url deg duration`
+(`exact` zeigt eine Zahl mit allen gelieferten Nachkommastellen, etwa amtliche Kurse; `text` rundet Zahlen automatisch).
 
 Stil je `kind`:
 

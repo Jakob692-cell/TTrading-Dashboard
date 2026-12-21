@@ -52,6 +52,8 @@ export function fmtField(v: any, fmt?: string): string {
     case '0.0': return num(+v, 1);
     case '0.00': return num(+v, 2);
     case '0.000': return num(+v, 3);
+    // as delivered: every digit the source gives (an official rate like 1,0704 must not be shown as 1,07)
+    case 'exact': return Number.isFinite(+v) ? (+v).toLocaleString(loc(), { maximumFractionDigits: 10 }) : String(v);
     case 'si': return si(+v);
     case 'pct': return num(+v, 1) + ' %';
     case 'datetime': return utcDateTime(+v);

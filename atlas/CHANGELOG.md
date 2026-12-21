@@ -1,6 +1,23 @@
 # CHANGELOG
 
 ## 2026-12-21 (Sitzung 4)
+- **Neue Quelle: Euro-Referenzkurse der EZB** (`server/sources/ecb.mjs`; schlüssellose SDMX-Schnittstelle
+  `data-api.ecb.europa.eu`, Nutzung laut EZB frei mit Quellenangabe). Tagesreihen aller notierten Währungen über rund
+  26 Monate; neue Ebene „Euro-Referenzkurse (EZB)“ (Kategorie Wirtschaft): je Währung ein Punkt am Ländermittelpunkt,
+  Farbe nach der Veränderung zum vorigen Kurs; Inspektor mit Kurs und vorigem Kurs genau wie veröffentlicht, Kurstag
+  (14:15 MEZ/MESZ), Veränderung zum Vortag, über 30 Tage und ein Jahr, Richtung. Die EZB nennt die Kurse „nur zur
+  Information“; das steht in Beschreibung und Quellenangabe.
+- **Neuer Detektor der Event Engine: ungewöhnliche Wechselkursbewegungen** (`fx-move`, alle 3 Stunden): je Währung
+  die jüngste Tagesveränderung (logarithmisch) gegen das 99-%-Quantil ihrer eigenen Tagesveränderungen der 730 Tage
+  davor (mindestens 300 Werte), gemeldet ab 0,5 %. Bewegen sich mindestens ein Drittel der Währungen (und mindestens
+  fünf) am selben Tag ungewöhnlich in dieselbe Richtung, entsteht ein gemeinsamer Befund „Euro gegenüber N von M
+  Währungen …“ mit dem ausdrücklichen Hinweis, dass Kurse zum Euro allein nicht zeigen, ob die Bewegung vom Euro oder
+  von den anderen Währungen ausgeht; Ursachen werden nicht behauptet. Unit-Tests mit erfundenen Testreihen nur im
+  Test (`tests/server/fx.test.mjs`); geprüft an echten EZB-Kursen früherer Tage (siehe `TEST_RESULTS.md`).
+- Neues Feldformat `exact` für Ebenen (`server/core/layerspec.mjs`, `web/src/app/format.ts`): zeigt eine Zahl mit
+  allen gelieferten Nachkommastellen – ein amtlicher Kurs wie 1,0704 erschien vorher gerundet als 1,07.
+- Quellenverzeichnis: Frankfurter (Spiegel der EZB-Kurse) steht jetzt als „nicht nötig – dieselben Daten kommen aus
+  einer eingebundenen Quelle“; die EZB-Leitzinsen bleiben als geprüfte, noch nicht eingebundene Quelle verzeichnet.
 - **Beobachtungsliste für Länder** (`web/src/features/Watchlist.tsx`, `watch.ts`; Leiste, Befehlspalette, Knopf
   „Beobachten“ im Länderdossier): bis zu 20 Länder. Je Land die offenen Auffälligkeiten der Event Engine,
   GDACS-Warnungen (laufend oder in den letzten 7 Tagen), der Reisehinweis des US-Außenministeriums,

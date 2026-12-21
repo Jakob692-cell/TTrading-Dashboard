@@ -431,4 +431,98 @@ const airQuality = {
   },
 };
 
-export const DETECTORS = [quakeRate, quakeCluster, chokepoints, geomagnetic, waterLevels, airQuality];
+// ---------------------------------------------------------------------------------------------------------------
+// 7. exchange rates: the latest daily change of every ECB euro reference rate against that currency's own daily
+//    changes over the two years before (no fixed thresholds per currency: a pegged currency and a floating one are each
+//    measured against themselves)
+const FX_Q = 0.99, FX_MIN = 0.5, FX_DAYS = 730;
+const fxPct = (r) => (Math.exp(r) - 1) * 100;
+const fxMove = {
+  id: 'fx-move', category: 'economy', everyMs: 3 * HOUR,
+  name: { de: 'Ungewöhnliche Wechselkursbewegungen (EZB-Referenzkurse)', en: 'Unusual exchange-rate moves (ECB reference rates)' },
+  method: {
+    de: `Für jede Währung, die die EZB gegenüber dem Euro notiert: Veränderung des jüngsten Referenzkurses gegenüber dem vorigen Kurs (logarithmisch), verglichen mit den Tagesveränderungen derselben Währung in den ${FX_DAYS} Tagen davor (rund 500 Werte). Gemeldet, wenn der Betrag über dem ${FX_Q * 100}-%-Quantil dieser Beträge liegt und mindestens ${FX_MIN} % ausmacht. Liegen am selben Tag mindestens ein Drittel der Währungen (und mindestens 5) in dieselbe Richtung über ihrer Schwelle, fasst ein gemeinsamer Befund sie zusammen.`,
+    en: `For every currency the ECB quotes against the euro: change of the latest reference rate against the previous rate (logarithmic), compared with the daily changes of the same currency over the ${FX_DAYS} days before (about 500 values). Reported when its size is above the ${FX_Q * 100}% quantile of those sizes and at least ${FX_MIN}%. When at least a third of the currencies (and at least 5) are beyond their threshold in the same direction on the same day, one joint finding groups them.`,
+  },
+  datasets: ['ecb.fx'],
+  async run(x) {
+    const { value: d, meta } = await x.data('ecb.fx');
+    const n = d.dates.length, last = n - 1, tLast = Date.parse(d.lastDate);
+    const ts = meta.dataTime ?? tLast;
+    const cand = [];
+    let compared = 0;
+    for (const c of d.currencies) {
+      if (c.last !== d.lastDate) continue;                       // no longer quoted
+      const vals = d.series[c.code];
+      const rets = [];                                            // changes between consecutive quoted days
+      for (let i = 0, p = -1; i < n; i++) { if (vals[i] == null) continue; if (p >= 0) rets.push({ i, p, r: Math.log(vals[i] / vals[p]) }); p = i; }
+      const cur = rets[rets.length - 1];
+      if (!cur || cur.i !== last) continue;
+      const base = rets.slice(0, -1).filter((q) => tLast - Date.parse(d.dates[q.i]) <= FX_DAYS * DAY);
+      if (base.length < 300) { x.note(`${c.code}: nur ${base.length} Vergleichswerte`); continue; }
+      compared++;
+      const abs = base.map((q) => Math.abs(q.r)).sort((a, b) => a - b);
+      const q99 = quantile(abs, FX_Q), a = Math.abs(cur.r);
+      let since = null;                                           // last earlier change at least as large (loaded period)
+      for (let k = rets.length - 2; k >= 0; k--) if (Math.abs(rets[k].r) >= a) { since = d.dates[rets[k].i]; break; }
+      cand.push({ c, cur, a, q99, n: base.length, share: abs.filter((v) => v >= a).length / abs.length, since,
+        from: d.dates[base[0].i], to: d.dates[base[base.length - 1].i], prevDate: d.dates[cur.p], v: vals[cur.i], pv: vals[cur.p],
+        hit: a > q99 && fxPct(a) >= FX_MIN });
+    }
+    if (compared < 10) throw new Error(`nur ${compared} Währungen mit genügend Vergleichswerten`);
+    const hits = cand.filter((q) => q.hit);
+    const up = hits.filter((q) => q.cur.r > 0), down = hits.filter((q) => q.cur.r < 0);
+    const broad = [up, down].find((g) => g.length >= 5 && g.length >= compared / 3) ?? null;
+    const sources = (list) => [src(meta, { url: list.length === 1 ? list[0].c.url : meta.sourceUrl })];
+    const quality = { status: meta.status, de: `amtliche Referenzkurse der EZB vom ${dDe(tLast)} (14:15 MEZ/MESZ, veröffentlicht gegen 16:00); laut EZB nur zur Information, keine Handelskurse`, en: `official ECB reference rates of ${dEn(tLast)} (14:15 CET/CEST, published around 16:00); according to the ECB for information only, not trading rates` };
+    const uncertainty = { de: 'Ein Kurs zum Euro sagt nicht, von welcher der beiden Währungen eine Bewegung ausgeht. Zwischen zwei Referenzkursen können Wochenenden oder Feiertage liegen. Die Schwelle ist ein Quantil der eigenen Vergangenheit der Währung; über Ursachen sagt der Befund nichts.', en: 'A rate against the euro does not tell which of the two currencies moved. Weekends or holidays can lie between two reference rates. The threshold is a quantile of the currency\'s own past; the finding says nothing about causes.' };
+    const pc = (v, lang) => `${(lang === 'de' ? de : en)(v, 2)}${lang === 'de' ? ' %' : '%'}`;
+    const line = (q, lang) => `${q.c.code} ${fxPct(q.cur.r) > 0 ? '+' : ''}${pc(fxPct(q.cur.r), lang)} (${lang === 'de' ? 'Schwelle' : 'threshold'} ${pc(fxPct(q.q99), lang)})`;
+    const out = [];
+    if (broad) {
+      const dir = broad === up;      // rates up: more currency units per euro – the euro became dearer
+      const list = [...broad].sort((a, b) => b.a / b.q99 - a.a / a.q99);
+      out.push({
+        subject: `eur:${d.lastDate}`, ts,
+        title: `Euro gegenüber ${list.length} von ${compared} Währungen ungewöhnlich stark ${dir ? 'gestiegen' : 'gefallen'}`,
+        titleEn: `Euro unusually ${dir ? 'stronger' : 'weaker'} against ${list.length} of ${compared} currencies`,
+        body: `Die Euro-Referenzkurse der EZB vom ${dDe(tLast)} liegen bei ${list.length} von ${compared} Währungen über der ${FX_Q * 100}-%-Schwelle ihrer eigenen Tagesveränderungen der ${FX_DAYS} Tage davor, alle in dieselbe Richtung (${dir ? 'mehr' : 'weniger'} Währungseinheiten je Euro): ${list.slice(0, 8).map((q) => line(q, 'de')).join(', ')}${list.length > 8 ? ` und ${list.length - 8} weitere` : ''}. Ob die Bewegung vom Euro oder von diesen Währungen ausgeht (etwa von einer Leitwährung, an der sich andere ausrichten), lässt sich aus Kursen zum Euro allein nicht ablesen; die Daten nennen keine Ursache.`,
+        bodyEn: `The ECB euro reference rates of ${dEn(tLast)} are beyond the ${FX_Q * 100}% threshold of their own daily changes over the preceding ${FX_DAYS} days for ${list.length} of ${compared} currencies, all in the same direction (${dir ? 'more' : 'fewer'} currency units per euro): ${list.slice(0, 8).map((q) => line(q, 'en')).join(', ')}${list.length > 8 ? ` and ${list.length - 8} more` : ''}. Whether the move comes from the euro or from these currencies (for instance from an anchor currency others follow) cannot be read from rates against the euro alone; the data state no cause.`,
+        lat: null, lon: null, region: 'Euroraum', regionEn: 'Euro area',
+        relevance: Math.round(clamp(0.5 + 0.35 * (list.length / compared), 0.5, 0.85) * 100) / 100,
+        metric: { de: 'Währungen über ihrer Schwelle (gleiche Richtung)', en: 'Currencies beyond their threshold (same direction)', unit: 'Währungen', value: list.length },
+        baseline: { de: `je Währung das ${FX_Q * 100}-%-Quantil der Beträge ihrer Tagesveränderungen der ${FX_DAYS} Tage davor`, en: `per currency the ${FX_Q * 100}% quantile of the sizes of its daily changes over the preceding ${FX_DAYS} days`, period: `${list[0].from} – ${list[0].to}`, compared },
+        deviation: { de: `${list.length} von ${compared} Währungen über ihrer Schwelle, Euro ${dir ? 'teurer' : 'billiger'}`, en: `${list.length} of ${compared} currencies beyond their threshold, euro ${dir ? 'dearer' : 'cheaper'}`, currencies: list.map((q) => ({ code: q.c.code, pct: Math.round(fxPct(q.cur.r) * 100) / 100, threshold: Math.round(fxPct(q.q99) * 100) / 100 })) },
+        quality, uncertainty: { de: uncertainty.de.replace('Ein Kurs zum Euro sagt nicht, von welcher der beiden Währungen eine Bewegung ausgeht. ', ''), en: uncertainty.en.replace('A rate against the euro does not tell which of the two currencies moved. ', '') },
+        sources: sources(list),
+        window: { from: Date.parse(list[0].prevDate), to: ts },
+        items: list.slice(0, 12).map((q) => ({ t: ts, value: Math.round(fxPct(q.cur.r) * 100) / 100, unit: '%', title: `${q.c.code} · ${q.c.de}`, lon: q.c.lon, lat: q.c.lat })),
+      });
+    }
+    for (const q of hits) {
+      if (broad && broad.includes(q)) continue;
+      const pctMove = fxPct(q.cur.r), dearer = pctMove > 0, ratio = q.a / q.q99;
+      const sinceDe = q.since ? `größte Tagesveränderung seit dem ${dDe(Date.parse(q.since))}` : `größte Tagesveränderung im geladenen Zeitraum seit ${dDe(Date.parse(d.dates[0]))}`;
+      const sinceEn = q.since ? `largest daily change since ${dEn(Date.parse(q.since))}` : `largest daily change in the loaded period since ${dEn(Date.parse(d.dates[0]))}`;
+      out.push({
+        subject: `${q.c.code}:${d.lastDate}`, ts,
+        title: `${q.c.de}: ungewöhnlich große Kursbewegung zum Euro (${dearer ? '+' : ''}${de(pctMove, 2)} %)`,
+        titleEn: `${q.c.en}: unusually large move against the euro (${dearer ? '+' : ''}${en(pctMove, 2)}%)`,
+        body: `Der EZB-Referenzkurs ${q.c.code} je Euro lag am ${dDe(tLast)} bei ${de(q.v, 4)} nach ${de(q.pv, 4)} am ${dDe(Date.parse(q.prevDate))}: ${dearer ? '+' : ''}${de(pctMove, 2)} % (${dearer ? 'der Euro wurde gegenüber dieser Währung teurer' : 'der Euro wurde gegenüber dieser Währung billiger'}). Die ${FX_Q * 100}-%-Schwelle der Tagesveränderungen dieser Währung in den ${FX_DAYS} Tagen davor (${q.n} Werte) liegt bei ${de(fxPct(q.q99), 2)} %; ${q.share > 0 ? `nur ${shareDe(q.share)} der Tagesveränderungen waren mindestens so groß` : 'keine Tagesveränderung war so groß'} – ${sinceDe}. Die Daten nennen keine Ursache.`,
+        bodyEn: `The ECB reference rate ${q.c.code} per euro was ${en(q.v, 4)} on ${dEn(tLast)} after ${en(q.pv, 4)} on ${dEn(Date.parse(q.prevDate))}: ${dearer ? '+' : ''}${en(pctMove, 2)}% (${dearer ? 'the euro became dearer against this currency' : 'the euro became cheaper against this currency'}). The ${FX_Q * 100}% threshold of this currency's daily changes over the preceding ${FX_DAYS} days (${q.n} values) is ${en(fxPct(q.q99), 2)}%; ${q.share > 0 ? `only ${shareEn(q.share)} of the daily changes were at least as large` : 'no daily change was as large'} – ${sinceEn}. The data state no cause.`,
+        lat: q.c.lat, lon: q.c.lon, region: q.c.countryDe ?? q.c.de, regionEn: q.c.countryEn ?? q.c.en, iso3: q.c.iso3,
+        relevance: Math.round(clamp(0.4 + 0.15 * (ratio - 1), 0.4, 0.85) * 100) / 100,
+        metric: { de: `Veränderung des Referenzkurses ${q.c.code} je Euro`, en: `Change of the reference rate ${q.c.code} per euro`, unit: '%', value: Math.round(pctMove * 100) / 100 },
+        baseline: { de: `${FX_Q * 100}-%-Quantil der Beträge der Tagesveränderungen dieser Währung`, en: `${FX_Q * 100}% quantile of the sizes of this currency's daily changes`, period: `${q.from} – ${q.to}`, n: q.n, threshold: Math.round(fxPct(q.q99) * 100) / 100, unit: '%' },
+        deviation: { ratio: Math.round(ratio * 100) / 100, share: q.share, since: q.since, de: `${ratio < 1.05 ? 'knapp über der Schwelle' : `${de(ratio, 2)}-fache Schwelle`}; ${sinceDe}`, en: `${ratio < 1.05 ? 'just above the threshold' : `${en(ratio, 2)} times the threshold`}; ${sinceEn}` },
+        quality, uncertainty,
+        sources: sources([q]),
+        window: { from: Date.parse(q.prevDate), to: ts },
+      });
+    }
+    x.note(`${compared} Währungen verglichen (Kurse vom ${d.lastDate}), ${hits.length} über ihrer Schwelle${broad ? `, davon ${broad.length} gemeinsam als Euro-Bewegung` : ''}`);
+    return out;
+  },
+};
+
+export const DETECTORS = [quakeRate, quakeCluster, chokepoints, geomagnetic, waterLevels, airQuality, fxMove];

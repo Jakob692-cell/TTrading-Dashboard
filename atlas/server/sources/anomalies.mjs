@@ -58,6 +58,7 @@ export const layers = [{
   legend: [{ type: 'classes', title: { de: 'Themenbereich', en: 'Topic' }, items: [
     { color: CAT.natural, de: 'Naturereignisse', en: 'Natural events' }, { color: CAT.maritime, de: 'Schifffahrt', en: 'Shipping' },
     { color: CAT.environment, de: 'Umwelt', en: 'Environment' }, { color: CAT.space, de: 'Weltraumwetter', en: 'Space weather' },
+    { color: CAT.economy, de: 'Wirtschaft (Wechselkurse)', en: 'Economy (exchange rates)' },
   ] }],
   fields: [
     { key: 'region', de: 'Region', en: 'Region', fmt: 'text' },

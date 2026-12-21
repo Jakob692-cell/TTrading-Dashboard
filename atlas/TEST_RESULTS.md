@@ -6,6 +6,10 @@ einzelnen Quellen gesperrt). „nicht getestet" heißt: nicht ausgeführt – ni
 ## Statische Prüfungen
 | Datum | Prüfung | Ergebnis |
 |---|---|---|
+| 21.12.2026 14:21 | `npm run typecheck` | bestanden (0 Fehler), Stand mit EZB-Kursen, Detektor `fx-move` und Feldformat `exact` |
+| 21.12.2026 14:21 | `npm run build` | bestanden; `index-*.js` 5,27 MB (gzip 1,51 MB) |
+| 21.12.2026 14:21 | `npm test` (Server-Unit-Tests) | 7/7 bestanden (neu: `tests/server/fx.test.mjs`) |
+| 21.12.2026 14:21 | `node scripts/try.mjs --layers` | 285 Ebenen-Spezifikationen, 0 ungültig |
 | 21.12.2026 13:51 | `npm run typecheck` | bestanden (0 Fehler), Stand mit Beobachtungsliste, Länderbericht und Verwaltung des Zwischenspeichers |
 | 21.12.2026 13:51 | `npm run build` | bestanden; `index-*.js` 5,27 MB (gzip 1,51 MB) |
 | 21.12.2026 13:51 | `npm test` (Server-Unit-Tests) | 4/4 bestanden |
@@ -33,6 +37,7 @@ Getestet werden alle Ebenen außer den Länderkennzahl-Karten, von denen eine St
 `tests/e2e/out/smoke.json`.
 | Datum | Umfang | Ergebnis |
 |---|---|---|
+| 21.12.2026 14:22–14:38 | Volllauf, 161 Ebenen (Katalog 286), Stand mit EZB-Kursen, Detektor `fx-move` und Feldformat `exact` | **157 OK, 4 Fehler** (Liste unten: OpenSky, Overpass, ReliefWeb ×2); neue Ebene „Euro-Referenzkurse (EZB)“ OK mit 29 Punkten; PortWatch meldete wieder „Too many requests“ – beide Meerengen-Ebenen zeigten den letzten gültigen Stand als OFFLINE |
 | 21.12.2026 13:54–14:12 | Volllauf, 160 Ebenen (Katalog 285), Stand mit Beobachtungsliste, Länderbericht und Verwaltung des Zwischenspeichers | **156 OK, 4 Fehler** (Liste unten: OpenSky, Overpass, ReliefWeb ×2); PortWatch wieder „Too many requests“ – beide Meerengen-Ebenen mit letztem gültigem Stand, Status OFFLINE und Fehlertext, wie vorgesehen; GIBS diesmal ohne Fehler |
 | 21.12.2026 13:15 | Volllauf, 160 Ebenen (Katalog 285), Stand mit Arbeitsbereichen, Favoriten und Datenexport | **155 OK, 5 Fehler** (Liste unten); PortWatch meldete „Too many requests“ (ArcGIS) – beide Meerengen-Ebenen zeigten den letzten gültigen Stand mit Status OFFLINE und Fehlertext, wie vorgesehen |
 | 21.12.2026 12:41 | Volllauf, 160 Ebenen (Katalog 285), Stand mit eigenen Dateien als Ebenen | **156 OK, 4 Fehler** (Liste unten); ein erster Lauf um 12:05 brach ab Ebene 38 ab, weil der lokale Server sein Zeitlimit erreicht hatte und beendet wurde (kein Fehler von ATLAS), danach Neustart von Server und Lauf |
@@ -41,7 +46,7 @@ Getestet werden alle Ebenen außer den Länderkennzahl-Karten, von denen eine St
 | 20.12.2026 ~20:30 | Volllauf, 156 Ebenen (Katalog 281) | **150 OK, 6 Fehler, 0 Seitenfehler** |
 | 20.12.2026 (früher) | nur Bildebenen (`--kind raster`) | 93/94 OK; der eine Fehler (Himawari, neuester Zeitschritt unvollständig) ist seitdem behoben – im Volllauf OK |
 
-Die Fehler der Vollläufe vom 21.12.2026 13:54 (4), 13:15 (5) und 12:41 (4) – bis auf GIBS alle mit korrekt angezeigtem Status „NICHT VERFÜGBAR“ und Fehlertext:
+Die Fehler der Vollläufe vom 21.12.2026 14:22 (4), 13:54 (4), 13:15 (5) und 12:41 (4) – bis auf GIBS alle mit korrekt angezeigtem Status „NICHT VERFÜGBAR“ und Fehlertext:
 | Ebene | Ursache |
 |---|---|
 | gibs-niederschlag-30min (nur 13:15) | Ebene gezeichnet (Status VERZÖGERT, Bildstand 07:00 UTC), aber eine Kachel kam von GIBS als Fehlerantwort ohne CORS-Kopfzeile zurück (Konsolenfehler); dieselbe Kachel lieferte bei zwei Nachprüfungen HTTP 200 mit `access-control-allow-origin: *` – vorübergehend, wie schon um ~10:15 (B-18) |
@@ -83,6 +88,20 @@ Die 6 Fehler des Volllaufs vom 20.12.2026 – alle mit korrekt angezeigtem Statu
 Neue Quelle `gfz.kp.history`: OK (95 Jahreszeilen 1932–2026, 274 672 Drei-Stunden-Werte bis Ende 2025).
 Browserprüfung: Fenster „Ereignisse" mit aufgeklapptem Befund und pulsierender Markierung auf dem Globus – Screenshot
 gesichtet, korrekt.
+
+## Wechselkurse: Quelle `ecb`, Ebene „Euro-Referenzkurse (EZB)“, Detektor `fx-move` (21.12.2026)
+| Zeit (UTC) | Prüfung | Ergebnis |
+|---|---|---|
+| 13:57–14:03 | `node scripts/try.mjs ecb.fx` (echte EZB-Schnittstelle) | OK – 29 notierte Währungen, Datenstand 18.12.2026 14:15 MEZ. Eine neue Abfrage dauerte 115 s bzw. 163 s, eine wiederholte 0,7 s (Zeitlimit daher 300 s) |
+| 14:03–14:06 | Rückblick mit echten EZB-Kursen (Abfrage ab 1.6.2022, Detektor jeweils auf den Stand eines früheren Tages angewandt; Prüfskript außerhalb des Projekts) | 17. und 18.12.2026: kein Befund · 5.8.2024: 8 Einzelbefunde (u. a. JPY −3,34 %, MXN +5,16 %) · 6.11.2024: 5 Einzelbefunde (u. a. USD −1,85 %) · 3.4.2025: gemeinsamer Befund „Euro gegenüber 14 von 30 Währungen ungewöhnlich stark gestiegen“ · 9.4.2025: gemeinsamer Befund, 10 von 30 · 11.4.2025: 9 Einzelbefunde. Gefunden und behoben: AUD wurde den Ashmore- und Cartierinseln zugeordnet (jetzt das bevölkerungsreichste Gebiet mit dem Ländercode); Abweichungen knapp über der Schwelle hießen „1-fache Schwelle“; der gemeinsame Befund behauptete anfangs, die Bewegung gehe vom Euro aus – ersetzt durch den Hinweis, dass Kurse zum Euro allein das nicht zeigen |
+| 14:14 | Server-Lauf `POST /api/events/run {"detector":"fx-move"}` | OK in 10,4 s – „29 Währungen verglichen (Kurse vom 2026-12-18), 0 über ihrer Schwelle“ → kein Befund |
+| 14:14 | `node tests/e2e/smoke.mjs --only ecb-referenzkurse` und `--only atlas-auffaelligkeiten` | OK – PERIODISCH, 29 Punkte gezeigt; Auffälligkeiten-Ebene OK (12 Befunde) |
+| 14:17–14:18 | Sichtprüfung (Bildschirmfotos 1600×900: Weltansicht mit Legende, Inspektor US-Dollar) | Punkte, Legende („Kursänderung zum Vortag“, Stand 18.12.2026, Kurse von 14:15 MEZ/MESZ) und Inspektor stimmen. Gefunden und behoben: der Kurs erschien gerundet als 1,07 statt 1,0704 → neues Feldformat `exact`; der vorige Kurs steht jetzt ebenfalls im Inspektor (1,0711) |
+| 14:21 | `npm test` | 7/7 bestanden, davon 3 neue Tests in `tests/server/fx.test.mjs` (erfundene Testreihen nur im Test): eine große Bewegung wird gemeldet, eine unter 0,5 % nicht; sechs gleichgerichtete Bewegungen unter 17 Währungen ergeben einen gemeinsamen Befund; weniger als 10 vergleichbare Währungen → Fehler statt eines leeren Ergebnisses |
+
+Nicht getestet: ein Befund aus Live-Daten im Fenster „Ereignisse“, in der Beobachtungsliste und im Länderbericht – seit
+dem Einbau gab es keinen ungewöhnlichen Kurstag (die Anzeige nutzt dieselben Wege wie die übrigen Detektoren, deren
+Befunde dort geprüft sind). Englische Befundtexte wurden nur im Unit-Test erzeugt, nicht in der Oberfläche angesehen.
 
 ## Live-Modus (`tests/e2e/live.mjs`)
 | Datum | Umgebung | Ergebnis |
