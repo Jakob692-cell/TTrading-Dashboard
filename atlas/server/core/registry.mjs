@@ -8,8 +8,9 @@
 //         link-only    – automated use not permitted or not offered → ATLAS only links to the source
 //         licence      – data exists but its licence does not allow this use
 //         paid         – commercial product, deliberately not used
-//         blocked      – technically unreachable when tested
+//         blocked      – technically not usable when tested (unreachable, errors, or empty answers)
 //         covered      – reachable, but not needed: the same data comes from an integrated (primary) source
+//         terms        – reachable without a key, but its terms of use could not be verified → not wired in until they are
 const C = (id, name, url, categories, access, note) => ({ id, name, url, categories, access, note });
 
 export const CANDIDATE_SOURCES = [
@@ -118,4 +119,11 @@ export const CANDIDATE_SOURCES = [
   C('ror', 'Research Organization Registry (ROR)', 'https://ror.org/', ['osint'], 'planned', 'Schlüssellose API (CC0).'),
   C('osm', 'OpenStreetMap (Overpass, Nominatim)', 'https://www.openstreetmap.org/', ['base', 'osint'], 'planned', 'ODbL; Nutzungsregeln der öffentlichen Server (max. 1 Anfrage/s, Cache-Pflicht) – Adapter in Arbeit.'),
   C('geonames', 'GeoNames', 'https://www.geonames.org/', ['base'], 'registration', 'Webdienste verlangen einen Benutzernamen. Die offenen Städtedaten (CC BY 4.0) sind als Offline-Bestand gebündelt.'),
+  // ---- live cameras (checked 21.12.2026; integrated: Singapore, Finland, Hong Kong, California) ----------------------
+  C('tfl-jamcams', 'Transport for London – JamCams (Verkehrskameras London)', 'https://api-portal.tfl.gov.uk/', ['cams'], 'terms', 'Kameraliste ohne Schlüssel erreichbar (api.tfl.gov.uk/Place/Type/JamCam). Die Nutzungsbedingungen des TfL-Datendienstes ließen sich am 21.12.2026 nicht abrufen (HTTP 403 auf tfl.gov.uk) – erst nach ihrer Prüfung einbinden.'),
+  C('nzta-cameras', 'NZTA Waka Kotahi – Verkehrskameras Neuseeland (trafficnz.info)', 'https://www.journeys.nzta.govt.nz/', ['cams'], 'terms', 'Kameraliste ohne Schlüssel erreichbar (trafficnz.info, REST v4, XML); eine Lizenz oder Nutzungsbedingungen für diese Schnittstelle waren am 21.12.2026 nicht auffindbar – erst nach Klärung einbinden.'),
+  C('autobahn-webcams', 'Autobahn GmbH des Bundes – Webcams', 'https://autobahn.api.bund.dev/', ['cams'], 'blocked', 'Schnittstelle antwortet, lieferte am 21.12.2026 aber leere Kameralisten (A1, A3, A7, A9 und A99: {"webcam":[]}).'),
+  C('ontario-511', 'Ontario 511 – Verkehrskameras (Kanada)', 'https://511on.ca/', ['cams'], 'registration', 'Kamera-API verlangt einen Schlüssel (ohne Schlüssel: „Invalid Key“).'),
+  C('lta-datamall', 'LTA DataMall – Traffic Images (Singapur)', 'https://datamall.lta.gov.sg/', ['cams'], 'registration', 'AccountKey nach Anmeldung nötig; ohne Schlüssel antwortet die Schnittstelle nicht (HTTP 404/403). Eingebunden ist die schlüssellose Schnittstelle von data.gov.sg (derzeit nur 8 Kameras).'),
+  C('windy-webcams', 'Windy Webcams API', 'https://api.windy.com/webcams', ['cams'], 'registration', 'Weltweites Webcam-Verzeichnis unterschiedlicher Betreiber, nicht nur Behörden. API nur mit Schlüssel (ohne: HTTP 403); im kostenlosen Tarif Bilder verkleinert, Bildadressen 15 min gültig, Verweis auf windy.com Pflicht.'),
 ];

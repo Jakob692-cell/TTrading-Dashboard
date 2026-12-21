@@ -1,7 +1,7 @@
 // Global UI state (Zustand). Persisted parts live in localStorage; nothing here is data from sources.
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { Bi, Category, Hover, LayerRuntime, LayerSpec, LayerUser, Selection, SourceInfo } from './types';
+import type { Bi, Category, Hover, LayerRuntime, LayerSpec, LayerUser, Selection, SourceInfo, CamPin } from './types';
 
 export type Theme = 'orbital' | 'terminal' | 'observatory';
 export type Quality = 'auto' | 'low' | 'medium' | 'high' | 'ultra';
@@ -36,6 +36,8 @@ interface State {
   bookmarks: Bookmark[]; favorites: string[]; watch: string[]; compare: string[]; openCats: Record<string, boolean>; workspaces: Workspace[];
   /** watchlist: per watched country (ISO3) when its entries were last marked as seen (features/watch.ts) */
   watchSeen: Record<string, number>;
+  /** cameras pinned to the camera wall (features/Cams.tsx) */
+  camPins: CamPin[];
   set: (p: Partial<State>) => void;
   setSetting: <K extends keyof Settings>(k: K, v: Settings[K]) => void;
   toggleLayer: (id: string, on?: boolean) => void;
@@ -72,6 +74,7 @@ export const DEFAULT_WINS: Record<string, WinState> = {
   views: { open: false, x: 360, y: 90, w: 330, h: 420, collapsed: false, z: 3, anchor: 'l' },
   layouts: { open: false, x: 360, y: 40, w: 390, h: 640, collapsed: false, z: 3, anchor: 'l' },
   watch: { open: false, x: 10, y: 10, w: 420, h: 660, collapsed: false, z: 3, anchor: 'r' },
+  camwall: { open: false, x: 360, y: 20, w: 820, h: 620, collapsed: false, z: 3, anchor: 'l' },
 };
 
 export const useStore = create<State>()(
@@ -87,7 +90,7 @@ export const useStore = create<State>()(
       live: true, time: Date.now(), playing: false, speed: 1,
       toasts: [], palette: false, cinematic: false,
       server: { ok: false },
-      bookmarks: [], favorites: [], watch: [], compare: [], openCats: { natural: true, space: true }, workspaces: [], watchSeen: {},
+      bookmarks: [], favorites: [], watch: [], compare: [], openCats: { natural: true, space: true }, workspaces: [], watchSeen: {}, camPins: [],
       set: (p) => set(p),
       setSetting: (k, v) => set((s) => ({ settings: { ...s.settings, [k]: v } })),
       toggleLayer: (id, on) => set((s) => {
@@ -118,7 +121,7 @@ export const useStore = create<State>()(
       // v2: the ORION window got its place in the right column (over the event list), leaving the globe centre free
       // v3: the measuring window became usable and larger (it was persisted with its old, smaller default)
       migrate: (p: any, v) => { if (v < 2 && p?.wins) delete p.wins.orion; if (v < 3 && p?.wins) delete p.wins.measure; return p; },
-      partialize: (s) => ({ theme: s.theme, lang: s.lang, quality: s.quality, settings: s.settings, wins: s.wins, layers: s.layers, bookmarks: s.bookmarks, favorites: s.favorites, watch: s.watch, compare: s.compare, openCats: s.openCats, workspaces: s.workspaces, watchSeen: s.watchSeen }),
+      partialize: (s) => ({ theme: s.theme, lang: s.lang, quality: s.quality, settings: s.settings, wins: s.wins, layers: s.layers, bookmarks: s.bookmarks, favorites: s.favorites, watch: s.watch, compare: s.compare, openCats: s.openCats, workspaces: s.workspaces, watchSeen: s.watchSeen, camPins: s.camPins }),
       merge: (persisted: any, current) => ({ ...current, ...persisted, settings: { ...current.settings, ...(persisted?.settings ?? {}) }, wins: { ...current.wins, ...(persisted?.wins ?? {}) } }),
     },
   ),

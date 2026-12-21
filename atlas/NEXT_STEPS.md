@@ -1,7 +1,7 @@
 # NEXT_STEPS — Priorisierte nächste Arbeit
 
 Reihenfolge = Priorität. Vor Beginn `PROJECT_STATE.md` lesen, Server starten, `npm test` und Rauchtest laufen lassen.
-Stand 21.12.2026, 12 Uhr UTC.
+Stand 21.12.2026, 16:30 Uhr UTC.
 
 ## 0 · Hilfsagenten
 Nichts offen: Länderdossier, Ländervergleich, Ortsdossier, Recherche-Konnektoren und 3D-Gebäude sind am 21.12.2026
@@ -34,6 +34,13 @@ eingecheckt.
 - ~~Beobachtungsliste für Länder, PDF-Länderbericht, Verwaltung des Zwischenspeichers~~ – erledigt am 21.12.2026
   (`web/src/features/Watchlist.tsx`, `countryReport.ts`, `web/src/ui/CacheSection.tsx`, `server/api/cache.mjs`).
   Offen dort: Beobachtungsliste mit Benachrichtigung (Ton/Systemmeldung) bei neuen Einträgen; Bericht für Regionen.
+- ~~Live-Kameras von Behörden~~ – erledigt am 21.12.2026 (`server/sources/cams.mjs`, `server/api/cams.mjs`,
+  `web/src/features/Cams.tsx`; Singapur, Finnland, Hongkong, Kalifornien mit Live-Video; Kamerawand). Offen dort:
+  TfL JamCams (London) und NZTA (Neuseeland) einbinden, sobald ihre Nutzungsbedingungen gelesen werden können (aus
+  der Cloud-Umgebung HTTP 403 bzw. nicht auffindbar); weitere amtliche Kameranetze mit offener Lizenz suchen (z. B.
+  Straßenverwaltungen in Europa, US-Bundesstaaten mit offenen 511-Daten ohne Schlüssel); Kamerawand mit Live-Video in
+  den Kacheln (bisher nur Standbilder); Kameras im Live Mode. Optional mit Schlüssel (dann über „Dienste und
+  Zugangsdaten“): Ontario 511, LTA DataMall (alle Kameras Singapurs).
 
 ## 2 · Event Engine ausbauen
 - ~~Wechselkurs-Tagesbewegungen gegen historische Volatilität (EZB-Referenzkurse)~~ – erledigt am 21.12.2026

@@ -18,8 +18,9 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 const ACCESS: Record<string, [string, string]> = {
   planned: ['geprüft, noch nicht eingebunden', 'verified, not integrated yet'], registration: ['Registrierung/Schlüssel nötig (optional)', 'registration/key required (optional)'],
   'link-only': ['nur Quellenverweis', 'link only'], licence: ['Lizenz erlaubt die Nutzung nicht', 'licence does not permit use'],
-  paid: ['kostenpflichtig – nicht verwendet', 'paid – not used'], blocked: ['technisch nicht erreichbar', 'technically unreachable'],
+  paid: ['kostenpflichtig – nicht verwendet', 'paid – not used'], blocked: ['beim Test technisch nicht nutzbar', 'technically not usable when tested'],
   covered: ['nicht nötig – Daten kommen aus einer eingebundenen Quelle', 'not needed – covered by an integrated source'],
+  terms: ['Nutzungsbedingungen ungeklärt – nicht eingebunden', 'terms of use unclear – not integrated'],
 };
 
 export function SettingsWin() {

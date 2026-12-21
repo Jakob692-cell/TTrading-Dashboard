@@ -16,6 +16,7 @@ Was geprüft, was eingesetzt und was bewusst nicht eingesetzt wurde. Grundlage: 
 | h3-js | 4 | Apache-2.0 | Hexagon-Raster (vorgesehen) |
 | lucide-react | 1 | ISC | Symbole |
 | flag-icons | 7 | MIT | Flaggen |
+| hls.js | 1.7.5 | Apache-2.0 | Live-Videoströme (HLS) der Kamera-Ebenen; keine Abhängigkeiten, installiert mit `--ignore-scripts` (Herkunft: video-dev/hls.js, geprüft 21.12.2026), eigener Bauteil `dist/assets/hls-*.js`, erst beim ersten Video geladen |
 | @fontsource (IBM Plex, Inter, JetBrains Mono) | 5 | OFL-1.1 | Schriften, lokal |
 | vite, typescript | 8 / 7 | MIT / Apache-2.0 | Bauwerkzeuge (nur Entwicklung) |
 | playwright (in der Umgebung vorinstalliert) | – | Apache-2.0 | Bildschirmfotos, Ende-zu-Ende-Tests (nur Entwicklung) |

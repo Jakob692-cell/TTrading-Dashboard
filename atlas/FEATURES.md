@@ -1,7 +1,7 @@
 # FEATURES — Funktionsumfang gegenüber der Vorgabe
 
 Legende: **fertig** = gebaut und im Browser geprüft · **teilweise** = nutzbar, aber unvollständig · **offen** = noch nicht gebaut.
-Stand 20.12.2026, 21 Uhr UTC. Diese Liste beschönigt nichts; was hier „offen" heißt, existiert nicht.
+Stand 21.12.2026, 16 Uhr UTC. Diese Liste beschönigt nichts; was hier „offen" heißt, existiert nicht.
 
 ## A · Project ATLAS
 | Bereich | Funktion | Stand | Anmerkung |
@@ -23,8 +23,8 @@ Stand 20.12.2026, 21 Uhr UTC. Diese Liste beschönigt nichts; was hier „offen"
 | Kamera | Orbitmodus, Touren, automatische Drehung | fertig | Fenster „Ansichten“: Tour fliegt die gespeicherten Ansichten nacheinander an (Verweildauer 4/6/10/20 s), Orbit um die Bildmitte oder um eine gespeicherte Ansicht; jede Bedienung beendet Tour und Orbit; automatische Drehung in den Einstellungen |
 | Kamera | Distanz- und Flächenmessung | fertig | Taste M, Leiste oder Befehlspalette: Strecke geodätisch auf dem WGS84-Ellipsoid (je Abschnitt mit Kurs), Fläche auf der flächentreuen Hilfskugel; Beschriftung am Globus, Abstand bis zum Mauszeiger, Rücknahme per Rechtsklick oder Rücktaste, Kopieren; e2e-geprüft gegen eine unabhängige Vincenty-Rechnung |
 | Leistung | Hardware-Erkennung, automatische Qualitätsstufen | fertig | niedrig/mittel/hoch/ultra, passt sich an die Bildrate an |
-| Daten | Quellenregister mit gemessenem Status | fertig | 43 Quellmodule mit 110 Datensätzen + geprüfte, nicht eingebundene Quellen (`DATA_SOURCES.md`) |
-| Daten | Modulares Ebenensystem, einzeln schaltbar, Transparenz, Filter | fertig | 284 Ebenen in 16 Kategorien |
+| Daten | Quellenregister mit gemessenem Status | fertig | 48 Quellmodule mit 117 Datensätzen + geprüfte, nicht eingebundene Quellen (`DATA_SOURCES.md`) |
+| Daten | Modulares Ebenensystem, einzeln schaltbar, Transparenz, Filter | fertig | 289 Ebenen in 17 Kategorien |
 | Daten | Status je Ebene + letzte Aktualisierung | fertig | |
 | Daten | Ausfall transparent, gekennzeichnete Cache-Daten | fertig | |
 | Ebenen A | Satelliten (SGP4), Starts, Boliden, Polarlicht, Tag-Nacht | fertig | ISS/Gruppen wählbar; Weltraumwetter-Tafel offen |
@@ -40,6 +40,7 @@ Stand 20.12.2026, 21 Uhr UTC. Diese Liste beschönigt nichts; was hier „offen"
 | Ebenen K | Umwelt | teilweise | Luftqualität (UBA, sensor.community, CAMS), 56 NASA-GIBS-Produkte (Aerosole, Schnee, Vegetation, Brände …) |
 | Ebenen L | Internet & Digitales | teilweise | Kennzahlen, Seekabel (Europa); Ausfälle, Rechenzentren offen |
 | Ebenen M | Nachrichten | teilweise | RSS-Nachrichten öffentlicher Medien mit Länderzuordnung, GDELT, Wikipedia in der Umgebung, WHO-Ausbruchsmeldungen, US-Reisehinweise; ReliefWeb aus der Cloud gesperrt |
+| Ebenen O | Live-Kameras von Behörden | fertig | 4 Ebenen, über 5 000 Kameras: Verkehrskameras Singapur (LTA über data.gov.sg; die Schnittstelle liefert derzeit nur 8), Straßenwetterkameras Finnland (Fintraffic, rund 800 Standorte mit mehreren Blickrichtungen), Verkehrskameras Hongkong (Transport Department, 975), Verkehrskameras Kalifornien (Caltrans, rund 3 450 in Betrieb, viele mit Live-Video). Kamera anklicken: neuestes Bild mit Aufnahmezeit, Alter und Herkunft der Zeitangabe, Blickrichtung wählbar; Live-Video direkt vom Server der Behörde mit Angabe des Rückstands; Kamerawand (Taste K) mit bis zu 12 Kameras und „Kameras nahe der Ansichtsmitte“. Bilder nur beim Öffnen, höchstens 30 s im Arbeitsspeicher, nie gespeichert, keine Bildauswertung; kein Bildarchiv |
 | Dossiers | Länderdossier | fertig | Reiter Überblick / Zeitreihen / Befunde: Stammdaten, Ortszeit, Sonnenzeiten, 18 Kennzahlen mit Jahr, Rang und Quelle; 18 Zeitreihen-Diagramme mit Einheit, beobachteten Jahren, Lücken (bleiben Lücken), gestrichelten Prognosen und Median aller Staaten bzw. Weltanteil bei Summen; Tabellenansicht; Befunde der Event Engine; CSV-Export (Tabelle und Zeitreihen mit Quelle, Lizenz, Abrufzeit) |
 | Dossiers | Orts- und Punktdossier | fertig | im Inspektor für Orte und angeklickte Punkte: Ortszeit/Zeitzone, Sonnenauf-/-untergang und Sonnenhöhe (berechnet), Modellwetter, UBA-Luftmessstationen, Pegel, Flughäfen mit Linienverkehr, Wikipedia-Artikel in der Nähe, Erdbeben (30 Tage, 300 km), Befunde im Umkreis – jeder Block mit Status, Quelle und Datenstand; Regionsdossiers (Bundesländer, Kreise) offen |
 | Dossiers | Vergleich bis sechs Länder | fertig | Fenster „Ländervergleich“ (Leiste, Dossier-Knopf „Zum Vergleich“): bis zu sechs Länder und sechs Kennzahlen, ein Diagramm je Kennzahl, feste Farbe je Land, Tabelle mit eigenem Jahr je Wert (Warnung bei abweichenden Jahren) oder gemeinsamem Jahr mit Median-Zeile; CSV-Export |
@@ -61,7 +62,7 @@ Stand 20.12.2026, 21 Uhr UTC. Diese Liste beschönigt nichts; was hier „offen"
 | Weitere | Verwaltung des Zwischenspeichers (Offline-Kopien) | fertig | Einstellungen → „Zwischenspeicher“: je Datensatz Anzahl, Größe, Alter, Gültigkeit bei Ausfall; einzeln oder alles löschen mit Rückfrage |
 | Weitere | Eigene Dashboards, wirtschaftliche Szenarien | offen | Arbeitsbereiche decken gespeicherte Fensteranordnungen ab; Szenarien brauchen ein Modell mit belegten Annahmen |
 | Architektur | Startdatei, Adapter, Validierung, Cache, Fehlerbehandlung, Quellenüberwachung, Web Worker | fertig | |
-| Architektur | Automatisierte Tests | teilweise | Rauchtest aller Ebenen, Recherche-Ende-zu-Ende-Test, Sichtprüfungs-Tour, Server-Unit-Tests der Event Engine; weitere Unit-Tests offen |
+| Architektur | Automatisierte Tests | teilweise | Rauchtest aller Ebenen, Recherche-Ende-zu-Ende-Test, Sichtprüfungs-Tour, Server-Unit-Tests der Event Engine, der Wechselkurse und der Kamera-Ebenen, Browsertests für Zeitbezug und Live-Kameras; weitere Unit-Tests offen |
 | Dokumentation | 13 Projektdokumente | fertig | |
 
 ## B · Advanced Public Intelligence Extension

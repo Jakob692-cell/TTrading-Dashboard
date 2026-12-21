@@ -19,6 +19,7 @@ export const CATEGORIES = [
   { id: 'digital', letter: 'L', de: 'Internet & Digitales', en: 'Internet & digital' },
   { id: 'news', letter: 'M', de: 'Nachrichten', en: 'News' },
   { id: 'osint', letter: 'N', de: 'Organisationen & Register', en: 'Organisations & registers' },
+  { id: 'cams', letter: 'O', de: 'Live-Kameras (Behörden)', en: 'Live cameras (authorities)' },
 ];
 const CAT_IDS = new Set(CATEGORIES.map((c) => c.id));
 
@@ -109,6 +110,18 @@ export function validateLayer(l, datasets) {
   }
   if (l.kind === 'custom' && typeof l.custom !== 'string') e.push('custom: renderer name required');
   if (l.timeKind !== undefined && !TIME_KINDS.includes(l.timeKind)) e.push(`timeKind: one of ${TIME_KINDS.join(', ')}`);
+  if (l.camera !== undefined) {
+    // camera layers: the picture of a feature is fetched on demand through /api/cams (server/api/cams.mjs)
+    const c = l.camera, host = (h) => typeof h === 'string' && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(h);
+    if (!c || typeof c !== 'object') e.push('camera: object required');
+    else {
+      if (l.kind !== 'points') e.push('camera: only for points layers');
+      if (!Array.isArray(c.hosts) || !c.hosts.length || !c.hosts.every(host)) e.push('camera.hosts: list of picture host names required');
+      if (typeof c.refreshMs !== 'number' || c.refreshMs < 20_000 || c.refreshMs > 3600e3) e.push('camera.refreshMs: 20000 … 3600000');
+      if (!['list', 'header'].includes(c.time)) e.push("camera.time: 'list' (capture time from the camera list) | 'header' (Last-Modified of the picture)");
+      if (c.video !== undefined && !(Array.isArray(c.video?.hosts) && c.video.hosts.length && c.video.hosts.every(host))) e.push('camera.video.hosts: list of stream host names');
+    }
+  }
   if (l.followStep !== undefined) {
     if (typeof l.followStep !== 'number' || !Number.isFinite(l.followStep) || l.followStep <= 0 || l.followStep > 50_000) e.push('followStep: distance in metres (0 < followStep ≤ 50000)');
     if (l.follow !== 'camera') e.push("followStep: only together with follow: 'camera'");

@@ -6,6 +6,10 @@ einzelnen Quellen gesperrt). „nicht getestet" heißt: nicht ausgeführt – ni
 ## Statische Prüfungen
 | Datum | Prüfung | Ergebnis |
 |---|---|---|
+| 21.12.2026 15:42 | `npm run typecheck` | bestanden (0 Fehler), Stand mit Live-Kameras; erneut 0 Fehler auf einer isolierten Kopie des Commit-Stands |
+| 21.12.2026 15:42 | `npm run build` | bestanden; `index-*.js` 5,30 MB (gzip 1,52 MB), `hls-*.js` 578 KB (gzip 180 KB, erst beim ersten Live-Video geladen) |
+| 21.12.2026 15:44 | `npm test` (Server-Unit-Tests, isolierte Kopie des Commit-Stands) | 14/14 bestanden (neu: `tests/server/cams.test.mjs`, 7) |
+| 21.12.2026 15:44 | `node scripts/try.mjs --layers` | 289 Ebenen-Spezifikationen, 0 ungültig (prüft jetzt auch `camera`) |
 | 21.12.2026 14:57 | `npm run typecheck` | bestanden (0 Fehler), Stand mit Zeitbezug an der Zeitleiste |
 | 21.12.2026 14:50 | `npm run build` | bestanden; `index-*.js` 5,29 MB (gzip 1,51 MB) |
 | 21.12.2026 14:54 | `npm test` (Server-Unit-Tests) | 7/7 bestanden |
@@ -41,6 +45,7 @@ Getestet werden alle Ebenen außer den Länderkennzahl-Karten, von denen eine St
 `tests/e2e/out/smoke.json`.
 | Datum | Umfang | Ergebnis |
 |---|---|---|
+| 21.12.2026 15:43–16:02 | Volllauf, 165 Ebenen (Katalog 290), Stand mit Live-Kameras (Server aus dem einzucheckenden Stand) | **161 OK, 4 Fehler** (Liste unten: OpenSky, Overpass, ReliefWeb ×2); die vier Kamera-Ebenen OK – Singapur 8, Finnland 806, Hongkong 975, Kalifornien 3 457 Kameras; Open-Meteo antwortete mit HTTP 429 – Städtewetter und Städtewind mit letztem gültigem Stand als OFFLINE; PortWatch wieder „Too many requests“ – beide Meerengen-Ebenen OFFLINE mit letztem Stand |
 | 21.12.2026 14:56–15:15 | Volllauf, 161 Ebenen (Katalog 286), Stand mit Zeitbezug an der Zeitleiste | **157 OK, 4 Fehler** (Liste unten: OpenSky, Overpass, ReliefWeb ×2); PortWatch wieder „Too many requests“ – beide Meerengen-Ebenen mit letztem gültigem Stand als OFFLINE; GIBS ohne Fehler |
 | 21.12.2026 14:22–14:38 | Volllauf, 161 Ebenen (Katalog 286), Stand mit EZB-Kursen, Detektor `fx-move` und Feldformat `exact` | **157 OK, 4 Fehler** (Liste unten: OpenSky, Overpass, ReliefWeb ×2); neue Ebene „Euro-Referenzkurse (EZB)“ OK mit 29 Punkten; PortWatch meldete wieder „Too many requests“ – beide Meerengen-Ebenen zeigten den letzten gültigen Stand als OFFLINE |
 | 21.12.2026 13:54–14:12 | Volllauf, 160 Ebenen (Katalog 285), Stand mit Beobachtungsliste, Länderbericht und Verwaltung des Zwischenspeichers | **156 OK, 4 Fehler** (Liste unten: OpenSky, Overpass, ReliefWeb ×2); PortWatch wieder „Too many requests“ – beide Meerengen-Ebenen mit letztem gültigem Stand, Status OFFLINE und Fehlertext, wie vorgesehen; GIBS diesmal ohne Fehler |
@@ -51,7 +56,7 @@ Getestet werden alle Ebenen außer den Länderkennzahl-Karten, von denen eine St
 | 20.12.2026 ~20:30 | Volllauf, 156 Ebenen (Katalog 281) | **150 OK, 6 Fehler, 0 Seitenfehler** |
 | 20.12.2026 (früher) | nur Bildebenen (`--kind raster`) | 93/94 OK; der eine Fehler (Himawari, neuester Zeitschritt unvollständig) ist seitdem behoben – im Volllauf OK |
 
-Die Fehler der Vollläufe vom 21.12.2026 14:56 (4), 14:22 (4), 13:54 (4), 13:15 (5) und 12:41 (4) – bis auf GIBS alle mit korrekt angezeigtem Status „NICHT VERFÜGBAR“ und Fehlertext:
+Die Fehler der Vollläufe vom 21.12.2026 15:43 (4), 14:56 (4), 14:22 (4), 13:54 (4), 13:15 (5) und 12:41 (4) – bis auf GIBS alle mit korrekt angezeigtem Status „NICHT VERFÜGBAR“ und Fehlertext:
 | Ebene | Ursache |
 |---|---|
 | gibs-niederschlag-30min (nur 13:15) | Ebene gezeichnet (Status VERZÖGERT, Bildstand 07:00 UTC), aber eine Kachel kam von GIBS als Fehlerantwort ohne CORS-Kopfzeile zurück (Konsolenfehler); dieselbe Kachel lieferte bei zwei Nachprüfungen HTTP 200 mit `access-control-allow-origin: *` – vorübergehend, wie schon um ~10:15 (B-18) |
@@ -141,6 +146,47 @@ Ergebnisse des dritten Laufs:
 Nicht getestet: englische Texte des Fensters; Satelliten-Ebenen (berechnet) und eigene Dateien im Fenster; Linien- und
 Flächenebenen mit Zeitfeld (gleicher Weg wie bei Punkten, aber nicht im Browser geprüft); Fenstergrößen unter
 1600×900; der Zeitbezug während des Abspielens.
+
+## Live-Kameras (`tests/e2e/cams.mjs`, echte Quellen, 21.12.2026)
+Einzelprüfung der Quellen (`scripts/try.mjs`): `lta-traffic-cams.list` 8 Kameras, `fintraffic-weathercams.stations`
+806 Standorte, `fintraffic-weathercams.list` 806, `hk-td-cams.list` 975, `caltrans-cctv.list` 3 457 (184 laut Caltrans
+außer Betrieb, nicht angezeigt). Die Warnung „loader did not report dataTime“ bei Hongkong und Kalifornien ist
+beabsichtigt: Die Verzeichnisse nennen keine Bildzeiten, also meldet ATLAS auch keine; die Zeit jedes Bildes kommt
+beim Öffnen vom Bildserver.
+
+Bildschnittstelle mit `curl` gegen einen zweiten Server mit eigenem Datenverzeichnis: Bilder aller vier Quellen mit
+`X-Atlas-Captured` und Grundlage (Singapur `list`, die anderen `last-modified`); Singapur liefert die Bilder als
+`application/octet-stream`, ATLAS erkennt JPEG an den Bytes. Unbekannte Ansicht, Kamera und Ebene → 404, `..%2F` als
+Kennung → 400. `/api/cams/near` liefert für Los Angeles Caltrans- und für Helsinki Fintraffic-Kameras.
+
+| Zeit (UTC) | Prüfung | Ergebnis |
+|---|---|---|
+| 15:31–15:34 | Browsertest mit Bildschirmfotos gegen den zweiten Server | 11/11, keine Seitenfehler, Einzelheiten unten |
+| danach | Sichtprüfung der drei Bildschirmfotos (1600×900: Kamera Finnland, Live-Video Kalifornien, Kamerawand) | Bild, Altersmarke, Aufnahmezeit, Herkunft der Zeit, Knöpfe und Quellenangaben wie vorgesehen; ohne Befund |
+| danach | Speicherprüfung des Datenverzeichnisses des zweiten Servers (SQLite samt WAL) | keine JPEG-, PNG- oder GIF-Signatur; im Cache stehen nur die Kameralisten (Finnland-Standorte, Hongkong, Kalifornien) |
+
+Ergebnisse des Browsertests:
+- Katalog: Kategorie „Live-Kameras (Behörden)“ mit vier Ebenen; eingeschaltet Singapur LIVE 8, Finnland VERZÖGERT 806,
+  Hongkong LIVE 975, Kalifornien LIVE 3 457 Kameras.
+- Finnland „Joensuu Onkimäki (kt74)“: Ansicht 01 1280×720, Aufnahme 15:21 UTC (wie in der Kameraliste), „aktuell“;
+  nach dem Wechsel auf Ansicht 02 deren eigenes Bild von 15:31 UTC.
+- Singapur „LTA-Kamera 2701“: 1920×1080, Aufnahmezeit gleich der Zeit in der Kameraliste (15:31 UTC).
+- Hongkong „Aberdeen Tunnel - Wan Chai Side“: 320×240, Zeit des Bildservers 15:31 UTC.
+- Kalifornien „I-110 : (196) Avenue 26 Off Ramp“: Live-Video spielt (3,2 s in der Prüfzeit abgespielt), alle Abrufe
+  des Stroms HTTP 200 (Playlist, Chunkliste, zwei Segmente); das Bildschirmfoto zeigt „35 s hinter dem neuesten
+  Abschnitt des Stroms“. H.264 war im Testbrowser vorhanden.
+- Anheften über den Inspektor, Taste K öffnet die Kamerawand; „Kameras nahe der Ansichtsmitte“ bei Helsinki: 11
+  Kameras bis 6 km hinzugefügt, 12/12 Bilder geladen, alle „aktuell“; Kachel anklicken öffnet die Kamera im Inspektor.
+- Zeitleiste auf 19.12.2026: Hinweis im Inspektor, dass Kameras nur das neueste Bild zeigen; alle vier Ebenen im
+  Zeitbezug „aktueller Stand“.
+- Server weist ab: unbekannte Ebene 404, unbekannte Kamera 404, unbekannte Ansicht 404, ungültige Kennung 400, Ebene
+  ohne Kameras 404.
+
+Nicht getestet: englische Texte; Live-Video in Safari bzw. auf dem iPhone (eigene HLS-Wiedergabe des Browsers) und in
+Browsern ohne H.264 (der Test nähme dort nur die Fehlermeldung an); eine 13. Kamera an der vollen Wand (die Grenze von
+12 ist im Code, im Browser wurde nur bis 12 gefüllt); das Erneuern der Bilder über Stunden und die Pause bei
+verborgener Seite; die Fehleranzeige im Browser bei einem gescheiterten Bildabruf (geprüft sind nur die Ablehnungen
+des Servers); Fintraffic-Standorte mit Wartungsvermerk im Inspektor; das Aktualisieren der Kameralisten über Tage.
 
 ## Live-Modus (`tests/e2e/live.mjs`)
 | Datum | Umgebung | Ergebnis |
@@ -355,4 +401,5 @@ Gebäude/Geodaten (Hilfsagent): `osm.buildings`, `osm.building`, `osm.pois`, `hh
 | Beobachtungsliste: Benachrichtigung bei neuen Einträgen außerhalb des Fensters | nicht gebaut; „neu“ wird im Fenster gezählt |
 | Länderbericht auf Englisch, Ausdruck auf Papier bzw. über den Druckdialog des Browsers | geprüft: deutsche Oberfläche, Inhalt der Seite und PDF über `page.pdf` (A4) |
 | „Alles löschen“ auf dem echten Datenbestand und während laufender Abrufe | geprüft auf einer Kopie der Daten (zweiter Server) ohne gleichzeitige Last |
+| Live-Kameras: Safari/iPhone, Browser ohne H.264, englische Texte, Dauerbetrieb über Stunden, Fehleranzeige bei gescheitertem Bildabruf im Browser | Testbrowser ist Headless-Chromium mit H.264; Einzelheiten im Abschnitt „Live-Kameras“ |
 | Hamburger LoD2-Gebäudemodelle (3D Tiles) | geprüft, aber nicht eingebunden: Adressen in den Attributen, eigene Klickbehandlung nötig, Höhenbezug unbestätigt |

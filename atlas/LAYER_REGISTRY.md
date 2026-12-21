@@ -1,9 +1,9 @@
 # LAYER_REGISTRY — Datenebenen
 
-> Automatisch erzeugt am 2026-12-21 14:54 UTC aus dem laufenden ATLAS-Server (`node scripts/gen-layer-registry.mjs`).
+> Automatisch erzeugt am 2026-12-21 16:03 UTC aus dem laufenden ATLAS-Server (`node scripts/gen-layer-registry.mjs`).
 > Nicht von Hand bearbeiten – Ebenen werden in `server/sources/*.mjs` (`export const layers`) deklariert.
 
-**285 Ebenen** aus 39 Quellen (zusätzlich berechnete Ebenen im Client, z. B. Tag-Nacht-Grenze).
+**289 Ebenen** aus 43 Quellen (zusätzlich berechnete Ebenen im Client, z. B. Tag-Nacht-Grenze).
 
 Statusangaben: LIVE · VERZÖGERT · PERIODISCH AKTUALISIERT · HISTORISCH · GESCHÄTZT · PROGNOSE · OFFLINE · NICHT VERFÜGBAR. „Zuletzt erfolgreich" ist der tatsächlich letzte gelungene Abruf des Datensatzes auf dem Rechner, auf dem dieses Dokument erzeugt wurde.
 
@@ -24,6 +24,7 @@ Statusangaben: LIVE · VERZÖGERT · PERIODISCH AKTUALISIERT · HISTORISCH · GE
 | K · Umwelt | 34 |
 | L · Internet & Digitales | 5 |
 | M · Nachrichten | 5 |
+| O · Live-Kameras (Behörden) | 4 |
 
 ## · · Basis & Referenz
 
@@ -67,28 +68,28 @@ Statusangaben: LIVE · VERZÖGERT · PERIODISCH AKTUALISIERT · HISTORISCH · GE
 
 | Ebene | Darstellung | Quelle | Nomineller Status | Aktueller Status | Zuletzt erfolgreich |
 |---|---|---|---|---|---|
-| Auffälligkeiten<br>`atlas-auffaelligkeiten` | points | ATLAS Event Engine (berechnet aus integrierten Quellen) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 14:53 UTC |
+| Auffälligkeiten<br>`atlas-auffaelligkeiten` | points | ATLAS Event Engine (berechnet aus integrierten Quellen) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 15:49 UTC |
 
 ## A · Weltraum
 
 | Ebene | Darstellung | Quelle | Nomineller Status | Aktueller Status | Zuletzt erfolgreich |
 |---|---|---|---|---|---|
-| Satelliten (berechnete Echtzeit-Positionen)<br>`satellites` | custom:satellites | CelesTrak (Dr. T.S. Kelso) — GP-Bahnelemente | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 12:27 UTC |
+| Satelliten (berechnete Echtzeit-Positionen)<br>`satellites` | custom:satellites | CelesTrak (Dr. T.S. Kelso) — GP-Bahnelemente | PERIODISCH AKTUALISIERT | OFFLINE | 2026-12-21 12:27 UTC |
 | Boliden (Feuerkugeln) seit 1988<br>`jpl-boliden` | points | NASA/JPL – Boliden und erdnahe Vorbeiflüge (SSD/CNEOS) | HISTORISCH | HISTORISCH | 2026-12-21 10:09 UTC |
-| Raketenstarts: bevorstehend<br>`ll2-starts-bevorstehend` | points | Launch Library 2 (The Space Devs) | VERZÖGERT | VERZÖGERT | 2026-12-21 14:35 UTC |
-| Raketenstarts: zuletzt erfolgt<br>`ll2-starts-letzte` | points | Launch Library 2 (The Space Devs) | VERZÖGERT | VERZÖGERT | 2026-12-21 14:39 UTC |
-| Polarlicht-Wahrscheinlichkeit<br>`aurora` | grid | NOAA Space Weather Prediction Center (SWPC) | PROGNOSE | PROGNOSE | 2026-12-21 14:38 UTC |
+| Raketenstarts: bevorstehend<br>`ll2-starts-bevorstehend` | points | Launch Library 2 (The Space Devs) | VERZÖGERT | VERZÖGERT | 2026-12-21 15:41 UTC |
+| Raketenstarts: zuletzt erfolgt<br>`ll2-starts-letzte` | points | Launch Library 2 (The Space Devs) | VERZÖGERT | VERZÖGERT | 2026-12-21 15:42 UTC |
+| Polarlicht-Wahrscheinlichkeit<br>`aurora` | grid | NOAA Space Weather Prediction Center (SWPC) | PROGNOSE | PROGNOSE | 2026-12-21 16:01 UTC |
 
 ## B · Zivile Luftfahrt
 
 | Ebene | Darstellung | Quelle | Nomineller Status | Aktueller Status | Zuletzt erfolgreich |
 |---|---|---|---|---|---|
-| Flugverkehr live (Umkreis der Kameramitte)<br>`adsbfi-flugverkehr` | tracks | adsb.fi Open Data | LIVE | LIVE | 2026-12-21 14:23 UTC |
+| Flugverkehr live (Umkreis der Kameramitte)<br>`adsbfi-flugverkehr` | tracks | adsb.fi Open Data | LIVE | LIVE | 2026-12-21 15:45 UTC |
 | Flugpassagiere (nationale Airlines)<br>`ind-air-passengers` | custom:choropleth | World Bank Open Data (WDI / WGI) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 12:50 UTC |
 | Abflüge (registrierte Carrier)<br>`ind-air-departures` | custom:choropleth | World Bank Open Data (WDI / WGI) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 12:50 UTC |
 | Luftfracht<br>`ind-air-freight` | custom:choropleth | World Bank Open Data (WDI / WGI) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 12:50 UTC |
 | Eisenbahnnetz<br>`ind-rail-lines` | custom:choropleth | World Bank Open Data (WDI / WGI) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 12:50 UTC |
-| Weltweiter Flugverkehr (Schnappschuss)<br>`opensky-weltflugverkehr` | tracks | OpenSky Network – weltweite Flugzeugpositionen | VERZÖGERT | noch nicht abgerufen | – |
+| Weltweiter Flugverkehr (Schnappschuss)<br>`opensky-weltflugverkehr` | tracks | OpenSky Network – weltweite Flugzeugpositionen | VERZÖGERT | NICHT VERFÜGBAR | – |
 | Großflughäfen<br>`ourairports-grossflughaefen` | points | OurAirports – offene Flughafendatenbank | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 09:20 UTC |
 | Mittlere Flughäfen<br>`ourairports-mittlere-flughaefen` | points | OurAirports – offene Flughafendatenbank | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 09:20 UTC |
 
@@ -98,7 +99,7 @@ Statusangaben: LIVE · VERZÖGERT · PERIODISCH AKTUALISIERT · HISTORISCH · GE
 |---|---|---|---|---|---|
 | OpenSeaMap Seezeichen (Überlagerung)<br>`openseamap-seezeichen` | raster | Basiskarten und thematische Kacheldienste (offene Dienste ohne Schlüssel) | PERIODISCH AKTUALISIERT | – | – |
 | Meerestiefen Europa (EMODnet Bathymetrie)<br>`emodnet-bathymetrie` | raster | Basiskarten und thematische Kacheldienste (offene Dienste ohne Schlüssel) | PERIODISCH AKTUALISIERT | – | – |
-| Schiffe live: Ostsee/Finnland (AIS)<br>`digitraffic-ais-schiffe` | tracks | Fintraffic Digitraffic – AIS-Schiffspositionen (Ostsee/Finnland) | LIVE | LIVE | 2026-12-21 14:27 UTC |
+| Schiffe live: Ostsee/Finnland (AIS)<br>`digitraffic-ais-schiffe` | tracks | Fintraffic Digitraffic – AIS-Schiffspositionen (Ostsee/Finnland) | LIVE | LIVE | 2026-12-21 15:50 UTC |
 | Hauptseehäfen Europas (Eurostat)<br>`emodnet-haefen` | points | EMODnet Human Activities – Meeresnutzung in Europa | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-20 07:24 UTC |
 | Schiffsverkehrsdichte Europa: alle Schiffstypen<br>`emodnet-schiffsdichte` | raster | EMODnet Human Activities – Meeresnutzung in Europa | PERIODISCH AKTUALISIERT | – | – |
 | Schiffsverkehrsdichte Europa: Frachtschiffe<br>`emodnet-schiffsdichte-fracht` | raster | EMODnet Human Activities – Meeresnutzung in Europa | PERIODISCH AKTUALISIERT | – | – |
@@ -130,13 +131,13 @@ Statusangaben: LIVE · VERZÖGERT · PERIODISCH AKTUALISIERT · HISTORISCH · GE
 | Wasserdampf weltweit (NOAA-Mosaik, stündlich)<br>`noaa-satellit-wasserdampf` | raster | Basiskarten und thematische Kacheldienste (offene Dienste ohne Schlüssel) | VERZÖGERT | – | – |
 | Blitzdichte Amerika/Pazifik (NOAA, 15 Minuten)<br>`noaa-blitzdichte` | raster | Basiskarten und thematische Kacheldienste (offene Dienste ohne Schlüssel) | VERZÖGERT | – | – |
 | Regenradar USA (NOAA MRMS)<br>`noaa-radar-usa` | raster | Basiskarten und thematische Kacheldienste (offene Dienste ohne Schlüssel) | LIVE | – | – |
-| Amtliche Wetterwarnungen Deutschland (DWD)<br>`dwd-warnungen` | polygons | Deutscher Wetterdienst (DWD) – amtliche Warnungen | LIVE | LIVE | 2026-12-21 14:36 UTC |
-| Tropische Wirbelstürme weltweit (GDACS)<br>`gdacs-tc-stuerme` | points | GDACS – Tropische Wirbelstürme (Zugbahnen, Prognosekegel, Windfelder) | VERZÖGERT | VERZÖGERT | 2026-12-21 14:26 UTC |
-| Wirbelstürme – bisherige Zugbahn (GDACS)<br>`gdacs-tc-zugbahn` | lines | GDACS – Tropische Wirbelstürme (Zugbahnen, Prognosekegel, Windfelder) | VERZÖGERT | VERZÖGERT | 2026-12-21 14:26 UTC |
-| Wirbelstürme – prognostizierte Zugbahn (GDACS)<br>`gdacs-tc-prognosebahn` | lines | GDACS – Tropische Wirbelstürme (Zugbahnen, Prognosekegel, Windfelder) | PROGNOSE | PROGNOSE | 2026-12-21 14:27 UTC |
-| Wirbelstürme – Positionen mit Zeitangabe (GDACS)<br>`gdacs-tc-bahnpunkte` | points | GDACS – Tropische Wirbelstürme (Zugbahnen, Prognosekegel, Windfelder) | PROGNOSE | PROGNOSE | 2026-12-21 14:27 UTC |
-| Wirbelstürme – Unsicherheitskegel (GDACS)<br>`gdacs-tc-kegel` | polygons | GDACS – Tropische Wirbelstürme (Zugbahnen, Prognosekegel, Windfelder) | PROGNOSE | PROGNOSE | 2026-12-21 14:27 UTC |
-| Wirbelstürme – Windfelder (GDACS)<br>`gdacs-tc-windfelder` | polygons | GDACS – Tropische Wirbelstürme (Zugbahnen, Prognosekegel, Windfelder) | PROGNOSE | PROGNOSE | 2026-12-21 14:27 UTC |
+| Amtliche Wetterwarnungen Deutschland (DWD)<br>`dwd-warnungen` | polygons | Deutscher Wetterdienst (DWD) – amtliche Warnungen | LIVE | LIVE | 2026-12-21 15:58 UTC |
+| Tropische Wirbelstürme weltweit (GDACS)<br>`gdacs-tc-stuerme` | points | GDACS – Tropische Wirbelstürme (Zugbahnen, Prognosekegel, Windfelder) | VERZÖGERT | VERZÖGERT | 2026-12-21 16:02 UTC |
+| Wirbelstürme – bisherige Zugbahn (GDACS)<br>`gdacs-tc-zugbahn` | lines | GDACS – Tropische Wirbelstürme (Zugbahnen, Prognosekegel, Windfelder) | VERZÖGERT | VERZÖGERT | 2026-12-21 15:49 UTC |
+| Wirbelstürme – prognostizierte Zugbahn (GDACS)<br>`gdacs-tc-prognosebahn` | lines | GDACS – Tropische Wirbelstürme (Zugbahnen, Prognosekegel, Windfelder) | PROGNOSE | PROGNOSE | 2026-12-21 15:49 UTC |
+| Wirbelstürme – Positionen mit Zeitangabe (GDACS)<br>`gdacs-tc-bahnpunkte` | points | GDACS – Tropische Wirbelstürme (Zugbahnen, Prognosekegel, Windfelder) | PROGNOSE | PROGNOSE | 2026-12-21 15:50 UTC |
+| Wirbelstürme – Unsicherheitskegel (GDACS)<br>`gdacs-tc-kegel` | polygons | GDACS – Tropische Wirbelstürme (Zugbahnen, Prognosekegel, Windfelder) | PROGNOSE | PROGNOSE | 2026-12-21 15:50 UTC |
+| Wirbelstürme – Windfelder (GDACS)<br>`gdacs-tc-windfelder` | polygons | GDACS – Tropische Wirbelstürme (Zugbahnen, Prognosekegel, Windfelder) | PROGNOSE | PROGNOSE | 2026-12-21 15:50 UTC |
 | GOES-East GeoColor (Amerika, alle 10 Minuten)<br>`gibs-goes-east-geocolor` | raster | NASA GIBS – Global Imagery Browse Services | VERZÖGERT | – | – |
 | GOES-West GeoColor (Pazifik, alle 10 Minuten)<br>`gibs-goes-west-geocolor` | raster | NASA GIBS – Global Imagery Browse Services | VERZÖGERT | – | – |
 | GOES-East Infrarot 10,3 µm (Wolkentemperatur)<br>`gibs-goes-east-infrared` | raster | NASA GIBS – Global Imagery Browse Services | VERZÖGERT | – | – |
@@ -149,30 +150,30 @@ Statusangaben: LIVE · VERZÖGERT · PERIODISCH AKTUALISIERT · HISTORISCH · GE
 | Wolkenobergrenzen-Druck (MODIS Aqua, Tag)<br>`gibs-wolkenobergrenze-druck` | raster | NASA GIBS – Global Imagery Browse Services | VERZÖGERT | – | – |
 | Wasserdampf in der Luftsäule (MODIS Aqua, Tag)<br>`gibs-wasserdampf` | raster | NASA GIBS – Global Imagery Browse Services | VERZÖGERT | – | – |
 | Blitzhäufigkeit – Klimatologie (TRMM LIS, 1998–2013)<br>`gibs-blitz-klimatologie` | raster | NASA GIBS – Global Imagery Browse Services | HISTORISCH | – | – |
-| Tropische Wirbelstürme – NHC (Atlantik, Ostpazifik)<br>`nhc-stuerme` | points | NOAA National Hurricane Center (NHC) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 14:35 UTC |
-| Wetterwarnungen USA (NWS, Polygone)<br>`nws-warnungen` | polygons | US National Weather Service (NOAA/NWS) – aktive Warnungen | LIVE | LIVE | 2026-12-21 14:38 UTC |
-| Städtewetter (Modell, aktuell)<br>`openmeteo-staedtewetter` | points | Open-Meteo (Wettermodelle, CAMS-Luftqualität, Wellenmodelle, ERA5, GloFAS) | GESCHÄTZT | GESCHÄTZT | 2026-12-21 12:38 UTC |
-| Wind an Städten (Modell, aktuell)<br>`openmeteo-staedtewind` | points | Open-Meteo (Wettermodelle, CAMS-Luftqualität, Wellenmodelle, ERA5, GloFAS) | GESCHÄTZT | GESCHÄTZT | 2026-12-21 12:38 UTC |
+| Tropische Wirbelstürme – NHC (Atlantik, Ostpazifik)<br>`nhc-stuerme` | points | NOAA National Hurricane Center (NHC) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 15:59 UTC |
+| Wetterwarnungen USA (NWS, Polygone)<br>`nws-warnungen` | polygons | US National Weather Service (NOAA/NWS) – aktive Warnungen | LIVE | LIVE | 2026-12-21 16:02 UTC |
+| Städtewetter (Modell, aktuell)<br>`openmeteo-staedtewetter` | points | Open-Meteo (Wettermodelle, CAMS-Luftqualität, Wellenmodelle, ERA5, GloFAS) | GESCHÄTZT | OFFLINE | 2026-12-21 12:38 UTC |
+| Wind an Städten (Modell, aktuell)<br>`openmeteo-staedtewind` | points | Open-Meteo (Wettermodelle, CAMS-Luftqualität, Wellenmodelle, ERA5, GloFAS) | GESCHÄTZT | OFFLINE | 2026-12-21 12:38 UTC |
 | Regenradar (Bildfolge 2 Stunden)<br>`rainviewer-radar` | raster | RainViewer – Regenradar-Komposit | LIVE | – | – |
 
 ## E · Naturereignisse
 
 | Ebene | Darstellung | Quelle | Nomineller Status | Aktueller Status | Zuletzt erfolgreich |
 |---|---|---|---|---|---|
-| Erdbeben – EMSC (Europa/Mittelmeer, weltweit)<br>`emsc-erdbeben` | points | EMSC – European-Mediterranean Seismological Centre (SeismicPortal) | LIVE | LIVE | 2026-12-21 14:32 UTC |
-| Naturereignisse (NASA EONET)<br>`eonet-events` | points | NASA EONET (Earth Observatory Natural Event Tracker) | VERZÖGERT | VERZÖGERT | 2026-12-21 14:54 UTC |
-| Aktive Feuer (Satellitendetektion)<br>`fires` | points | NASA FIRMS (Fire Information for Resource Management System) | VERZÖGERT | VERZÖGERT | 2026-12-21 14:26 UTC |
-| Katastrophenwarnungen (GDACS)<br>`gdacs-alerts` | points | GDACS (Global Disaster Alert and Coordination System) | LIVE | LIVE | 2026-12-21 14:53 UTC |
+| Erdbeben – EMSC (Europa/Mittelmeer, weltweit)<br>`emsc-erdbeben` | points | EMSC – European-Mediterranean Seismological Centre (SeismicPortal) | LIVE | LIVE | 2026-12-21 15:55 UTC |
+| Naturereignisse (NASA EONET)<br>`eonet-events` | points | NASA EONET (Earth Observatory Natural Event Tracker) | VERZÖGERT | VERZÖGERT | 2026-12-21 15:54 UTC |
+| Aktive Feuer (Satellitendetektion)<br>`fires` | points | NASA FIRMS (Fire Information for Resource Management System) | VERZÖGERT | VERZÖGERT | 2026-12-21 16:02 UTC |
+| Katastrophenwarnungen (GDACS)<br>`gdacs-alerts` | points | GDACS (Global Disaster Alert and Coordination System) | LIVE | LIVE | 2026-12-21 16:00 UTC |
 | Überflutungsflächen (VIIRS, 3-Tage-Fenster)<br>`gibs-ueberflutung` | raster | NASA GIBS – Global Imagery Browse Services | VERZÖGERT | – | – |
 | Brände und Hitzequellen (VIIRS NOAA-20, 375 m)<br>`gibs-feuer-viirs-noaa20` | raster | NASA GIBS – Global Imagery Browse Services | VERZÖGERT | – | – |
 | Brände und Hitzequellen (VIIRS NOAA-21, 375 m)<br>`gibs-feuer-viirs-noaa21` | raster | NASA GIBS – Global Imagery Browse Services | VERZÖGERT | – | – |
 | Brände und Hitzequellen (MODIS, 1 km, Archiv ab 2002)<br>`gibs-feuer-modis` | raster | NASA GIBS – Global Imagery Browse Services | VERZÖGERT | – | – |
 | Vulkane des Holozäns<br>`gvp-vulkane` | points | Smithsonian Global Volcanism Program (GVP) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-20 11:57 UTC |
 | Laufende Vulkanausbrüche<br>`gvp-eruptionen` | points | Smithsonian Global Volcanism Program (GVP) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 09:52 UTC |
-| Vulkanaktivität – Wochenbericht<br>`gvp-wochenbericht` | points | Smithsonian Global Volcanism Program (GVP) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 09:35 UTC |
-| Wasserstände (PEGELONLINE)<br>`pegelonline-wasserstand` | points | PEGELONLINE – Wasserstraßen- und Schifffahrtsverwaltung des Bundes (WSV) | LIVE | LIVE | 2026-12-21 14:52 UTC |
-| Katastrophenregister (ReliefWeb)<br>`reliefweb-katastrophen` | points | ReliefWeb (UN OCHA) | PERIODISCH AKTUALISIERT | noch nicht abgerufen | – |
-| Erdbeben<br>`earthquakes` | points | USGS Earthquake Hazards Program | LIVE | LIVE | 2026-12-21 14:54 UTC |
+| Vulkanaktivität – Wochenbericht<br>`gvp-wochenbericht` | points | Smithsonian Global Volcanism Program (GVP) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 15:57 UTC |
+| Wasserstände (PEGELONLINE)<br>`pegelonline-wasserstand` | points | PEGELONLINE – Wasserstraßen- und Schifffahrtsverwaltung des Bundes (WSV) | LIVE | LIVE | 2026-12-21 16:00 UTC |
+| Katastrophenregister (ReliefWeb)<br>`reliefweb-katastrophen` | points | ReliefWeb (UN OCHA) | PERIODISCH AKTUALISIERT | NICHT VERFÜGBAR | – |
+| Erdbeben<br>`earthquakes` | points | USGS Earthquake Hazards Program | LIVE | LIVE | 2026-12-21 16:02 UTC |
 
 ## F · Wirtschaft
 
@@ -229,13 +230,13 @@ Statusangaben: LIVE · VERZÖGERT · PERIODISCH AKTUALISIERT · HISTORISCH · GE
 | Hamburg Bodenrichtwertzonen 2026<br>`hamburg-bodenrichtwerte` | raster | Basiskarten und thematische Kacheldienste (offene Dienste ohne Schlüssel) | PERIODISCH AKTUALISIERT | – | – |
 | Hamburg Denkmalschutz (Denkmalliste)<br>`hamburg-denkmalschutz` | raster | Basiskarten und thematische Kacheldienste (offene Dienste ohne Schlüssel) | PERIODISCH AKTUALISIERT | – | – |
 | Hamburg Bebauungspläne (Geltungsbereiche)<br>`hamburg-bebauungsplaene` | raster | Basiskarten und thematische Kacheldienste (offene Dienste ohne Schlüssel) | PERIODISCH AKTUALISIERT | – | – |
-| Hamburg: Gebäude 3D (Liegenschaftskataster)<br>`hh-alkis-gebaeude-3d` | custom:buildings | Freie und Hansestadt Hamburg – Geodaten (LGV, Urban Data Platform) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 14:34 UTC |
-| Hamburg: Bodenrichtwerte (Zonen mit Wert)<br>`hh-bodenrichtwerte` | polygons | Freie und Hansestadt Hamburg – Geodaten (LGV, Urban Data Platform) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 14:34 UTC |
-| Hamburg: Denkmäler (mit Sachangaben)<br>`hh-denkmaeler` | polygons | Freie und Hansestadt Hamburg – Geodaten (LGV, Urban Data Platform) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 14:34 UTC |
-| Hamburg: Bebauungspläne (mit Plandokument)<br>`hh-bebauungsplaene` | polygons | Freie und Hansestadt Hamburg – Geodaten (LGV, Urban Data Platform) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 14:34 UTC |
-| Gebäude 3D (OpenStreetMap)<br>`osm-buildings-3d` | custom:buildings | OpenStreetMap (Overpass API) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 14:36 UTC |
-| Öffentliche Einrichtungen (OpenStreetMap)<br>`osm-einrichtungen` | points | OpenStreetMap (Overpass API) | PERIODISCH AKTUALISIERT | noch nicht abgerufen | – |
-| Schleswig-Holstein: Gebäude 3D (Liegenschaftskataster)<br>`sh-alkis-gebaeude-3d` | custom:buildings | Schleswig-Holstein – Geobasisdaten (LVermGeo SH) und Open-Data-Portal | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 14:37 UTC |
+| Hamburg: Gebäude 3D (Liegenschaftskataster)<br>`hh-alkis-gebaeude-3d` | custom:buildings | Freie und Hansestadt Hamburg – Geodaten (LGV, Urban Data Platform) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 15:57 UTC |
+| Hamburg: Bodenrichtwerte (Zonen mit Wert)<br>`hh-bodenrichtwerte` | polygons | Freie und Hansestadt Hamburg – Geodaten (LGV, Urban Data Platform) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 15:58 UTC |
+| Hamburg: Denkmäler (mit Sachangaben)<br>`hh-denkmaeler` | polygons | Freie und Hansestadt Hamburg – Geodaten (LGV, Urban Data Platform) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 15:58 UTC |
+| Hamburg: Bebauungspläne (mit Plandokument)<br>`hh-bebauungsplaene` | polygons | Freie und Hansestadt Hamburg – Geodaten (LGV, Urban Data Platform) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 15:58 UTC |
+| Gebäude 3D (OpenStreetMap)<br>`osm-buildings-3d` | custom:buildings | OpenStreetMap (Overpass API) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 16:00 UTC |
+| Öffentliche Einrichtungen (OpenStreetMap)<br>`osm-einrichtungen` | points | OpenStreetMap (Overpass API) | PERIODISCH AKTUALISIERT | NICHT VERFÜGBAR | – |
+| Schleswig-Holstein: Gebäude 3D (Liegenschaftskataster)<br>`sh-alkis-gebaeude-3d` | custom:buildings | Schleswig-Holstein – Geobasisdaten (LVermGeo SH) und Open-Data-Portal | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 16:01 UTC |
 
 ## H · Bevölkerung
 
@@ -362,8 +363,8 @@ Statusangaben: LIVE · VERZÖGERT · PERIODISCH AKTUALISIERT · HISTORISCH · GE
 | Jährliche Entwaldung<br>`ind-deforestation` | custom:choropleth | World Bank Open Data (WDI / WGI) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 12:50 UTC |
 | Baumbedeckungsverlust<br>`ind-tree-cover-loss` | custom:choropleth | World Bank Open Data (WDI / WGI) | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 12:50 UTC |
 | Luftqualität in Städten (CAMS-Modell)<br>`openmeteo-luft-staedte` | points | Open-Meteo (Wettermodelle, CAMS-Luftqualität, Wellenmodelle, ERA5, GloFAS) | GESCHÄTZT | GESCHÄTZT | 2026-12-21 13:10 UTC |
-| Feinstaub – Bürgermessungen (Sensor.Community)<br>`sensorcommunity-feinstaub` | points | Sensor.Community – Feinstaub-Bürgermessnetz | LIVE | LIVE | 2026-12-21 14:38 UTC |
-| Luftqualität – amtliche Messstationen Deutschland (UBA)<br>`uba-luftmessnetz` | points | Umweltbundesamt – Luftmessnetze der Länder und des UBA | VERZÖGERT | VERZÖGERT | 2026-12-21 14:52 UTC |
+| Feinstaub – Bürgermessungen (Sensor.Community)<br>`sensorcommunity-feinstaub` | points | Sensor.Community – Feinstaub-Bürgermessnetz | LIVE | LIVE | 2026-12-21 16:01 UTC |
+| Luftqualität – amtliche Messstationen Deutschland (UBA)<br>`uba-luftmessnetz` | points | Umweltbundesamt – Luftmessnetze der Länder und des UBA | VERZÖGERT | VERZÖGERT | 2026-12-21 16:01 UTC |
 
 ## L · Internet & Digitales
 
@@ -379,9 +380,18 @@ Statusangaben: LIVE · VERZÖGERT · PERIODISCH AKTUALISIERT · HISTORISCH · GE
 
 | Ebene | Darstellung | Quelle | Nomineller Status | Aktueller Status | Zuletzt erfolgreich |
 |---|---|---|---|---|---|
-| Nachrichtenlage je Land (GDELT, 15 min)<br>`gdelt-nachrichtenlage` | points | GDELT Project | GESCHÄTZT | GESCHÄTZT | 2026-12-21 14:27 UTC |
-| Verortete Ereignismeldungen (GDELT)<br>`gdelt-ereignisse` | points | GDELT Project | GESCHÄTZT | GESCHÄTZT | 2026-12-21 14:27 UTC |
-| Aktuelle Meldungen (verortet)<br>`rss-meldungen` | points | Nachrichten-Feeds (RSS/Atom, kuratiert) | LIVE | LIVE | 2026-12-21 14:35 UTC |
-| Humanitäre Lageberichte (ReliefWeb)<br>`reliefweb-berichte` | points | ReliefWeb (UN OCHA) | LIVE | noch nicht abgerufen | – |
-| WHO-Ausbruchsmeldungen<br>`who-ausbrueche` | points | WHO – Disease Outbreak News | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 13:40 UTC |
+| Nachrichtenlage je Land (GDELT, 15 min)<br>`gdelt-nachrichtenlage` | points | GDELT Project | GESCHÄTZT | GESCHÄTZT | 2026-12-21 15:50 UTC |
+| Verortete Ereignismeldungen (GDELT)<br>`gdelt-ereignisse` | points | GDELT Project | GESCHÄTZT | GESCHÄTZT | 2026-12-21 15:50 UTC |
+| Aktuelle Meldungen (verortet)<br>`rss-meldungen` | points | Nachrichten-Feeds (RSS/Atom, kuratiert) | LIVE | LIVE | 2026-12-21 15:59 UTC |
+| Humanitäre Lageberichte (ReliefWeb)<br>`reliefweb-berichte` | points | ReliefWeb (UN OCHA) | LIVE | NICHT VERFÜGBAR | – |
+| WHO-Ausbruchsmeldungen<br>`who-ausbrueche` | points | WHO – Disease Outbreak News | PERIODISCH AKTUALISIERT | PERIODISCH AKTUALISIERT | 2026-12-21 15:14 UTC |
+
+## O · Live-Kameras (Behörden)
+
+| Ebene | Darstellung | Quelle | Nomineller Status | Aktueller Status | Zuletzt erfolgreich |
+|---|---|---|---|---|---|
+| Verkehrskameras Singapur (LTA)<br>`kameras-singapur` | points | Land Transport Authority (LTA) Singapur – Verkehrskameras über data.gov.sg | LIVE | LIVE | 2026-12-21 15:50 UTC |
+| Straßenwetterkameras Finnland (Fintraffic)<br>`kameras-finnland` | points | Fintraffic Digitraffic – Straßenwetterkameras (Finnland) | VERZÖGERT | VERZÖGERT | 2026-12-21 15:52 UTC |
+| Verkehrskameras Hongkong (Transport Department)<br>`kameras-hongkong` | points | Transport Department Hongkong – Verkehrskamera-Standbilder (DATA.GOV.HK) | LIVE | LIVE | 2026-12-21 15:48 UTC |
+| Verkehrskameras Kalifornien (Caltrans, mit Live-Video)<br>`kameras-kalifornien` | points | Caltrans – Verkehrskameras (CCTV) des kalifornischen Verkehrsministeriums | LIVE | LIVE | 2026-12-21 15:48 UTC |
 

@@ -11,6 +11,7 @@ import { Win } from './Win';
 import { StatusChip } from './LayerPanel';
 import { BuildingView } from './BuildingInspector';
 import { PlaceDossier } from '../features/PlaceDossier';
+import { CamView } from '../features/Cams';
 
 export function SourceBox({ meta, spec }: { meta?: Meta; spec?: LayerSpec }) {
   const t = useT();
@@ -67,6 +68,7 @@ function FeatureView() {
           {f.iso3 && <button className="btn sm" onClick={() => useStore.getState().select({ kind: 'country', iso3: f.iso3 })}><FileText size={11} />{t('Länderdossier', 'Country dossier')}</button>}
         </div>
       </div>
+      {spec.camera && <CamView spec={spec} f={f} />}
       <div className="kvt">
         {rows.map((r, i) => (<Fragment key={i}><div>{r.k}</div><div>{r.v}{r.u && r.v !== '–' ? <span className="u">{r.u}</span> : null}</div></Fragment>))}
         {hasPos && <><div>{f._c ? t('Mitte (Begrenzungsrahmen)', 'Centre (bounding box)') : t('Position', 'Position')}</div><div>{coord(f.lat!, f.lon!, 4)}</div></>}

@@ -16,7 +16,7 @@ catch (e) { console.error(`ATLAS-Server unter ${base} nicht erreichbar (${e.mess
 
 const STATUS = { LIVE: 'LIVE', DELAYED: 'VERZÖGERT', PERIODIC: 'PERIODISCH AKTUALISIERT', HISTORICAL: 'HISTORISCH', ESTIMATED: 'GESCHÄTZT', FORECAST: 'PROGNOSE', OFFLINE: 'OFFLINE', UNAVAILABLE: 'NICHT VERFÜGBAR', UNTESTED: 'noch nicht abgerufen', COMPUTED: 'BERECHNET' };
 const INTEG = { VERIFIED: 'eingebunden, zuletzt erfolgreich abgerufen', PARTIAL: 'eingebunden, einzelne Datensätze derzeit gestört', FAILING: 'eingebunden, derzeit nicht erreichbar', INTEGRATED_UNTESTED: 'eingebunden, in dieser Sitzung noch nicht abgerufen' };
-const ACCESS = { planned: 'geprüft, noch nicht eingebunden', registration: 'Registrierung/Schlüssel nötig (optional)', 'link-only': 'nur Quellenverweis (automatisierte Nutzung nicht zulässig)', licence: 'Lizenz erlaubt die Nutzung nicht', paid: 'kostenpflichtig – nicht verwendet', blocked: 'technisch nicht erreichbar', covered: 'nicht nötig – dieselben Daten kommen aus einer eingebundenen Quelle' };
+const ACCESS = { planned: 'geprüft, noch nicht eingebunden', registration: 'Registrierung/Schlüssel nötig (optional)', 'link-only': 'nur Quellenverweis (automatisierte Nutzung nicht zulässig)', licence: 'Lizenz erlaubt die Nutzung nicht', paid: 'kostenpflichtig – nicht verwendet', blocked: 'beim Test technisch nicht nutzbar', covered: 'nicht nötig – dieselben Daten kommen aus einer eingebundenen Quelle', terms: 'Nutzungsbedingungen ungeklärt – nicht eingebunden' };
 const when = (t) => (t ? new Date(t).toISOString().replace('T', ' ').slice(0, 16) + ' UTC' : '–');
 const esc = (s) => String(s ?? '–').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 const now = when(Date.now());

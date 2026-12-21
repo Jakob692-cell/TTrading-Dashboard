@@ -120,7 +120,7 @@ Schema und Prüfung: `server/core/layerspec.mjs` (`validateLayer`).
 ```js
 export const layers = [{
   id: 'beispiel-stationen',               // kebab-case, global eindeutig
-  cat: 'weather',                         // base space aviation maritime weather natural economy realestate population geopolitics energy environment digital news osint
+  cat: 'weather',                         // base space aviation maritime weather natural economy realestate population geopolitics energy environment digital news osint cams
   title: { de: 'Temperatur-Messstationen', en: 'Temperature stations' },
   desc:  { de: 'Aktuelle Lufttemperatur an amtlichen Stationen. Messwerte, 10-minütlich.', en: 'Current air temperature at official stations. Measurements, every 10 minutes.' },
   kind: 'points',                         // points | lines | polygons | tracks | arcs | grid | heat | raster | custom
@@ -210,6 +210,27 @@ Kameraabhängige Ebenen:
   halber Schrittweite gerundet (gleiche Parameter für nahe Ansichten → Server-Cache). Zusammen mit `maxZoomKm` fragt der
   Client oberhalb dieser Höhe gar nicht ab und zeigt in der Ebenen-Karte „näher heranzoomen“. Der Datensatz sollte
   `lat`/`lon` dann ohne grobes `round` annehmen (sonst liegt die Abfragemitte weit neben der Bildmitte).
+
+Kamera-Ebenen (`camera`, Beispiel `server/sources/cams.mjs`):
+
+- Nur für `kind: 'points'` und nur für Kameras von Behörden oder Betreibern, deren Nutzungsbedingungen gelesen wurden
+  und diese Nutzung erlauben. Sonst Eintrag in `server/core/registry.mjs` (Zugangsart `terms`, `registration` …).
+- Merkmale: `{ id, lon, lat, title, t, age, nViews, views: [{ v, img, t, label? }], video?, hls? }` – `id` nur aus
+  `A-Z a-z 0-9 . _ : -` (höchstens 64 Zeichen), `img` die https-Bildadresse bei der Quelle, `t` die Aufnahmezeit laut
+  Liste (ms) oder `null`. Nie eine Zeit einsetzen, die die Quelle nicht nennt.
+- `camera: { hosts: ['bilder.beispiel.org'], refreshMs: 60000, time: 'list' | 'header', video?: { hosts: [...] } }`:
+  `hosts` = die einzigen Hosts, von denen der Server Bilder holt (jeder braucht eine Host-Regel in `source.hosts`);
+  `refreshMs` = Takt, in dem der Client ein offenes Bild erneuert (20 s … 1 h, etwa der Bildwechsel der Quelle);
+  `time: 'list'` = Aufnahmezeit aus `views[].t`, `'header'` = aus `Last-Modified` des Bildservers (Werte mehr als
+  10 min in der Zukunft gelten als unbekannt); `video.hosts` = erlaubte Hosts für HLS-Ströme (`hls` am Merkmal,
+  `.m3u8`), die der Browser direkt abspielt – der Server muss CORS erlauben.
+- Bilder holt nur `/api/cams/<ebene>/<kamera>?v=<ansicht>` (`server/api/cams.mjs`): höchstens 8 MB, Bildtyp aus den
+  Bytes (JPEG, PNG, GIF, WebP), 30 s im Arbeitsspeicher, nie in SQLite oder auf der Festplatte. Kameralisten, die
+  sich im Minutentakt ändern (Bildadressen oder Aufnahmezeiten), mit `persist: false` anlegen: kein Schreiben in SQLite
+  im Minutentakt, nach einem Neustart wird frisch geladen.
+- Kamera-Ebenen bleiben `defaultOn: false`; Beschreibung nennt Bildtakt, Herkunft der Zeitangabe, Quelle, Lizenz und
+  den Datenschutzhinweis (kein Speichern, keine Bildauswertung). Keine Gesichts- oder Kennzeichenerkennung, keine
+  Bildarchive, keine Kameras privater Grundstücke.
 
 Legende: `{type:'ramp', title, unit, stops}` | `{type:'classes', title, items:[{color, de, en}]}` | `{type:'sizes', title, unit, items:[{size, de, en}]}`.
 

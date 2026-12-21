@@ -1,6 +1,37 @@
 # CHANGELOG
 
 ## 2026-12-21 (Sitzung 4)
+- **Live-Kameras von Behörden** (neue Kategorie „O · Live-Kameras (Behörden)“; `server/sources/cams.mjs`,
+  `server/api/cams.mjs`, `web/src/features/Cams.tsx`). Vier Ebenen mit zusammen über 5 000 Kameras:
+  Verkehrskameras Singapur (Land Transport Authority über data.gov.sg; die Schnittstelle liefert derzeit nur 8
+  Kameras – eine Abfrage für den 1.6.2026 lieferte 90), Straßenwetterkameras Finnland (Fintraffic, 806 Standorte mit
+  meist mehreren Blickrichtungen, CC BY 4.0), Verkehrskameras Hongkong (Transport Department, 975) und
+  Verkehrskameras Kalifornien (Caltrans, 3 457 in Betrieb, 184 laut Caltrans außer Betrieb und nicht gezeigt). Die
+  Nutzungsbedingungen aller vier wurden am 21.12.2026 gelesen; jede Ebene nennt Quelle, Lizenz und Quellenhinweis.
+- Kamera anklicken: Der Inspektor zeigt das neueste Bild mit Aufnahmezeit (UTC), Alter („aktuell“ bis 15 min,
+  „älter“ bis 2 h, sonst „veraltet“; „Zeit unbekannt“, wenn die Quelle keine nennt) und Herkunft der Zeitangabe
+  (Kameraliste der Behörde oder Zeitpunkt, zu dem ihr Bildserver das Bild erneuert hat). Blickrichtung wählbar
+  (Finnland), Neuladen, Verweis auf das Bild bei der Behörde. Das Bild erneuert sich im Takt der Quelle, nur solange
+  die Seite sichtbar ist; scheitert ein Abruf, bleibt das letzte Bild mit seiner Zeit stehen und der Fehler wird
+  genannt. Steht die Zeitleiste nicht auf „jetzt“, sagt der Inspektor, dass Kameras nur das aktuelle Bild zeigen.
+- **Live-Video** (Caltrans): Knopf „Live-Video“ spielt den HLS-Strom direkt vom Streaming-Server der Behörde
+  (hls.js, erst beim ersten Video geladen; Browser ohne Media Source Extensions nutzen ihre eigene HLS-Wiedergabe) und nennt, wie viele Sekunden das Bild hinter dem
+  neuesten Abschnitt des Stroms liegt.
+- **Kamerawand** (Taste K, Leiste, Befehlspalette): bis zu 12 angeheftete Kameras nebeneinander, jede mit
+  Aufnahmezeit und Alter; „Kameras nahe der Ansichtsmitte“ füllt die Wand mit den nächsten Kameras aller
+  Kamera-Ebenen; Kachel anklicken öffnet die Kamera im Inspektor; darunter Quellen und Lizenzen der gezeigten Kameras.
+- Datenschutz und Herkunft: Bilder werden nur beim Öffnen einer Kamera abgerufen, höchstens 30 s im Arbeitsspeicher
+  gehalten und nie auf die Festplatte geschrieben (geprüft: die Datenbank enthält nur die Kameralisten); keine
+  Auswertung von Bildinhalten, kein Bildarchiv. Der Bildabruf ist kein offener Proxy: Der Server nimmt die
+  Bildadresse nur aus der aktuellen Kameraliste einer Kamera-Ebene und ruft nur die Hosts ab, die die Ebene angibt.
+- Neue Ebenen-Eigenschaft `camera` (`hosts`, `refreshMs`, `time`, optional `video.hosts`; geprüft in
+  `layerspec.mjs`). Quellenverzeichnis: neue Zugangsart „Nutzungsbedingungen ungeklärt – nicht eingebunden“;
+  „technisch nicht erreichbar“ heißt jetzt „beim Test technisch nicht nutzbar“. Geprüft, aber nicht eingebunden:
+  TfL JamCams (London) und NZTA (Neuseeland) – Listen erreichbar, Nutzungsbedingungen ungeklärt; Autobahn GmbH –
+  leere Kameralisten; Ontario 511, LTA DataMall und Windy – nur mit Schlüssel.
+- Neue Bibliothek hls.js 1.7.5 (Apache-2.0, keine Abhängigkeiten; `SKILLS.md`).
+- Tests: `tests/server/cams.test.mjs` (7 Unit-Tests mit erfundenen Listen nur im Test), `tests/e2e/cams.mjs`
+  (11 Schritte mit echten Quellen, siehe `TEST_RESULTS.md`).
 - **Zeitbezug je Ebene an der Zeitleiste** (Vorgabe §7: gemessen, rekonstruiert, geschätzt und Prognose sichtbar
   getrennt). Neuer Knopf „Zeitbezug“ an der Zeitleiste mit einem Zähler je Art; sein Fenster nennt für jede aktive
   Ebene die Art, den Stand, den sie für den gewählten Zeitpunkt tatsächlich zeigt, und den verfügbaren Zeitraum.

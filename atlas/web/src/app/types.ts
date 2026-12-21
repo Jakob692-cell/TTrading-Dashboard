@@ -50,11 +50,16 @@ export interface LayerSpec {
   source?: string; nominal?: Status | null; datasetStatus?: string | null; lastOk?: number | null;
   /** overrides the time kind derived from the status (e.g. RECONSTRUCTED for a reanalysis) */
   timeKind?: TimeKind;
+  /** camera layer: pictures come from /api/cams/<layer>/<id> (server/api/cams.mjs); video streams play directly from the declared hosts */
+  camera?: CameraSpec;
   /** client-only flags */
   builtin?: boolean; computed?: boolean;
   /** a file the user loaded into this browser (see layers/userfiles.ts) */
   file?: UserFileMeta;
 }
+export interface CameraSpec { hosts: string[]; refreshMs: number; time: 'list' | 'header'; video?: { hosts: string[] } }
+/** a camera on the camera wall (features/Cams.tsx) */
+export interface CamPin { layer: string; id: string; v?: string; label?: string | null; title: string; lon: number; lat: number; hls?: string | null }
 export type UserFormat = 'GeoJSON' | 'JSON' | 'CSV' | 'KML' | 'KMZ' | 'GPX';
 export interface UserFileMeta {
   name: string; format: UserFormat; size: number; modified: number; loaded: number;
