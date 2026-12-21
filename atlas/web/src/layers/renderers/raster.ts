@@ -5,7 +5,7 @@
 // the wanted day (or frame) is not published yet, the renderer steps back to the latest one that actually loads and
 // says so, instead of showing an empty layer under a "current" label.
 import {
-  ImageryLayer, UrlTemplateImageryProvider, WebMapServiceImageryProvider, GeographicTilingScheme, WebMercatorTilingScheme, Rectangle, Cartographic,
+  ImageryLayer, UrlTemplateImageryProvider, WebMapServiceImageryProvider, GeographicTilingScheme, WebMercatorTilingScheme, Rectangle, Cartographic, SplitDirection,
   type ImageryProvider, type TilingScheme,
 } from 'cesium';
 import { getData } from '../../app/api';
@@ -23,6 +23,9 @@ export class RasterRenderer implements Renderer {
   private info: { start?: string; end?: string; period?: string } | null = null;
   private dead = false; private seq = 0; private ready = true; private retryT: any = null;
   private last: Partial<LayerRuntime> | null = null;
+  /** side of the before/after comparison (Time Machine) this renderer draws on, or null for the whole globe */
+  private splitDir: SplitDirection | null = null;
+  setSplit(dir: SplitDirection | null) { this.splitDir = dir; if (this.layer) this.layer.splitDirection = dir ?? SplitDirection.NONE; }
   constructor(private c: RCtx) {
     const ti = c.spec.style?.timeInfo;
     if (ti) {
@@ -43,6 +46,8 @@ export class RasterRenderer implements Renderer {
   }
   apply() { if (this.layer) { this.layer.alpha = this.alpha(); this.styleLayer(this.layer); } this.sync(); }
   setTime() { this.sync(); }
+  /** identity of the image now wanted; changes at once (synchronously) when a new lookup starts */
+  get wantKey() { return this.key; }
   private alpha() { return (this.c.spec.style?.opacity ?? 1) * this.c.user().opacity; }
   private styleLayer(l: ImageryLayer) {
     const st = this.c.spec.style ?? {};
@@ -186,12 +191,15 @@ export class RasterRenderer implements Renderer {
     }
     const next = new ImageryLayer(provider, { alpha: this.alpha() });
     this.styleLayer(next);
+    if (this.splitDir !== null) next.splitDirection = this.splitDir;
     eng.addRaster(next, spec.z ?? 0);
     const prev = this.layer;
     this.layer = next;
     // remove the previous frame a moment later so that the swap does not flash
     if (prev) setTimeout(() => eng.removeRaster(prev), st.frames ? 900 : 1500);
-    const label = cd.timeStr || (cd.t !== null ? new Date(cd.t).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : '');
+    // the image time in the product's own unit: a vintage (year), a month or a day; frames to the minute
+    const label = !cd.timeStr ? (cd.t !== null ? new Date(cd.t).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : '')
+      : st.timeMode === 'year' ? `Jahrgang ${cd.timeStr.slice(0, 4)}` : st.timeMode === 'month' ? cd.timeStr.slice(0, 7) : cd.timeStr;
     this.last = {
       state: 'ok', error: undefined, ...(cd.t !== null ? { dataTime: cd.t } : {}),
       ...(label ? { note: `Bildstand ${label}${stepped ? ' – jüngere Aufnahme beim Anbieter noch nicht abrufbar' : ''}` } : {}),

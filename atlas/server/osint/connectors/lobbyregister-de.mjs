@@ -225,7 +225,7 @@ export const connector = {
   personal: true,
   note: 'Primärquelle (Register des Bundestages): Angaben gelten als „belegt". Personen nur als gesetzliche Vertretung laut Register (nie über den Namen zusammengeführt); keine Telefonnummern, E-Mail-Adressen, betrauten Personen oder Spendernamen. Große Antworten (bis mehrere MB je Eintrag). Der öffentliche API-Schlüssel wechselt gelegentlich – dann den aktuellen von der Open-Data-Seite eintragen.',
   hosts: { 'api.lobbyregister.bundestag.de': { minIntervalMs: 1100, concurrency: 1 } },
-  config: [{ key: 'lobbyregister.apiKey', secret: false, de: `API-Schlüssel des Lobbyregisters (optional; ohne Eintrag wird der auf ${OPEN_DATA} veröffentlichte Schlüssel verwendet, Stand 2026-12-20)` }],
+  config: [{ key: 'lobbyregister.apiKey', secret: false, de: `API-Schlüssel des Lobbyregisters (optional; ohne Eintrag wird der auf ${OPEN_DATA} veröffentlichte Schlüssel verwendet, Stand 2026-12-20)`, en: `API key of the German lobby register (optional; without one the key published on ${OPEN_DATA} is used, as of 2026-12-20)`, url: OPEN_DATA }],
   searchTimeoutMs: 45_000,
 
   async search(ctx, q, { limit = 10, types } = {}) {

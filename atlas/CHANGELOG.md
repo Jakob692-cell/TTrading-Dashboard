@@ -1,6 +1,38 @@
 # CHANGELOG
 
 ## 2026-12-21 (Sitzung 4)
+- **Zeitvergleich vorher/nachher** (`web/src/features/TimeCompare.tsx`, Taste V, Knopf an der Zeitleiste,
+  Befehlspalette): dieselbe Bildebene zu zwei Zeitpunkten links und rechts eines ziehbaren Trenners (Cesium-Split),
+  44 Bildebenen mit Tages- oder Jahresdimension, Seiten tauschbar. Jede Seite hat einen eigenen Raster-Renderer mit
+  eigener Uhr und nennt den tatsächlich gezeigten Bildstand; Jahresreihen heißen jetzt „Bildstand Jahrgang 2016“ statt
+  eines Kalenderdatums. Während ein neues Bild gesucht wird, steht „wird gesucht …“ statt des alten Stands. Die normale
+  Ebene desselben Produkts pausiert während des Vergleichs und kehrt danach zurück.
+- **Messwerkzeug** (`web/src/features/Measure.tsx`, Taste M): Strecke (geodätisch, WGS84, Kurs je Abschnitt) und
+  Fläche (sphärischer Exzess auf der flächentreuen Hilfskugel), Beschriftung am Globus, Abstand bis zum Mauszeiger,
+  Rücknahme per Rechtsklick/Rücktaste, Kopieren. Klicks gehen während des Messens nur an das Werkzeug
+  (`engine.captureInput`).
+- **Tour und Orbit** im Fenster „Ansichten“: gespeicherte Ansichten nacheinander anfliegen (Verweildauer wählbar),
+  Orbit um die Bildmitte oder eine Ansicht; jede Bedienung beendet beides.
+- **Einstellungen → „Dienste und Zugangsdaten“** (`web/src/ui/Services.tsx`): zeigt nur Schlüssel, die ein Adapter
+  wirklich liest (OpenSky, Overpass, Photon, Wikimedia-Kontakt, DIP, Lobbyregister), mit Hilfe-Link, Speichern und
+  Entfernen. Acht nie gelesene Schlüssel wurden aus dem Schema entfernt (keine Bedienelemente ohne Funktion).
+- Ein gemeinsamer Ereignisstrom (`/api/stream`) statt zwei: Der Browser erlaubt nur sechs Verbindungen je Host.
+- Neue Funktionstests `tests/e2e/tools.mjs` (12 Schritte) und Korrektur im ORION-Test (wartete ab der 26. Frage
+  vergeblich, weil ORION nur die letzten 25 Fragen behält).
+- **ORION** (`web/src/orion/`, `server/api/orion.mjs`): Fragen auf Deutsch oder Englisch über die integrierten Daten,
+  ohne bezahlte API. Regelbasierte Zerlegung (Länder, Orte, Zeiträume, Magnituden, Jahreszahlen, Anzahl, Umkreis) und
+  23 Fragearten: Lagebild, Erdbeben (auch Jahre ab 1900 über die USGS-Abfrage), Auffälligkeiten, GDACS, DWD-Warnungen,
+  Pegel, Wetter, Luftqualität, Weltraumwetter, Meerengen, Vulkane, Brände, Raketenstarts, ISS-Position (SGP4),
+  Nachrichten, Länderdossier, 131 Kennzahlen mit Rang und Median, Ländervergleich, Ebenen, Orte, Ortszeit, Recherche,
+  Hilfe. Jede Antwort nennt Quelle, Status, Datenstand, Methode und Grenzen; fällt eine Quelle aus, sagt ORION das und
+  zeigt keine Ersatzwerte. Nummerierte Markierungen auf dem Globus (anklickbar), Kameraflug in den freien Bildbereich,
+  passende Ebene wird eingeschaltet („Globus folgt“, abschaltbar). Öffnen über Leiste, Taste O oder Befehlspalette
+  (Fragen mit „?“ oder Fragewort gehen direkt an ORION). Optional ordnet ein lokales Sprachmodell (Ollama, nur auf
+  diesem Rechner) Fragen zu, die keine Regel erkennt – es wählt nur die Frageart, die Antwort kommt immer aus den Daten.
+  Die ungenutzten Einstellungen für eine Anthropic-API wurden entfernt. Ende-zu-Ende-Test `tests/e2e/orion.mjs`.
+- **NASA FIRMS:** neue Sensorwahl „Automatisch“ (Standard der Ebene „Aktive Feuer“) nimmt den ersten Satelliten, dessen
+  Datei aktuell Detektionen enthält, und nennt ihn im Hinweis. Anlass: Die Dateien von NOAA-20 und Suomi NPP sind
+  derzeit leer, die Ebene zeigte deshalb 0 Feuer.
 - **Cinematic Live Mode** für einen zweiten Bildschirm (`web/src/live/LiveMode.tsx`): automatische Kameraflüge mit
   langsamem Kreisen um offene Befunde, GDACS-Warnungen und starke Erdbeben, Info-Tafel mit Vergleichsbasis und Quelle,
   globale Übersicht, Kennzahlen, UTC-Uhr, 7-Tage-Zeitleiste, Nachrichtenband, Pause bei Bedienung, Tastatursteuerung,

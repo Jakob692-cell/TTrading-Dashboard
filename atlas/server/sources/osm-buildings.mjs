@@ -44,7 +44,7 @@ export const source = {
     'ovp.dresel.systems': { minIntervalMs: 1500, concurrency: 1 },
     'overpass-api.de': { minIntervalMs: 1500, concurrency: 1 },
   },
-  config: [{ key: 'osm.overpassUrl', secret: false, de: 'Eigene Overpass-Instanz (optional; vollständige https-URL des interpreter-Endpunkts)' }],
+  config: [{ key: 'osm.overpassUrl', secret: false, de: 'Eigene Overpass-Instanz (optional; vollständige https-URL des interpreter-Endpunkts)', en: 'Own Overpass instance (optional; full https URL of the interpreter endpoint)', url: 'https://wiki.openstreetmap.org/wiki/Overpass_API#Public_Overpass_API_instances' }],
 };
 
 const ENDPOINTS = [

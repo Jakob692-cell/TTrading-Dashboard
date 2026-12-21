@@ -135,7 +135,7 @@ export class GlobeEngine {
     this.canvas.addEventListener('wheel', () => { this.stopOrbit(); mark(); }, { passive: true });
     this.handler.setInputAction((e: any) => this.emitClick(e.position, false), ScreenSpaceEventType.LEFT_CLICK);
     this.handler.setInputAction((e: any) => this.emitClick(e.position, true), ScreenSpaceEventType.LEFT_CLICK, KeyboardEventModifier.SHIFT);
-    this.handler.setInputAction((e: any) => { const ev = this.pickAt(e.position, false); for (const l of this.ctxL) l(ev); }, ScreenSpaceEventType.RIGHT_CLICK);
+    this.handler.setInputAction((e: any) => { const ev = this.pickAt(e.position, false); if (this.capture?.context?.(ev)) return; for (const l of this.ctxL) l(ev); }, ScreenSpaceEventType.RIGHT_CLICK);
     this.handler.setInputAction((e: any) => this.onMove(e.endPosition), ScreenSpaceEventType.MOUSE_MOVE);
     this.canvas.addEventListener('pointerleave', () => { useStore.setState({ cursor: null }); for (const l of this.hoverL) l(null); });
 
@@ -337,7 +337,10 @@ export class GlobeEngine {
     const g = this.pickGlobe(pos);
     return { x: pos.x, y: pos.y, picked, lon: g?.lon ?? null, lat: g?.lat ?? null, shift };
   }
-  private emitClick(pos: Cartesian2, shift: boolean) { const ev = this.pickAt(pos, shift); for (const l of this.clickL) l(ev); }
+  /** a tool (e.g. measuring) that takes all clicks on the globe while active; returns true when it used the click */
+  private capture: { click: (e: PickEvent) => boolean; context?: (e: PickEvent) => boolean } | null = null;
+  captureInput(c: { click: (e: PickEvent) => boolean; context?: (e: PickEvent) => boolean } | null) { this.capture = c; }
+  private emitClick(pos: Cartesian2, shift: boolean) { const ev = this.pickAt(pos, shift); if (this.capture?.click(ev)) return; for (const l of this.clickL) l(ev); }
   private onMove(pos: Cartesian2) {
     const now = performance.now();
     if (now - this.lastCursor > 60) {

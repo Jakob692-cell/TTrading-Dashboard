@@ -154,7 +154,7 @@ export const connector = {
   personal: true,
   note: 'Sekundärquelle, von Freiwilligen gepflegt: Angaben mit Einzelnachweis gelten als „berichtet", ohne Nachweis als „unbestätigt". Von Personen werden nur öffentliche Funktionen gelesen.',
   hosts: { 'www.wikidata.org': { minIntervalMs: 6500, concurrency: 1 } },
-  config: [{ key: 'wikimedia.contact', secret: false, de: 'Kontaktangabe für die Wikimedia-Schnittstellen (E-Mail oder Webseite, optional): mit Kontakt erlaubt Wikimedia 200 statt 10 Abfragen je Minute' }],
+  config: [{ key: 'wikimedia.contact', secret: false, de: 'Kontaktangabe für die Wikimedia-Schnittstellen (E-Mail oder Webseite, optional): mit Kontakt erlaubt Wikimedia 200 statt 10 Abfragen je Minute', en: 'Contact for the Wikimedia APIs (e-mail or website, optional): with a contact Wikimedia allows 200 instead of 10 requests per minute', url: 'https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy' }],
   searchTimeoutMs: 45_000,
 
   async search(ctx, q, { limit = 10, types } = {}) {

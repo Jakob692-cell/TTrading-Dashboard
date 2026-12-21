@@ -235,6 +235,7 @@ export class LayerManager {
     const st = useStore.getState();
     if ((window as any).__atlasClickCapture?.(e)) return;
     if (e.picked?.id?.intel) return; // pin of the research module: handled there
+    if (typeof e.picked?.id?.orion === 'number') return; // numbered mark of an ORION answer: handled there
     const hit = this.resolve(e.picked);
     if (hit) { st.select({ kind: 'feature', layerId: hit.layerId, feature: hit.feature, meta: hit.meta ?? undefined }); return; }
     if (e.lon === null || e.lat === null) { st.select(null); return; }

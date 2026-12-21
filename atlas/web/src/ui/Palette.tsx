@@ -5,6 +5,7 @@ import { engineOrNull } from '../globe/engine';
 import { countryIndex, loadPlaces, type Place } from '../globe/reference';
 import { num } from '../app/format';
 import { openLiveWindow, startLiveMode } from '../live/open';
+import { askOrion } from '../orion/state';
 
 interface Item { grp: string; label: string; hint?: string; run: () => void; score: number }
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -22,7 +23,7 @@ export function Palette() {
     if (!open) return [];
     const st = useStore.getState(), nq = norm(q.trim()), out: Item[] = [];
     const match = (s: string) => { const n = norm(s); if (!nq) return 1; if (n === nq) return 100; if (n.startsWith(nq)) return 60; const i = n.indexOf(nq); return i >= 0 ? 30 - Math.min(20, i) : 0; };
-    const G = { cmd: t('Befehle', 'Commands'), country: t('Staaten', 'Countries'), place: t('Orte', 'Places'), layer: t('Datenebenen', 'Data layers'), coord: t('Koordinate', 'Coordinate') };
+    const G = { orion: 'ORION', cmd: t('Befehle', 'Commands'), country: t('Staaten', 'Countries'), place: t('Orte', 'Places'), layer: t('Datenebenen', 'Data layers'), coord: t('Koordinate', 'Coordinate') };
     // coordinates "lat, lon"
     const m = q.trim().match(/^(-?\d{1,2}(?:[.,]\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:[.,]\d+)?)$/);
     if (m) { const lat = +m[1].replace(',', '.'), lon = +m[2].replace(',', '.'); if (Math.abs(lat) <= 90 && Math.abs(lon) <= 180) out.push({ grp: G.coord, label: `${lat.toFixed(4)}°, ${lon.toFixed(4)}°`, hint: t('anfliegen', 'fly to'), score: 200, run: () => { engineOrNull()?.flyTo({ lon, lat, height: 250_000, duration: 2 }); st.select({ kind: 'point', lon, lat }); } }); }
@@ -31,6 +32,10 @@ export function Palette() {
       [t('Datenquellen-Register öffnen', 'Open data source registry'), 'sources', () => st.openWin('sources')],
       [t('Einstellungen öffnen', 'Open settings'), 'settings', () => st.openWin('settings')],
       [t('Ereignisliste öffnen', 'Open event list'), 'events', () => st.openWin('events')],
+      [t('ORION öffnen – Fragen an die Daten', 'Open ORION – ask the data'), 'orion frage fragen assistent ask question', () => st.openWin('orion'), 'O'],
+      [t('Messen: Strecke und Fläche', 'Measure: distance and area'), 'messen messung strecke entfernung distanz flaeche measure distance area ruler lineal', () => st.openWin('measure'), 'M'],
+      [t('Zeitvergleich: Bildebene vorher / nachher', 'Time comparison: image layer before / after'), 'zeitvergleich vorher nachher vergleich luftbild satellitenbild time machine before after split swipe', () => st.openWin('timecmp'), 'V'],
+      [t('Gespeicherte Ansichten, Tour und Orbit', 'Saved views, tour and orbit'), 'ansichten lesezeichen tour orbit kreisen bookmarks views', () => st.openWin('views')],
       [t('Live-Modus starten (automatischer Lageüberblick)', 'Start live mode (automatic situation overview)'), 'live mode cinematic kino praesentation', () => startLiveMode()],
       [t('Live-Modus in eigenem Fenster (zweiter Bildschirm)', 'Live mode in its own window (second screen)'), 'live window second screen zweiter bildschirm', () => { openLiveWindow(); }],
       [t('Gesamtansicht', 'Home view'), 'home', () => engineOrNull()?.home(), 'H'],
@@ -45,6 +50,12 @@ export function Palette() {
       [t('2D-Karte', '2D map'), '2d', () => { st.set({ mode: '2d' }); engineOrNull()?.setMode('2d'); }],
       [t('Alle Ebenen ausschalten', 'Switch all layers off'), 'off', () => { for (const l of st.catalog) if (st.layers[l.id]?.on) st.toggleLayer(l.id, false); }],
     ];
+    // a question (several words or a question mark) can go to ORION; question words put it first
+    const words = q.trim().split(/\s+/).filter(Boolean);
+    if (words.length >= 2 || /\?\s*$/.test(q)) {
+      const asks = /\?\s*$/.test(q) || /^(wo|was|wie|wer|wann|welche[rsmn]?|wieviele?|zeige?|gibt|stärkste|starke|aktuelle|neueste|where|what|how|who|when|which|show|any|latest|strongest)\b/i.test(q.trim());
+      out.push({ grp: G.orion, label: t(`ORION fragen: „${q.trim()}“`, `Ask ORION: "${q.trim()}"`), hint: 'Enter', score: asks ? 150 : 28, run: () => askOrion(q) });
+    }
     for (const [label, key, run, k] of cmds) { const s = Math.max(match(label), match(key)); if (s) out.push({ grp: G.cmd, label, hint: k, run, score: nq ? s - 5 : 1 }); }
     if (nq.length >= 1) {
       for (const c of countries) {

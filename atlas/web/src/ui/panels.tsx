@@ -1,6 +1,7 @@
 // Smaller windows: settings, data source registry, saved views, live event list.
+import { ServicesSection } from './Services';
 import { useEffect, useMemo, useState } from 'react';
-import { Trash2, Crosshair, Plus, ExternalLink, RefreshCw } from 'lucide-react';
+import { Trash2, Crosshair, Plus, ExternalLink, RefreshCw, Play, Square, Orbit } from 'lucide-react';
 import { useStore, useT, type Quality, type Theme, type Settings } from '../app/store';
 import { getJson } from '../app/api';
 import { useEvents, useAnomalies } from '../app/events';
@@ -56,6 +57,7 @@ export function SettingsWin() {
         {tog('graticule', 'Gradnetz', 'Graticule')}
         {tog('autoRotate', 'Langsame Eigendrehung im Leerlauf', 'Slow idle rotation')}
       </div>
+      <ServicesSection />
       <div className="sec">
         <button className="btn" onClick={() => { localStorage.removeItem('atlas-ui-v1'); location.reload(); }}>{t('Oberfläche zurücksetzen', 'Reset interface')}</button>
       </div>
@@ -128,16 +130,59 @@ export function ViewsWin() {
   const t = useT();
   const bm = useStore((s) => s.bookmarks);
   const [name, setName] = useState('');
+  const [playing, setPlaying] = useState(false);
+  const [cur, setCur] = useState(-1);
+  const [dwell, setDwell] = useState(6);
   const add = () => { const e = engineOrNull(); if (!e) return; const st = useStore.getState(); const v = e.getView(); st.set({ bookmarks: [...st.bookmarks, { id: String(Date.now()), name: name.trim() || `${coord(v.lat, v.lon, 1)} · ${dist(v.height)}`, view: v, created: Date.now() }] }); setName(''); };
+  // tour: the saved views one after another, in a loop; any mouse or wheel input on the globe ends it
+  useEffect(() => {
+    const eng = engineOrNull();
+    if (!playing || !eng) return;
+    let dead = false;
+    const t0 = performance.now();
+    const stopped = () => dead || eng.lastUserInput > t0;
+    (async () => {
+      for (let i = 0; !stopped(); i++) {
+        const views = useStore.getState().bookmarks;
+        if (views.length < 2) break;
+        const k = i % views.length;
+        setCur(k);
+        await eng.flyTo({ ...views[k].view, duration: 3 });
+        for (let w = 0; w < dwell * 4 && !stopped(); w++) await new Promise((r) => setTimeout(r, 250));
+      }
+      if (!dead) { setPlaying(false); setCur(-1); }
+    })();
+    return () => { dead = true; setCur(-1); };
+  }, [playing, dwell]);
+  const orbit = (lon: number, lat: number, height: number, heading = 0) => {
+    const e = engineOrNull(); if (!e) return;
+    setPlaying(false);
+    e.flyOrbit({ lon, lat, range: Math.min(2.4e7, Math.max(500, height * 1.15)), pitch: -38, heading, duration: 2.2, rateDeg: 3 });
+  };
+  const orbitHere = () => { const e = engineOrNull(); if (!e) return; const c = e.viewCenter(), v = e.getView(); if (c) orbit(c.lon, c.lat, v.height, v.heading); };
   return (
-    <Win id="views" title={t('Gespeicherte Ansichten', 'Saved views')} count={bm.length}>
+    <Win id="views" title={t('Gespeicherte Ansichten', 'Saved views')} count={bm.length}
+      tools={<>
+        <button className={`btn ghost icon sm ${playing ? 'on' : ''}`} disabled={bm.length < 2 && !playing} onClick={() => setPlaying(!playing)}
+          title={playing ? t('Tour anhalten', 'Stop the tour') : bm.length < 2 ? t('Für eine Tour mindestens zwei Ansichten speichern', 'Save at least two views for a tour') : t('Tour: Ansichten nacheinander anfliegen (Maus oder Rad beendet sie)', 'Tour: fly to the views one after another (mouse or wheel ends it)')}>
+          {playing ? <Square size={12} /> : <Play size={12} />}
+        </button>
+        <button className="btn ghost icon sm" onClick={orbitHere} title={t('Orbit: langsam um die Bildmitte kreisen (Maus oder Rad beendet ihn)', 'Orbit: circle slowly around the centre of the view (mouse or wheel ends it)')}><Orbit size={13} /></button>
+      </>}>
       <div className="sec row"><input className="inp grow" placeholder={t('Name der aktuellen Ansicht', 'Name of the current view')} value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} /><button className="btn primary" onClick={add}><Plus size={12} />{t('Speichern', 'Save')}</button></div>
-      {!bm.length && <div className="empty">{t('Noch keine Ansicht gespeichert. Kamera ausrichten und „Speichern" wählen.', 'No saved view yet. Position the camera and choose "Save".')}</div>}
-      {bm.map((b) => (
-        <div key={b.id} className="evt" onClick={() => engineOrNull()?.flyTo({ ...b.view, duration: 2 })}>
-          <Crosshair size={13} style={{ marginTop: 2, color: 'var(--accent)' }} />
+      {bm.length > 1 && (
+        <div className="sec row" style={{ gap: 6, paddingTop: 0 }}>
+          <span className="lbl">{t('Tour: Verweildauer', 'Tour: dwell')}</span>
+          <div className="seg">{[4, 6, 10, 20].map((x) => <button key={x} className={dwell === x ? 'on' : ''} onClick={() => setDwell(x)}>{x} s</button>)}</div>
+        </div>
+      )}
+      {!bm.length && <div className="empty">{t('Noch keine Ansicht gespeichert. Kamera ausrichten und „Speichern" wählen. Ab zwei Ansichten lässt sich eine Tour abspielen.', 'No saved view yet. Position the camera and choose "Save". With two or more views a tour can be played.')}</div>}
+      {bm.map((b, i) => (
+        <div key={b.id} className={`evt ${cur === i ? 'on' : ''}`} onClick={() => { setPlaying(false); engineOrNull()?.flyTo({ ...b.view, duration: 2 }); }}>
+          <Crosshair size={13} style={{ marginTop: 2, color: cur === i ? 'var(--warn)' : 'var(--accent)' }} />
           <div className="grow"><div className="ti">{b.name}</div><div className="me">{coord(b.view.lat, b.view.lon, 2)} · {dist(b.view.height)}</div></div>
-          <button className="btn ghost icon sm" onClick={(e) => { e.stopPropagation(); useStore.getState().set({ bookmarks: bm.filter((x) => x.id !== b.id) }); }}><Trash2 size={12} /></button>
+          <button className="btn ghost icon sm" title={t('Um diese Ansicht kreisen', 'Orbit this view')} onClick={(e) => { e.stopPropagation(); orbit(b.view.lon, b.view.lat, b.view.height, b.view.heading); }}><Orbit size={12} /></button>
+          <button className="btn ghost icon sm" title={t('Ansicht löschen', 'Delete view')} onClick={(e) => { e.stopPropagation(); useStore.getState().set({ bookmarks: bm.filter((x) => x.id !== b.id) }); }}><Trash2 size={12} /></button>
         </div>
       ))}
     </Win>

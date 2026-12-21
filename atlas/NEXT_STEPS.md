@@ -1,7 +1,7 @@
 # NEXT_STEPS — Priorisierte nächste Arbeit
 
 Reihenfolge = Priorität. Vor Beginn `PROJECT_STATE.md` lesen, Server starten, `npm test` und Rauchtest laufen lassen.
-Stand 20.12.2026, 21 Uhr UTC.
+Stand 21.12.2026, 11 Uhr UTC.
 
 ## 0 · Hilfsagenten
 Nichts offen: Länderdossier, Ländervergleich, Ortsdossier, Recherche-Konnektoren und 3D-Gebäude sind am 21.12.2026
@@ -11,12 +11,18 @@ eingecheckt.
 - ~~Cinematic Live Mode~~ – erledigt am 21.12.2026 (`web/src/live/`). Offen dort: Wetter-/Satellitenanimationen als
   eigenes Thema (RainViewer-Radar, GIBS-Zeitreihen), Befunde neuer Detektoren automatisch einbeziehen (geschieht über die
   Event Engine von selbst).
-- **ORION** – ohne kostenpflichtige API nutzbar: regelbasierte Fragen über die integrierten Daten („stärkste Beben diese
-  Woche", „Pegel Elbe", „Auffälligkeiten Schifffahrt", „Dossier Japan"), Antworten mit Quellen, schaltet Ebenen,
-  fliegt die Kamera. Optional lokal Ollama; optional Anthropic-API (vorher Skill `claude-api` lesen).
-- **Time Machine:** Vorher/Nachher-Schieberegler für Bildebenen (`ImageryLayer.splitDirection`), zwei Zeitpunkte
-  nebeneinander, Kennzeichnung GEMESSEN / REKONSTRUIERT / GESCHÄTZT / PROGNOSE in der Zeitleiste.
-- **Messwerkzeug** (Strecke, Fläche, geodätisch), **Touren**, **Orbitmodus**.
+- ~~ORION~~ – erledigt am 21.12.2026 (`web/src/orion/`, `server/api/orion.mjs`). Offen dort: weitere Fragearten
+  (Schiffe/AIS im Umkreis, Flugverkehr, Bildebenen eines Datums, Entitäten), Antworten als Diagramm, Test mit einem
+  echten lokalen Modell (bisher nur mit einer Attrappe geprüft). Eine bezahlte Cloud-API ist bewusst nicht eingebaut.
+- **Tagesbriefing als eigenes Fenster** mit Druck/PDF: Inhalt wie ORION „Lagebild“, ergänzt um Meerengen-Abweichungen,
+  Pegel über Hochwassermarke, DWD-Warnungen und Weltraumwetter-Vorhersage.
+- ~~Einstellungsbereich „Dienste und Zugangsdaten“~~ – erledigt am 21.12.2026 (`web/src/ui/Services.tsx`). Neue
+  Schlüssel erscheinen dort automatisch, sobald ein Adapter sie mit `config: [...]` deklariert und liest.
+- ~~Time Machine: Vorher/Nachher-Vergleich~~ – erledigt am 21.12.2026 (`web/src/features/TimeCompare.tsx`). Offen:
+  Kennzeichnung GEMESSEN / REKONSTRUIERT / GESCHÄTZT / PROGNOSE in der Zeitleiste; Vergleich auch für Bildfolgen
+  (geostationär, Radar) und für Datenebenen (zwei Zeitpunkte als Differenz).
+- ~~Messwerkzeug~~ (Strecke, Fläche, geodätisch) – erledigt am 21.12.2026 (`web/src/features/Measure.tsx`).
+- ~~Touren und Orbitmodus~~ – erledigt am 21.12.2026 (Fenster „Ansichten“, `web/src/ui/panels.tsx`).
 
 ## 2 · Event Engine ausbauen
 Weitere Detektoren mit echter Vergleichsbasis: Brandherde je Land gegen saisonalen Verlauf (FIRMS-Verlauf in SQLite
@@ -25,8 +31,9 @@ historische Volatilität (EZB-Referenzkurse), GDELT-Berichtsvolumen je Land. Bef
 
 ## 3 · Recherche-Modul (Vorgabe B)
 - Entitäten in der Befehlspalette/Universalsuche.
-- Weitere Konnektoren: SEC EDGAR (Kontakt-Einstellung `sec.contact` vorhanden), ROR, OpenAlex, Crossref,
-  USAspending; OpenCorporates/Companies House nur mit Schlüssel bzw. als Verweis.
+- Weitere Konnektoren: ROR, OpenAlex, Crossref, USAspending (in Arbeit); SEC EDGAR nur als Verweis (die SEC verlangt
+  eine Kontaktangabe in der Programmkennung, die ATLAS nicht sendet); OpenCorporates/Companies House nur mit Schlüssel
+  bzw. als Verweis.
 - Document Intelligence: pdf.js + tesseract.js im Browser, Volltextsuche, Tabellen, Kennzahlen; jede Aussage mit
   Fundstelle (Seite/Abschnitt) im Originaldokument.
 - Geokodierung von Geschäftsadressen (Nominatim nur auf Klick) für Stecknadeln.

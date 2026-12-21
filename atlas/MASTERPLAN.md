@@ -22,16 +22,16 @@ Zwei Vorgaben des Eigentümers bestimmen den Umfang:
 5. Keine Fixkosten; kostenpflichtige oder registrierungspflichtige Quellen nur als optionale Erweiterung.
 6. Keine Buchungen, Veröffentlichungen oder Änderungen an anderen Projekten ohne ausdrückliche Genehmigung.
 
-## Phasen und Stand (20.12.2026)
+## Phasen und Stand (21.12.2026)
 | Phase | Inhalt | Stand |
 |---|---|---|
 | 1 | Recherche, Werkzeuge, Projektgerüst | fertig |
 | 2 | Globus, Oberfläche, erste echte Ebenen | fertig |
-| 3 | Datenarchitektur, Cache, Status, automatische Aktualisierung | fertig; Server-Tests noch offen |
-| 4 | 25 → 100+ Ebenen | 234 Ebenen registriert; Ebenen-Rauchtest läuft gegen echte Quellen |
-| 5 | Dossiers, Time Machine, Vergleiche | Länderdossier Stufe 1 und Zeitleiste vorhanden; Diagramme, Städte, Vergleich offen |
-| 6 | Event Engine, ORION, Cinematic Live Mode | offen (Ereignisliste und Ticker aus Rohquellen vorhanden) |
-| 7 | OSINT-Erweiterung (Vorgabe B) | offen; Quellen recherchiert (`docs/research/registers.md`) |
+| 3 | Datenarchitektur, Cache, Status, automatische Aktualisierung | fertig; Server-Unit-Tests für die Event Engine, weitere offen |
+| 4 | 25 → 100+ Ebenen | 284 Ebenen-Spezifikationen; letzter Volltest 152 von 160 getesteten Ebenen OK (Fehler: aus der Cloud gesperrte/gedrosselte Quellen) |
+| 5 | Dossiers, Time Machine, Vergleiche | Länderdossier, Ortsdossier, Ländervergleich fertig; Zeitleiste vorhanden, Vorher/Nachher-Vergleich offen |
+| 6 | Event Engine, ORION, Cinematic Live Mode | fertig (6 Detektoren, ORION mit 23 Fragearten, Live Mode); weitere Detektoren offen |
+| 7 | OSINT-Erweiterung (Vorgabe B) | Entitäten, Konnektoren, Graph, Projekte, Bericht, Änderungserkennung, 3D-Gebäude Hamburg/SH fertig; Document Intelligence offen |
 | 8 | QA, Performance, Startdateien, Dokumentation | Startdateien und Dokumente vorhanden; QA fortlaufend |
 
 Details zum tatsächlichen Stand: `PROJECT_STATE.md`. Reihenfolge der nächsten Arbeit: `NEXT_STEPS.md`.

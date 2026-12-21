@@ -41,7 +41,7 @@ export const source = {
     'photon.komoot.io': { minIntervalMs: 500, concurrency: 1 },
     'nominatim.openstreetmap.org': { minIntervalMs: 1100, concurrency: 1 },
   },
-  config: [{ key: 'geocode.photonUrl', secret: false, de: 'Eigene Photon-Instanz (optional; https-URL bis einschließlich /api, ohne Parameter)' }],
+  config: [{ key: 'geocode.photonUrl', secret: false, de: 'Eigene Photon-Instanz (optional; https-URL bis einschließlich /api, ohne Parameter)', en: 'Own Photon instance (optional; https URL up to and including /api, without parameters)', url: 'https://github.com/komoot/photon' }],
 };
 
 const PHOTON = 'https://photon.komoot.io/api';

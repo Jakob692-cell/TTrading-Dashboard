@@ -30,8 +30,11 @@ Stand 20.12.2026, 21 Uhr UTC. Schweregrad: **hoch** = Funktion unbrauchbar · **
 | F-04 | Fensterinhalt schien durch darüberliegende Fenster. | `c72a7b3` |
 | F-05 | Einheit fehlte in der Legende der Flächenkarten; Farben wurden durch Tag/Nacht verfälscht. | `c72a7b3` |
 | F-06 | Ticker-Text lief unter die „LIVE"-Marke. | `d8644d0` |
-| F-07 | 3D-Gebäude-Ebenen (OSM, Hamburg, Schleswig-Holstein) waren ausgeblendet, weil der Renderer fehlte (früher B-15). | Sitzung 4, Gebäude-Commit |
 | F-07 | Bündel ließ sich nicht bauen (WASM-Variante von satellite.js im Worker). | `d8644d0` |
 | F-08 | Kein Höhenmodell (Gebirge flach). | Höhenmodell aus Terrarium-Kacheln, Sitzung 3 |
 | F-09 | GIBS-Bildebenen leer für noch nicht veröffentlichte Tage bzw. unvollständige neueste Zeitschritte. | Probe + Rückfall, `9f076c7` |
 | F-10 | Großbuchstaben-Umlaute in Fenstertiteln abgeschnitten. | `cf6dae4` |
+| F-11 | 3D-Gebäude-Ebenen (OSM, Hamburg, Schleswig-Holstein) waren ausgeblendet, weil der Renderer fehlte (früher B-15). | `f7d3809` |
+| F-12 | Ebene „Aktive Feuer" zeigte 0 Feuer: Ihr Standardsensor NOAA-20 liefert derzeit leere Dateien (ebenso Suomi NPP). | Sensorwahl „Automatisch" als Standard, Sitzung 4 (ORION-Commit) |
+| F-13 | Zwei offene Ereignisströme (`/api/stream`) je Seite belegten zwei der sechs Verbindungen, die der Browser je Host erlaubt; bei vielen parallelen Abrufen konnten Anfragen warten. | gemeinsamer Strom in `web/src/app/api.ts`, Sitzung 4 |
+| F-14 | Zeitvergleich: Nach dem Ändern eines Zeitpunkts stand bis zum neuen Bild noch der alte Bildstand da. | Seite meldet „wird gesucht …", Sitzung 4 |

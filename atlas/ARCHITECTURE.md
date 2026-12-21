@@ -22,14 +22,19 @@ zwischenspeichert und ihren Zustand misst.
 | `server/core/config.mjs` | Einstellungen und optionale Schlüssel (lokal in `var/`, in der API maskiert) |
 | `server/lib/` | `fetcher` (Zeitlimit, Wiederholung, Ratenbegrenzung je Host, Netzstatistik), `db` (node:sqlite), `http` (Router, SSE), `parse` (CSV/XML), `log`, `geo-util` |
 | `server/sources/*.mjs` | **Quellenadapter**, werden automatisch entdeckt |
-| `server/api.mjs`, `server/api/*.mjs` | HTTP-Schnittstelle (weitere Module werden automatisch registriert) |
+| `server/api.mjs`, `server/api/*.mjs` | HTTP-Schnittstelle (weitere Module werden automatisch registriert): `events` (Event Engine), `osint` (Recherche), `tiles` (Kachel-Proxy), `orion` (Status und optionale Zuordnung über ein lokales Ollama) |
+| `server/events/` | Event Engine: Detektoren mit Vergleichsbasis, Befundspeicher |
+| `server/osint/` | Recherche-Modul: Entitätsdatenbank, Konnektoren, Änderungserkennung |
 | `web/src/globe/` | `engine.ts` (Cesium: Basisbilder, Beleuchtung, Qualitätsstufen, Picking, Kamera), `reference.ts` (Grenzen, Beschriftung mit Kollisionsvermeidung, Gradnetz), `highlight.ts` |
 | `web/src/layers/` | `manager.ts` (Katalog, Laden, Aktualisieren, Auswahl), `renderers/` (je Darstellungsart), `expr.ts` (Stilausdrücke, Farbskalen, Symbole), `sat.worker.ts` (SGP4 im Web Worker) |
-| `web/src/ui/`, `web/src/features/` | Fenstersystem, Leisten, Ebenenkatalog, Inspektor, Legende, Quellenregister, Befehlspalette, Dossier |
+| `web/src/ui/`, `web/src/features/` | Fenstersystem, Leisten, Ebenenkatalog, Inspektor, Legende, Quellenregister, Befehlspalette, Dossier, Ländervergleich; `ui/Services.tsx` (Dienste und Zugangsdaten), `features/Measure.tsx` (Messen; fängt Klicks über `engine.captureInput`), `features/TimeCompare.tsx` (Zeitvergleich: zwei `RasterRenderer` mit eigener Uhr und `setSplit`, Cesium `splitPosition`) |
 | `web/src/app/` | Zustand (`store.ts`, Zustand in localStorage), API-Client, Formatierung, Ereignisstrom, Vokabular |
+| `web/src/intel/` | Recherche-Oberfläche (Suche, Entitätsdossier, Beziehungsgraph, Projekte, Bericht) |
+| `web/src/live/` | Cinematic Live Mode |
+| `web/src/orion/` | ORION: `parse.ts` (Frage zerlegen: Länder, Orte, Zeiträume, Zahlen), `intents.ts` (Fragearten, jede liest echte Datensätze und liefert Antwort mit Quellen, Methode, Grenzen, Markierungen, Kamera, Ebenen), `state.ts` (Verlauf, Zuordnung, Globus folgen lassen), `marks.ts` (nummerierte Markierungen), `Orion.tsx` (Fenster) |
 | `web/public/data/` | Gebündelte Offline-Referenzdaten (Natural Earth, GeoNames-Städte, Zeitzonen) |
 | `scripts/` | Datenaufbereitung, Startskripte, `try.mjs` (Datensatz/Ebenen testen), `gen-layer-registry.mjs`, `shot.mjs` |
-| `tests/e2e/` | `smoke.mjs` (jede Ebene gegen echte Quelle), `tour.mjs` (Bildschirmfotos) |
+| `tests/e2e/` | `smoke.mjs` (jede Ebene gegen echte Quelle), `tour.mjs` (Bildschirmfotos), `intel.mjs`, `live.mjs`, `orion.mjs` (Funktionstests der Module) |
 | `var/` | Laufzeitdaten: SQLite-Cache, Einstellungen (nicht im Repository) |
 | `dist/` | Gebaute Oberfläche (im Repository, damit kein Bauen nötig ist) |
 
@@ -69,7 +74,8 @@ Besonderheiten des Clients:
 
 ## Schnittstelle des lokalen Servers
 `/api/health`, `/api/data/:datensatz?param=…`, `/api/datasets`, `/api/layers`, `/api/sources`, `/api/indicators`,
-`/api/stream`, `/api/logs`, `/api/settings` (GET/POST). Nur von `localhost` erreichbar.
+`/api/stream`, `/api/logs`, `/api/settings` (GET/POST), `/api/events…`, `/api/osint/…`, `/api/tiles/…`,
+`/api/orion/status`, `/api/orion/route` (POST). Nur von `localhost` erreichbar.
 
 ## Eine Quelle hinzufügen
 1. `server/sources/<name>.mjs` anlegen: `export const source`, `export const datasets`, optional `export const layers`.
@@ -82,7 +88,9 @@ Regeln für Adapter: `docs/dev/AGENT_RULES.md` (u. a. nichts erfinden, Lizenz an
 - Server bindet nur an 127.0.0.1; Host-Header-Prüfung gegen DNS-Rebinding; Origin-Prüfung für schreibende Aufrufe.
 - Keine Fremdskripte: alle Bibliotheken sind lokal gebündelt.
 - Schlüssel liegen nur lokal in `var/` und werden in API-Antworten maskiert.
-- Kein offener Proxy: Der Server ruft nur Adressen ab, die in Adaptern fest deklariert sind.
+- Kein offener Proxy: Der Server ruft nur Adressen ab, die in Adaptern fest deklariert sind. Einzige einstellbare
+  Adresse ist die des optionalen Ollama für ORION; sie wird nur angenommen, wenn sie auf diesen Rechner zeigt
+  (127.0.0.1, localhost, ::1). Die Frage geht nicht ins Protokoll.
 
 ## Technik
 CesiumJS 1.148 · React 19 · TypeScript 7 · Vite 8 · Zustand 5 · ECharts 6 · Cytoscape 3.35 · satellite.js 7 ·

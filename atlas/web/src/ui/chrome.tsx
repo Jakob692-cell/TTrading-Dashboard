@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Layers, Search, Settings, Database, ListTree, Home, Compass, Maximize, Camera, Bookmark, Play, Pause, Radio, Plus, Minus, RotateCw, Info, Ruler, Activity,
-  Globe2, Map as MapIcon, Box, MonitorPlay,
+  Globe2, Map as MapIcon, Box, MonitorPlay, SquareSplitHorizontal,
 } from 'lucide-react';
 import { useStore, useT, type SceneMode } from '../app/store';
 import { engineOrNull } from '../globe/engine';
@@ -86,7 +86,7 @@ const RAIL_ITEMS: { id: string; icon: any; de: string; en: string; sep?: boolean
   { id: 'inspector', icon: Info, de: 'Inspektor', en: 'Inspector' },
   { id: 'events', icon: Activity, de: 'Ereignisse', en: 'Events', sep: true },
   { id: 'views', icon: Bookmark, de: 'Gespeicherte Ansichten', en: 'Saved views' },
-  { id: 'measure', icon: Ruler, de: 'Messen', en: 'Measure' },
+  { id: 'measure', icon: Ruler, de: 'Messen: Strecke und Fläche (M)', en: 'Measure: distance and area (M)' },
   { id: 'sources', icon: Database, de: 'Datenquellen-Register', en: 'Data source registry', sep: true },
   { id: 'settings', icon: Settings, de: 'Einstellungen', en: 'Settings' },
 ];
@@ -166,6 +166,7 @@ function Timeline() {
     useStore.setState({ live: false, time: v });
     engineOrNull()?.setTime(v);
   };
+  const tcOpen = useStore((s) => !!s.wins.timecmp?.open);
   const goLive = () => { useStore.setState({ live: true, playing: false, time: Date.now() }); engineOrNull()?.setTime(null); };
   const x = (v: number) => `${((v - a) / (b - a)) * 100}%`;
   const ticks = useMemo(() => range.ticks(a, b), [rid, Math.round(a / 60000)]);
@@ -177,6 +178,7 @@ function Timeline() {
           {[0.25, 0.5, 1, 2, 4, 8].map((s) => <option key={s} value={s}>{s}×</option>)}
         </select>
         <button className={`btn ${live ? 'on' : ''}`} onClick={goLive} title={t('Zur Gegenwart zurückkehren (L)', 'Return to the present (L)')}><Radio size={12} />{live ? 'LIVE' : t('JETZT', 'NOW')}</button>
+        <button className={`btn icon ${tcOpen ? 'on' : ''}`} onClick={() => useStore.getState().toggleWin('timecmp')} title={t('Zeitvergleich: eine Bildebene zu zwei Zeitpunkten nebeneinander (V)', 'Time comparison: one image layer at two times side by side (V)')}><SquareSplitHorizontal size={13} /></button>
       </div>
       <div className="tl">
         <div className="row" style={{ justifyContent: 'space-between', marginBottom: 2 }}>

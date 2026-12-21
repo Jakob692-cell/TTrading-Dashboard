@@ -1,6 +1,6 @@
 // Application shell: boots the globe, reference data and layer manager, lays out chrome and windows.
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { GitCompareArrows, Waypoints } from 'lucide-react';
+import { GitCompareArrows, Telescope, Waypoints } from 'lucide-react';
 import { useStore } from './store';
 import { GlobeEngine, setEngine, engineOrNull } from '../globe/engine';
 import { Reference, countryIndex } from '../globe/reference';
@@ -16,11 +16,14 @@ import { Dossier } from '../features/Dossier';
 // statically imported: a lazily loaded overlay can starve behind the constant camera updates of the rotating globe
 import LiveMode from '../live/LiveMode';
 import { CompareWin } from '../features/Compare';
+import { OrionWin } from '../orion/Orion';
+import { MeasureWin } from '../features/Measure';
+import { TimeCompareWin } from '../features/TimeCompare';
 
-const AVAILABLE = new Set(['layers', 'legend', 'inspector', 'events', 'views', 'sources', 'settings', 'dossier', 'compare', 'workspace']);
+const AVAILABLE = new Set(['layers', 'legend', 'inspector', 'events', 'views', 'measure', 'timecmp', 'sources', 'settings', 'dossier', 'compare', 'workspace', 'orion']);
 // the research module (with the graph library) is loaded when its window is first opened
 const IntelWin = lazy(() => import('../intel/Intel').then((m) => ({ default: m.IntelWin })));
-const RAIL_EXTRA = [{ id: 'compare', icon: GitCompareArrows, de: 'Ländervergleich (bis zu sechs Länder)', en: 'Country comparison (up to six countries)' }, { id: 'workspace', icon: Waypoints, de: 'Recherche: Unternehmen, Organisationen, Beziehungen', en: 'Research: companies, organisations, relations', sep: true }];
+const RAIL_EXTRA = [{ id: 'orion', icon: Telescope, de: 'ORION – Fragen an die Daten (O)', en: 'ORION – ask the data (O)' }, { id: 'compare', icon: GitCompareArrows, de: 'Ländervergleich (bis zu sechs Länder)', en: 'Country comparison (up to six countries)' }, { id: 'workspace', icon: Waypoints, de: 'Recherche: Unternehmen, Organisationen, Beziehungen', en: 'Research: companies, organisations, relations', sep: true }];
 
 export function App() {
   const host = useRef<HTMLDivElement>(null);
@@ -87,6 +90,9 @@ export function App() {
         case 'g': case 'G': st.setSetting('graticule', !st.settings.graticule); break;
         case 'b': case 'B': st.setSetting('borders', !st.settings.borders); break;
         case 'r': case 'R': st.setSetting('autoRotate', !st.settings.autoRotate); break;
+        case 'o': case 'O': e.preventDefault(); st.toggleWin('orion'); break;
+        case 'm': case 'M': st.toggleWin('measure'); break;
+        case 'v': case 'V': st.toggleWin('timecmp'); break;
       }
     };
     window.addEventListener('keydown', onKey);
@@ -100,7 +106,7 @@ export function App() {
       <TopBar />
       <Rail available={AVAILABLE} extra={RAIL_EXTRA} />
       <div className="wins">
-        <LayerPanel /><Legend /><Inspector /><EventsWin /><Dossier /><CompareWin /><ViewsWin /><SourcesWin /><SettingsWin />
+        <LayerPanel /><Legend /><Inspector /><EventsWin /><Dossier /><CompareWin /><OrionWin /><ViewsWin /><MeasureWin /><TimeCompareWin /><SourcesWin /><SettingsWin />
         {intelUsed && boot.done && <Suspense fallback={null}><IntelWin /></Suspense>}
       </div>
       <Credits />

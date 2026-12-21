@@ -201,7 +201,7 @@ export const connector = {
   personal: true,
   note: `Primärquelle (Parlamentsdokumentation): Drucksachen und Plenarprotokolle mit den in DIP verzeichneten Personen und Urhebern, nur Metadaten. Öffentlicher API-Schlüssel laut DIP-Hilfeseite „zunächst bis Ende Mai 2027" gültig; danach den neuen bzw. einen eigenen Schlüssel unter „dip.apiKey" eintragen.`,
   hosts: { 'search.dip.bundestag.de': { minIntervalMs: 1000, concurrency: 1 } },
-  config: [{ key: 'dip.apiKey', secret: false, de: 'API-Schlüssel für DIP (optional; ohne Eintrag gilt der auf der DIP-Hilfeseite veröffentlichte öffentliche Schlüssel, laut Seite zunächst bis Ende Mai 2027 gültig)' }],
+  config: [{ key: 'dip.apiKey', secret: false, de: 'API-Schlüssel für DIP (optional; ohne Eintrag gilt der auf der DIP-Hilfeseite veröffentlichte öffentliche Schlüssel, laut Seite zunächst bis Ende Mai 2027 gültig)', en: 'API key for DIP (optional; without one the public key published on the DIP help page is used, valid until the end of May 2027 according to that page)', url: 'https://dip.bundestag.de/%C3%BCber-dip/hilfe/api' }],
   searchTimeoutMs: 30_000,
 
   async search(ctx, q, { limit = 10, types } = {}) {

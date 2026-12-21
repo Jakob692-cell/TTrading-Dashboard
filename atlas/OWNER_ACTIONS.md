@@ -11,19 +11,32 @@
 3. Eine Internetverbindung wird für Satellitenbilder und Live-Daten gebraucht. Ohne Netz startet ATLAS mit der
    Offline-Basiskarte und kennzeichnet alle Ebenen als nicht verfügbar bzw. zeigt gekennzeichnete Cache-Daten.
 
-## Freiwillig – schaltet zusätzliche Daten frei (alles kostenlos, aber mit Registrierung)
-Keine dieser Angaben ist nötig. Sie werden in ATLAS unter Einstellungen eingetragen und bleiben auf deinem Rechner.
-| Was | Wozu | Wo |
+## Freiwillig – schaltet zusätzliche Daten frei (alles kostenlos, teils mit Registrierung)
+Keine dieser Angaben ist nötig. Eingetragen wird in ATLAS unter **Einstellungen → „Dienste und Zugangsdaten"**; die
+Werte bleiben auf deinem Rechner (`var/config.json`) und gehen nur an den jeweiligen Dienst.
+| Was | Wozu | Woher |
 |---|---|---|
-| Kontaktadresse für SEC EDGAR | US-Unternehmensmeldungen (die SEC verlangt eine Kontaktangabe im Abruf) | Einstellungen |
-| Kontaktadresse für Wikimedia | schnellere Wikidata-Abfragen im Recherche-Modul (Wikimedia erlaubt Abrufen mit Kontaktangabe deutlich mehr Anfragen) | Einstellungen → `wikimedia.contact` |
-| ReliefWeb-App-Name | UN-Katastrophenregister und Lageberichte über die offizielle API (die RSS-Feeds sperren derzeit die ATLAS-Kennung) | auf reliefweb.int einen `appname` beantragen; danach muss der Adapter auf die API umgestellt werden (noch nicht gebaut) |
-| Eigene Overpass-Instanz (optional) | OSM-Einrichtungen weltweit, falls die öffentlichen Instanzen ausfallen | Einstellungen → `osm.overpassUrl` |
-| OpenSky-Zugang (Client-ID/Secret) | häufigere weltweite Flugdaten | opensky-network.org |
-| NASA FIRMS MAP_KEY | Brandherde für beliebige Gebiete und Zeiträume | firms.modaps.eosdis.nasa.gov |
-| OpenAQ-Schlüssel | weltweite Luftmessstationen | openaq.org |
-| Global Fishing Watch, AISStream, ENTSO-E, Companies House | Fischerei, weltweites AIS, Strommarkt, britisches Register | siehe `DATA_SOURCES.md`, Teil 2 |
-Für OpenSky (Zugangsdaten), FIRMS, OpenAQ, Global Fishing Watch, AISStream, ENTSO-E und Companies House sind die Adapter mit Schlüssel noch nicht geschrieben (Stand siehe `DATA_SOURCES.md`); die Kontaktangabe für Wikimedia wird bereits verwendet, sobald sie eingetragen ist; die für SEC erst mit dem geplanten SEC-Konnektor.
+| OpenSky-Zugang (Client-ID und Client-Secret) | weltweiter Flugverkehr alle 2 statt 15 Minuten | kostenloses Konto auf opensky-network.org, dort einen API-Client anlegen |
+| Kontaktangabe für Wikimedia (E-Mail oder Webseite) | schnellere Wikidata-Abfragen im Recherche-Modul (200 statt 10 Abfragen je Minute) | eigene Angabe |
+| Eigene Overpass-Instanz | OSM-Gebäude und -Einrichtungen, falls die öffentlichen Instanzen ausfallen | eigener oder bekannter Overpass-Server |
+| Eigene Photon-Instanz | Ortssuche, falls photon.komoot.io nicht erreichbar ist | eigener Photon-Server |
+| Schlüssel für Bundestag-DIP bzw. Lobbyregister | nur nötig, wenn die dort veröffentlichten öffentlichen Schlüssel ablaufen | Hilfeseiten von DIP bzw. Lobbyregister (verlinkt im Einstellungsfenster) |
+
+Für weitere Quellen ist der Zugang mit Schlüssel **noch nicht gebaut**; ein Eintrag hätte keine Wirkung, deshalb gibt es
+dafür noch kein Feld: ReliefWeb-API (`appname`, die RSS-Feeds sperren derzeit die ATLAS-Kennung), SEC EDGAR
+(Kontaktangabe), NASA FIRMS MAP_KEY (Brandarchiv), OpenAQ, Global Fishing Watch, AISStream, ENTSO-E, Companies House.
+Stand der Quellen: `DATA_SOURCES.md`, Teil 2.
+
+### Optional: lokales Sprachmodell für ORION
+ORION funktioniert ohne jeden KI-Dienst. Wer möchte, dass auch frei formulierte Fragen zugeordnet werden, die keine
+Regel erkennt, kann kostenlos ein Sprachmodell auf dem eigenen Rechner betreiben:
+1. Ollama installieren (ollama.com, Version 0.5 oder neuer) und ein kleines Modell laden, z. B. `ollama pull llama3.2:3b`.
+2. In ATLAS: ORION öffnen (Taste O) → Zahnrad „Lokales Sprachmodell einrichten" → „Ollama (lokal)" → Modell wählen →
+   „Speichern".
+
+Das Modell wählt nur die Frageart; Antwort und Zahlen kommen weiterhin aus den Datenquellen. ATLAS spricht nur ein
+Ollama auf diesem Rechner an (127.0.0.1/localhost), andere Adressen werden abgelehnt. Mit einem echten Modell ist das
+noch nicht getestet, nur mit einer Attrappe (siehe `TEST_RESULTS.md`).
 
 ## Zur Kenntnis
 - **Nur private Nutzung:** Mehrere Quellen erlauben ausschließlich persönliche, nicht-kommerzielle Nutzung (u. a.

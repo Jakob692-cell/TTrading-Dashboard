@@ -53,13 +53,14 @@ export const DEFAULT_WINS: Record<string, WinState> = {
   settings: { open: false, x: 360, y: 60, w: 430, h: 560, collapsed: false, z: 3, anchor: 'l' },
   search: { open: false, x: 360, y: 10, w: 420, h: 520, collapsed: false, z: 3, anchor: 'l' },
   compare: { open: false, x: 360, y: 80, w: 860, h: 560, collapsed: false, z: 3, anchor: 'l' },
-  orion: { open: false, x: 392, y: 60, w: 440, h: 560, collapsed: false, z: 3, anchor: 'r' },
+  orion: { open: false, x: 10, y: 10, w: 440, h: 660, collapsed: false, z: 3, anchor: 'r' },
   graph: { open: false, x: 360, y: 30, w: 980, h: 660, collapsed: false, z: 3, anchor: 'l' },
   docs: { open: false, x: 380, y: 50, w: 920, h: 640, collapsed: false, z: 3, anchor: 'l' },
   workspace: { open: false, x: 400, y: 70, w: 880, h: 620, collapsed: false, z: 3, anchor: 'l' },
   space: { open: false, x: 392, y: 10, w: 420, h: 520, collapsed: false, z: 3, anchor: 'r' },
   briefing: { open: false, x: 420, y: 40, w: 620, h: 640, collapsed: false, z: 3, anchor: 'l' },
-  measure: { open: false, x: 356, y: 250, w: 280, h: 200, collapsed: false, z: 3, anchor: 'l', vanchor: 'b' },
+  measure: { open: false, x: 356, y: 320, w: 300, h: 330, collapsed: false, z: 3, anchor: 'l', vanchor: 'b' },
+  timecmp: { open: false, x: 360, y: 10, w: 340, h: 285, collapsed: false, z: 3, anchor: 'l' },
   views: { open: false, x: 360, y: 90, w: 330, h: 420, collapsed: false, z: 3, anchor: 'l' },
 };
 
@@ -103,7 +104,10 @@ export const useStore = create<State>()(
     }),
     {
       name: 'atlas-ui-v1',
-      version: 1,
+      version: 3,
+      // v2: the ORION window got its place in the right column (over the event list), leaving the globe centre free
+      // v3: the measuring window became usable and larger (it was persisted with its old, smaller default)
+      migrate: (p: any, v) => { if (v < 2 && p?.wins) delete p.wins.orion; if (v < 3 && p?.wins) delete p.wins.measure; return p; },
       partialize: (s) => ({ theme: s.theme, lang: s.lang, quality: s.quality, settings: s.settings, wins: s.wins, layers: s.layers, bookmarks: s.bookmarks, favorites: s.favorites, watch: s.watch, compare: s.compare, openCats: s.openCats }),
       merge: (persisted: any, current) => ({ ...current, ...persisted, settings: { ...current.settings, ...(persisted?.settings ?? {}) }, wins: { ...current.wins, ...(persisted?.wins ?? {}) } }),
     },

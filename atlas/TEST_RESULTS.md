@@ -6,6 +6,10 @@ einzelnen Quellen gesperrt). „nicht getestet" heißt: nicht ausgeführt – ni
 ## Statische Prüfungen
 | Datum | Prüfung | Ergebnis |
 |---|---|---|
+| 21.12.2026 11:24 | `npm run typecheck` | bestanden (0 Fehler), Stand mit ORION, Messwerkzeug, Tour/Orbit und Zeitvergleich |
+| 21.12.2026 11:24 | `npm run build` | bestanden; `index-*.js` 5,16 MB (gzip 1,46 MB); ORION-Zustand und Satellitenrechnung als eigene, nachgeladene Teile |
+| 21.12.2026 11:27 | `node scripts/try.mjs --layers` | 284 Ebenen-Spezifikationen, 0 ungültig |
+| 21.12.2026 11:27 | `npm test` (Server-Unit-Tests) | 4/4 bestanden |
 | 21.12.2026 10:00 | `npm run typecheck` | bestanden (0 Fehler), Stand mit 3D-Gebäuden |
 | 21.12.2026 10:00 | `npm run build` | bestanden; `index-*.js` 5,03 MB (gzip 1,42 MB) |
 | 21.12.2026 09:40 | `node scripts/try.mjs --layers` | 284 Ebenen-Spezifikationen, 0 ungültig (inkl. `followStep`-Prüfung) |
@@ -19,6 +23,7 @@ Getestet werden alle Ebenen außer den Länderkennzahl-Karten, von denen eine St
 `tests/e2e/out/smoke.json`.
 | Datum | Umfang | Ergebnis |
 |---|---|---|
+| 21.12.2026 11:36 | nur Bildebenen (`--kind raster`), Stand mit Zeitvergleich (neue Bildstand-Beschriftung „Jahrgang …“) | **94/94 OK** |
 | 21.12.2026 ~10:15 | Volllauf, 160 Ebenen (Katalog 285), mit 3D-Gebäuden | **152 OK, 8 Fehler** (Liste unten) |
 | 20.12.2026 ~20:30 | Volllauf, 156 Ebenen (Katalog 281) | **150 OK, 6 Fehler, 0 Seitenfehler** |
 | 20.12.2026 (früher) | nur Bildebenen (`--kind raster`) | 93/94 OK; der eine Fehler (Himawari, neuester Zeitschritt unvollständig) ist seitdem behoben – im Volllauf OK |
@@ -69,6 +74,63 @@ Gefundener und behobener Fehler: als nachgeladenes Modul wurde der Live-Modus be
 eingeblendet (Reacts Wiederholungs-Rendering verhungert hinter den Kamera-Aktualisierungen) – jetzt fest eingebunden.
 Nicht getestet: Sprachansage (keine lokale Stimme im Testbrowser), Fensterplatzierung auf zweitem Bildschirm (kein
 zweiter Bildschirm), Tonausgabe.
+
+## Werkzeuge (`tests/e2e/tools.mjs`)
+| Datum | Umgebung | Ergebnis |
+|---|---|---|
+| 21.12.2026 11:42 UTC | wie unten, mit dem eingecheckten Stand (Beschriftung am Trenner neben dem Griff) | **12/12 bestanden**, 0 Seitenfehler; Tour Hamburg → Kiel in 33 s, Orbit 1° → 5° |
+| 21.12.2026 11:06 UTC | lokaler Server mit gebautem `dist/`, Software-Rendering (1 FPS), 1600×900 | **12/12 bestanden**, 0 Seitenfehler |
+
+Die Sollwerte rechnet der Test selbst unabhängig von der Anwendung (Vincenty auf dem WGS84-Ellipsoid; Fläche als
+ebenes Dreieck aus den Vincenty-Seiten nach Heron):
+- **Messen:** Strecke zwischen zwei geklickten Punkten über Hamburg 10,82 km (Vincenty 10,819 km); Rechtsklick nimmt den
+  letzten Punkt zurück (2 → 1 Abschnitte); Dreiecksfläche 25,83 km² (Referenz 25,831 km²). Während des Messens wählen
+  Klicks nichts aus, nach dem Schließen wieder.
+- **Tour und Orbit:** zwei Testansichten (Hamburg, Kiel) in 39 s nacheinander angeflogen; Orbit dreht die Kamera
+  (Kurs 1° → 4° in 3 s), das Mausrad beendet ihn.
+- **Zeitvergleich über Hamburg:** Taste V wählt über Hamburg die Hamburger Luftbilder; links Jahrgang 2016, rechts 2026.
+  Die Kachelabrufe des Browsers bei geodienste.hamburg.de tragen tatsächlich TIME=2016 bzw. TIME=2026, Cesium zeichnet
+  je eine Ebene links und rechts der Teilung. Seiten tauschen (2026 | 2016), Trenner auf 30 % gezogen: Linie und
+  Teilung decken sich auf ±3 px, die Beschriftung am Trenner nennt den gezeigten Jahrgang. Schließen entfernt beide
+  Seiten und den Trenner.
+- **Zeitvergleich mit aktiver Satellitenebene (MODIS Terra, Tagesbilder):** die Ebene pausiert während des Vergleichs
+  und ist danach wieder an; links 2026-11-01, rechts 2026-12-01 (die Bildreihe von MODIS Terra endet bei NASA GIBS am
+  01.12.2026, deshalb nicht „gestern"); Kachelabruf für 2026-11-01 bei GIBS bestätigt.
+- **Einstellungen → Dienste und Zugangsdaten:** 7 Einträge; eine Overpass-Adresse (Testwert `example.invalid`)
+  gespeichert und wieder entfernt, beides über `/api/settings` bestätigt; ORION-Einträge erscheinen dort nicht.
+
+Nicht getestet: Messen im 2D-/Columbus-Modus, Zeitvergleich bei Bildebenen mit Monatsdimension (derzeit keine im
+Katalog), Bedienung per Touch.
+
+## ORION (`tests/e2e/orion.mjs`, echte Quellen)
+| Datum | Umgebung | Ergebnis |
+|---|---|---|
+| 21.12.2026 11:23 UTC | lokaler Server mit gebautem `dist/`, Software-Rendering, 1600×900 | **40/40 bestanden**, 0 Seitenfehler |
+
+Ergebnis je Schritt und alle Antworten in `tests/e2e/out/orion.json`.
+- **32 Fragen** (31 deutsch, 1 englisch), jede mit erwarteter Frageart; alle richtig zugeordnet, darunter „Hilfe“,
+  „Lagebild“, Erdbeben (weltweit, Japan, Chile, „2025 ab M 7“ als historische Abfrage), Pegel Elbe/Mosel, DWD-Warnungen,
+  Luftqualität Berlin, Weltraumwetter, ISS, Feuer, Nachrichten, GDACS, drei Weltbank-Kennzahlen, Ortszeit, Ebene
+  einschalten, Dossier, Recherche, Ländervergleich und eine sinnlose Eingabe (ehrlich „nicht zugeordnet“).
+- Antwortzeit (Server plus Quelle) Median 4,5 s, längste 12,7 s. Quellenstatus unter den Antworten: 14× LIVE,
+  6× VERZÖGERT, 10× PERIODISCH, 1× HISTORISCH, 1× OFFLINE, 1× NICHT VERFÜGBAR.
+- **Ehrlich gemeldete Ausfälle:** „Wetter in Hamburg“ → Open-Meteo NICHT VERFÜGBAR (Zeitüberschreitung nach 30 s, die
+  Cloud-Adresse wird gedrosselt), die Antwort nennt den Fehler und zeigt keine Ersatzwerte; „Verkehr im Suezkanal“ →
+  PortWatch OFFLINE („Too many requests“), gezeigt wird der letzte gültige Stand mit Datum.
+- **Bedienung:** Zeile anklicken öffnet den Datensatz im Inspektor; Klick auf eine Markierung im Globus wählt das Beben
+  aus; mit „Globus folgt“ aus schaltet eine Antwort keine Ebene ein; die Befehlspalette leitet Fragen an ORION weiter;
+  Taste O schließt und öffnet das Fenster.
+- **Lokales Modell:** geprüft mit einer Attrappe, die die Ollama-Schnittstelle nachbildet (kein echtes Modell):
+  Einstellungen, Zuordnung einer Frage über das Modell, eine vom Modell erfundene Frageart wird verworfen, Rückbau.
+  Eine Ollama-Adresse außerhalb dieses Rechners lehnt der Server ab (HTTP 400).
+- **Testkorrektur:** ORION behält die letzten 25 Fragen. Der Test wartete auf eine wachsende Liste und blieb deshalb ab
+  der 26. Frage stehen; er wartet jetzt auf die Kennung der neuen Antwort.
+
+Nach diesem Lauf geändert und darin nicht enthalten: Der Knopf „Amtliche DWD-Warnungen …“ in der Ersatzantwort bei
+ausgefallenem Open-Meteo hatte keine Funktion; er stellt jetzt die Frage nach den DWD-Warnungen (Typprüfung bestanden,
+im Browser nicht ausgelöst).
+
+Nicht getestet: ein echtes lokales Sprachmodell (Ollama ist in der Umgebung nicht installiert).
 
 ## Dossiers und Ländervergleich (Sichtprüfung im Browser, 21.12.2026)
 Geprüft vom Hilfsagenten über den Entwicklungsserver gegen den lokalen Server (echte Daten); Typprüfung des

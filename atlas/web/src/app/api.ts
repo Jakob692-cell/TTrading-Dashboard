@@ -60,15 +60,27 @@ export function getStatic<T = any>(name: string): Promise<T> {
   return p;
 }
 
-/** server-sent events: dataset refresh notifications etc. */
-export function openStream(onEvent: (type: string, data: any) => void): () => void {
-  let es: EventSource | null = null, closed = false, retry: any;
-  const connect = () => {
-    if (closed) return;
-    es = new EventSource('/api/stream');
-    for (const type of ['dataset', 'event', 'change', 'hello', 'anomaly']) es.addEventListener(type, (e) => { try { onEvent(type, JSON.parse((e as MessageEvent).data)); } catch { /* ignore */ } });
-    es.onerror = () => { es?.close(); retry = setTimeout(connect, 5000); };
+/** server-sent events: dataset refresh notifications etc. All subscribers share ONE connection: the browser allows only
+ *  six connections per host, and every open event stream holds one of them for good, so a second stream would leave
+ *  fewer for data and tile requests (slow sources could then hold up everything else). */
+type StreamListener = (type: string, data: any) => void;
+const streamListeners = new Set<StreamListener>();
+let stream: EventSource | null = null, streamRetry: any = null;
+function connectStream() {
+  if (stream || !streamListeners.size) return;
+  stream = new EventSource('/api/stream');
+  for (const type of ['dataset', 'event', 'change', 'hello', 'anomaly']) stream.addEventListener(type, (e) => {
+    let d: any;
+    try { d = JSON.parse((e as MessageEvent).data); } catch { return; }
+    for (const l of [...streamListeners]) { try { l(type, d); } catch (err) { console.error(err); } }
+  });
+  stream.onerror = () => { stream?.close(); stream = null; clearTimeout(streamRetry); streamRetry = setTimeout(connectStream, 5000); };
+}
+export function openStream(onEvent: StreamListener): () => void {
+  streamListeners.add(onEvent);
+  connectStream();
+  return () => {
+    streamListeners.delete(onEvent);
+    if (!streamListeners.size) { clearTimeout(streamRetry); stream?.close(); stream = null; }
   };
-  connect();
-  return () => { closed = true; clearTimeout(retry); es?.close(); };
 }
