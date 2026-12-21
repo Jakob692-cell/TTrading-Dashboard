@@ -28,6 +28,8 @@ export interface LayerSpec {
   dataset?: string; params?: Record<string, any>; refreshMs?: number | null; options?: LayerOption[];
   style: any; legend?: LegendSpec | LegendSpec[]; fields?: FieldSpec[]; titleField?: string; linkField?: string; timeField?: string;
   defaultOn?: boolean; z?: number; minZoomKm?: number; maxZoomKm?: number; follow?: 'camera' | 'tiles';
+  /** near-range follow layers: re-query after the view centre moved this many metres (see ADAPTER_GUIDE) */
+  followStep?: number;
   source?: string; nominal?: Status | null; datasetStatus?: string | null; lastOk?: number | null;
   /** client-only flags */
   builtin?: boolean; computed?: boolean;

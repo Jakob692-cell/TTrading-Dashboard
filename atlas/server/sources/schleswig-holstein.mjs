@@ -334,7 +334,7 @@ export const layers = [
       en: 'Official building footprints from the real-estate cadastre of Schleswig-Holstein (INSPIRE service "Buildings" of LVermGeo SH) within 150–350 m of the view centre, extruded as blocks and coloured by use. Height: number of storeys above ground × 3.2 m – an estimate from the storey count, not a measured height; churches, halls and towers therefore appear too low. Without a storey count an assumption applies (1–2 storeys, marked "default" in the inspector). The service is slow (about 6–20 seconds per extract). It contains no owner information and no addresses; ATLAS shows building names only for buildings without dwellings. Plain-text function and address of a single building are available from dataset sh.building. Source: © GeoBasis-DE/LVermGeo SH/CC BY 4.0.',
     },
     kind: 'custom', custom: 'buildings',
-    dataset: 'sh.buildings', follow: 'camera', maxZoomKm: 5,
+    dataset: 'sh.buildings', follow: 'camera', maxZoomKm: 5, followStep: 150,
     params: { lat: 54.32, lon: 10.14, radius: '250' },      // lat/lon are placeholders: the client inserts the camera centre
     options: [
       { key: 'radius', de: 'Umkreis', en: 'Radius', type: 'select', param: true, default: '250',

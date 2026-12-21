@@ -6,6 +6,9 @@ einzelnen Quellen gesperrt). „nicht getestet" heißt: nicht ausgeführt – ni
 ## Statische Prüfungen
 | Datum | Prüfung | Ergebnis |
 |---|---|---|
+| 21.12.2026 10:00 | `npm run typecheck` | bestanden (0 Fehler), Stand mit 3D-Gebäuden |
+| 21.12.2026 10:00 | `npm run build` | bestanden; `index-*.js` 5,03 MB (gzip 1,42 MB) |
+| 21.12.2026 09:40 | `node scripts/try.mjs --layers` | 284 Ebenen-Spezifikationen, 0 ungültig (inkl. `followStep`-Prüfung) |
 | 20.12.2026 21:00 | `npm run typecheck` | bestanden (0 Fehler) |
 | 20.12.2026 21:00 | `npm run build` | bestanden; `index-*.js` 4,39 MB (gzip 1,20 MB), `Intel-*.js` 682 KB (gzip 209 KB, nachgeladen) |
 | 20.12.2026 21:00 | `node scripts/try.mjs --layers` | 284 Ebenen-Spezifikationen, 0 ungültig |
@@ -16,10 +19,24 @@ Getestet werden alle Ebenen außer den Länderkennzahl-Karten, von denen eine St
 `tests/e2e/out/smoke.json`.
 | Datum | Umfang | Ergebnis |
 |---|---|---|
+| 21.12.2026 ~10:15 | Volllauf, 160 Ebenen (Katalog 285), mit 3D-Gebäuden | **152 OK, 8 Fehler** (Liste unten) |
 | 20.12.2026 ~20:30 | Volllauf, 156 Ebenen (Katalog 281) | **150 OK, 6 Fehler, 0 Seitenfehler** |
 | 20.12.2026 (früher) | nur Bildebenen (`--kind raster`) | 93/94 OK; der eine Fehler (Himawari, neuester Zeitschritt unvollständig) ist seitdem behoben – im Volllauf OK |
 
-Die 6 Fehler des Volllaufs – alle mit korrekt angezeigtem Status „NICHT VERFÜGBAR":
+Die 8 Fehler des Volllaufs vom 21.12.2026:
+| Ebene | Ursache |
+|---|---|
+| openmeteo-staedtewetter, openmeteo-staedtewind | HTTP 429 von api.open-meteo.com (Cloud-Adresse gedrosselt), Status „NICHT VERFÜGBAR" korrekt angezeigt |
+| opensky-weltflugverkehr | Zeitüberschreitung; OpenSky sperrt Rechenzentrumsadressen |
+| osm-einrichtungen | Overpass: Verbindungsabbruch (ECONNRESET) |
+| reliefweb-katastrophen, reliefweb-berichte | HTTP 403 der Firewall von reliefweb.int (wird nicht umgangen) |
+| wiki-umgebung | kein Fehler der Quelle, aber zu langsam: Wikipedia antwortete der Cloud-Adresse erst nach 37 s (Einzelprüfung `try.mjs wiki.geosearch`: OK, 50 Artikel); das Zeitlimit des Rauchtests liegt darunter (B-17) |
+| gibs-niederschlag-30min | Ebene gezeichnet (Status VERZÖGERT, Bildstand 04:00 UTC), aber eine Kachel kam ohne CORS-Kopfzeile zurück (Fehlerantwort von GIBS); dieselbe Kachel lieferte bei Nachprüfung HTTP 200 – vorübergehend |
+
+PortWatch meldete im selben Lauf „Too many requests" (ArcGIS); die Ebenen zeigten den letzten gültigen Stand mit Status
+OFFLINE und Fehlertext – so vorgesehen.
+
+Die 6 Fehler des Volllaufs vom 20.12.2026 – alle mit korrekt angezeigtem Status „NICHT VERFÜGBAR":
 | Ebene | Ursache |
 |---|---|
 | openmeteo-staedtewetter | Zeitüberschreitung bei api.open-meteo.com (Cloud-Adresse gedrosselt) |
@@ -67,6 +84,19 @@ eingecheckten Stands bestanden. Ein automatischer Test dafür fehlt noch.
 Nicht getestet: Wetterwerte bei antwortendem Open-Meteo (nur 429 erhalten), echter Download-Dialog (Dateiinhalt wurde
 abgefangen und geprüft), Telefon-Bildschirmgrößen.
 
+## 3D-Gebäude (Hilfsagent und Volllauf, 21.12.2026)
+| Prüfung | Ergebnis |
+|---|---|
+| `smoke.mjs --only gebaeude` (Hilfsagent) | 2/2: ALKIS Hamburg 310 Gebäude, ALKIS Schleswig-Holstein (Kiel) 171 Gebäude |
+| `smoke.mjs --only osm-buildings` (Hilfsagent) | 1/1: 881 Gebäude |
+| Volllauf (Kamera auf der Platzhalterposition der Ebene, Blick senkrecht) | `hh-alkis-gebaeude-3d` 310 in 12,8 s, `sh-alkis-gebaeude-3d` 171 in 30,9 s, `osm-buildings-3d` 881 in 16,8 s |
+| `try.mjs hh.landvalue.point near=60` | OK: liegt der Punkt in keiner Bodenrichtwertzone, wird die nächste Zone mit Abstand gemeldet (`match: nearest`) |
+| Datenschutz (Code-Durchsicht) | Wohngebäude: Name und Adresse werden in den Adaptern auf `null` gesetzt; Denkmalnamen/-adressen nur bei Nichtwohngebäuden; keine Bewohnerangaben |
+| Sichtprüfung | `docs/design/buildings-hamburg.jpg`, `buildings-kiel.jpg`, `building-inspector-hamburg.jpg`, `building-inspector-kiel.jpg` |
+
+Bekannte Grenzen: Höhe = Geschosse × 3,2 m, wenn die Quelle keine Höhe nennt (im Inspektor als Schätzung gekennzeichnet);
+die Geodienste antworten in 5–30 s; Denkmalabgleich in Schleswig-Holstein nur über den Text.
+
 ## Recherche-Modul (`tests/e2e/intel.mjs`, echte Quellen)
 | Datum | Suchbegriff | Ergebnis |
 |---|---|---|
@@ -98,4 +128,5 @@ Gebäude/Geodaten (Hilfsagent): `osm.buildings`, `osm.building`, `osm.pois`, `hh
 | Bildrate/Speicher auf echter Grafikkarte, 4K, Mehrmonitorbetrieb | keine GPU in der Umgebung (Software-Rendering, 2–10 FPS sind kein Maßstab) |
 | OpenSky, Open-Meteo, Photon-Suche, data.europa.eu, ReliefWeb | aus der Cloud-Umgebung gesperrt/gedrosselt |
 | Wikidata-Konnektor Ende-zu-Ende mit Personen/Gebäuden | Wikidata antwortet der Cloud-Adresse meist mit HTTP 429. Geprüft sind dagegen alle Kennungen, auf die der Konnektor sich stützt: 187 Klassen, 58 Merkmale (Beschriftung und Datentyp stimmen mit der Verwendung überein; P642 „of“ ist in Wikidata gelöscht und wird nur noch als optionaler Qualifikator gelesen) und 23 Währungen (ISO-4217-Code über P498 bestätigt), Stand 20.12.2026 |
-| 3D-Gebäude | Renderer in Arbeit; Ebenen bis dahin ausgeblendet |
+| 3D-Gebäude auf echter Grafikkarte, im 2D-/Columbus-Modus, im Langzeitbetrieb | keine GPU; geprüft nur im 3D-Modus mit Software-Rendering |
+| Hamburger LoD2-Gebäudemodelle (3D Tiles) | geprüft, aber nicht eingebunden: Adressen in den Attributen, eigene Klickbehandlung nötig, Höhenbezug unbestätigt |

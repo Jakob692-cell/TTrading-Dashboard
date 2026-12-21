@@ -57,7 +57,7 @@ Adapter exportieren zusätzlich `layers` (geprüft von `layerspec.mjs`, ausgelie
 { id, cat, title:{de,en}, desc:{de,en}, kind, dataset, params, options, style, legend, fields, defaultOn, follow, … }
 ```
 `kind`: `points`, `tracks` (bewegte Objekte), `lines`, `polygons`, `arcs`, `raster` (Kacheln, auch Bildfolgen),
-`grid` (Werteraster), `heat`, `custom` (`choropleth`, `satellites`, `astro`; vorgesehen: `wind`, `buildings`).
+`grid` (Werteraster), `heat`, `custom` (`choropleth`, `satellites`, `astro`, `buildings` – extrudierte Gebäudegrundrisse als ein Primitive-Batch; vorgesehen: `wind`).
 Unbekannte Darstellungsarten werden im Katalog nicht angezeigt (keine funktionslosen Schalter).
 Stil-, Options- und Datenformate: `docs/dev/ADAPTER_GUIDE.md`.
 

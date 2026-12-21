@@ -3,11 +3,9 @@
 Reihenfolge = Priorität. Vor Beginn `PROJECT_STATE.md` lesen, Server starten, `npm test` und Rauchtest laufen lassen.
 Stand 20.12.2026, 21 Uhr UTC.
 
-## 0 · Ergebnisse der laufenden Hilfsagenten übernehmen
-Prüfen, testen, einchecken: 3D-Gebäude-Renderer + Gebäudeinspektor. (Länderdossier-Diagramme, Ländervergleich,
-Ortsdossier und die Recherche-Konnektoren abgeordnetenwatch, Lobbyregister, DIP, TED, Registerverweise sind am
-21.12.2026 eingecheckt.)
-Danach `node scripts/gen-layer-registry.mjs` (Register-Dokumente) und Rauchtest.
+## 0 · Hilfsagenten
+Nichts offen: Länderdossier, Ländervergleich, Ortsdossier, Recherche-Konnektoren und 3D-Gebäude sind am 21.12.2026
+eingecheckt.
 
 ## 1 · Sichtbare Hauptfunktionen der Vorgabe
 - ~~Cinematic Live Mode~~ – erledigt am 21.12.2026 (`web/src/live/`). Offen dort: Wetter-/Satellitenanimationen als

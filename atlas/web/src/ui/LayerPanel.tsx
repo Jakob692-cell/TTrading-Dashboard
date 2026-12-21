@@ -32,6 +32,8 @@ const LayerRow = memo(function LayerRow({ spec, open, onOpen }: { spec: LayerSpe
   const user = useStore((s) => s.layers[spec.id]);
   const rt = useStore((s) => s.runtime[spec.id]);
   const src = useStore((s) => (spec.source ? s.sources[spec.source] : undefined));
+  // near-range layers (buildings …) are only queried and drawn below their maxZoomKm
+  const far = useStore((s) => !!spec.followStep && !!spec.maxZoomKm && s.camera.height > spec.maxZoomKm * 1000);
   const on = !!user?.on;
   const status = on ? (rt?.state === 'loading' && !rt.status ? 'LOADING' : rt?.status ?? spec.nominal ?? (spec.computed ? 'COMPUTED' : null)) : spec.computed ? 'COMPUTED' : spec.nominal;
   return (
@@ -43,6 +45,7 @@ const LayerRow = memo(function LayerRow({ spec, open, onOpen }: { spec: LayerSpe
         <span style={{ opacity: on ? 1 : 0.5 }}><StatusChip status={status} /></span>
         <button className="btn ghost icon sm" onClick={(e) => { e.stopPropagation(); onOpen(open ? null : spec.id); }} title={t('Details und Optionen', 'Details and options')}>{open ? <ChevronDown size={13} /> : <ChevronRight size={13} />}</button>
       </div>
+      {on && far && <div className="lay-meta" style={{ color: 'var(--text-2)' }}>{t(`Nahbereichsebene: erst unter ${num(spec.maxZoomKm!)} km Kamerahöhe abgefragt und gezeigt – näher heranzoomen.`, `Near-range layer: queried and shown only below ${num(spec.maxZoomKm!)} km camera height – zoom in.`)}</div>}
       {on && rt?.state === 'error' && <div className="lay-meta err">{rt.error}</div>}
       {on && rt?.state === 'ok' && rt.error && <div className="lay-meta" style={{ color: 'var(--warn)' }}>{t('Quelle gestört – zwischengespeicherte Daten', 'Source failing – cached data')}: {rt.error}</div>}
       {on && rt?.state === 'ok' && (

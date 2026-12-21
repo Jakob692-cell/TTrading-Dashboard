@@ -319,15 +319,17 @@ export function resolveArea(p, { z, maxKm2 }) {
 /** storey height assumed when only the number of storeys is known (rendering assumption, flagged via hSource = 'levels') */
 export const LEVEL_HEIGHT_M = 3.2;
 /** use classes shared by all building layers (colour scheme by use) */
+// Muted variants of the interface accents (cyan, amber, green, blue …): extruded blocks cover large parts of the
+// screen, full-strength accent colours would glare. Legend and rendering use the same values.
 export const BUILDING_CLASSES = {
   residential: { color: '#8b9bb4', de: 'Wohnen', en: 'Residential' },
-  commercial: { color: '#39c5cf', de: 'Büro, Handel, Dienstleistung', en: 'Office, retail, services' },
-  industrial: { color: '#b08968', de: 'Industrie, Gewerbe, Lager', en: 'Industry, trade, storage' },
-  public: { color: '#ffb020', de: 'Verwaltung, öffentliche Einrichtungen', en: 'Administration, public facilities' },
-  education: { color: '#5fbf6b', de: 'Bildung, Forschung', en: 'Education, research' },
-  health: { color: '#ff7b72', de: 'Gesundheit', en: 'Health' },
-  culture: { color: '#bc8cff', de: 'Kultur, Religion', en: 'Culture, religion' },
-  transport: { color: '#4c8dff', de: 'Verkehr', en: 'Transport' },
+  commercial: { color: '#4f9fa6', de: 'Büro, Handel, Dienstleistung', en: 'Office, retail, services' },
+  industrial: { color: '#a8846a', de: 'Industrie, Gewerbe, Lager', en: 'Industry, trade, storage' },
+  public: { color: '#c79a4b', de: 'Verwaltung, öffentliche Einrichtungen', en: 'Administration, public facilities' },
+  education: { color: '#6aa673', de: 'Bildung, Forschung', en: 'Education, research' },
+  health: { color: '#c47a72', de: 'Gesundheit', en: 'Health' },
+  culture: { color: '#9a87c6', de: 'Kultur, Religion', en: 'Culture, religion' },
+  transport: { color: '#5f83c0', de: 'Verkehr', en: 'Transport' },
   other: { color: '#6e7681', de: 'Sonstige / ohne Angabe', en: 'Other / unspecified' },
 };
 /** style block for kind 'custom' / custom 'buildings' (extrusion by field "height" in metres, colour by field "cls") */

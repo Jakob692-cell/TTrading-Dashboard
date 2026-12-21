@@ -18,8 +18,8 @@ Stand 20.12.2026, 21 Uhr UTC. Schweregrad: **hoch** = Funktion unbrauchbar · **
 | B-12 | mittel | OSM-Einrichtungen außerhalb Europas nicht verfügbar. | overpass-api.de bricht Verbindungen aus der Cloud ab, overpass.private.coffee liefert eine Fehlerseite, ovp.dresel.systems deckt nur Europa ab. Eigene Instanz über Einstellung `osm.overpassUrl`. |
 | B-13 | niedrig | Ortssuche über Photon aus der Cloud nicht erreichbar; data.europa.eu antwortet 403; Transparenzportal Hamburg 503. | Netzseitig; auf einem Heimanschluss erneut prüfen. |
 | B-14 | niedrig | Wikidata antwortet der Cloud-Adresse häufig mit HTTP 429. | Gemeinsame Adresse vieler Nutzer; ATLAS taktet langsam (6,5 s) und zeigt den Fehler. Mit Kontaktangabe `wikimedia.contact` erlaubt Wikimedia mehr Anfragen. |
-| B-15 | mittel | 3D-Gebäude-Ebenen (OSM, Hamburg, Schleswig-Holstein) ausgeblendet. | Renderer `custom: 'buildings'` in Arbeit. |
 | B-16 | niedrig | Ortsnamen in Erdbeben-Befunden teils englisch („46 km ENE of Ossora, Russia"). | Originaltext des USGS-Katalogs; Region und Land werden übersetzt. |
+| B-17 | niedrig | Ebene „Wikipedia-Artikel in der Umgebung" lädt aus der Cloud-Umgebung sehr langsam (37 s). | Wikipedia drosselt die gemeinsame Cloud-Adresse; Daten kommen vollständig an. Auf einem Heimanschluss erneut messen. |
 
 ## Behoben
 | Nr. | Beschreibung | Behoben in |
@@ -30,6 +30,7 @@ Stand 20.12.2026, 21 Uhr UTC. Schweregrad: **hoch** = Funktion unbrauchbar · **
 | F-04 | Fensterinhalt schien durch darüberliegende Fenster. | `c72a7b3` |
 | F-05 | Einheit fehlte in der Legende der Flächenkarten; Farben wurden durch Tag/Nacht verfälscht. | `c72a7b3` |
 | F-06 | Ticker-Text lief unter die „LIVE"-Marke. | `d8644d0` |
+| F-07 | 3D-Gebäude-Ebenen (OSM, Hamburg, Schleswig-Holstein) waren ausgeblendet, weil der Renderer fehlte (früher B-15). | Sitzung 4, Gebäude-Commit |
 | F-07 | Bündel ließ sich nicht bauen (WASM-Variante von satellite.js im Worker). | `d8644d0` |
 | F-08 | Kein Höhenmodell (Gebirge flach). | Höhenmodell aus Terrarium-Kacheln, Sitzung 3 |
 | F-09 | GIBS-Bildebenen leer für noch nicht veröffentlichte Tage bzw. unvollständige neueste Zeitschritte. | Probe + Rückfall, `9f076c7` |

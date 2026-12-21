@@ -559,7 +559,7 @@ export const layers = [
       en: 'Building footprints from OpenStreetMap around the view centre (all zoom-15 tiles touching the chosen radius of 250–500 m), extruded as blocks and coloured by use. Height: OSM tag height; if missing, storeys × 3.2 m plus roof; if both are missing, an assumption by building type (1–3 storeys, marked as "assumption" in the inspector – not a measurement). Residential and ancillary buildings and buildings without a stated use are shown with geometry, height, type and year of construction only; name, address, operator and website appear only for commercially or publicly used buildings. No owner or resident data. Limitations: community data of varying completeness; building parts and roof shapes are not modelled.' + OSM_NOTE_EN,
     },
     kind: 'custom', custom: 'buildings',
-    dataset: 'osm.buildings.near', follow: 'camera', maxZoomKm: 6,
+    dataset: 'osm.buildings.near', follow: 'camera', maxZoomKm: 6, followStep: 200,
     params: { lat: 53.55, lon: 9.99, radius: '350' },      // lat/lon are placeholders: the client inserts the camera centre
     options: [
       { key: 'radius', de: 'Umkreis', en: 'Radius', type: 'select', param: true, default: '350',

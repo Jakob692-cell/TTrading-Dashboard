@@ -181,6 +181,21 @@ async function brwRows(ctx, utmBox, conds) {
   return parseCsv(text, ';');
 }
 
+/** planar distance in metres from a UTM point to UTM polygons (0 inside) */
+function utmDistance(polygons, x, y) {
+  if (!polygons.length) return Infinity;
+  if (pointInPolygons(polygons, x, y)) return 0;
+  let d = Infinity;
+  for (const rings of polygons) for (const r of rings) {
+    for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) {
+      const ax = r[j], ay = r[j + 1], dx = r[i] - ax, dy = r[i + 1] - ay, len = dx * dx + dy * dy;
+      const t = len ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / len)) : 0;
+      d = Math.min(d, Math.hypot(x - ax - t * dx, y - ay - t * dy));
+    }
+  }
+  return d;
+}
+
 /** one CSV row -> value record (without geometry) */
 function brwValue(r) {
   const jahrgang = num(r.jahrgang), code = r.nutzung_ergaenzung || r.nutzung || null;
@@ -367,15 +382,33 @@ export const datasets = keepLoopAlive([
     params: {
       lat: { type: 'number', min: 53.38, max: 53.76 },
       lon: { type: 'number', min: 9.72, max: 10.35 },
+      // metres; 0 = only the zone containing the point. Many zones are narrow strips along the street front, so a point
+      // inside a building often lies in none: with near > 0 the nearest zone of the newest vintage within this distance is
+      // returned instead (data.match = 'nearest', data.distanceM).
+      near: { type: 'number', min: 0, max: 100, default: '0' },
     },
     async load(ctx, p) {
-      const lat = +(+p.lat).toFixed(6), lon = +(+p.lon).toFixed(6);
+      const lat = +(+p.lat).toFixed(6), lon = +(+p.lon).toFixed(6), near = Math.round(+p.near || 0);
       const [E, N] = lonLatToUtm(lon, lat);
       const rows = await brwRows(ctx, [Math.floor(E - 1), Math.floor(N - 1), Math.ceil(E + 1), Math.ceil(N + 1)], {});
-      const hits = [];
+      let hits = [], match = null, distanceM = null;
       for (const r of rows) {
         const utm = wktPolygons(r.geom_zone, null, 3);
         if (utm.length && pointInPolygons(utm, E, N)) hits.push(r);
+      }
+      if (hits.length) match = 'inside';
+      else if (near > 0) {
+        const jahr = (await ctx.dataset('hh.landvalues.years', {})).value.newest;
+        const around = await brwRows(ctx, [Math.floor(E - near), Math.floor(N - near), Math.ceil(E + near), Math.ceil(N + near)], { jahrgang: jahr });
+        let best = null;
+        for (const r of around) {
+          const d = utmDistance(wktPolygons(r.geom_zone, null, 3), E, N);
+          if (d <= near && (!best || d < best.d)) best = { d, zone: String(r.richtwertnummer ?? '').slice(-5) };
+        }
+        if (best) {
+          hits = around.filter((r) => String(r.richtwertnummer ?? '').slice(-5) === best.zone);
+          match = 'nearest'; distanceM = Math.round(best.d);
+        }
       }
       const years = [...new Set(hits.map((r) => num(r.jahrgang)).filter(Boolean))].sort((a, b) => a - b);
       const newest = years[years.length - 1] ?? null;
@@ -407,11 +440,13 @@ export const datasets = keepLoopAlive([
       }
       const day = newest ? stichtag(newest, null) : null;
       return {
-        data: { point: { lat, lon }, features, values, series, years, jahrgang: newest, stichtag: day },
+        data: { point: { lat, lon }, match, distanceM, near, features, values, series, years, jahrgang: newest, stichtag: day },
         dataTime: day ? Date.parse(`${day}T00:00:00Z`) : Date.now(), count: values.length,
-        note: newest
-          ? `Zone am Punkt, Jahrgang ${newest} (Stichtag ${day}, aus dem Jahrgang abgeleitet); Zeitreihe ${years[0]}–${newest} aus ${years.length} Jahrgängen; Abruf über WFS 2.0 (CSV)`
-          : 'Für diesen Punkt liefert der Dienst keine Bodenrichtwertzone',
+        note: !newest
+          ? (near > 0 ? `Für diesen Punkt und im Umkreis von ${near} m liefert der Dienst keine Bodenrichtwertzone` : 'Für diesen Punkt liefert der Dienst keine Bodenrichtwertzone')
+          : match === 'nearest'
+            ? `Keine Zone am Punkt; nächstgelegene Zone in ≈ ${distanceM} m Abstand, Jahrgang ${newest} (Stichtag ${day}, aus dem Jahrgang abgeleitet); Abruf über WFS 2.0 (CSV)`
+            : `Zone am Punkt, Jahrgang ${newest} (Stichtag ${day}, aus dem Jahrgang abgeleitet); Zeitreihe ${years[0]}–${newest} aus ${years.length} Jahrgängen; Abruf über WFS 2.0 (CSV)`,
       };
     },
   },
@@ -512,7 +547,7 @@ export const layers = [
       en: 'Official building footprints from the Hamburg real-estate cadastre (simplified ALKIS) within 250–500 m of the view centre, extruded as blocks and coloured by building function. Height: number of storeys above ground × 3.2 m – an estimate from the storey count, not a measured height; churches, halls and towers therefore appear too low. Without a storey count an assumption applies (1–2 storeys, marked "default" in the inspector). Underground structures and building parts inside the footprint (arcades, passages) are left out. The dataset contains no owner information; for buildings with dwellings ATLAS shows neither name nor address. Year of construction, construction type and roof shape are not part of the source.' + SRC_EN(ATTR.alkis),
     },
     kind: 'custom', custom: 'buildings',
-    dataset: 'hh.buildings', follow: 'camera', maxZoomKm: 6,
+    dataset: 'hh.buildings', follow: 'camera', maxZoomKm: 6, followStep: 200,
     params: { lat: 53.55, lon: 9.99, radius: '350' },      // lat/lon are placeholders: the client inserts the camera centre
     options: [
       { key: 'radius', de: 'Umkreis', en: 'Radius', type: 'select', param: true, default: '350',

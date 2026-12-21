@@ -52,6 +52,9 @@ await page.waitForTimeout(800);
 
 const catalog = await page.evaluate(() => window.__atlas.store.getState().catalog.map((l) => ({
   id: l.id, kind: l.kind, custom: l.custom ?? null, cat: l.cat, source: l.source, nominal: l.nominal, follow: l.follow ?? null, title: l.title,
+  // near-range layers (followStep) are only queried below maxZoomKm: they are tested at their placeholder position
+  near: l.followStep && l.maxZoomKm && Number.isFinite(+l.params?.lat) && Number.isFinite(+l.params?.lon)
+    ? { lat: +l.params.lat, lon: +l.params.lon, height: Math.min(1500, l.maxZoomKm * 500) } : null,
 })));
 const indicators = catalog.filter((l) => l.custom === 'choropleth');
 const step = Math.max(1, Math.floor(indicators.length / Math.max(1, indN)));
@@ -64,14 +67,24 @@ const results = [];
 for (const l of list) {
   errs = [];
   const t0 = Date.now();
+  // near-range layer: camera to its placeholder position (looking down), restored afterwards
+  const saved = l.near ? await page.evaluate((v) => {
+    const { engine, store } = window.__atlas;
+    const cam = { ...store.getState().camera };
+    engine.setView({ lon: v.lon, lat: v.lat, height: v.height, heading: 0, pitch: -89 });
+    return cam;
+  }, l.near) : null;
+  if (saved) await page.waitForTimeout(1500);
   await page.evaluate((id) => window.__atlas.store.getState().toggleLayer(id, true), l.id);
   let rt = null;
   try {
     await page.waitForFunction((id) => {
       const r = window.__atlas.store.getState().runtime[id];
       return r && (r.state === 'ok' || r.state === 'error');
-    }, l.id, { timeout });
+    }, l.id, { timeout: l.near ? Math.max(timeout, 60000) : timeout });   // building WFS services answer in 5–30 s
   } catch { /* timeout: recorded below */ }
+  // near-range batches are built after ground heights are sampled: wait until the renderer reports what it drew
+  if (l.near) await page.waitForFunction((id) => { const r = window.__atlas.store.getState().runtime[id]; return !r || r.state !== 'ok' || r.shown !== undefined; }, l.id, { timeout: 30000 }).catch(() => {});
   await page.waitForTimeout(l.kind === 'raster' ? 2500 : 900);
   rt = await page.evaluate((id) => {
     const r = window.__atlas.store.getState().runtime[id] ?? { state: 'idle' };
@@ -80,6 +93,7 @@ for (const l of list) {
   }, l.id);
   if (flag('shots')) await page.screenshot({ path: join(outDir, `layer-${l.id}.png`) });
   await page.evaluate((id) => window.__atlas.store.getState().toggleLayer(id, false), l.id);
+  if (saved) await page.evaluate((cam) => window.__atlas.engine.setView({ lon: cam.lon, lat: cam.lat, height: cam.height, heading: cam.heading ?? 0, pitch: cam.pitch ?? -90 }), saved);
   await page.waitForTimeout(250);
   const res = { ...l, ...rt, ms: Date.now() - t0, pageErrors: [...new Set(errs)] };
   results.push(res);

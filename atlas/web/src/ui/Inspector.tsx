@@ -1,4 +1,5 @@
 // Inspector: everything known about the selected object — with unit, timestamp and source for every value.
+import { Fragment } from 'react';
 import { ExternalLink, Crosshair, Star, FileText } from 'lucide-react';
 import { useStore, useT } from '../app/store';
 import type { LegendSpec, LayerSpec, Meta } from '../app/types';
@@ -8,6 +9,7 @@ import { countryAt } from '../globe/reference';
 import { rampCss, stopsCss } from '../layers/expr';
 import { Win } from './Win';
 import { StatusChip } from './LayerPanel';
+import { BuildingView } from './BuildingInspector';
 import { PlaceDossier } from '../features/PlaceDossier';
 
 export function SourceBox({ meta, spec }: { meta?: Meta; spec?: LayerSpec }) {
@@ -56,7 +58,7 @@ function FeatureView() {
         </div>
       </div>
       <div className="kvt">
-        {rows.map((r, i) => (<div key={i} style={{ display: 'contents' }}><div>{r.k}</div><div>{r.v}{r.u && r.v !== '–' ? <span className="u">{r.u}</span> : null}</div></div>))}
+        {rows.map((r, i) => (<Fragment key={i}><div>{r.k}</div><div>{r.v}{r.u && r.v !== '–' ? <span className="u">{r.u}</span> : null}</div></Fragment>))}
         {hasPos && <><div>{t('Position', 'Position')}</div><div>{coord(f.lat!, f.lon!, 4)}</div></>}
       </div>
       {!rows.length && !hasPos && <div className="empty">{t('Für dieses Objekt liegen keine weiteren Angaben vor.', 'No further details for this object.')}</div>}
@@ -93,9 +95,10 @@ function PointView() {
 export function Inspector() {
   const t = useT();
   const sel = useStore((s) => s.selection);
+  const building = useStore((s) => sel?.kind === 'feature' && s.catalog.find((c) => c.id === sel.layerId)?.custom === 'buildings');
   return (
     <Win id="inspector" title={t('Inspektor', 'Inspector')}>
-      {!sel || sel.kind === 'country' || sel.kind === 'entity' ? <div className="empty">{t('Objekt auf dem Globus anklicken, um Messwerte, Zeitstempel und Quelle zu sehen.', 'Click an object on the globe to see values, timestamps and source.')}</div> : sel.kind === 'feature' ? <FeatureView /> : <PointView />}
+      {!sel || sel.kind === 'country' || sel.kind === 'entity' ? <div className="empty">{t('Objekt auf dem Globus anklicken, um Messwerte, Zeitstempel und Quelle zu sehen.', 'Click an object on the globe to see values, timestamps and source.')}</div> : sel.kind === 'feature' ? (building ? <BuildingView /> : <FeatureView />) : <PointView />}
     </Win>
   );
 }

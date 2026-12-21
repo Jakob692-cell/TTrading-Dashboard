@@ -19,6 +19,12 @@
   Plenarprotokolle, Urheber), TED (EU-Ausschreibungen und Zuschläge) und Direktverweise auf Handelsregister,
   Unternehmensregister, Bundesanzeiger, DPMAregister, Transparenzregister, EU-Transparenzregister, Companies House,
   OpenCorporates, EU-FTS. Die Suche zeigt Treffer jetzt je Quelle, sobald diese antwortet.
+- **3D-Gebäude:** Renderer `custom: 'buildings'` für OSM-Gebäude (weltweit), ALKIS Hamburg und ALKIS Schleswig-Holstein –
+  Körper aus Grundriss und Höhe (Geschosse × 3,2 m, wenn die Quelle keine Höhe nennt), gedeckte Farben je Nutzungsklasse,
+  Nahbereich um die Bildmitte mit metergenauer Nachführung (`followStep`). **Gebäudeinspektor:** Nutzung, Geschosse,
+  Baujahr soweit angegeben, Bodenrichtwert (bei Lage außerhalb jeder Zone die nächste Zone mit Abstand), Denkmal,
+  Bebauungsplan; bei Wohngebäuden nur Sachangaben, keine Namen, Adressen oder Bewohner.
+- Inspektor: Darstellungsfehler bei Listen ohne Schlüssel (React-Fragment) behoben.
 
 ## 2026-12-20 (Sitzung 3)
 - **Event Engine:** sechs Detektoren mit Vergleichsbasis aus echten Daten (Erdbebenrate seit 2000, regionale

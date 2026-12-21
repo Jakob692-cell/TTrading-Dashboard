@@ -47,9 +47,11 @@ Ereignissen und Einstellungen. Optionale Zugangsdaten/Kontakte: Fenster „Einst
   Prognosen, Median aller Staaten, Rang, CSV-Export), Ländervergleich bis sechs Länder, Ortsdossier im Inspektor
   (Zeit, Sonne, Wetter, Luft, Pegel, Flughäfen, Wikipedia, Erdbeben, Befunde im Umkreis).
 
-## Gerade in Arbeit (Hilfsagenten, Ergebnisse noch nicht eingecheckt)
-- 3D-Gebäude-Renderer (`custom: 'buildings'`) für OSM-, Hamburg- und Schleswig-Holstein-Gebäude plus Gebäudeinspektor
-  (Bodenrichtwert, Denkmal, Bebauungsplan) – bis dahin sind diese drei Ebenen ausgeblendet.
+- **3D-Gebäude (neu):** OSM weltweit, ALKIS Hamburg und Schleswig-Holstein als Körper im Nahbereich der Bildmitte;
+  Gebäudeinspektor mit Bodenrichtwert, Denkmal, Bebauungsplan; private Wohngebäude nur mit Sachangaben.
+
+## Gerade in Arbeit
+- ORION-Assistent (regelbasiert, optional lokales Ollama) – noch nicht eingecheckt.
 
 ## Nicht gebaut (Details und Reihenfolge in `NEXT_STEPS.md`)
 ORION-Assistent, Time-Machine-Vergleich (Schieberegler, zwei Zeitpunkte), Messwerkzeug, Touren,

@@ -106,6 +106,10 @@ export function validateLayer(l, datasets) {
     if (typeof l.source !== 'string') e.push('source: raster layers must name their source id');
   }
   if (l.kind === 'custom' && typeof l.custom !== 'string') e.push('custom: renderer name required');
+  if (l.followStep !== undefined) {
+    if (typeof l.followStep !== 'number' || !Number.isFinite(l.followStep) || l.followStep <= 0 || l.followStep > 50_000) e.push('followStep: distance in metres (0 < followStep ≤ 50000)');
+    if (l.follow !== 'camera') e.push("followStep: only together with follow: 'camera'");
+  }
   for (const [i, o] of (l.options ?? []).entries()) {
     if (typeof o.key !== 'string') e.push(`options[${i}].key required`);
     if (typeof o.de !== 'string' || typeof o.en !== 'string') e.push(`options[${i}]: de/en labels required`);

@@ -15,14 +15,36 @@ import { GridRenderer, HeatRenderer } from './renderers/grid';
 import { ChoroplethRenderer } from './renderers/choropleth';
 import { SatellitesRenderer } from './renderers/satellites';
 import { AstroRenderer } from './renderers/astro';
+import { BuildingsRenderer } from './renderers/buildings';
 
 const KIND: Record<string, RendererCtor> = { points: PointsRenderer, tracks: TracksRenderer, lines: LinesRenderer, polygons: PolygonsRenderer, arcs: ArcsRenderer, raster: RasterRenderer, grid: GridRenderer, heat: HeatRenderer };
-const CUSTOM: Record<string, RendererCtor> = { choropleth: ChoroplethRenderer, satellites: SatellitesRenderer, astro: AstroRenderer };
+const CUSTOM: Record<string, RendererCtor> = { choropleth: ChoroplethRenderer, satellites: SatellitesRenderer, astro: AstroRenderer, buildings: BuildingsRenderer };
 export function registerCustomRenderer(name: string, ctor: RendererCtor) { CUSTOM[name] = ctor; }
 
 const BASE_CATEGORIES: Category[] = [];
 const DEFAULT_USER: LayerUser = { on: false, opacity: 1, opts: {} };
-interface Active { spec: LayerSpec; r: Renderer; timer: any; key: string; meta: Meta | null; dead: boolean; applyT: any; reloadT: any; loadedAt: number; center?: { lon: number; lat: number } }
+type LonLat = { lon: number; lat: number };
+interface Active {
+  spec: LayerSpec; r: Renderer; timer: any; key: string; meta: Meta | null; dead: boolean; applyT: any; reloadT: any; loadedAt: number;
+  /** view centre of the data shown (follow layers) */
+  center?: LonLat;
+  /** view centre of the last request, also while it is still running (near-range follow layers only) */
+  req?: LonLat;
+}
+
+const M_PER_DEG = 111_320;
+const distM = (a: LonLat, b: LonLat) => Math.hypot((a.lat - b.lat) * M_PER_DEG, (a.lon - b.lon) * M_PER_DEG * Math.cos((((a.lat + b.lat) / 2) * Math.PI) / 180));
+/**
+ * Near-range follow layers (spec.followStep, e.g. buildings in a few hundred metres around the view centre) follow the
+ * camera in metres instead of the coarse 0.75° / 0.01° steps of regional follow layers. The step is capped at 40 % of
+ * a numeric `radius` parameter, so a smaller radius is re-queried earlier. null = regional follow layer (unchanged).
+ */
+function followStep(spec: LayerSpec, p: Record<string, any>): number | null {
+  const s = spec.followStep;
+  if (spec.follow !== 'camera' || typeof s !== 'number' || !(s > 0)) return null;
+  const r = Number(p.radius);
+  return Number.isFinite(r) && r > 0 ? Math.min(s, 0.4 * r) : s;
+}
 
 export class LayerManager {
   private active = new Map<string, Active>();
@@ -104,15 +126,36 @@ export class LayerManager {
       const c = this.eng.viewCenter(); if (!c) continue;
       const h = useStore.getState().camera.height / 1000;
       if (a.spec.maxZoomKm && h > a.spec.maxZoomKm) continue;
-      if (a.center && Math.abs(a.center.lat - c.lat) < 0.75 && Math.abs(a.center.lon - c.lon) * Math.cos((c.lat * Math.PI) / 180) < 0.75) continue;
+      const step = followStep(a.spec, this.params(a.spec));
+      if (step !== null) {
+        // near-range layer: measured from the last request (a slow request is not started again for every small move)
+        const ref = a.req ?? a.center, fresh = !a.loadedAt || Date.now() - a.loadedAt < this.refreshMs(a);
+        if (ref && distM(ref, c) < step && fresh) continue;
+      } else if (a.center && Math.abs(a.center.lat - c.lat) < 0.75 && Math.abs(a.center.lon - c.lon) * Math.cos((c.lat * Math.PI) / 180) < 0.75) continue;
       this.load(id);
     }
   }
-  private params(spec: LayerSpec, center?: { lon: number; lat: number } | null): Record<string, any> {
+  private params(spec: LayerSpec, center?: LonLat | null): Record<string, any> {
     const p: Record<string, any> = { ...(spec.params ?? {}) };
     for (const o of spec.options ?? []) if (o.param) p[o.key] = this.opt(spec, o.key);
-    if (spec.follow === 'camera' && center) { p.lat = +center.lat.toFixed(2); p.lon = +center.lon.toFixed(2); }
+    if (spec.follow === 'camera' && center) {
+      const step = followStep(spec, p);
+      if (step === null) { p.lat = +center.lat.toFixed(2); p.lon = +center.lon.toFixed(2); }
+      else {
+        // grid of half the follow step: the query centre stays within a few dozen metres of the view centre, and
+        // nearby views produce the same parameters (server cache)
+        const dLat = step / 2 / M_PER_DEG, lat = Math.round(center.lat / dLat) * dLat;
+        const dLon = dLat / Math.max(0.05, Math.cos((lat * Math.PI) / 180));
+        let lon = Math.round(center.lon / dLon) * dLon;
+        if (lon > 180) lon -= 360; else if (lon < -180) lon += 360;
+        p.lat = +lat.toFixed(5); p.lon = +lon.toFixed(5);
+      }
+    }
     return p;
+  }
+  /** near-range follow layer while the camera is above its maxZoomKm: nothing is queried */
+  private tooFar(spec: LayerSpec) {
+    return !!spec.maxZoomKm && followStep(spec, this.params(spec)) !== null && useStore.getState().camera.height > spec.maxZoomKm * 1000;
   }
   private paramKey(spec: LayerSpec) { const p = this.params(spec); delete p.lat; delete p.lon; return JSON.stringify(p); }
 
@@ -143,10 +186,18 @@ export class LayerManager {
     const a = this.active.get(id); if (!a || !a.spec.dataset) return;
     const { spec } = a, set = useStore.getState().setRuntime, ds: string = a.spec.dataset;
     clearTimeout(a.timer);
+    if (this.tooFar(spec)) {
+      // near-range layer seen from too far away: no query (follow() loads once the camera is close enough); what is
+      // already shown stays, the layer panel asks to zoom in
+      if (!a.loadedAt && useStore.getState().runtime[id]?.state !== 'idle') set(id, { state: 'idle', error: undefined });
+      return;
+    }
     const center = spec.follow === 'camera' ? this.eng.viewCenter() : null;
     const params = this.params(spec, center);
     const key = this.paramKey(spec), tag = JSON.stringify(params);
     (a as any).tag = tag; a.key = key;
+    const near = !!center && followStep(spec, params) !== null;
+    if (near) a.req = center!;
     if (useStore.getState().runtime[id]?.state !== 'ok') set(id, { state: 'loading', error: undefined });
     try {
       let meta: Meta, data: any;
@@ -158,6 +209,7 @@ export class LayerManager {
       a.r.setData(data, meta);
     } catch (e: any) {
       if (a.dead || (a as any).tag !== tag) return;
+      if (near) a.req = undefined; // the next camera move tries again
       const unreachable = !(e instanceof ApiError);
       set(id, { state: 'error', status: e instanceof ApiError && e.status === 503 ? 'UNAVAILABLE' : 'OFFLINE', error: unreachable ? 'Lokaler Server nicht erreichbar' : e.message });
       if (!unreachable) console.warn(`[layer ${id}]`, e.message);

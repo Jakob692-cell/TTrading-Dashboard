@@ -170,7 +170,24 @@ Stil je `kind`:
 - **grid (binär)**: Große Felder dürfen als Binärdatensatz geliefert werden: Loader gibt `data: Buffer` zurück
   (Float32 little-endian, zeilenweise, NaN = fehlend; mehrere Komponenten hintereinander) und beschreibt das Gitter
   in `extra: { nx, ny, lon0, lat0, dx, dy, unit, components: ['value'] | ['u','v'], validTime, refTime }`.
-- **custom**: `custom: '<renderer>'` – nur nach Absprache.
+- **custom**: `custom: '<renderer>'` – nur nach Absprache. Vorhanden: `choropleth`, `satellites`, `astro`, `buildings`.
+  - `buildings` (3D-Gebäude): Datensatz liefert `{ features: [{ id, title, polygons: [[außenring, loch…], …]
+    (flache Ringe [lon,lat,…]), height (m, Darstellungshöhe), h?, hSource: 'tag'|'levels'|'default', levels?, cls }] }`.
+    Stil wie `polygons`: `{ height: Zahl-Ausdruck (m), fill: Farbe/Ausdruck (z. B. nach cls), fillOpacity? }`. Die Grundfläche
+    wird auf das Geländemodell gesetzt (bzw. das Ellipsoid ohne Gelände); `hSource` erscheint im Inspektor als Messwert,
+    Schätzung aus Geschossen oder Darstellungsannahme. Gedacht für Nahbereichsebenen mit `follow`, `maxZoomKm`, `followStep`.
+
+Kameraabhängige Ebenen:
+
+- `follow: 'camera'` – der Client setzt `lat`/`lon` des Datensatzes auf die Bildmitte und fragt beim Verschieben neu ab.
+  Ohne `followStep` (regionale Ebenen): Mitte auf 0,01° gerundet, neue Abfrage erst nach 0,75° Verschiebung.
+- `maxZoomKm` – oberhalb dieser Kamerahöhe (km) wird nicht nachgeladen.
+- `followStep: <Meter>` (optional, nur mit `follow: 'camera'`) – Nahbereichsebene (z. B. Gebäude im Umkreis von wenigen
+  hundert Metern): neue Abfrage, sobald sich die Bildmitte um diese Strecke vom Mittelpunkt der letzten Abfrage entfernt
+  hat; hat der Datensatz einen Zahlparameter `radius` (m), höchstens 40 % davon. Die Mitte wird auf ein Raster von
+  halber Schrittweite gerundet (gleiche Parameter für nahe Ansichten → Server-Cache). Zusammen mit `maxZoomKm` fragt der
+  Client oberhalb dieser Höhe gar nicht ab und zeigt in der Ebenen-Karte „näher heranzoomen“. Der Datensatz sollte
+  `lat`/`lon` dann ohne grobes `round` annehmen (sonst liegt die Abfragemitte weit neben der Bildmitte).
 
 Legende: `{type:'ramp', title, unit, stops}` | `{type:'classes', title, items:[{color, de, en}]}` | `{type:'sizes', title, unit, items:[{size, de, en}]}`.
 
