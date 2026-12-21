@@ -6,6 +6,8 @@ einzelnen Quellen gesperrt). „nicht getestet" heißt: nicht ausgeführt – ni
 ## Statische Prüfungen
 | Datum | Prüfung | Ergebnis |
 |---|---|---|
+| 21.12.2026 12:19 | `npm run typecheck` | bestanden (0 Fehler), Stand mit eigenen Dateien als Ebenen |
+| 21.12.2026 12:19 | `npm run build` | bestanden; `index-*.js` 5,21 MB (gzip 1,49 MB) |
 | 21.12.2026 11:58 | `npm run typecheck` | bestanden (0 Fehler), Stand mit Tagesbriefing, Bild-/Videoexport und Recherche in der Befehlspalette |
 | 21.12.2026 11:58 | `npm run build` | bestanden; `index-*.js` 5,18 MB (gzip 1,47 MB) |
 | 21.12.2026 12:09 | `npm test` (Server-Unit-Tests) | 4/4 bestanden (mit der Statusergänzung der Vergleichsquellen) |
@@ -26,12 +28,20 @@ Getestet werden alle Ebenen außer den Länderkennzahl-Karten, von denen eine St
 `tests/e2e/out/smoke.json`.
 | Datum | Umfang | Ergebnis |
 |---|---|---|
+| 21.12.2026 12:41 | Volllauf, 160 Ebenen (Katalog 285), Stand mit eigenen Dateien als Ebenen | **156 OK, 4 Fehler** (Liste unten); ein erster Lauf um 12:05 brach ab Ebene 38 ab, weil der lokale Server sein Zeitlimit erreicht hatte und beendet wurde (kein Fehler von ATLAS), danach Neustart von Server und Lauf |
 | 21.12.2026 11:36 | nur Bildebenen (`--kind raster`), Stand mit Zeitvergleich (neue Bildstand-Beschriftung „Jahrgang …“) | **94/94 OK** |
 | 21.12.2026 ~10:15 | Volllauf, 160 Ebenen (Katalog 285), mit 3D-Gebäuden | **152 OK, 8 Fehler** (Liste unten) |
 | 20.12.2026 ~20:30 | Volllauf, 156 Ebenen (Katalog 281) | **150 OK, 6 Fehler, 0 Seitenfehler** |
 | 20.12.2026 (früher) | nur Bildebenen (`--kind raster`) | 93/94 OK; der eine Fehler (Himawari, neuester Zeitschritt unvollständig) ist seitdem behoben – im Volllauf OK |
 
-Die 8 Fehler des Volllaufs vom 21.12.2026:
+Die 4 Fehler des Volllaufs vom 21.12.2026 12:41 – alle mit korrekt angezeigtem Status „NICHT VERFÜGBAR“ und Fehlertext:
+| Ebene | Ursache |
+|---|---|
+| opensky-weltflugverkehr | Zeitüberschreitung; OpenSky sperrt Rechenzentrumsadressen |
+| osm-einrichtungen | Overpass: Verbindungsabbruch (ECONNRESET) bei overpass-api.de |
+| reliefweb-katastrophen, reliefweb-berichte | HTTP 403 der Firewall von reliefweb.int (wird nicht umgangen) |
+
+Die 8 Fehler des Volllaufs vom 21.12.2026 ~10:15:
 | Ebene | Ursache |
 |---|---|
 | openmeteo-staedtewetter, openmeteo-staedtewind | HTTP 429 von api.open-meteo.com (Cloud-Adresse gedrosselt), Status „NICHT VERFÜGBAR" korrekt angezeigt |
@@ -172,6 +182,15 @@ Sichtprüfung der Druckansicht (`briefing-03-druck.png`): Kopf, Hinweiskasten, B
 die ComCat-Vergleichsbasis steht als HISTORISCH mit „Vergleichszeitraum 2021-01-01 – 2025-12-31“, eine leere
 Wertspalte erscheint nicht mehr.
 
+## Eigene Dateien als Ebenen (`tests/e2e/userfiles.mjs`)
+| Datum | Ergebnis |
+|---|---|
+| 21.12.2026 12:13–12:17 UTC | 11/11 Schritte: Umrechnung UTM/Web-Mercator gegen sechs mit PROJ (pyproj 3.7) berechnete Referenzpunkte (EPSG:25832, 25833, 3857, 4647, 32618, 32756), größte Abweichung 0,59 mm; GeoJSON über „Datei laden …“ (2 Punkte, 1 Linie, 1 Fläche, 1 Objekt ohne Geometrie gemeldet, Feature-ID und reservierte Attributnamen erhalten); Inspektor nennt die Datei als Quelle; CSV per Ablegen (Windows-1252, Semikolon, Dezimalkomma, Grad-Minuten-Sekunden, Feld mit Semikolon und Zeilenumbruch); GeoJSON in EPSG:25832 auf 1e-7° genau umgerechnet; KMZ (Ordner, Beschreibung ohne HTML, erweiterte Daten, Fläche mit Loch, Mehrfachgeometrie); GPX ohne Zeitfelder; drei falsche Dateien mit Begründung abgelehnt, keine Ebene angelegt; Bildexport nennt die Datei mit „EIGENE DATEI“; nach dem Neuladen alle fünf Dateien wieder da, ausgeschaltete bleibt aus; Entfernen löscht auch die gespeicherte Kopie |
+
+Sichtprüfung (`userfiles-02-ablegen.png`, `userfiles-03-globus.png`): Ablegehinweis über dem Globus, Inspektor mit
+Quelle „Eigene Datei“, Linien, Fläche und beschriftete Punkte über Hamburg/Kiel/Lübeck, Abschnitt „Eigene Dateien“ im
+Ebenenfenster. Beschriftungen nah beieinander liegender Punkte überlappen (wie bei anderen Punktebenen).
+
 ## Bild- und Videoexport (`tests/e2e/capture.mjs`)
 | Datum | Ergebnis |
 |---|---|
@@ -214,6 +233,7 @@ Gebäude/Geodaten (Hilfsagent): `osm.buildings`, `osm.building`, `osm.pois`, `hh
 | OpenSky, Open-Meteo, Photon-Suche, data.europa.eu, ReliefWeb | aus der Cloud-Umgebung gesperrt/gedrosselt |
 | Wikidata-Konnektor Ende-zu-Ende mit Personen/Gebäuden | Wikidata antwortet der Cloud-Adresse meist mit HTTP 429. Geprüft sind dagegen alle Kennungen, auf die der Konnektor sich stützt: 187 Klassen, 58 Merkmale (Beschriftung und Datentyp stimmen mit der Verwendung überein; P642 „of“ ist in Wikidata gelöscht und wird nur noch als optionaler Qualifikator gelesen) und 23 Währungen (ISO-4217-Code über P498 bestätigt), Stand 20.12.2026 |
 | 3D-Gebäude auf echter Grafikkarte, im 2D-/Columbus-Modus, im Langzeitbetrieb | keine GPU; geprüft nur im 3D-Modus mit Software-Rendering |
+| Eigene Dateien: sehr große Dateien (nahe 150 MB bzw. 250 000 Objekte), KMZ mit ZIP64, Ablegen aus einem echten Dateimanager | geprüft mit kleinen Testdateien und einem nachgebildeten Ablegeereignis im Browser |
 | Videoexport als MP4 (Safari) und auf echter Grafikkarte, Aufnahmen über mehrere Minuten | Headless-Chromium nimmt WebM auf; MP4 ist nur der Ausweichweg für Browser ohne WebM |
 | Ausdruck/PDF des Tagesbriefings auf Papier bzw. im PDF-Dialog | geprüft ist die Druckansicht (Inhalt, Tabellen), nicht der Druckdialog des Browsers |
 | ORION-Schritt „Ersatzantwort bei ausgefallener Wetterquelle führt zu den DWD-Warnungen“ | neu in `orion.mjs`, noch nicht gelaufen; der Schritt prüft nur, wenn Open-Meteo gerade ausfällt |

@@ -11,6 +11,7 @@ import { askOrion } from '../orion/state';
 import { getJson } from '../app/api';
 import { typeLabel } from '../intel/vocab';
 import { saveScreenshot, toggleRecording } from '../features/capture';
+import { pickUserFiles } from '../layers/userfiles';
 
 interface Item { grp: string; label: string; hint?: string; run: () => void; score: number }
 interface Ent { id: string; type: string; name: string; country?: string | null; descr?: string | null; via?: string }
@@ -57,6 +58,7 @@ export function Palette() {
       [t('Gespeicherte Ansichten, Tour und Orbit', 'Saved views, tour and orbit'), 'ansichten lesezeichen tour orbit kreisen bookmarks views', () => st.openWin('views')],
       [t('Bildschirmfoto mit Quellenangaben speichern', 'Save screenshot with source credits'), 'bildschirmfoto screenshot foto bild export png speichern', () => { void saveScreenshot(); }, 'P'],
       [t('Videoaufnahme starten oder beenden', 'Start or stop video recording'), 'video aufnahme aufzeichnen film record recording export webm', () => toggleRecording()],
+      [t('Eigene Datei als Ebene laden (GeoJSON, CSV, KML/KMZ, GPX)', 'Load own file as a layer (GeoJSON, CSV, KML/KMZ, GPX)'), 'datei laden importieren eigene ebene geojson csv kml kmz gpx upload import file own layer', () => pickUserFiles()],
       [t('Live-Modus starten (automatischer Lageüberblick)', 'Start live mode (automatic situation overview)'), 'live mode cinematic kino praesentation', () => startLiveMode()],
       [t('Live-Modus in eigenem Fenster (zweiter Bildschirm)', 'Live mode in its own window (second screen)'), 'live window second screen zweiter bildschirm', () => { openLiveWindow(); }],
       [t('Gesamtansicht', 'Home view'), 'home', () => engineOrNull()?.home(), 'H'],

@@ -15,6 +15,16 @@ import { PlaceDossier } from '../features/PlaceDossier';
 export function SourceBox({ meta, spec }: { meta?: Meta; spec?: LayerSpec }) {
   const t = useT();
   const src = useStore((s) => (spec?.source ? s.sources[spec.source] : undefined));
+  const file = spec?.file;
+  if (file) return (
+    <div className="src-box">
+      <div className="row" style={{ marginBottom: 4 }}><span className="lbl">{t('Quelle', 'Source')}</span><span className="grow" /><StatusChip status="USER" /></div>
+      <div><b>{t('Eigene Datei', 'Own file')}: {file.name}</b></div>
+      <div>{file.format}{file.crs ? ` · ${t('umgerechnet aus', 'converted from')} ${file.crs}` : ''}</div>
+      <div className="mono" style={{ fontSize: 10.5, marginTop: 3 }}>{t('Datei geändert', 'File modified')}: {utcDateTime(file.modified)} · {t('geladen', 'loaded')} {age(file.loaded)}</div>
+      <div style={{ marginTop: 3 }}>{t('Inhalt von ATLAS nicht geprüft – Angaben, Zeitbezug und Einheiten stammen aus der Datei.', 'Content not checked by ATLAS – values, time reference and units are those of the file.')}</div>
+    </div>
+  );
   if (!meta && !src) return spec?.computed ? <div className="src-box">{t('Lokal berechnete Werte (kein externer Datenabruf).', 'Values computed locally (no external data request).')}</div> : null;
   return (
     <div className="src-box">
@@ -28,7 +38,7 @@ export function SourceBox({ meta, spec }: { meta?: Meta; spec?: LayerSpec }) {
   );
 }
 
-const SKIP = new Set(['id', 'lon', 'lat', 'title', 'url', 'polygons', 'paths', 'path', 'track', 'from', 'to', '_i', 'sources']);
+const SKIP = new Set(['id', 'lon', 'lat', 'title', 'url', 'polygons', 'paths', 'path', 'track', 'from', 'to', '_i', '_c', 'sources']);
 function FeatureView() {
   const t = useT();
   const lang = useStore((s) => s.lang);
@@ -59,7 +69,7 @@ function FeatureView() {
       </div>
       <div className="kvt">
         {rows.map((r, i) => (<Fragment key={i}><div>{r.k}</div><div>{r.v}{r.u && r.v !== '–' ? <span className="u">{r.u}</span> : null}</div></Fragment>))}
-        {hasPos && <><div>{t('Position', 'Position')}</div><div>{coord(f.lat!, f.lon!, 4)}</div></>}
+        {hasPos && <><div>{f._c ? t('Mitte (Begrenzungsrahmen)', 'Centre (bounding box)') : t('Position', 'Position')}</div><div>{coord(f.lat!, f.lon!, 4)}</div></>}
       </div>
       {!rows.length && !hasPos && <div className="empty">{t('Für dieses Objekt liegen keine weiteren Angaben vor.', 'No further details for this object.')}</div>}
       <SourceBox meta={sel.meta ?? rt?.meta} spec={spec} />

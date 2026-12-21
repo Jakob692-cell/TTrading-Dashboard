@@ -1,6 +1,18 @@
 # CHANGELOG
 
 ## 2026-12-21 (Sitzung 4)
+- **Eigene Dateien als Ebenen** (`web/src/layers/userfiles.ts`, `renderers/userfile.ts`): GeoJSON, JSON-Datensatzlisten,
+  CSV/TSV, KML, KMZ und GPX werden im Browser gelesen und als eigene Ebene gezeigt – Punkte, Linien und Flächen einer
+  Datei in einer Ebene. Laden über „Datei laden …“ (Ebenenfenster, Abschnitt „Eigene Dateien“), die Befehlspalette oder
+  durch Ablegen auf dem Fenster. CSV: Trennzeichen erkannt, Anführungszeichen nach RFC 4180, Dezimalkomma,
+  Grad-Minuten-Sekunden, Spaltennamen deutsch oder englisch, WKT/EWKT und geo_point_2d, Kodierung UTF-8, UTF-16 oder
+  Windows-1252. Koordinatensysteme: WGS84/ETRS89 direkt, UTM (EPSG:258xx, 326xx/327xx, mit Zonenvorsatz 4647/5650) und
+  Web-Mercator werden umgerechnet; Gauß-Krüger und unbekannte Systeme werden mit Begründung abgelehnt, ebenso
+  projizierte Koordinaten ohne Angabe. Status „EIGENE DATEI“, Inspektor und Bildexport nennen die Datei als Quelle
+  („Inhalt von ATLAS nicht geprüft“). Dateien bis 50 MB bleiben in diesem Browser gespeichert (IndexedDB) und sind nach
+  dem Neuladen wieder da; Entfernen löscht auch die gespeicherte Kopie. Bei GPX werden Zeitangaben einzelner Punkte
+  bewusst nicht ausgewertet (keine Bewegungsprofile).
+- Neuer Funktionstest `tests/e2e/userfiles.mjs` (11 Schritte, Umrechnung gegen PROJ-Referenzwerte).
 - **Tagesbriefing** (`web/src/features/Briefing.tsx`, Taste T, Leiste, Befehlspalette; ORION „Lagebild“ bietet es an):
   11 Abschnitte in fester Reihenfolge – Auffälligkeiten, Erdbeben ab M 4,5 (24 h), GDACS, DWD-Warnungen, Pegel,
   Meerengen, Weltraumwetter, Vulkane, aktive Feuer, Raketenstarts, Meldungen. Jeder Abschnitt nutzt dieselben

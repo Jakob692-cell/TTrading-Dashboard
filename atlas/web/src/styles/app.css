@@ -226,6 +226,7 @@ input[type='range']::-moz-range-thumb { width: 8px; height: 8px; background: var
 .chip.LOADING { color: var(--text-3); }
 .chip.LOADING::before { animation: blink 0.7s linear infinite; }
 .chip.COMPUTED { color: var(--text-2); border-style: dotted; }
+.chip.USER { color: #d6c7a1; border-style: dotted; }
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 
 /* ---------- layer catalogue ---------- */
@@ -308,6 +309,12 @@ input[type='range']::-moz-range-thumb { width: 8px; height: 8px; background: var
 .toast-stack { position: absolute; right: 14px; bottom: calc(var(--bottom-h) + 36px); z-index: 80; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; pointer-events: none; }
 .toast { padding: 8px 12px; background: var(--panel-2); border: 1px solid var(--line-2); border-left: 2px solid var(--accent); border-radius: var(--radius); font-size: 12px; max-width: 420px; box-shadow: var(--shadow); }
 .toast.err { border-left-color: var(--danger); }
+.drop-ov { position: absolute; inset: 0; z-index: 95; display: grid; place-items: center; background: rgba(3, 6, 10, 0.55); pointer-events: none; }
+.drop-box { display: grid; justify-items: center; gap: 7px; padding: 22px 34px; background: var(--panel); border: 1px dashed var(--accent); border-radius: var(--radius); color: var(--text); font-size: 13px; box-shadow: var(--shadow); }
+.drop-box svg { color: var(--accent); }
+.drop-box .dim { color: var(--text-3); font: 400 11px var(--font-mono); }
+.uf-add { display: flex; align-items: flex-start; gap: 9px; padding: 7px var(--pad) 9px; border-bottom: 1px solid var(--line); font-size: 11px; line-height: 1.4; color: var(--text-3); }
+.uf-add .btn { flex: none; }
 .boot { position: absolute; inset: 0; z-index: 100; display: grid; place-items: center; background: #000; transition: opacity 0.6s; }
 .boot.done { opacity: 0; pointer-events: none; }
 .boot-in { text-align: center; }

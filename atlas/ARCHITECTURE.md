@@ -26,7 +26,7 @@ zwischenspeichert und ihren Zustand misst.
 | `server/events/` | Event Engine: Detektoren mit Vergleichsbasis, Befundspeicher |
 | `server/osint/` | Recherche-Modul: Entitätsdatenbank, Konnektoren, Änderungserkennung |
 | `web/src/globe/` | `engine.ts` (Cesium: Basisbilder, Beleuchtung, Qualitätsstufen, Picking, Kamera), `reference.ts` (Grenzen, Beschriftung mit Kollisionsvermeidung, Gradnetz), `highlight.ts` |
-| `web/src/layers/` | `manager.ts` (Katalog, Laden, Aktualisieren, Auswahl), `renderers/` (je Darstellungsart), `expr.ts` (Stilausdrücke, Farbskalen, Symbole), `sat.worker.ts` (SGP4 im Web Worker) |
+| `web/src/layers/` | `manager.ts` (Katalog, Laden, Aktualisieren, Auswahl; `addLocal`/`removeLocal` für Ebenen, die nur im Browser existieren), `renderers/` (je Darstellungsart; `userfile.ts` verteilt die Zeilen einer Datei auf Punkt-, Linien- und Flächenrenderer), `userfiles.ts` (eigene Dateien: Formaterkennung, Parser, Umrechnung UTM/Web-Mercator, IndexedDB), `expr.ts` (Stilausdrücke, Farbskalen, Symbole), `sat.worker.ts` (SGP4 im Web Worker) |
 | `web/src/ui/`, `web/src/features/` | Fenstersystem, Leisten, Ebenenkatalog, Inspektor, Legende, Quellenregister, Befehlspalette, Dossier, Ländervergleich; `ui/Services.tsx` (Dienste und Zugangsdaten), `features/Measure.tsx` (Messen; fängt Klicks über `engine.captureInput`), `features/TimeCompare.tsx` (Zeitvergleich: zwei `RasterRenderer` mit eigener Uhr und `setSplit`, Cesium `splitPosition`), `features/Briefing.tsx` (Tagesbriefing: Abschnitte über die ORION-Fragearten, Druckansicht), `features/capture.ts` (Bild/Video: Leinwand in `scene.postRender` kopieren, Fußzeile aus Zustand, Ebenen und Quellenangaben; Video über `captureStream` + `MediaRecorder`) |
 | `web/src/app/` | Zustand (`store.ts`, Zustand in localStorage), API-Client, Formatierung, Ereignisstrom, Vokabular |
 | `web/src/intel/` | Recherche-Oberfläche (Suche, Entitätsdossier, Beziehungsgraph, Projekte, Bericht) |
@@ -34,7 +34,7 @@ zwischenspeichert und ihren Zustand misst.
 | `web/src/orion/` | ORION: `parse.ts` (Frage zerlegen: Länder, Orte, Zeiträume, Zahlen), `intents.ts` (Fragearten, jede liest echte Datensätze und liefert Antwort mit Quellen, Methode, Grenzen, Markierungen, Kamera, Ebenen; Quellen mit `role` – Vergleichszeitraum, Vergleichsreihe, Vorauswahl – zeigen ihren Zeitraum statt eines Datenstands), `state.ts` (Verlauf, Zuordnung, Globus folgen lassen), `marks.ts` (nummerierte Markierungen), `Orion.tsx` (Fenster) |
 | `web/public/data/` | Gebündelte Offline-Referenzdaten (Natural Earth, GeoNames-Städte, Zeitzonen) |
 | `scripts/` | Datenaufbereitung, Startskripte, `try.mjs` (Datensatz/Ebenen testen), `gen-layer-registry.mjs`, `shot.mjs` |
-| `tests/e2e/` | `smoke.mjs` (jede Ebene gegen echte Quelle), `tour.mjs` (Bildschirmfotos), `intel.mjs`, `live.mjs`, `orion.mjs`, `tools.mjs`, `briefing.mjs`, `capture.mjs` (Funktionstests der Module) |
+| `tests/e2e/` | `smoke.mjs` (jede Ebene gegen echte Quelle), `tour.mjs` (Bildschirmfotos), `intel.mjs`, `live.mjs`, `orion.mjs`, `tools.mjs`, `briefing.mjs`, `capture.mjs`, `userfiles.mjs` (Funktionstests der Module) |
 | `var/` | Laufzeitdaten: SQLite-Cache, Einstellungen (nicht im Repository) |
 | `dist/` | Gebaute Oberfläche (im Repository, damit kein Bauen nötig ist) |
 

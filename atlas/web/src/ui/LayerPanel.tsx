@@ -1,10 +1,11 @@
 // Layer catalogue: every layer can be switched, filtered, made transparent; shows its real status and last update.
-import { memo, useMemo, useState } from 'react';
-import { ChevronRight, ChevronDown, Search, ExternalLink, RefreshCw, X } from 'lucide-react';
+import { memo, useEffect, useMemo, useState } from 'react';
+import { ChevronRight, ChevronDown, Search, ExternalLink, RefreshCw, X, Upload, Crosshair, Trash2 } from 'lucide-react';
 import { useStore, useT, type Settings } from '../app/store';
 import type { LayerSpec, LayerOption } from '../app/types';
-import { age, num, statusLabel, utcDateTime } from '../app/format';
+import { age, num, statusLabel, utcDate, utcDateTime } from '../app/format';
 import { manager } from '../layers/manager';
+import { flyToUserLayer, loadUserFiles, pickUserFiles, removeUserLayer } from '../layers/userfiles';
 import { Win } from './Win';
 
 export function StatusChip({ status }: { status?: string | null }) {
@@ -35,7 +36,8 @@ const LayerRow = memo(function LayerRow({ spec, open, onOpen }: { spec: LayerSpe
   // near-range layers (buildings …) are only queried and drawn below their maxZoomKm
   const far = useStore((s) => !!spec.followStep && !!spec.maxZoomKm && s.camera.height > spec.maxZoomKm * 1000);
   const on = !!user?.on;
-  const status = on ? (rt?.state === 'loading' && !rt.status ? 'LOADING' : rt?.status ?? spec.nominal ?? (spec.computed ? 'COMPUTED' : null)) : spec.computed ? 'COMPUTED' : spec.nominal;
+  const status = on ? (rt?.state === 'loading' && !rt.status ? 'LOADING' : rt?.status ?? spec.nominal ?? (spec.computed ? 'COMPUTED' : null)) : spec.file ? 'USER' : spec.computed ? 'COMPUTED' : spec.nominal;
+  const file = spec.file;
   return (
     <div className={`lay ${on ? 'on' : ''}`}>
       <div className="lay-row" onClick={() => useStore.getState().toggleLayer(spec.id)}>
@@ -43,12 +45,23 @@ const LayerRow = memo(function LayerRow({ spec, open, onOpen }: { spec: LayerSpe
         <span className="lay-name ell" title={spec.title[lang]}>{spec.title[lang]}</span>
         {on && rt?.state === 'loading' && <span className="spin" />}
         <span style={{ opacity: on ? 1 : 0.5 }}><StatusChip status={status} /></span>
+        {file && <button className="btn ghost icon sm" onClick={(e) => { e.stopPropagation(); flyToUserLayer(spec); }} title={t('Zum Inhalt der Datei fliegen', 'Fly to the file’s content')} disabled={!file.bbox}><Crosshair size={12} /></button>}
+        {file && <button className="btn ghost icon sm" onClick={(e) => { e.stopPropagation(); void removeUserLayer(spec.id); }} title={t('Datei entfernen (auch aus dem Browserspeicher)', 'Remove file (also from browser storage)')}><Trash2 size={12} /></button>}
         <button className="btn ghost icon sm" onClick={(e) => { e.stopPropagation(); onOpen(open ? null : spec.id); }} title={t('Details und Optionen', 'Details and options')}>{open ? <ChevronDown size={13} /> : <ChevronRight size={13} />}</button>
       </div>
+      {file && (
+        <div className="lay-meta">
+          <span>{file.format}</span><span>{fileSize(file.size)}</span>
+          {on && rt?.state === 'ok' && rt.shown !== undefined && <span>{num(rt.shown)}{rt.count !== null && rt.count !== undefined && rt.count !== rt.shown ? ` / ${num(rt.count)}` : ''} {t('Obj.', 'obj.')}</span>}
+          <span title={`${t('Datei geändert', 'File modified')}: ${utcDateTime(file.modified)}`}>{t('Datei vom', 'file of')} {utcDate(file.modified)}</span>
+          {!file.persisted && <span style={{ color: 'var(--warn)' }}>{t('nur diese Sitzung', 'this session only')}</span>}
+        </div>
+      )}
       {on && far && <div className="lay-meta" style={{ color: 'var(--text-2)' }}>{t(`Nahbereichsebene: erst unter ${num(spec.maxZoomKm!)} km Kamerahöhe abgefragt und gezeigt – näher heranzoomen.`, `Near-range layer: queried and shown only below ${num(spec.maxZoomKm!)} km camera height – zoom in.`)}</div>}
       {on && rt?.state === 'error' && <div className="lay-meta err">{rt.error}</div>}
       {on && rt?.state === 'ok' && rt.error && <div className="lay-meta" style={{ color: 'var(--warn)' }}>{t('Quelle gestört – zwischengespeicherte Daten', 'Source failing – cached data')}: {rt.error}</div>}
-      {on && rt?.state === 'ok' && (
+      {on && file && rt?.note && <div className="lay-meta" style={{ color: 'var(--text-2)', whiteSpace: 'normal' }}>{rt.note}</div>}
+      {on && rt?.state === 'ok' && !file && (
         <div className="lay-meta">
           {rt.shown !== undefined && <span>{num(rt.shown)}{rt.count !== null && rt.count !== undefined && rt.count !== rt.shown ? ` / ${num(rt.count)}` : ''} {t('Obj.', 'obj.')}</span>}
           {rt.dataTime ? <span title={`${t('Datenstand', 'Data time')}: ${utcDateTime(rt.dataTime)}`}>{t('Stand', 'as of')} {age(rt.dataTime)}</span> : null}
@@ -57,7 +70,7 @@ const LayerRow = memo(function LayerRow({ spec, open, onOpen }: { spec: LayerSpe
       )}
       {open && (
         <>
-          <div className="lay-desc">{spec.desc[lang]}{on && rt?.note ? <div style={{ marginTop: 4, color: 'var(--text-2)' }}>{rt.note}</div> : null}</div>
+          <div className="lay-desc">{spec.desc[lang]}{on && rt?.note && !file ? <div style={{ marginTop: 4, color: 'var(--text-2)' }}>{rt.note}</div> : null}{file?.crs ? <div style={{ marginTop: 4 }}>{t('Koordinatensystem der Datei', 'Coordinate system of the file')}: {file.crs}</div> : null}</div>
           <div className="lay-ctl">
             {(spec.options ?? []).map((o) => <OptionCtl key={o.key} spec={spec} o={o} />)}
             <span className="lbl">{t('Deckkraft', 'Opacity')}</span>
@@ -65,7 +78,7 @@ const LayerRow = memo(function LayerRow({ spec, open, onOpen }: { spec: LayerSpe
             <span className="mono dim" style={{ fontSize: 10.5, minWidth: 30, textAlign: 'right' }}>{Math.round((user?.opacity ?? 1) * 100)}%</span>
           </div>
           <div className="lay-meta" style={{ paddingBottom: 9 }}>
-            {src ? <span>{t('Quelle', 'Source')}: <a href={src.homepage} target="_blank" rel="noreferrer">{src.name} <ExternalLink size={9} /></a> · {src.license}</span> : spec.computed ? <span>{t('Lokal berechnet – keine externe Quelle', 'Computed locally – no external source')}</span> : null}
+            {src ? <span>{t('Quelle', 'Source')}: <a href={src.homepage} target="_blank" rel="noreferrer">{src.name} <ExternalLink size={9} /></a> · {src.license}</span> : spec.computed ? <span>{t('Lokal berechnet – keine externe Quelle', 'Computed locally – no external source')}</span> : file ? <span>{t('Quelle: eigene Datei – Inhalt von ATLAS nicht geprüft', 'Source: own file – content not checked by ATLAS')}</span> : null}
             {on && spec.dataset && <button className="btn ghost sm" style={{ height: 18 }} onClick={() => manager()?.load(spec.id)}><RefreshCw size={10} />{t('neu laden', 'reload')}</button>}
           </div>
         </>
@@ -73,6 +86,55 @@ const LayerRow = memo(function LayerRow({ spec, open, onOpen }: { spec: LayerSpe
     </div>
   );
 });
+
+const fileSize = (b: number) => (b >= 2 ** 20 ? `${num(b / 2 ** 20, 1)} MB` : `${num(Math.max(1, Math.round(b / 1024)))} KB`);
+
+/** own files: loaded layers, a button for the file dialog; files can also be dropped anywhere on the globe */
+function UserFilesSection({ list, open, toggle, openId, onOpen }: { list: LayerSpec[]; open: boolean; toggle: () => void; openId: string | null; onOpen: (id: string | null) => void }) {
+  const t = useT();
+  const active = useStore((s) => list.filter((l) => s.layers[l.id]?.on).length);
+  return (
+    <div className="uf">
+      <div className="cat-h" onClick={toggle}>{open ? <ChevronDown size={12} /> : <ChevronRight size={12} />}<span className="letter">+</span><span className="lbl grow" style={{ color: 'var(--text-2)' }}>{t('Eigene Dateien', 'Own files')}</span><span className="cnt">{active ? <b>{active}</b> : 0} / {list.length}</span></div>
+      {open && (
+        <>
+          {list.map((l) => <LayerRow key={l.id} spec={l} open={openId === l.id} onOpen={onOpen} />)}
+          <div className="uf-add">
+            <button className="btn sm" onClick={pickUserFiles}><Upload size={11} />{t('Datei laden …', 'Load file …')}</button>
+            <span>{t('GeoJSON, CSV, KML/KMZ oder GPX – oder die Datei auf den Globus ziehen. Sie wird nur in diesem Browser gelesen und gespeichert.', 'GeoJSON, CSV, KML/KMZ or GPX – or drop the file onto the globe. It is read and stored in this browser only.')}</span>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** files dragged over the window: a drop anywhere loads them as own layers */
+export function DropOverlay() {
+  const t = useT();
+  const [over, setOver] = useState(false);
+  useEffect(() => {
+    let depth = 0;
+    const files = (e: DragEvent) => !!e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files');
+    const enter = (e: DragEvent) => { if (!files(e)) return; e.preventDefault(); depth++; setOver(true); };
+    const move = (e: DragEvent) => { if (!files(e)) return; e.preventDefault(); e.dataTransfer!.dropEffect = 'copy'; };
+    const leave = (e: DragEvent) => { if (!files(e)) return; depth = Math.max(0, depth - 1); if (!depth) setOver(false); };
+    const drop = (e: DragEvent) => { if (!files(e)) return; e.preventDefault(); depth = 0; setOver(false); if (e.dataTransfer!.files.length) void loadUserFiles(e.dataTransfer!.files); };
+    window.addEventListener('dragenter', enter); window.addEventListener('dragover', move);
+    window.addEventListener('dragleave', leave); window.addEventListener('drop', drop);
+    return () => { window.removeEventListener('dragenter', enter); window.removeEventListener('dragover', move); window.removeEventListener('dragleave', leave); window.removeEventListener('drop', drop); };
+  }, []);
+  if (!over) return null;
+  return (
+    <div className="drop-ov">
+      <div className="drop-box">
+        <Upload size={22} />
+        <div>{t('Datei ablegen – sie wird als eigene Ebene geladen', 'Drop the file – it is loaded as a layer of your own')}</div>
+        <div className="dim">GeoJSON · CSV · KML/KMZ · GPX · {t('bleibt auf diesem Gerät', 'stays on this device')}</div>
+      </div>
+    </div>
+  );
+}
 
 const BASE_TOGGLES: { k: keyof Settings; de: string; en: string }[] = [
   { k: 'borders', de: 'Grenzen und Küstenlinien', en: 'Borders and coastlines' },
@@ -147,8 +209,9 @@ export function LayerPanel() {
         <button className="btn sm" onClick={() => { const st = useStore.getState(); for (const l of catalog) if (st.layers[l.id]?.on) st.toggleLayer(l.id, false); }} title={t('Alle Ebenen ausschalten', 'Switch all layers off')}>{t('aus', 'off')}</button>
       </div>
       {!q && !onlyOn && <BaseSection open={!!openCats.base} toggle={() => toggleCat('base')} />}
+      {((!q && !onlyOn) || !!groups.get('user')?.length) && <UserFilesSection list={groups.get('user') ?? []} open={!!q || onlyOn || !!openCats.user} toggle={() => toggleCat('user')} openId={open} onOpen={setOpen} />}
       {!loaded && <div className="empty"><span className="spin" style={{ display: 'inline-block' }} /></div>}
-      {cats.filter((c) => c.id !== 'base').map((c) => {
+      {cats.filter((c) => c.id !== 'base' && c.id !== 'user').map((c) => {
         const list = groups.get(c.id);
         if (!list?.length) return null;
         const isOpen = !!q || onlyOn || !!openCats[c.id];

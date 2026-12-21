@@ -60,6 +60,8 @@ Ereignissen und Einstellungen. Optionale Zugangsdaten/Kontakte: Fenster „Einst
 - **Tagesbriefing und Export (neu):** Fenster „Tagesbriefing“ (Taste T) mit 11 Abschnitten aus echten Quellen und
   Druckansicht/PDF; Bildschirmfoto (Taste P) und Videoaufnahme (WebM) jeweils mit Fußzeile aus Zeitpunkt, Kamera,
   Ebenen mit Status und Quellenangaben; die Befehlspalette findet auch Einträge des Recherche-Bestands.
+- **Eigene Dateien (neu):** GeoJSON, CSV, KML/KMZ und GPX als eigene Ebenen (Ebenenfenster, Befehlspalette oder
+  Ablegen auf dem Globus), mit Umrechnung aus UTM und Web-Mercator; bleiben im Browser gespeichert.
 
 ## Nicht gebaut (Details und Reihenfolge in `NEXT_STEPS.md`)
 Wind-Animation, Document Intelligence

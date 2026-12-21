@@ -16,6 +16,8 @@ eingecheckt.
   echten lokalen Modell (bisher nur mit einer Attrappe geprüft). Eine bezahlte Cloud-API ist bewusst nicht eingebaut.
 - ~~Tagesbriefing als eigenes Fenster mit Druck/PDF~~ – erledigt am 21.12.2026 (`web/src/features/Briefing.tsx`).
 - ~~Bild- und Videoexport mit Quellenangaben~~ – erledigt am 21.12.2026 (`web/src/features/capture.ts`).
+- ~~Eigene Dateien als Ebenen~~ – erledigt am 21.12.2026 (`web/src/layers/userfiles.ts`). Offen dort: Shapefile und
+  GeoPackage, Farbwahl je Datei, Zeitfilter über eine Zeitspalte, Gauß-Krüger mit Datumsumrechnung.
 - ~~Einstellungsbereich „Dienste und Zugangsdaten“~~ – erledigt am 21.12.2026 (`web/src/ui/Services.tsx`). Neue
   Schlüssel erscheinen dort automatisch, sobald ein Adapter sie mit `config: [...]` deklariert und liest.
 - ~~Time Machine: Vorher/Nachher-Vergleich~~ – erledigt am 21.12.2026 (`web/src/features/TimeCompare.tsx`). Offen:

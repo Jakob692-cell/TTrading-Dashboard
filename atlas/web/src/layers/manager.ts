@@ -16,9 +16,10 @@ import { ChoroplethRenderer } from './renderers/choropleth';
 import { SatellitesRenderer } from './renderers/satellites';
 import { AstroRenderer } from './renderers/astro';
 import { BuildingsRenderer } from './renderers/buildings';
+import { UserFileRenderer } from './renderers/userfile';
 
 const KIND: Record<string, RendererCtor> = { points: PointsRenderer, tracks: TracksRenderer, lines: LinesRenderer, polygons: PolygonsRenderer, arcs: ArcsRenderer, raster: RasterRenderer, grid: GridRenderer, heat: HeatRenderer };
-const CUSTOM: Record<string, RendererCtor> = { choropleth: ChoroplethRenderer, satellites: SatellitesRenderer, astro: AstroRenderer, buildings: BuildingsRenderer };
+const CUSTOM: Record<string, RendererCtor> = { choropleth: ChoroplethRenderer, satellites: SatellitesRenderer, astro: AstroRenderer, buildings: BuildingsRenderer, userfile: UserFileRenderer };
 export function registerCustomRenderer(name: string, ctor: RendererCtor) { CUSTOM[name] = ctor; }
 
 const BASE_CATEGORIES: Category[] = [];
@@ -88,6 +89,24 @@ export class LayerManager {
   private onVisible = () => { if (document.visibilityState === 'visible') for (const [id, a] of this.active) if (a.spec.dataset && Date.now() - a.loadedAt > this.refreshMs(a)) this.load(id); };
 
   spec(id: string) { return this.specs.get(id); }
+  /** adds (or replaces) a layer that exists only in this browser, e.g. a file the user loaded */
+  addLocal(spec: LayerSpec, on = true) {
+    const had = this.specs.has(spec.id);
+    if (had) this.deactivate(spec.id);
+    this.specs.set(spec.id, spec);
+    const st = useStore.getState();
+    const catalog = had ? st.catalog.map((s) => (s.id === spec.id ? spec : s)) : [...st.catalog, spec];
+    // a new layers entry: onState activates the layer when it is on
+    useStore.setState({ catalog, layers: { ...st.layers, [spec.id]: { ...(st.layers[spec.id] ?? DEFAULT_USER), on } } });
+  }
+  removeLocal(id: string) {
+    this.deactivate(id);
+    this.specs.delete(id);
+    const st = useStore.getState();
+    const layers = { ...st.layers }, runtime = { ...st.runtime };
+    delete layers[id]; delete runtime[id];
+    useStore.setState({ catalog: st.catalog.filter((s) => s.id !== id), layers, runtime });
+  }
   renderer(id: string) { return this.active.get(id)?.r; }
   private user(id: string): LayerUser { return useStore.getState().layers[id] ?? DEFAULT_USER; }
   private opt(spec: LayerSpec, key: string) {
@@ -171,7 +190,7 @@ export class LayerManager {
     try { act.r = new Ctor(ctx); } catch (e: any) { console.error(id, e); set(id, { state: 'error', error: String(e?.message ?? e) }); return; }
     this.active.set(id, act);
     if (spec.dataset) this.load(id);
-    else set(id, { state: 'ok', status: spec.computed ? 'COMPUTED' : spec.nominal ?? undefined, updated: Date.now(), error: undefined });
+    else set(id, { state: 'ok', status: spec.file ? 'USER' : spec.computed ? 'COMPUTED' : spec.nominal ?? undefined, updated: Date.now(), error: undefined });
   }
   private deactivate(id: string) {
     const a = this.active.get(id); if (!a) return;

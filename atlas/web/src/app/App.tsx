@@ -8,7 +8,8 @@ import { Highlight } from '../globe/highlight';
 import { LayerManager, setManager } from '../layers/manager';
 import { BottomBar, BrandMark, Credits, Rail, Ticker, Toasts, Tooltip, TopBar } from '../ui/chrome';
 import { startEvents, stopEvents } from './events';
-import { LayerPanel } from '../ui/LayerPanel';
+import { DropOverlay, LayerPanel } from '../ui/LayerPanel';
+import { restoreUserFiles } from '../layers/userfiles';
 import { Inspector, Legend } from '../ui/Inspector';
 import { EventsWin, SettingsWin, SourcesWin, ViewsWin } from '../ui/panels';
 import { Palette } from '../ui/Palette';
@@ -52,6 +53,7 @@ export function App() {
         setBoot({ done: false, msg: 'Verbinde Datenquellen' });
         mgr = new LayerManager(eng); setManager(mgr);
         await mgr.init();
+        void restoreUserFiles();
         startEvents();
         unsub = useStore.subscribe((s, p) => {
           if (s.settings !== p.settings) { eng!.applySettings(); ref.apply(); }
@@ -117,6 +119,7 @@ export function App() {
       <BottomBar />
       <Tooltip />
       <Toasts />
+      <DropOverlay />
       <Palette />
       {cinematic && boot.done && <LiveMode />}
       <div className={`boot ${boot.done ? 'done' : ''}`}>

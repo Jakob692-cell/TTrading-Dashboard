@@ -33,6 +33,18 @@ export interface LayerSpec {
   source?: string; nominal?: Status | null; datasetStatus?: string | null; lastOk?: number | null;
   /** client-only flags */
   builtin?: boolean; computed?: boolean;
+  /** a file the user loaded into this browser (see layers/userfiles.ts) */
+  file?: UserFileMeta;
+}
+export type UserFormat = 'GeoJSON' | 'JSON' | 'CSV' | 'KML' | 'KMZ' | 'GPX';
+export interface UserFileMeta {
+  name: string; format: UserFormat; size: number; modified: number; loaded: number;
+  /** coordinate reference system named in the file (null = WGS84 degrees) */
+  crs: string | null;
+  /** kept in this browser's IndexedDB (false: this session only) */
+  persisted: boolean;
+  bbox: [number, number, number, number] | null;
+  counts: { points: number; lines: number; polygons: number };
 }
 export interface Category { id: string; letter: string; de: string; en: string }
 export interface SourceInfo { name: string; homepage: string; license: string; attribution: string }
@@ -40,7 +52,7 @@ export interface SourceInfo { name: string; homepage: string; license: string; a
 export interface LayerUser { on: boolean; opacity: number; opts: Record<string, any> }
 export interface LayerRuntime {
   state: 'idle' | 'loading' | 'ok' | 'error';
-  status?: Status | 'COMPUTED'; meta?: Meta; count?: number | null; shown?: number; error?: string; updated?: number; dataTime?: number | null; note?: string | null; legend?: LegendSpec | LegendSpec[];
+  status?: Status | 'COMPUTED' | 'USER'; meta?: Meta; count?: number | null; shown?: number; error?: string; updated?: number; dataTime?: number | null; note?: string | null; legend?: LegendSpec | LegendSpec[];
 }
 
 export interface Hover { x: number; y: number; layerId: string; title: string; feature: Feature }
