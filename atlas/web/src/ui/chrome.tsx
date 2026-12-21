@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Layers, Search, Settings, Database, ListTree, Home, Compass, Maximize, Camera, Bookmark, Play, Pause, Radio, Plus, Minus, RotateCw, Info, Ruler, Activity,
-  Globe2, Map as MapIcon, Box,
+  Globe2, Map as MapIcon, Box, MonitorPlay,
 } from 'lucide-react';
 import { useStore, useT, type SceneMode } from '../app/store';
 import { engineOrNull } from '../globe/engine';
@@ -10,6 +10,7 @@ import { manager } from '../layers/manager';
 import { coord, dist, num, utcDate, utcTime, fmtField } from '../app/format';
 import { countryAt } from '../globe/reference';
 import { useEvents } from '../app/events';
+import { startLiveMode } from '../live/open';
 
 export function BrandMark() {
   return (
@@ -63,6 +64,7 @@ export function TopBar() {
         <button className="btn ghost icon" title={t('Nach Norden ausrichten (N)', 'Face north (N)')} onClick={() => engineOrNull()?.north()}><Compass size={14} /></button>
         <button className="btn ghost icon" title={t('Bildschirmfoto', 'Screenshot')} onClick={shot}><Camera size={14} /></button>
         <button className="btn ghost icon" title={t('Vollbild (F)', 'Fullscreen (F)')} onClick={full}><Maximize size={14} /></button>
+        <button className="btn ghost icon" title={t('Live-Modus: automatischer Lageüberblick, z. B. für einen zweiten Bildschirm', 'Live mode: automatic situation overview, e.g. for a second screen')} onClick={startLiveMode}><MonitorPlay size={14} /></button>
       </div>
       <span className="grow" />
       <div className="tb-stat">

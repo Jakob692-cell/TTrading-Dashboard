@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-21 (Sitzung 4)
+- **Cinematic Live Mode** für einen zweiten Bildschirm (`web/src/live/LiveMode.tsx`): automatische Kameraflüge mit
+  langsamem Kreisen um offene Befunde, GDACS-Warnungen und starke Erdbeben, Info-Tafel mit Vergleichsbasis und Quelle,
+  globale Übersicht, Kennzahlen, UTC-Uhr, 7-Tage-Zeitleiste, Nachrichtenband, Pause bei Bedienung, Tastatursteuerung,
+  Einstellungen (Themen, Verweildauer, gespeicherte Ansichten, Ton, Sprachansage nur mit lokaler Stimme), Start auch
+  als eigenes Fenster (`?live=1`). Funktionstest `tests/e2e/live.mjs`.
+- Globus: Orbit-Modus (`flyOrbit`), Bildschirmprojektion von Punkten, Unterscheidung von Nutzereingaben und
+  Programmflügen; ein neuerer Kameraflug beendet einen älteren sauber (vorher konnte die Drehung während eines
+  Flugs einsetzen).
+
 ## 2026-12-20 (Sitzung 3)
 - **Event Engine:** sechs Detektoren mit Vergleichsbasis aus echten Daten (Erdbebenrate seit 2000, regionale
   Erdbebenhäufungen, Meerengen-Verkehr, geomagnetische Stürme mit Kp-Reihe seit 1932, Pegel, Luftqualität), Ebene

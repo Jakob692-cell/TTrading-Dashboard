@@ -9,9 +9,9 @@ Lobbyregister, DIP, TED, Registerverweise; Länderdossier-Diagramme, Länderverg
 Danach `node scripts/gen-layer-registry.mjs` (Register-Dokumente) und Rauchtest.
 
 ## 1 · Sichtbare Hauptfunktionen der Vorgabe
-- **Cinematic Live Mode** (zweiter Monitor): langsame Rotation, automatische Kameraflüge zu offenen Befunden der Event
-  Engine und frischen Ereignissen (Erdbeben, GDACS), Info-Tafel mit Vergleichswerten, UTC-Uhr, Ticker, Kennzahlen,
-  konfigurierbare Touren; optional leiser Ton und Sprachansage (Web Speech API, ohne Cloud-Dienst).
+- ~~Cinematic Live Mode~~ – erledigt am 21.12.2026 (`web/src/live/`). Offen dort: Wetter-/Satellitenanimationen als
+  eigenes Thema (RainViewer-Radar, GIBS-Zeitreihen), Befunde neuer Detektoren automatisch einbeziehen (geschieht über die
+  Event Engine von selbst).
 - **ORION** – ohne kostenpflichtige API nutzbar: regelbasierte Fragen über die integrierten Daten („stärkste Beben diese
   Woche", „Pegel Elbe", „Auffälligkeiten Schifffahrt", „Dossier Japan"), Antworten mit Quellen, schaltet Ebenen,
   fliegt die Kamera. Optional lokal Ollama; optional Anthropic-API (vorher Skill `claude-api` lesen).

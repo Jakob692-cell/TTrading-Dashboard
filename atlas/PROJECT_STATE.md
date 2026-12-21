@@ -50,7 +50,7 @@ Ereignissen und Einstellungen. Optionale Zugangsdaten/Kontakte: Fenster „Einst
 - Länderdossier mit Zeitreihen-Diagrammen, Vergleich bis sechs Länder, Ortsdossier.
 
 ## Nicht gebaut (Details und Reihenfolge in `NEXT_STEPS.md`)
-Cinematic Live Mode, ORION-Assistent, Time-Machine-Vergleich (Schieberegler, zwei Zeitpunkte), Messwerkzeug, Touren,
+ORION-Assistent, Time-Machine-Vergleich (Schieberegler, zwei Zeitpunkte), Messwerkzeug, Touren,
 Wind-Animation, Document Intelligence (OCR/PDF), Entitätssuche in der Befehlspalette, Tagesbriefing, CSV-/Video-Export,
 eigene Dashboards, wirtschaftliche Szenarien.
 

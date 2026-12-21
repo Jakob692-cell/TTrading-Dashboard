@@ -13,6 +13,8 @@ import { Inspector, Legend } from '../ui/Inspector';
 import { EventsWin, SettingsWin, SourcesWin, ViewsWin } from '../ui/panels';
 import { Palette } from '../ui/Palette';
 import { Dossier } from '../features/Dossier';
+// statically imported: a lazily loaded overlay can starve behind the constant camera updates of the rotating globe
+import LiveMode from '../live/LiveMode';
 
 const AVAILABLE = new Set(['layers', 'legend', 'inspector', 'events', 'views', 'sources', 'settings', 'dossier', 'workspace']);
 // the research module (with the graph library) is loaded when its window is first opened
@@ -28,6 +30,8 @@ export function App() {
   const intelOpen = useStore((s) => s.wins.workspace?.open);
   const [intelUsed, setIntelUsed] = useState(false);
   useEffect(() => { if (intelOpen) setIntelUsed(true); }, [intelOpen]);
+  // ?live=1 opens ATLAS directly in the live mode (used for a second screen)
+  useEffect(() => { if (boot.done && new URLSearchParams(location.search).has('live')) useStore.setState({ cinematic: true }); }, [boot.done]);
 
   useEffect(() => {
     let eng: GlobeEngine | null = null, mgr: LayerManager | null = null, hl: Highlight | null = null, unsub: (() => void) | null = null, dead = false;
@@ -104,6 +108,7 @@ export function App() {
       <Tooltip />
       <Toasts />
       <Palette />
+      {cinematic && boot.done && <LiveMode />}
       <div className={`boot ${boot.done ? 'done' : ''}`}>
         <div className="boot-in">
           <div style={{ width: 54, height: 54, margin: '0 auto 16px' }}><BrandMark /></div>

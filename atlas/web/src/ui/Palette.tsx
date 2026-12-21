@@ -4,6 +4,7 @@ import { useStore, useT } from '../app/store';
 import { engineOrNull } from '../globe/engine';
 import { countryIndex, loadPlaces, type Place } from '../globe/reference';
 import { num } from '../app/format';
+import { openLiveWindow, startLiveMode } from '../live/open';
 
 interface Item { grp: string; label: string; hint?: string; run: () => void; score: number }
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -30,6 +31,8 @@ export function Palette() {
       [t('Datenquellen-Register öffnen', 'Open data source registry'), 'sources', () => st.openWin('sources')],
       [t('Einstellungen öffnen', 'Open settings'), 'settings', () => st.openWin('settings')],
       [t('Ereignisliste öffnen', 'Open event list'), 'events', () => st.openWin('events')],
+      [t('Live-Modus starten (automatischer Lageüberblick)', 'Start live mode (automatic situation overview)'), 'live mode cinematic kino praesentation', () => startLiveMode()],
+      [t('Live-Modus in eigenem Fenster (zweiter Bildschirm)', 'Live mode in its own window (second screen)'), 'live window second screen zweiter bildschirm', () => { openLiveWindow(); }],
       [t('Gesamtansicht', 'Home view'), 'home', () => engineOrNull()?.home(), 'H'],
       [t('Nach Norden ausrichten', 'Face north'), 'north', () => engineOrNull()?.north(), 'N'],
       [t('Zur Gegenwart (LIVE)', 'Return to the present (LIVE)'), 'live', () => { useStore.setState({ live: true, playing: false }); engineOrNull()?.setTime(null); }, 'L'],

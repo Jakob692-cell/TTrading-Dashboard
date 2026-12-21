@@ -41,6 +41,18 @@ Neue Quelle `gfz.kp.history`: OK (95 Jahreszeilen 1932–2026, 274 672 Drei-Stun
 Browserprüfung: Fenster „Ereignisse" mit aufgeklapptem Befund und pulsierender Markierung auf dem Globus – Screenshot
 gesichtet, korrekt.
 
+## Live-Modus (`tests/e2e/live.mjs`)
+| Datum | Umgebung | Ergebnis |
+|---|---|---|
+| 21.12.2026 09:35 UTC | Entwicklungsserver (Vite) + lokaler Server, Software-Rendering (1–2 FPS) | **12/12 bestanden**: Start mit `?live=1`, Kopfleiste ausgeblendet, Kennzahlen gefüllt (11 Befunde, 9 Beben ≥ M 4,5/24 h, 0 GDACS orange/rot, Kp 3,7) mit Quelle, Uhr, Ebenen eingeschaltet, → wechselt das Thema, Leertaste hält an (Zeitmaschine bleibt LIVE), Einstellungen, Esc stellt Oberfläche und Ebenen wieder her, keine Seitenfehler |
+
+Sichtprüfung (Bildschirmfotos 1920×1080, 1600×900, 1280×720): Überblick, Befund „Erdbebenhäufung nahe Ossora",
+GDACS-Waldbrand Ghana; Kennzahlen und Tafel lesbar, Nachrichtenband und Zeitleiste ohne Überlappung.
+Gefundener und behobener Fehler: als nachgeladenes Modul wurde der Live-Modus bei ständig drehender Kamera nie
+eingeblendet (Reacts Wiederholungs-Rendering verhungert hinter den Kamera-Aktualisierungen) – jetzt fest eingebunden.
+Nicht getestet: Sprachansage (keine lokale Stimme im Testbrowser), Fensterplatzierung auf zweitem Bildschirm (kein
+zweiter Bildschirm), Tonausgabe.
+
 ## Recherche-Modul (`tests/e2e/intel.mjs`, echte Quellen)
 | Datum | Suchbegriff | Ergebnis |
 |---|---|---|

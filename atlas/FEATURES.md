@@ -46,7 +46,7 @@ Stand 20.12.2026, 21 Uhr UTC. Diese Liste beschönigt nichts; was hier „offen"
 | Time Machine | Zeitleiste, Abspielen, Geschwindigkeit, Live | teilweise | wirkt auf zeitabhängige Ebenen und Jahreskarten; Vergleichsmodus/Schieberegler, historische Grenzen offen |
 | Event Engine | Statistische Auffälligkeitserkennung | fertig | 6 Detektoren (Erdbebenrate, Erdbebenhäufungen, Meerengen, Weltraumwetter, Pegel, Luftqualität) mit Vergleichsbasis, Datenqualität, Unsicherheit, Quellen; Globus-Ebene und Ereignisfenster. Weitere Detektoren (Brände, Wetter, Wirtschaft) offen |
 | ORION | Assistent | offen | |
-| Live Mode | Kinomodus für zweiten Monitor | offen | |
+| Live Mode | Kinomodus für zweiten Monitor | fertig | Start über Symbol in der Kopfleiste, Befehlspalette oder `?live=1` (eigenes Fenster, auf Wunsch auf dem zweiten Bildschirm); Kamera kreist um offene Befunde der Event Engine, GDACS-Warnungen und Erdbeben ab M 5 (72 h); Info-Tafel mit Messgröße, Abweichung, Vergleichsbasis, Datenqualität, Unsicherheit, Quelle und Stand; globale Übersicht zwischendurch; UTC-Uhr, vier Kennzahlen mit Quelle und Alter, 7-Tage-Zeitleiste, Nachrichtenband; Pause bei Bedienung, Tastatur (Leertaste, Pfeile, Esc); einstellbare Themen und Verweildauer, gespeicherte Ansichten als Tour; optional Signalton und Sprachansage (nur lokale Systemstimmen) |
 | Weitere | Befehlspalette, Tastatursteuerung, Deutsch/Englisch | fertig | |
 | Weitere | Universelle Suche | teilweise | Länder, Orte, Ebenen, Koordinaten, Befehle; Entitäten offen |
 | Weitere | Screenshot-Export | fertig | |

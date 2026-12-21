@@ -5,6 +5,7 @@ import {
   UrlTemplateImageryProvider, TileMapServiceImageryProvider, GeographicTilingScheme, WebMercatorTilingScheme,
   buildModuleUrl, ScreenSpaceEventHandler, ScreenSpaceEventType, SceneMode as CSceneMode, Rectangle, ClockStep,
   EasingFunction, Scene, Camera, Globe, EllipsoidTerrainProvider, KeyboardEventModifier, Ellipsoid,
+  BoundingSphere, HeadingPitchRange, Matrix4, EllipsoidalOccluder,
 } from 'cesium';
 import { createTerrain, TERRAIN_CREDIT } from './terrain';
 import { useStore, type BaseStyle, type CameraView, type Quality, type SceneMode } from '../app/store';
@@ -50,7 +51,10 @@ export class GlobeEngine {
   private base: Record<string, ImageryLayer | undefined> = {};
   private baseStyle: BaseStyle = 'auto';
   private lastInteract = 0;
+  /** time (performance.now) of the last pointer/wheel input by the user – programmatic flights do not count */
+  lastUserInput = 0;
   private dragging = false;
+  private orbitState: { center: Cartesian3; heading: number; pitch: number; range: number; rate: number } | null = null;
   private lastHover = 0;
   private lastCursor = 0;
   private lastCam = 0;
@@ -125,10 +129,10 @@ export class GlobeEngine {
 
     // --- input -----------------------------------------------------------------------------------------
     this.handler = new ScreenSpaceEventHandler(this.canvas);
-    const mark = () => { this.lastInteract = performance.now(); };
-    this.canvas.addEventListener('pointerdown', () => { this.dragging = true; mark(); });
+    const mark = () => { this.lastInteract = performance.now(); this.lastUserInput = this.lastInteract; };
+    this.canvas.addEventListener('pointerdown', () => { this.dragging = true; this.stopOrbit(); mark(); });
     window.addEventListener('pointerup', () => { this.dragging = false; mark(); });
-    this.canvas.addEventListener('wheel', mark, { passive: true });
+    this.canvas.addEventListener('wheel', () => { this.stopOrbit(); mark(); }, { passive: true });
     this.handler.setInputAction((e: any) => this.emitClick(e.position, false), ScreenSpaceEventType.LEFT_CLICK);
     this.handler.setInputAction((e: any) => this.emitClick(e.position, true), ScreenSpaceEventType.LEFT_CLICK, KeyboardEventModifier.SHIFT);
     this.handler.setInputAction((e: any) => { const ev = this.pickAt(e.position, false); for (const l of this.ctxL) l(ev); }, ScreenSpaceEventType.RIGHT_CLICK);
@@ -289,7 +293,11 @@ export class GlobeEngine {
     }
     // gentle auto-rotation when idle
     const st = useStore.getState();
-    if ((st.settings.autoRotate || st.cinematic) && this.scene.mode === CSceneMode.SCENE3D && !this.dragging && now - this.lastInteract > 5000 && !this.flying) {
+    const o = this.orbitState;
+    if (o && !this.flying && !this.dragging) {
+      o.heading += o.rate * dt;
+      this.camera.lookAt(o.center, new HeadingPitchRange(o.heading, o.pitch, o.range));
+    } else if (!o && (st.settings.autoRotate || st.cinematic) && this.scene.mode === CSceneMode.SCENE3D && !this.dragging && now - this.lastInteract > 5000 && !this.flying) {
       const h = this.camera.positionCartographic.height;
       const rate = CMath.toRadians(1.1) * Math.min(1, h / 1.5e7);
       this.camera.rotate(Cartesian3.UNIT_Z, rate * dt);
@@ -348,15 +356,19 @@ export class GlobeEngine {
 
   // ---------------------------------------------------------------------------------------------------
   private flying = false;
+  private flightId = 0; // a newer flight cancels an older one; only the newest may clear the flying flag
   getView(): CameraView { this.pushCamera(); return useStore.getState().camera; }
   setView(v: Partial<CameraView> & { lon: number; lat: number; height: number }) {
+    this.stopOrbit();
     this.camera.setView({ destination: Cartesian3.fromDegrees(v.lon, v.lat, v.height), orientation: { heading: CMath.toRadians(v.heading ?? 0), pitch: CMath.toRadians(v.pitch ?? -90), roll: 0 } });
   }
   flyTo(v: { lon: number; lat: number; height: number; heading?: number; pitch?: number; duration?: number }): Promise<void> {
+    this.stopOrbit();
     this.lastInteract = performance.now();
     this.flying = true;
+    const id = ++this.flightId;
     return new Promise((resolve) => {
-      const done = () => { this.flying = false; resolve(); };
+      const done = () => { if (id === this.flightId) this.flying = false; resolve(); };
       this.camera.flyTo({
         destination: Cartesian3.fromDegrees(v.lon, v.lat, v.height),
         orientation: { heading: CMath.toRadians(v.heading ?? 0), pitch: CMath.toRadians(v.pitch ?? -90), roll: 0 },
@@ -365,12 +377,51 @@ export class GlobeEngine {
     });
   }
   flyToBounds(w: number, s: number, e: number, n: number, duration?: number): Promise<void> {
+    this.stopOrbit();
     this.flying = true;
+    const id = ++this.flightId;
     return new Promise((resolve) => {
-      const done = () => { this.flying = false; resolve(); };
+      const done = () => { if (id === this.flightId) this.flying = false; resolve(); };
       const pad = 0.25, dw = (e - w) * pad, dh = (n - s) * pad;
       this.camera.flyTo({ destination: Rectangle.fromDegrees(Math.max(-180, w - dw), Math.max(-89, s - dh), Math.min(180, e + dw), Math.min(89, n + dh)), duration, easingFunction: EasingFunction.CUBIC_IN_OUT, complete: done, cancel: done });
     });
+  }
+  /** Flies to a view looking at (lon, lat) from the given range and then circles it slowly (orbit mode).
+   *  Any pointer or wheel input, setView, flyTo or stopOrbit ends the orbit. Outside the 3D view it only flies there. */
+  flyOrbit(v: { lon: number; lat: number; range: number; pitch?: number; heading?: number; duration?: number; rateDeg?: number }): Promise<void> {
+    this.stopOrbit();
+    const center = Cartesian3.fromDegrees(v.lon, v.lat, 0);
+    const heading = CMath.toRadians(v.heading ?? 0), pitch = CMath.toRadians(v.pitch ?? -50);
+    if (this.scene.mode !== CSceneMode.SCENE3D) return this.flyTo({ lon: v.lon, lat: v.lat, height: v.range, duration: v.duration });
+    this.lastInteract = performance.now();
+    this.flying = true;
+    const id = ++this.flightId;
+    return new Promise((resolve) => {
+      const done = (ok: boolean) => {
+        if (id !== this.flightId) { resolve(); return; }
+        this.flying = false;
+        if (ok) this.orbitState = { center, heading, pitch, range: v.range, rate: CMath.toRadians(v.rateDeg ?? 2.2) };
+        resolve();
+      };
+      this.camera.flyToBoundingSphere(new BoundingSphere(center, 0), {
+        offset: new HeadingPitchRange(heading, pitch, v.range), duration: v.duration, easingFunction: EasingFunction.CUBIC_IN_OUT,
+        complete: () => done(true), cancel: () => done(false),
+      });
+    });
+  }
+  get orbiting() { return !!this.orbitState; }
+  private occluder = new EllipsoidalOccluder(Ellipsoid.WGS84, Cartesian3.UNIT_X);
+  /** canvas coordinates of a point, or null when it lies behind the globe or cannot be projected */
+  project(lon: number, lat: number, h = 0): { x: number; y: number } | null {
+    const p = Cartesian3.fromDegrees(lon, lat, h);
+    if (this.scene.mode === CSceneMode.SCENE3D) { this.occluder.cameraPosition = this.camera.positionWC; if (!this.occluder.isPointVisible(p)) return null; }
+    const c = this.scene.cartesianToCanvasCoordinates(p);
+    return c ? { x: c.x, y: c.y } : null;
+  }
+  stopOrbit() {
+    if (!this.orbitState) return;
+    this.orbitState = null;
+    this.camera.lookAtTransform(Matrix4.IDENTITY);
   }
   home() { return this.flyTo({ lon: 10, lat: 32, height: 2.1e7, duration: 1.6 }); }
   zoom(factor: number) {
