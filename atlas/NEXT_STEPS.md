@@ -37,9 +37,9 @@ historische Volatilität (EZB-Referenzkurse), GDELT-Berichtsvolumen je Land. Bef
 
 ## 3 · Recherche-Modul (Vorgabe B)
 - ~~Entitäten in der Befehlspalette/Universalsuche~~ – erledigt am 21.12.2026 (`web/src/ui/Palette.tsx`).
-- Weitere Konnektoren: ROR, OpenAlex, Crossref, USAspending (in Arbeit); SEC EDGAR nur als Verweis (die SEC verlangt
-  eine Kontaktangabe in der Programmkennung, die ATLAS nicht sendet); OpenCorporates/Companies House nur mit Schlüssel
-  bzw. als Verweis.
+- ~~Weitere Konnektoren ROR, OpenAlex, Crossref, USAspending; SEC EDGAR als Verweis~~ – erledigt am 21.12.2026.
+  Offen: OpenCorporates/Companies House nur mit Schlüssel bzw. als Verweis; EU-Finanztransparenzsystem (FTS) und
+  OECD als Recherche-Quellen.
 - Document Intelligence: pdf.js + tesseract.js im Browser, Volltextsuche, Tabellen, Kennzahlen; jede Aussage mit
   Fundstelle (Seite/Abschnitt) im Originaldokument.
 - Geokodierung von Geschäftsadressen (Nominatim nur auf Klick) für Stecknadeln.

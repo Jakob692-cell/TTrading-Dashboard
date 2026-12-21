@@ -10,8 +10,8 @@ const args = process.argv.slice(2);
 const base = (args[args.indexOf('--url') + 1] && args.includes('--url') ? args[args.indexOf('--url') + 1] : 'http://localhost:8484').replace(/\/$/, '');
 const get = async (p) => { const r = await fetch(base + p, { signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error(`${p} → HTTP ${r.status}`); return r.json(); };
 
-let layers, sources;
-try { [layers, sources] = await Promise.all([get('/api/layers'), get('/api/sources')]); }
+let layers, sources, osint;
+try { [layers, sources, osint] = await Promise.all([get('/api/layers'), get('/api/sources'), get('/api/osint/connectors').catch(() => ({ connectors: [] }))]); }
 catch (e) { console.error(`ATLAS-Server unter ${base} nicht erreichbar (${e.message}). Bitte zuerst starten: node server/index.mjs`); process.exit(1); }
 
 const STATUS = { LIVE: 'LIVE', DELAYED: 'VERZÖGERT', PERIODIC: 'PERIODISCH AKTUALISIERT', HISTORICAL: 'HISTORISCH', ESTIMATED: 'GESCHÄTZT', FORECAST: 'PROGNOSE', OFFLINE: 'OFFLINE', UNAVAILABLE: 'NICHT VERFÜGBAR', UNTESTED: 'noch nicht abgerufen', COMPUTED: 'BERECHNET' };
@@ -42,7 +42,7 @@ for (const c of layers.categories) {
 writeFileSync(path.join(ROOT, 'LAYER_REGISTRY.md'), L);
 
 // ---- DATA_SOURCES.md ----------------------------------------------------------------------------------
-let D = `# DATA_SOURCES — DATA_SOURCE_REGISTRY\n\n> Automatisch erzeugt am ${now} aus dem laufenden ATLAS-Server (\`node scripts/gen-layer-registry.mjs\`).\n> Teil 1 stammt aus den Quellenadaptern (\`server/sources/*.mjs\`), Teil 2 aus \`server/core/registry.mjs\`.\n\n`;
+let D = `# DATA_SOURCES — DATA_SOURCE_REGISTRY\n\n> Automatisch erzeugt am ${now} aus dem laufenden ATLAS-Server (\`node scripts/gen-layer-registry.mjs\`).\n> Teil 1 stammt aus den Quellenadaptern (\`server/sources/*.mjs\`), Teil 2 aus den Recherche-Konnektoren (\`server/osint/connectors/*.mjs\`), Teil 3 aus \`server/core/registry.mjs\`.\n\n`;
 D += `Dieselben Angaben stehen in der Anwendung unter **Datenquellen** – dort mit dem jeweils aktuellen Stand.\n\n`;
 D += `## Teil 1 — Eingebundene Quellen (${sources.sources.length})\n\n`;
 for (const s of [...sources.sources].sort((a, b) => a.name.localeCompare(b.name, 'de'))) {
@@ -58,9 +58,17 @@ for (const s of [...sources.sources].sort((a, b) => a.name.localeCompare(b.name,
     D += '\n';
   }
 }
-D += `## Teil 2 — Geprüfte, nicht (oder noch nicht) eingebundene Quellen (${sources.candidates.length})\n\n`;
+// ---- research connectors (server/osint/connectors) ---------------------------------------------------------------
+const kon = [...(osint.connectors ?? [])].sort((a, b) => a.name.localeCompare(b.name, 'de'));
+const KACCESS = { api: 'eingebunden (Abruf über die dokumentierte Schnittstelle)', 'link-only': 'nur Quellenverweis (ATLAS ruft nichts ab)' };
+D += `## Teil 2 — Recherche-Konnektoren (${kon.length})\n\n`;
+D += `Quellen des Recherche-Moduls (Unternehmen, Organisationen, Funktionsträger, Aufträge, Publikationen) aus \`server/osint/connectors/\`. Sie liefern nur auf Anfrage (Suche, Öffnen eines Eintrags), nicht laufend; jede Angabe trägt Quelle und Abrufzeit. Personenbezug nur in öffentlicher beruflicher oder institutioneller Funktion.\n\n`;
+D += `| Konnektor | Kennung | Zugang | Lizenz / Nutzungsbedingungen | Entitätstypen | Kennungsschemata | Personenbezug |\n|---|---|---|---|---|---|---|\n`;
+for (const k of kon) D += `| ${k.homepage ? `[${esc(k.name)}](${k.homepage})` : esc(k.name)} | \`${k.id}\` | ${KACCESS[k.access] ?? esc(k.access)}${k.ready === false ? ` – ${esc(k.note ?? 'nicht bereit')}` : ''} | ${esc(k.license)} | ${(k.types ?? []).join(', ') || '–'} | ${(k.schemes ?? []).map((x) => `\`${x}\``).join(', ') || '–'} | ${k.personal ? 'ja (öffentliche Funktion)' : 'nein'} |\n`;
+D += '\n';
+D += `## Teil 3 — Geprüfte, nicht (oder noch nicht) eingebundene Quellen (${sources.candidates.length})\n\n`;
 D += `Keine dieser Quellen liefert derzeit Daten in ATLAS. Die Spalte „Zugang" nennt den Grund.\n\n| Quelle | Kategorien | Zugang | Anmerkung |\n|---|---|---|---|\n`;
 for (const c of sources.candidates) D += `| [${esc(c.name)}](${c.url}) | ${(c.categories ?? []).map((x) => (cats[x] ? catName(cats[x]) : x)).join(', ')} | ${ACCESS[c.access] ?? c.access} | ${esc(c.note)} |\n`;
 D += '\n';
 writeFileSync(path.join(ROOT, 'DATA_SOURCES.md'), D);
-console.log(`LAYER_REGISTRY.md: ${layers.layers.length} Ebenen · DATA_SOURCES.md: ${sources.sources.length} eingebundene + ${sources.candidates.length} geprüfte Quellen`);
+console.log(`LAYER_REGISTRY.md: ${layers.layers.length} Ebenen · DATA_SOURCES.md: ${sources.sources.length} eingebundene Quellen, ${kon.length} Recherche-Konnektoren, ${sources.candidates.length} geprüfte Quellen`);

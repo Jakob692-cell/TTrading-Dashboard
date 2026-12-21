@@ -217,6 +217,7 @@ allen Quellenangaben.
 ## Recherche-Modul (`tests/e2e/intel.mjs`, echte Quellen)
 | Datum | Suchbegriff | Ergebnis |
 |---|---|---|
+| 21.12.2026 13:22–13:27 UTC | „Hapag-Lloyd" | **10/10** Schritte, 0 Seitenfehler; zwölf Quellen: GLEIF 10, Crossref 10, OpenAlex 9, USAspending 2, Lobbyregister 1, abgeordnetenwatch/DIP/ROR/TED 0, Wikidata ohne Antwort nach 45 s (ehrlich angezeigt); Hapag-Lloyd AG: 10 Angaben, 6 Tochtergesellschaften, Graph 7/6, Bericht 17 Zeilen mit 17 Quellenverweisen. Ein erster Lauf um 13:17 ergab 9/10: Der Test wählte den ersten Treffer mit „AG“, seit den neuen Quellen eine Crossref-Veröffentlichung („Hapag Lloyd AG — Konzernabschluss …“) ohne Tochtergesellschaften; der Test wählt jetzt den GLEIF-Eintrag mit LEI |
 | 21.12.2026 12:04–12:07 UTC | „Hapag-Lloyd" | 10/10 Schritte, 0 Seitenfehler; GLEIF 10, Lobbyregister 1, Wikidata HTTP 429 (ehrlich angezeigt); neuer Schritt: Befehlspalette findet „Hapag-Lloyd Stiftung“ im lokalen Bestand, öffnet das Dossier und bietet die Übergabe an die Quellen an. Lauf mit neun Quellen, davon OpenAlex (9 Treffer) und ROR (0 Treffer) noch in Prüfung und nicht eingecheckt |
 | 20.12.2026 | „Hapag-Lloyd" | 9/9 Schritte OK, 0 Seitenfehler; GLEIF 10 Treffer, Wikidata HTTP 429 (ehrlich angezeigt) |
 | 20.12.2026 | „Hapag-Lloyd Aktiengesellschaft" (3 Läufe) | 9/9 OK; Dossier 10 Fakten (LEI HD52L5PJVBXJUUX8I539), Tochtergesellschaften 6 Beziehungen, Graph 7 Knoten/6 Kanten, Bericht 17 Zeilen mit 17 Quellenverweisen |
@@ -231,6 +232,11 @@ allen Quellenangaben.
 | Bundestag DIP (öffentlicher Schlüssel bis Mai 2027) | Suche „Friedrich Merz" 11, „312/24" 1; Person 8167, Drucksachen 223842, 19/6329, BR 312/24, Plenarprotokoll 5835, Urheber/Ressort-Listen | Listen enden nach der ersten Seite (100) |
 | TED (EU-Ausschreibungen, anonym) | Suche „Landeshauptstadt München", „Hamburg"; Bekanntmachungen 882467-2026, 883086-2026; Organisation per USt-IdNr. und Leitweg-ID | nur deutsche Bekanntmachungen geprüft |
 | Registerverweise (nur Links) | „Siemens" → 9 Links; Sonderzeichen korrekt kodiert | keine Anfrage an die Register selbst |
+| ROR (CC0) | Suche „Helmholtz-Zentrum Hereon" 1 Treffer; Eintrag 03qjp1d79 gespeichert: 6 Angaben, 3 Beziehungen (gehört zu Helmholtz-Gemeinschaft, Climate Service Center gehört zu ihm, Sitz Geesthacht mit GeoNames-Kennung), 4 Kennungen | Typ folgt der Einstufung durch ROR („government“ → „staatlich betrieben“) |
+| OpenAlex (CC0) | Suche „Fraunhofer-Gesellschaft" 2 Treffer; Einrichtung I4923324 gespeichert: 7 Angaben, 8 Kennungen; Werk W644506898: 6 Angaben, 2 Beziehungen; Suche „Christian Drosten": zwei getrennte Autorenprofile gleichen Namens (837 bzw. 1 Veröffentlichung) – nicht zusammengeführt; Profil A5011461272: 6 Angaben (Werkzahl, Profil-Links, Hinweis auf algorithmische Zusammenstellung), 23 Zugehörigkeiten aus Veröffentlichungen (Stufe „berichtet“) und 25 Veröffentlichungen | keine privaten Angaben übernommen; „zuletzt angegebene Einrichtung“ ist die Angabe von OpenAlex und kann veraltet sein |
+| Crossref | Suche „Deutsche Forschungsgemeinschaft" 10 Treffer (Förderer + 9 Veröffentlichungen), erster Versuch HTTP 429; Förderer 10.13039/501100001659 gespeichert: 3 Angaben, 1 Kennung | Erweiterung „Veröffentlichungen“: HTTP 429 (Crossref drosselt die Cloud-Adresse) – nicht getestet |
+| USAspending.gov | Suche „Siemens" 10 Empfänger mit UEI und Betrag der letzten 12 Monate; Empfänger PDQ4G6LXS661 gespeichert: 7 Angaben, 29 Beziehungen; Erweiterung „Aufträge“: 25 Aufträge mit Laufzeit | Ausschluss von Einzelpersonen nicht live ausgelöst (kein solcher Treffer) |
+| SEC EDGAR (nur Verweise) | „Siemens" → 2 Links | keine Anfrage an sec.gov |
 
 ## Quelladapter (Einzelprüfungen mit `scripts/try.mjs`, 20.12.2026)
 Gebäude/Geodaten (Hilfsagent): `osm.buildings`, `osm.building`, `osm.pois`, `hh.buildings`, `hh.landvalues(.years)`,

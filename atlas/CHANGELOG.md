@@ -1,6 +1,18 @@
 # CHANGELOG
 
 ## 2026-12-21 (Sitzung 4)
+- **Neue Recherche-Quellen** (`server/osint/connectors/`): ROR (Forschungseinrichtungen und Förderer mit Ober- und
+  Untereinheiten, Vorgängern und Nachfolgern, Standort mit GeoNames-Kennung; CC0), OpenAlex (Einrichtungen,
+  Förderer, Veröffentlichungen und Autorenprofile; CC0), Crossref (Funder Registry, DOI-Metadaten, die neuesten
+  Veröffentlichungen eines Förderers) und USAspending.gov (Empfänger von Aufträgen der US-Bundesregierung mit UEI,
+  Aufträge mit Laufzeit, Wert und vergebender Stelle, Unteraufträge, Konzernebene laut SAM.gov). SEC EDGAR nur als
+  Quellenverweis: Die SEC verlangt für automatisierte Abrufe eine Kontaktadresse in der Programmkennung, die ATLAS
+  nicht sendet. Gemeinsame Kennungsformen (`_ids.mjs`: ROR, DOI, ORCID mit Prüfziffer, Funder ID, ISNI, Wikidata,
+  OpenAlex), damit Einträge verschiedener Quellen über dieselbe Kennung zusammenfinden; ein Namensfilter
+  (`_match.mjs`) dünnt nur Suchtreffer aus und führt nie zusammen. Personen nur als Autorinnen und Autoren mit
+  öffentlichem Profil; körperschaftliche Autorenangaben werden nicht als Person übernommen, Einzelpersonen als
+  Auftragnehmer (USAspending) gar nicht. Typen folgen der Einstufung der Quelle (ROR „government" → „staatlich
+  betrieben"). Das Quellenregister (`DATA_SOURCES.md`) hat einen eigenen Teil „Recherche-Konnektoren“ (12).
 - **Arbeitsbereiche** (`web/src/features/Workspaces.tsx`, Taste W, Leiste, Befehlspalette): sieben Vorlagen
   (Lagezentrum, Wetter und Pegel Deutschland, Schifffahrt und Seewege, Hamburg 3D, Weltraum, Länderanalyse, Recherche)
   und eigene Arbeitsbereiche. Gespeichert werden Fensteranordnung, Ebenen mit Deckkraft und Optionen, Kamera,

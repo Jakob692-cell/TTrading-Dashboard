@@ -155,6 +155,20 @@ eigene Nummernkreise, deshalb gibt es kein gemeinsames Schema `abgeordnetenwatch
 | `lobbyregister-de-ref` | `<R-Nr>:<Nachname, Vorname>` (gesetzliche Vertretung), `<R-Nr>:vertretung:<Name>`, `<R-Nr>:auftraggeber:<Name>`, `<R-Nr>:auftragnehmer:<Name>` | Quellverweis |
 | `bundestag-dip-ref` | `urheber:<Bezeichnung>`, `ressort:<Bezeichnung>` (Urheber bzw. federführendes Ressort laut DIP) | Quellverweis |
 | `ted-ref` | `<Bekanntmachungsnr.>:buyer:<Name>` bzw. `…:winner:<Name>` (Stelle ohne eindeutige Kennung) | Quellverweis |
+| `ror` | ROR-ID ohne URL, 9 Zeichen, Kleinbuchstaben (`00g30e956`; Form wie Wikidata P6782) – `ror`, `openalex`, `crossref`, `wikidata` | stark |
+| `openalex` | OpenAlex-Schlüssel ohne URL (`I159176309`, `F4320320879`; Form wie Wikidata P10283), bei Einrichtungen und Förderern zusätzlich zum typisierten Schema – `openalex`, `wikidata` | stark |
+| `openalex-institution` | OpenAlex-Einrichtung (`I159176309`) | stark |
+| `openalex-funder` | OpenAlex-Förderer (`F4320320879`) | stark |
+| `openalex-author` | OpenAlex-Autorenprofil (`A5011461272`); algorithmisch gebildet – Personen nur über identische ID oder ORCID iD zusammengeführt | stark |
+| `openalex-work` | OpenAlex-Werk (`W2159974629`) | stark |
+| `doi` | DOI in Kleinbuchstaben ohne `https://doi.org/` (`10.1038/nature12373`) – `openalex`, `crossref` | stark |
+| `orcid` | ORCID iD mit gültiger Prüfziffer (`0000-0001-7923-0519`) – `openalex`, `crossref` | stark |
+| `crossref-funder` | Funder ID der Open Funder Registry in DOI-Form (`10.13039/501100001659`) – `ror`, `openalex`, `crossref` | stark |
+| `isni` | ISNI, 16 Zeichen ohne Leerzeichen (`0000000122872617`) – `ror` | stark |
+| `grid` | GRID-ID (`grid.9026.d`; Bestand seit 2021 eingefroren) – `ror`, `openalex`, `wikidata` | stark |
+| `uei` | Unique Entity ID aus SAM.gov, 12 Zeichen (`XFJMYSYFJEK4`); die frühere DUNS-Nummer ist nur ein Fakt – `usaspending` | stark |
+| `usaspending-award` | von USAspending gebildete Auftrags-ID (`CONT_AWD_W31P4Q24C0022_9700_-NONE-_-NONE-`), nur Beschaffung (Aufträge, Rahmenverträge) | stark |
+| `usaspending-ref` | `agency:<Kürzel>` (US-Bundesbehörde, `agency:department-of-defense`), `recipient:<Empfänger-ID>` (Empfänger ohne UEI, `recipient:870ec9da-4d74-f60f-0ae9-096b45a391d7-R`) | Quellverweis |
 
 Quellverweise (`-ref`) gelten nur innerhalb ihrer Quelle und werden nie über den Namen mit anderen Einträgen
 zusammengeführt; Personen aus dem Lobbyregister sind immer an die Registernummer des Eintrags gebunden.
