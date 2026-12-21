@@ -6,6 +6,10 @@ einzelnen Quellen gesperrt). „nicht getestet" heißt: nicht ausgeführt – ni
 ## Statische Prüfungen
 | Datum | Prüfung | Ergebnis |
 |---|---|---|
+| 21.12.2026 18:10 | `npm run typecheck` | bestanden (0 Fehler), Stand mit Strom in Europa, ORION-Stromfragen und Klick-Korrektur |
+| 21.12.2026 18:10 | `npm run build` | bestanden; `index-*.js` 5,31 MB (gzip 1,50 MB), `Intel-*.js` 0,73 MB (gzip 0,22 MB, nachgeladen) |
+| 21.12.2026 18:02 | `npm test` (Server-Unit-Tests) | 44/44 bestanden (neu: `tests/server/energycharts.test.mjs` 8, `tests/server/hub.test.mjs` 1 – der Hub-Test schlägt ohne die Korrektur F-19 fehl, geprüft mit `git stash`) |
+| 21.12.2026 18:06 | `node scripts/gen-layer-registry.mjs` | 292 Ebenen, 49 eingebundene Quellen, 12 Recherche-Konnektoren, 79 geprüfte Quellen |
 | 21.12.2026 16:35 | `npm run typecheck` | bestanden (0 Fehler), Stand mit Dokumentenanalyse |
 | 21.12.2026 16:35 | `npm run build` | bestanden; `index-*.js` 5,30 MB (gzip 1,52 MB); nachgeladen: `Intel-*.js` 731 KB (gzip 224 KB), `pdf-*.js` (pdf.js) 444 KB (gzip 133 KB), `docproc-*.js` 5 KB; `dist/vendor` 12 MB (Worker, WebAssembly-Kerne, CMaps und Schriften von pdf.js und tesseract.js) |
 | 21.12.2026 17:04 | `npm test` (Server-Unit-Tests) | 35/35 bestanden (neu: `tests/server/docintel.test.mjs` 13, `tests/server/docs.test.mjs` 8) |
@@ -48,6 +52,8 @@ Getestet werden alle Ebenen außer den Länderkennzahl-Karten, von denen eine St
 `tests/e2e/out/smoke.json`.
 | Datum | Umfang | Ergebnis |
 |---|---|---|
+| 21.12.2026 18:54 | `smoke.mjs --only strom-` (nach der Wartekorrektur für Länderflächen) | **3/3 OK**: eingefärbt 30, 31 und 31 Länder (33 mit Werten) |
+| 21.12.2026 18:32–18:53 | Volllauf, 168 Ebenen (Katalog 293), Stand mit Strom in Europa und Klick-Korrektur; in zwei Teilen: das Zeitlimit des Hintergrundlaufs beendete den ersten nach 141 Ebenen, der Rest lief mit `--after ll2-starts-letzte` | **162 OK, 6 Fehler**: OpenSky, Overpass, ReliefWeb ×2 wie bisher (Liste unten) und zwei NASA-GIBS-Bildebenen (GOES-Ost Infrarot, Himawari sichtbar) – einzelne Kacheln ohne CORS-Kopfzeile wie im Lauf davor; die drei Stromkarten OK (DELAYED, 33 Länder mit Werten); PortWatch wieder „Too many requests“ – Meerengen-Ebenen mit letztem gültigem Stand als OFFLINE |
 | 21.12.2026 17:04–17:22 | Volllauf, 165 Ebenen (Katalog 290), Stand mit Dokumentenanalyse (Server aus dem einzucheckenden Stand) | **159 OK, 6 Fehler**: OpenSky, Overpass, ReliefWeb ×2 wie bisher (Liste unten) und zwei NASA-GIBS-Bildebenen (GOES-Ost Infrarot, Niederschlag 30 min) – je eine Kachel kam als Fehlerantwort ohne CORS-Kopfzeile; dieselben drei Kacheln lieferten bei der Nachprüfung um 17:23 HTTP 200 mit `access-control-allow-origin: *`, also vorübergehend; beide Ebenen wurden mit Status VERZÖGERT und Bildstand gezeichnet |
 | 21.12.2026 15:43–16:02 | Volllauf, 165 Ebenen (Katalog 290), Stand mit Live-Kameras (Server aus dem einzucheckenden Stand) | **161 OK, 4 Fehler** (Liste unten: OpenSky, Overpass, ReliefWeb ×2); die vier Kamera-Ebenen OK – Singapur 8, Finnland 806, Hongkong 975, Kalifornien 3 457 Kameras; Open-Meteo antwortete mit HTTP 429 – Städtewetter und Städtewind mit letztem gültigem Stand als OFFLINE; PortWatch wieder „Too many requests“ – beide Meerengen-Ebenen OFFLINE mit letztem Stand |
 | 21.12.2026 14:56–15:15 | Volllauf, 161 Ebenen (Katalog 286), Stand mit Zeitbezug an der Zeitleiste | **157 OK, 4 Fehler** (Liste unten: OpenSky, Overpass, ReliefWeb ×2); PortWatch wieder „Too many requests“ – beide Meerengen-Ebenen mit letztem gültigem Stand als OFFLINE; GIBS ohne Fehler |
@@ -201,6 +207,38 @@ Dateiauswahl); die Weiterleitung eines echten Servers auf eine private Adresse (
 öffentliche Prüfdienste sind aus der Cloud gesperrt); Tabellen über Seitengrenzen (B-19); eine Namensauflösung, die
 zwischen Prüfung und Abruf wechselt (B-20).
 
+## Strom in Europa (`tests/e2e/power.mjs`, echte Quellen, 21.12.2026)
+| Datum | Umgebung | Ergebnis |
+|---|---|---|
+| 21.12.2026 18:12–18:17 UTC | lokaler Server mit gebautem `dist/`, Software-Rendering, 1600×900, Karte noch im Auffüllen | **9/9 bestanden**, 0 Seitenfehler |
+| 21.12.2026 18:06–18:09 UTC | wie oben, vor der Klick-Korrektur | 6/9: der Klick auf Deutschland traf die Ortsbeschriftung statt der Länderfläche (Länderdossier statt Inspektor), die zwei folgenden Schritte brauchen den Inspektor – behoben als F-20 |
+
+- **Karte:** Status VERZÖGERT; eingefärbt sind genau die Länder, die nach den Serverdaten einen Wert der letzten
+  12 Stunden haben (22 bei 25 abgerufenen Ländern); Legende 0–100 %, Zeitbezug GEMESSEN je Minute.
+- **Inspektor Deutschland** (Klick auf die Fläche): Anteil 28,5 % an der Erzeugung, 20,6 % an der Last, Last
+  64 676,2 MW, Handelssaldo +11 769,3 MW (Import), Intervall „15 Minuten ab 16:15 UTC“, Quelle Energy-Charts mit
+  CC BY 4.0, Verweis auf die Länderseite (`c=DE`); alle Werte gleich den Serverdaten.
+- **Handelskarte** ersetzt die Anteilskarte; Legende symmetrisch −13 109 … 0 … +13 109 MW (Frankreich, Export);
+  Vorzeichen Deutschlands wie geliefert.
+- **Zeitleiste:** 10:15 UTC → 23 Länder mit dem jeweils letzten Intervall bis dahin; drei Tage zurück → 0 Länder mit
+  Hinweis „ohne Wert für diesen Zeitpunkt“ (kein Zurücktragen); zurück auf LIVE.
+- **CSV-Export:** 1 707 Zeilen (alle geladenen Intervalle mit Wert), 38 Spalten mit Einheiten in den Köpfen und
+  Herkunftsspalten; letzte Zeile Deutschlands gleich dem Serverwert.
+- **ORION:** „Strommix Deutschland jetzt“ → „Deutschland, 2026-12-21 16:15–16:30 UTC (vor 2 h): Anteil Erneuerbarer an
+  der Erzeugung 29 % (an der Last 21 %); Last 64,7 GW; größte Erzeuger: Erdgas 15,8 GW, Braunkohle 9,8 GW,
+  Steinkohle 6,3 GW; Außenhandel: Nettoimport 11,8 GW“, Quelle mit Datenstand 16:15 UTC, VERZÖGERT, CC BY 4.0.
+  „Wer exportiert gerade am meisten Strom?“ → Frankreich 13,1 GW, Norwegen 4,2 GW, Spanien 3,8 GW (Reihenfolge gleich
+  der aus den Serverdaten), Handelskarte eingeschaltet. „Anteil erneuerbarer Strom Deutschland“ bleibt bei der
+  Jahreskennzahl; „Strommix Island jetzt“ → „nicht abgedeckt“.
+- **Auffüllen im Hintergrund:** während des Laufs 29 → 33 von 36 Ländern abgerufen; die Karte lud dabei über die
+  Ereignismeldung des Servers nach.
+- **Neustart:** Nach einem Serverneustart setzte der Abruf beim gespeicherten Stand fort (21 Länder gespeichert; die
+  Runde, die beim Beenden lief, ging verloren und wurde wiederholt), statt bei einem Land neu zu beginnen (F-19).
+- **Vollständige Runde direkt gegen die API** (Skript außerhalb des Servers, 17:36–17:55 UTC): 37 Länder in 10 Schritten,
+  19 Minuten, kein HTTP 429; 34 mit Werten; Dänemark, Ukraine, Montenegro HTTP 404 „no content available“.
+  Plausibilität: Erzeugung + Saldo + Speicherladung lag bei 0,79–1,13 der Last (meist 0,9–1,03); einziger
+  unmöglicher Wert: Last 0 MW im letzten Intervall Sloweniens (seitdem als fehlend gewertet, Unit-Test).
+
 ## Live-Kameras (`tests/e2e/cams.mjs`, echte Quellen, 21.12.2026)
 Einzelprüfung der Quellen (`scripts/try.mjs`): `lta-traffic-cams.list` 8 Kameras, `fintraffic-weathercams.stations`
 806 Standorte, `fintraffic-weathercams.list` 806, `hk-td-cams.list` 975, `caltrans-cctv.list` 3 457 (184 laut Caltrans
@@ -284,6 +322,7 @@ Katalog), Bedienung per Touch.
 ## ORION (`tests/e2e/orion.mjs`, echte Quellen)
 | Datum | Umgebung | Ergebnis |
 |---|---|---|
+| 21.12.2026 18:18–18:33 UTC | wie unten, Stand mit Stromfragen und Klick-Korrektur | **43/43 bestanden**, 0 Seitenfehler; 34 Fragen, Antwortzeit Median 4,1 s, längste 7,2 s; neu: „Strommix Frankreich jetzt“ → `power` („Frankreich, 2026-12-21 15:45–16:00 UTC (vor 3 h): Anteil Erneuerbarer an der Erzeugung 24 % (an der Last 28 %); Last 62,1 GW; größte Erzeuger: Kernenergie 48,5 GW, Wind an Land 7,1 GW, Erdgas 6,4 GW; Außenhandel: Nettoexport 13,1 GW“), „Anteil erneuerbarer Strom Deutschland“ → weiter `indicator` (OWID, 59,1 % im Jahr 2025); Klick auf eine Markierung im Globus wählt weiter das Beben aus; PortWatch wieder OFFLINE („Too many requests“) mit letztem gültigem Stand |
 | 21.12.2026 11:23 UTC | lokaler Server mit gebautem `dist/`, Software-Rendering, 1600×900 | **40/40 bestanden**, 0 Seitenfehler |
 
 Ergebnis je Schritt und alle Antworten in `tests/e2e/out/orion.json`.

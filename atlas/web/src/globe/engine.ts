@@ -333,7 +333,12 @@ export class GlobeEngine {
   }
   private pickAt(pos: Cartesian2, shift: boolean): PickEvent {
     let picked: any = null;
-    try { picked = this.scene.pick(pos, 7, 7); } catch { picked = null; }
+    try {
+      picked = this.scene.pick(pos, 7, 7);
+      // a base-map label or symbol carries no id: look beneath it for an ATLAS feature (e.g. the country surface of a
+      // choropleth under the country's name label), otherwise a click on the name would miss the country's value
+      if (picked && picked.id == null) picked = (this.scene.drillPick(pos, 4, 7, 7) as any[]).find((p) => p?.id != null) ?? picked;
+    } catch { picked = null; }
     const g = this.pickGlobe(pos);
     return { x: pos.x, y: pos.y, picked, lon: g?.lon ?? null, lat: g?.lat ?? null, shift };
   }

@@ -69,7 +69,9 @@ Stil-, Options- und Datenformate: `docs/dev/ADAPTER_GUIDE.md`.
 Besonderheiten des Clients:
 - `follow: 'camera'` – der Datensatz wird für die Kameramitte abgefragt und beim Verschieben nachgeladen.
 - Optionen mit `param: true` ändern die Abfrage, mit `filter` filtern sie im Client, mit `style` den Stil.
-- Es ist immer nur eine Flächenkarte (Choroplethe) aktiv; dabei wird die Tag-/Nachtschattierung ausgesetzt.
+- Es ist immer nur eine Flächenkarte (Choroplethe) aktiv; dabei wird die Tag-/Nachtschattierung ausgesetzt. Sie zeigt
+  entweder Jahreswerte (Indikatoren) oder mit `style.mode: 'series'` jüngere Zeitreihen je Land mit eigenem Zeitstempel
+  je Land (Strom in Europa aus Energy-Charts: je Land das letzte Intervall bis zum gewählten Zeitpunkt).
 - NASA-GIBS-Kacheln (EPSG:4326) brauchen ein eigenes Kachelraster (`gibsScheme()` in `engine.ts`).
 - `camera: { hosts, refreshMs, time, video? }` – Kamera-Ebene (nur `points`): Merkmale tragen `views` mit Bildadressen
   bei der Behörde; der Inspektor holt das Bild über `/api/cams/<ebene>/<kamera>?v=<ansicht>`. `time: 'list'` = die

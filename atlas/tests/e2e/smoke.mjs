@@ -22,6 +22,8 @@ const flag = (name) => args.includes('--' + name);
 const url = opt('url', 'http://localhost:8484/');
 const only = opt('only', '');
 const kind = opt('kind', '');
+// resume an interrupted run in the usual order: --from <id> starts at that layer, --after <id> right after it
+const from = opt('from', ''), after = opt('after', '');
 const indN = Number(opt('ind', 6));
 const timeout = Number(opt('timeout', 25000));
 const W = Number(opt('w', 1600)), H = Number(opt('h', 900));
@@ -51,17 +53,24 @@ await page.evaluate(() => {
 await page.waitForTimeout(800);
 
 const catalog = await page.evaluate(() => window.__atlas.store.getState().catalog.map((l) => ({
-  id: l.id, kind: l.kind, custom: l.custom ?? null, cat: l.cat, source: l.source, nominal: l.nominal, follow: l.follow ?? null, title: l.title,
+  id: l.id, kind: l.kind, custom: l.custom ?? null, mode: l.style?.mode ?? null, cat: l.cat, source: l.source, nominal: l.nominal, follow: l.follow ?? null, title: l.title,
   // near-range layers (followStep) are only queried below maxZoomKm: they are tested at their placeholder position
   near: l.followStep && l.maxZoomKm && Number.isFinite(+l.params?.lat) && Number.isFinite(+l.params?.lon)
     ? { lat: +l.params.lat, lon: +l.params.lon, height: Math.min(1500, l.maxZoomKm * 500) } : null,
 })));
-const indicators = catalog.filter((l) => l.custom === 'choropleth');
+// the many yearly indicator maps are sampled; country maps of recent time series (style.mode 'series') are all tested
+const indicators = catalog.filter((l) => l.custom === 'choropleth' && l.mode !== 'series');
 const step = Math.max(1, Math.floor(indicators.length / Math.max(1, indN)));
 const pickedInd = new Set(indicators.filter((_, i) => i % step === 0).slice(0, indN).map((l) => l.id));
-let list = catalog.filter((l) => l.custom !== 'choropleth' || pickedInd.has(l.id));
+let list = catalog.filter((l) => l.custom !== 'choropleth' || l.mode === 'series' || pickedInd.has(l.id));
 if (only) list = catalog.filter((l) => l.id.includes(only));
 if (kind) list = list.filter((l) => l.kind === kind || l.custom === kind);
+for (const [id, skip] of [[from, 0], [after, 1]]) {
+  if (!id) continue;
+  const i = list.findIndex((l) => l.id === id);
+  if (i < 0) throw new Error(`Ebene ${id} nicht in der Liste`);
+  list = list.slice(i + skip);
+}
 
 const results = [];
 for (const l of list) {
@@ -83,8 +92,9 @@ for (const l of list) {
       return r && (r.state === 'ok' || r.state === 'error');
     }, l.id, { timeout: l.near ? Math.max(timeout, 60000) : timeout });   // building WFS services answer in 5–30 s
   } catch { /* timeout: recorded below */ }
-  // near-range batches are built after ground heights are sampled: wait until the renderer reports what it drew
-  if (l.near) await page.waitForFunction((id) => { const r = window.__atlas.store.getState().runtime[id]; return !r || r.state !== 'ok' || r.shown !== undefined; }, l.id, { timeout: 30000 }).catch(() => {});
+  // near-range batches are built after ground heights are sampled, the country surface of the first choropleth after
+  // its polygons: wait until the renderer reports what it drew
+  if (l.near || l.custom === 'choropleth') await page.waitForFunction((id) => { const r = window.__atlas.store.getState().runtime[id]; return !r || r.state !== 'ok' || r.shown !== undefined; }, l.id, { timeout: 30000 }).catch(() => {});
   await page.waitForTimeout(l.kind === 'raster' ? 2500 : 900);
   rt = await page.evaluate((id) => {
     const r = window.__atlas.store.getState().runtime[id] ?? { state: 'idle' };

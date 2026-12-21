@@ -1,11 +1,15 @@
-// Country choropleth: colours the country polygons by an indicator (World Bank / IMF / OWID time series).
-// One shared polygon primitive serves all indicator layers; only one indicator can be shown at a time.
+// Country choropleth: colours the country polygons by a value per country. Two kinds of data:
+// - yearly indicators (World Bank / IMF / OWID time series, server/sources/indicators.mjs) – the default;
+// - recent time series per country with their own timestamps (style.mode 'series', e.g. the electricity mix of
+//   server/sources/energycharts.mjs): each country shows its latest interval up to the chosen instant.
+// One shared polygon primitive serves all these layers; only one of them can be shown at a time.
 import { Primitive, GeometryInstance, PolygonGeometry, PolygonHierarchy, PerInstanceColorAppearance, ColorGeometryInstanceAttribute, Cartesian3, ArcType, Math as CMath } from 'cesium';
 import type { Feature, LegendSpec, Meta, TimeSpan } from '../../app/types';
 import type { GlobeEngine } from '../../globe/engine';
 import { countryIndex, countryByIso } from '../../globe/reference';
+import { auto, utcDateTime, utcTime } from '../../app/format';
 import { css, lut, type RGBA } from '../expr';
-import type { PickId, RCtx, Renderer } from '../base';
+import type { PickId, RCtx, Renderer, RendererCtor } from '../base';
 
 export interface IndicatorData { id: string; years: number[]; series: Record<string, (number | null)[]>; world: (number | null)[] | null; fc: number | null; est: boolean; provider: { id: string; name: string; license: string; url: string; title: string | null; citation: string | null; updated: string | null } }
 
@@ -83,7 +87,7 @@ const quantile = (sorted: number[], q: number) => {
   return sorted[lo] + (sorted[hi] - sorted[lo]) * (p - lo);
 };
 
-export class ChoroplethRenderer implements Renderer {
+class IndicatorChoropleth implements Renderer {
   private d: IndicatorData | null = null; private meta: Meta | null = null; private dead = false;
   private values = new Map<string, { v: number; y: number }>(); private rank = new Map<string, number>();
   private shownYear: number | null = null; private kind: 'measured' | 'estimated' | 'forecast' = 'measured';
@@ -175,3 +179,149 @@ export class ChoroplethRenderer implements Renderer {
   }
   destroy() { if (!this.dead) this.c.eng.setAnalytic(false); this.dead = true; if (countrySurface.owner === this.c.spec.id) { countrySurface.owner = null; countrySurface.paint(null); } }
 }
+
+// ---- recent time series per country (style.mode 'series') ---------------------------------------------------------------
+export interface SeriesCountry { cc: string; t: number[]; s: Record<string, (number | null)[]>; step: number | null; tz: string | null; until: number | null; fetched: number; err: string | null }
+export interface CountrySeriesData {
+  kind: 'country-series'; total: number; maxAgeMs: number;
+  /** ISO3 codes of every country the source covers, fetched or not */
+  covered?: string[];
+  series: Record<string, { name: string; unit: string }>;
+  countries: Record<string, SeriesCountry>;
+  provider: { name: string; license: string; url: string };
+  /** link to the provider's page of one country: {lang} → de/en, {CC} → its code in capitals */
+  link?: string;
+}
+const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+/** index of the latest interval at or before `ref` that has a value in `arr` (any series when `arr` is null), or -1 */
+function lastAt(c: SeriesCountry, arr: (number | null)[] | null, ref: number): number {
+  for (let i = c.t.length - 1; i >= 0; i--) {
+    if (c.t[i] > ref) continue;
+    if (arr ? isNum(arr[i]) : Object.values(c.s).some((a) => isNum(a[i]))) return i;
+  }
+  return -1;
+}
+
+class CountrySeriesRenderer implements Renderer {
+  private d: CountrySeriesData | null = null; private meta: Meta | null = null; private dead = false;
+  private shown = new Map<string, { k: number; v: number }>();
+  private ref = Date.now();
+  constructor(private c: RCtx) { countrySurface.owner = c.spec.id; c.eng.setAnalytic(true); }
+  setData(data: any, meta: Meta | null) { this.d = data?.kind === 'country-series' ? data : null; this.meta = meta; this.paint(); }
+  apply() { this.paint(); }
+  setTime() { this.paint(); }
+  private async paint() {
+    const d = this.d;
+    if (!d) { this.c.report({ shown: 0, note: 'Unerwartetes Datenformat – nichts dargestellt' }); return; }
+    await countrySurface.ensure(this.c.eng);
+    if (this.dead || countrySurface.owner !== this.c.spec.id) return;
+    const st = this.c.spec.style ?? {};
+    const field: string = st.field;
+    const sel = this.c.time();
+    const ref = (this.ref = sel ?? Date.now());
+    const maxAge = d.maxAgeMs || 12 * 3600e3;
+    const de = document.documentElement.lang !== 'en';
+    this.shown.clear();
+    let tMin = Infinity, tMax = -Infinity, spanA = Infinity, spanB = -Infinity, noValue = 0, tooOld = 0;
+    for (const [iso, c] of Object.entries(d.countries ?? {})) {
+      const arr = c.s?.[field];
+      if (!arr || !c.t?.length) { noValue++; continue; }
+      const step = (c.step || 15) * 60e3;
+      const first = arr.findIndex(isNum);
+      if (first >= 0) { spanA = Math.min(spanA, c.t[first]); for (let i = arr.length - 1; i >= first; i--) if (isNum(arr[i])) { spanB = Math.max(spanB, c.t[i] + step); break; } }
+      const k = lastAt(c, arr, ref);
+      if (k < 0) { noValue++; continue; }
+      if (ref - c.t[k] > maxAge) { tooOld++; continue; }
+      this.shown.set(iso, { k, v: arr[k] as number });
+      if (c.t[k] < tMin) tMin = c.t[k];
+      if (c.t[k] > tMax) tMax = c.t[k];
+    }
+    // colour scale: a fixed range (shares), symmetric around zero (balances, optionally signed square root), or the
+    // 3rd to 97th percentile of the shown values
+    const vals = [...this.shown.values()].map((x) => x.v);
+    const sq = st.scale === 'ssqrt';
+    let lo: number, hi: number;
+    if (isNum(st.min) && isNum(st.max)) { lo = st.min; hi = st.max; }
+    else if (st.symmetric) { const m = Math.max(...vals.map(Math.abs), 0) || 1; lo = -m; hi = m; }
+    else { const s2 = [...vals].sort((a, b) => a - b); lo = quantile(s2, 0.03); hi = quantile(s2, 0.97); if (!(hi > lo)) hi = lo + 1; }
+    const m = Math.max(Math.abs(lo), Math.abs(hi));
+    const toT = (v: number) => (sq ? 0.5 + 0.5 * Math.sign(v) * Math.sqrt(Math.min(1, Math.abs(v) / m)) : (v - lo) / (hi - lo));
+    const fromT = (t: number) => { if (!sq) return lo + (hi - lo) * t; const u = 2 * t - 1; return Math.sign(u) * u * u * m; };
+    const table = lut(st.colormap ?? 'viridis');
+    const colorAt = (t: number): RGBA => { const q = Math.round(t * 255) * 4; return [table[q] / 255, table[q + 1] / 255, table[q + 2] / 255, 1]; };
+    const alpha = Math.round(255 * 0.86 * this.c.user().opacity);
+    const colors = new Map<string, Uint8Array>();
+    let over = 0, under = 0;
+    for (const [iso, x] of this.shown) {
+      const t = toT(x.v);
+      if (t > 1) over++; else if (t < 0) under++;
+      const c = colorAt(Math.max(0, Math.min(1, t)));
+      colors.set(iso, new Uint8Array([c[0] * 255, c[1] * 255, c[2] * 255, alpha]));
+    }
+    countrySurface.paint(colors);
+    const legend: LegendSpec = { type: 'ramp', even: true, title: this.c.spec.title, unit: st.unit, fmt: st.fmt, stops: [0, 0.25, 0.5, 0.75, 1].map((f) => [fromT(f), css(colorAt(f))] as [number, string]) };
+    const hm = (t: number) => utcTime(t, false);
+    const range = !Number.isFinite(tMin) ? '–' : tMin === tMax ? `${hm(tMax)} UTC` : `${tMax - tMin >= 864e5 ? utcDateTime(tMin) : hm(tMin)}–${hm(tMax)} UTC`;
+    const pending = Math.max(0, (d.total || 0) - Object.keys(d.countries ?? {}).length);
+    const parts = de
+      ? [sel !== null ? `Stand ${utcDateTime(sel)}: je Land das letzte Intervall bis dahin (Beginn ${range})` : `Je Land das letzte Intervall mit Wert (Beginn ${range})`, `${colors.size} Länder eingefärbt`]
+      : [sel !== null ? `As of ${utcDateTime(sel)}: each country's latest interval up to then (start ${range})` : `Each country's latest interval with a value (start ${range})`, `${colors.size} countries coloured`];
+    if (noValue) parts.push(de ? `${noValue} ohne Wert${sel !== null ? ' für diesen Zeitpunkt' : ''}` : `${noValue} without a value${sel !== null ? ' for this instant' : ''}`);
+    if (tooOld) parts.push(de ? `${tooOld} ungefärbt: letzter Wert älter als ${Math.round(maxAge / 3600e3)} h` : `${tooOld} uncoloured: latest value older than ${Math.round(maxAge / 3600e3)} h`);
+    if (over || under) parts.push(de ? `${over + under} außerhalb der Farbskala (in deren Randfarbe)` : `${over + under} outside the colour range (shown in its end colour)`);
+    if (pending) parts.push(de ? `${pending} Länder noch nicht abgerufen` : `${pending} countries not fetched yet`);
+    parts.push(de ? 'Tag-/Nachtschattierung ausgesetzt' : 'day/night shading suspended');
+    this.c.report({
+      shown: colors.size, legend, status: this.meta?.status,
+      dataTime: Number.isFinite(tMin) ? tMin : undefined,
+      time: {
+        follows: 'time', kind: 'MEASURED', unit: 'minute',
+        at: Number.isFinite(tMax) ? tMax : null, ...(tMin < tMax ? { from: tMin } : {}),
+        spans: Number.isFinite(spanA) && spanB > spanA ? [{ a: spanA, b: spanB, k: 'MEASURED' }] : [],
+      },
+      note: parts.join(' · '),
+    });
+  }
+  resolve(id: PickId): Feature | null {
+    const iso = String(id.k ?? '').split('#')[0];
+    return seriesFeature(this.d, iso, this.ref, new Set((this.c.spec.fields ?? []).map((x) => x.key)), this.shown.get(iso)?.k);
+  }
+  destroy() { if (!this.dead) this.c.eng.setAnalytic(false); this.dead = true; if (countrySurface.owner === this.c.spec.id) { countrySurface.owner = null; countrySurface.paint(null); } }
+}
+
+/**
+ * The inspector feature of one country of a 'country-series' dataset at time `ref`: its latest interval with a value
+ * (or interval `k`), the series values the layer declares in `declared`, the rest as text. Without a value from the
+ * last maxAgeMs before `ref` it carries only name, place, link and fetch state. Shared by the renderer and ORION.
+ */
+export function seriesFeature(d: CountrySeriesData | null, iso: string, ref: number, declared: Set<string>, k?: number): Feature | null {
+  const cn = countryByIso(iso); if (!cn) return null;
+  const de = document.documentElement.lang !== 'en';
+  const f: Feature = { id: iso, iso3: iso, title: de ? cn.props.nameDe : cn.props.name, lon: cn.props.lx, lat: cn.props.ly };
+  const c = d?.countries?.[iso];
+  if (!d || !c) return f;
+  if (d.link) f.url = d.link.replace('{lang}', de ? 'de' : 'en').replace('{CC}', encodeURIComponent(c.cc.toUpperCase()));
+  f.fetched = c.fetched;
+  if (c.err) f.error = de ? `fehlgeschlagen: ${c.err}` : `failed: ${c.err}`;
+  const maxAge = d.maxAgeMs || 12 * 3600e3;
+  const i = k ?? lastAt(c, null, ref);
+  if (i < 0 || ref - c.t[i] > maxAge) return f;
+  f.t = c.t[i];
+  f.interval = de ? `${c.step ?? '?'} Minuten ab ${utcTime(c.t[i], false)} UTC` : `${c.step ?? '?'} minutes from ${utcTime(c.t[i], false)} UTC`;
+  const other: string[] = [];
+  for (const [key, arr] of Object.entries(c.s)) {
+    const v = arr[i];
+    if (!isNum(v)) continue;
+    if (declared.has(key)) f[key] = v;
+    else other.push(`${d.series?.[key]?.name ?? key}: ${auto(v)} ${d.series?.[key]?.unit ?? ''}`.trim());
+  }
+  if (other.length) f.other_series = other.join(' · ');
+  return f;
+}
+/** index of the latest interval of one country at or before `ref` with a value in series `key` (any series without), or -1 */
+export const seriesLatest = (c: SeriesCountry, ref: number, key?: string) => lastAt(c, key ? c.s[key] ?? [] : null, ref);
+
+/** custom renderer 'choropleth': yearly indicators, or with style.mode 'series' recent time series per country */
+export const ChoroplethRenderer = function (c: RCtx): Renderer {
+  return c.spec.style?.mode === 'series' ? new CountrySeriesRenderer(c) : new IndicatorChoropleth(c);
+} as unknown as RendererCtor;

@@ -13,6 +13,7 @@ import { vocab } from '../app/vocab';
 import { ANOM_COLOR } from '../ui/Anomalies';
 import { loadIndicators, loadSeries, latestOf, rankIn, medianAt, fmtInd, yearStats, lastObsYear, ABSOLUTE, type Ind } from '../features/indicators';
 import { km, nkey, norm, restWords, type CI, type Parsed } from './parse';
+import { seriesFeature, seriesLatest, type CountrySeriesData, type SeriesCountry } from '../layers/renderers/choropleth';
 
 // ---- answer model -----------------------------------------------------------------------------------------------
 export interface Src { name: string; url?: string | null; status?: string | null; fetchedAt?: number | null; dataTime?: number | null; license?: string | null; stale?: boolean; error?: string | null;
@@ -737,6 +738,97 @@ async function compare(p: Parsed): Promise<Answer> {
   };
 }
 
+// ---- electricity in Europe (Energy-Charts, about two hours delayed) ---------------------------------------------------
+const POWER_LAYER = 'strom-ee-anteil-erzeugung', TRADE_LAYER = 'strom-handel-saldo';
+/** series that are generation (MW, ≥ 0); load, trading and storage charging are not */
+const POWER_GEN = ['nuclear', 'fossil_brown_coal_lignite', 'fossil_hard_coal', 'fossil_gas', 'fossil_oil', 'fossil_coal_derived_gas', 'fossil_peat', 'fossil_oil_shale',
+  'wind_onshore', 'wind_offshore', 'solar', 'hydro_run_of_river', 'hydro_water_reservoir', 'hydro_pumped_storage', 'battery', 'biomass', 'geothermal', 'marine', 'other_renewables', 'waste', 'others'];
+const TRADE_RX = /\b(stromhandel\w*|stromimport\w*|stromexport\w*|stromsaldo|importiert|exportiert|importe?|exporte?|nettoimport\w*|nettoexport\w*|imports?|exports?|electricity trade)\b/;
+const mw = (v: number) => (Math.abs(v) >= 1000 ? `${num(v / 1000, 1)} GW` : `${num(v, 0)} MW`);
+const pct = (v: number) => `${num(v, 0)} %`;
+async function power(p: Parsed): Promise<Answer> {
+  const title = T('Strom in Europa', 'Electricity in Europe');
+  let env: Envelope<CountrySeriesData>;
+  try { env = await getData<CountrySeriesData>('power.europe'); } catch (e) { return fail('power', title, 'Energy-Charts (Fraunhofer ISE)', e); }
+  const d = env.data, meta = env.meta, now = Date.now(), maxAge = d.maxAgeMs || 12 * 3600e3;
+  const spec = st().catalog.find((l) => l.id === POWER_LAYER);
+  const declared = new Set((spec?.fields ?? []).map((f) => f.key));
+  const label = (key: string) => { const f = spec?.fields?.find((x) => x.key === key); return f ? (de() ? f.de : f.en) : d.series?.[key]?.name ?? key; };
+  const covered = d.covered ?? Object.keys(d.countries);
+  const fetched = covered.filter((iso) => d.countries[iso]).length;
+  const val = (c: SeriesCountry, key: string, k: number) => { const v = c.s[key]?.[k]; return typeof v === 'number' && Number.isFinite(v) ? v : null; };
+  const trade = TRADE_RX.test(p.n), key = trade ? 'cross_border_electricity_trading' : 'renewable_share_of_generation';
+  /** a country's latest interval from the last maxAge with a value in `key` (as the map colours it), or with any value when `any` */
+  const latest = (iso: string, any: boolean) => {
+    const c = d.countries[iso]; if (!c) return null;
+    for (const k of any ? [seriesLatest(c, now, key), seriesLatest(c, now)] : [seriesLatest(c, now, key)]) if (k >= 0 && now - c.t[k] <= maxAge) return { c, k, t: c.t[k] };
+    return null;
+  };
+  const pick = (iso: string, k: number) => { const f = seriesFeature(d, iso, now, declared, k); return f ? pickFeature(trade ? TRADE_LAYER : POWER_LAYER, f, meta, 3_000_000) : undefined; };
+  const nm = (iso: string) => { const c = countryByIso(iso); return c ? (de() ? c.props.nameDe : c.props.name) : iso; };
+  const tradeText = (v: number) => (v >= 0 ? T(`Nettoimport ${mw(v)}`, `net import ${mw(v)}`) : T(`Nettoexport ${mw(-v)}`, `net export ${mw(-v)}`));
+  const base = srcOf(meta);
+  const lines: string[] = [], rows: Row[] = [], sources: Src[] = [];
+  const cs = p.countries.slice(0, 4);
+  if (cs.length) {
+    for (const cn of cs) {
+      const iso = cn.props.iso3, name = cname(cn), c = d.countries[iso];
+      if (!covered.includes(iso)) { lines.push(T(`${name}: von Energy-Charts nicht abgedeckt (die Quelle liefert ${covered.length} europäische Länder).`, `${name}: not covered by Energy-Charts (the source covers ${covered.length} European countries).`)); continue; }
+      if (!c) { lines.push(T(`${name}: noch nicht abgerufen – ATLAS fragt die ${covered.length} Länder nacheinander ab (die Quelle erlaubt 2 Abrufe pro Minute). Bitte in einigen Minuten erneut fragen.`, `${name}: not fetched yet – ATLAS asks for the ${covered.length} countries one after another (the source allows 2 requests per minute). Please ask again in a few minutes.`)); continue; }
+      const l = latest(iso, true);
+      if (!l) {
+        lines.push(c.err ? T(`${name}: kein Wert aus den letzten ${Math.round(maxAge / 3600e3)} Stunden; letzter Abruf ${when(c.fetched)}: ${c.err}.`, `${name}: no value from the last ${Math.round(maxAge / 3600e3)} hours; last request ${when(c.fetched)}: ${c.err}.`)
+          : T(`${name}: Energy-Charts hat für die letzten ${Math.round(maxAge / 3600e3)} Stunden keinen Wert.`, `${name}: Energy-Charts has no value for the last ${Math.round(maxAge / 3600e3)} hours.`));
+        continue;
+      }
+      const { k, t } = l, step = c.step ?? 15;
+      const shareG = val(c, 'renewable_share_of_generation', k), shareL = val(c, 'renewable_share_of_load', k), load = val(c, 'load', k), tr = val(c, 'cross_border_electricity_trading', k);
+      const gens = POWER_GEN.map((key) => [key, val(c, key, k)] as [string, number | null]).filter((x): x is [string, number] => x[1] != null && x[1] > 0).sort((a, b) => b[1] - a[1]);
+      const parts: string[] = [];
+      if (shareG != null) parts.push(T(`Anteil Erneuerbarer an der Erzeugung ${pct(shareG)}`, `renewable share of generation ${pct(shareG)}`) + (shareL != null ? T(` (an der Last ${pct(shareL)})`, ` (of load ${pct(shareL)})`) : ''));
+      if (load != null) parts.push(T(`Last ${mw(load)}`, `load ${mw(load)}`));
+      if (gens.length) parts.push(T('größte Erzeuger: ', 'largest sources: ') + gens.slice(0, 3).map(([key, v]) => `${label(key)} ${mw(v)}`).join(', '));
+      if (tr != null) parts.push(T('Außenhandel: ', 'cross-border trade: ') + tradeText(tr));
+      lines.push(`${name}, ${utcDate(t)} ${utcTime(t, false)}–${utcTime(t + step * 60e3, false)} UTC (${age(t)}): ${parts.join('; ') || T('keine Angaben', 'no figures')}.`);
+      const head = trade ? (tr != null ? tradeText(tr) : '–') : shareG != null ? pct(shareG) : load != null ? mw(load) : '–';
+      rows.push({
+        key: iso, title: name, value: head, lon: cn.props.lx, lat: cn.props.ly, pick: pick(iso, k),
+        sub: [trade || shareG == null ? '' : T('erneuerbar an der Erzeugung', 'renewable share of generation'), load != null ? T(`Last ${mw(load)}`, `load ${mw(load)}`) : '', !trade && tr != null ? tradeText(tr) : '', `${T('Beginn', 'start')} ${utcTime(t, false)} UTC`].filter(Boolean).join(' · '),
+      });
+      sources.push({ ...base, name: `${base.name} – ${name}`, dataTime: t });
+    }
+  } else {
+    const asc = /\b(niedrigst\w*|geringst\w*|wenigst\w*|kleinst\w*|lowest|least|smallest)\b/.test(p.n);
+    const exp = trade && /\b(export\w*|stromexport\w*|nettoexport\w*|exportiert)\b/.test(p.n);
+    const list = covered.map((iso) => { const l = latest(iso, false); const v = l ? val(l.c, key, l.k) : null; return l && v != null ? { iso, v, k: l.k, t: l.t, load: val(l.c, 'load', l.k) } : null; })
+      .filter((x): x is { iso: string; v: number; k: number; t: number; load: number | null } => !!x)
+      .sort((a, b) => (trade ? (exp ? a.v - b.v : b.v - a.v) : (asc ? a.v - b.v : b.v - a.v)));
+    for (const x of list.slice(0, p.limit ?? 10)) {
+      const c = countryByIso(x.iso);
+      rows.push({ key: x.iso, title: nm(x.iso), value: trade ? tradeText(x.v) : pct(x.v), lon: c?.props.lx ?? null, lat: c?.props.ly ?? null, pick: pick(x.iso, x.k),
+        sub: [x.load != null ? T(`Last ${mw(x.load)}`, `load ${mw(x.load)}`) : '', `${T('Beginn', 'start')} ${utcTime(x.t, false)} UTC (${age(x.t)})`].filter(Boolean).join(' · ') });
+    }
+    lines.push(!list.length ? T('Für kein Land liegt ein Wert aus den letzten 12 Stunden vor.', 'No country has a value from the last 12 hours.')
+      : trade ? (exp ? T(`Größte Netto-Stromexporteure, je Land letztes Intervall (${list.length} Länder mit Wert):`, `Largest net electricity exporters, latest interval per country (${list.length} countries with a value):`)
+        : T(`Größte Netto-Stromimporteure, je Land letztes Intervall (${list.length} Länder mit Wert; negative Salden = Export):`, `Largest net electricity importers, latest interval per country (${list.length} countries with a value; negative balance = export):`))
+        : asc ? T(`Niedrigster Anteil Erneuerbarer an der Stromerzeugung, je Land letztes Intervall (${list.length} Länder mit Wert):`, `Lowest renewable share of electricity generation, latest interval per country (${list.length} countries with a value):`)
+          : T(`Höchster Anteil Erneuerbarer an der Stromerzeugung, je Land letztes Intervall (${list.length} Länder mit Wert):`, `Highest renewable share of electricity generation, latest interval per country (${list.length} countries with a value):`));
+    sources.push(base);
+  }
+  if (fetched < covered.length) lines.push(T(`${covered.length - fetched} von ${covered.length} Ländern sind noch nicht abgerufen; die Karte füllt sich nach dem ersten Einschalten über rund 20 Minuten.`, `${covered.length - fetched} of ${covered.length} countries are not fetched yet; after first switching on, the map fills over about 20 minutes.`));
+  const marks = number(rows);
+  return {
+    intent: 'power', title, lines, rows, sources, marks,
+    focus: focusOn(marks, 3_000_000) ?? { bounds: [-12, 34, 42, 71] },
+    layers: [{ id: trade ? TRADE_LAYER : POWER_LAYER }],
+    acts: cs.length === 1 && covered.includes(cs[0].props.iso3) ? [{ label: T('Diagramm bei Energy-Charts öffnen', 'Open chart at Energy-Charts'), run: () => { const c = d.countries[cs[0].props.iso3]; if (c && d.link) window.open(d.link.replace('{lang}', de() ? 'de' : 'en').replace('{CC}', c.cc.toUpperCase()), '_blank', 'noopener'); } }] : [],
+    method: T('Energy-Charts (Fraunhofer ISE, CC BY 4.0), öffentliche Netto-Stromerzeugung je Land: je Land das letzte Intervall mit Wert (Zeitstempel = Beginn des Intervalls). Erneuerbaren-Anteile und Außenhandelssaldo (+ Import, − Export) berechnet die Quelle; „größte Erzeuger“ sind die drei größten Erzeugungsreihen dieses Intervalls.',
+      'Energy-Charts (Fraunhofer ISE, CC BY 4.0), public net electricity generation per country: the latest interval with a value per country (timestamp = start of the interval). Renewable shares and the cross-border balance (+ import, − export) are calculated by the source; "largest sources" are the three largest generation series of that interval.'),
+    caveat: T('Keine Echtzeit: Die Werte kommen meist rund zwei Stunden verzögert und zeigen die öffentliche Nettoerzeugung ohne industrielle Eigenerzeugung. Jahreswerte liefert ORION mit Jahreszahl, z. B. „Anteil erneuerbarer Strom Deutschland 2023“.',
+      'Not real time: values usually arrive about two hours late and show public net generation without industrial self-supply. For yearly values ask with a year, e.g. "renewable electricity share Germany 2023".'),
+  };
+}
+
 // ---- layers, places, time ----------------------------------------------------------------------------------------
 const LAYER_WORDS = /^(ebene|ebenen|layer|layers|einblenden|ausblenden|einschalten|ausschalten|zeige|zeig|show|hide|toggle|schalte|schalt|aus|ein|an|on|off|bitte|die|der|das|mir|alle|enable|disable|aktiviere|deaktiviere)$/;
 async function layer(p: Parsed): Promise<Answer> {
@@ -861,7 +953,7 @@ export const EXAMPLES: [string, string][] = [
   ['Unwetterwarnungen', 'severe weather warnings Germany'], ['Luftqualität Berlin', 'air quality Berlin'], ['Kp-Index und Polarlicht', 'Kp index and aurora'],
   ['Verkehr im Suezkanal', 'traffic in the Suez Canal'], ['Wo ist die ISS?', 'where is the ISS?'], ['Brände in Australien', 'fires in Australia'],
   ['Nachrichten zu Japan', 'news about Japan'], ['BIP pro Kopf Deutschland', 'GDP per capita Germany'], ['Vergleiche Deutschland, Frankreich und Italien', 'compare Germany, France and Italy'],
-  ['Raketenstarts', 'rocket launches'], ['Vulkane', 'volcanoes'], ['Wie spät ist es in Tokio?', 'what time is it in Tokyo?'], ['Zeige Ebene Satelliten', 'show layer satellites'], ['Recherche Hapag-Lloyd', 'research Hapag-Lloyd'],
+  ['Strommix Frankreich jetzt', 'electricity mix France now'], ['Raketenstarts', 'rocket launches'], ['Vulkane', 'volcanoes'], ['Wie spät ist es in Tokio?', 'what time is it in Tokyo?'], ['Zeige Ebene Satelliten', 'show layer satellites'], ['Recherche Hapag-Lloyd', 'research Hapag-Lloyd'],
 ];
 async function help(): Promise<Answer> {
   return {
@@ -892,6 +984,11 @@ export const INTENTS: Intent[] = [
   { id: 'iss', desc: 'current position of the ISS or Tiangong', kw: [[/\b(iss|raumstation|space station|tiangong)\b/, 7]], run: iss },
   { id: 'news', desc: 'headlines from the subscribed news sources, by country or keyword', kw: [[/\b(nachricht\w*|meldung\w*|news|schlagzeile\w*|headlines?|berichte|neuigkeit\w*)\b/, 5]], run: news },
   { id: 'indicator', desc: 'country indicator value (GDP, inflation, population, life expectancy …)', kw: [[IND_RX, 4], [/\b(kennzahl\w*|indikator\w*|indicators?|statistik\w*|quote|rate|anteil|rangliste|ranking)\b/, 1]], bonus: (p) => (p.countries.length ? 1 : 0), run: indicator },
+  { id: 'power', desc: 'current electricity mix, load and cross-border trade per European country (Energy-Charts, ~2 h delayed)',
+    kw: [[/\b(strommix|netzlast|residuallast|stromhandel\w*|stromimport\w*|stromexport\w*|stromsaldo|power mix|electricity mix|generation mix|grid load|residual load|electricity trade)\b/, 7],
+      [/\b(stromerzeugung|stromproduktion|electricity generation|power generation)\b/, 4], [/\b(strom|stroms|electricity)\b/, 3],
+      [/\b(okostrom|windstrom|solarstrom|atomstrom|kohlestrom)\b/, 3], [/\b(strom|electricity)\b.*\b(import|export)\w*|\b(import|export)\w*\b.*\b(strom|electricity)\b/, 3], [/\b(erneuerbar\w*|renewables?|kernkraft\w*|importiert|exportiert|nettoimport\w*|nettoexport\w*)\b/, 2]],
+    bonus: (p) => (p.year ? -5 : 0) + (/\b(jetzt|gerade|aktuell\w*|derzeit|momentan|heute|now|current\w*|currently|today|live)\b/.test(p.n) ? 3 : 0), run: power },
   { id: 'compare', desc: 'compare several countries', kw: [[/\b(vergleich\w*|compare|comparison|versus|vs)\b/, 5]], bonus: (p) => (p.countries.length >= 2 ? 2 : -3), run: compare },
   { id: 'layer', desc: 'switch a map layer on or off', kw: [[/\b(ebene|ebenen|layers?)\b/, 5], [/\b(einblenden|ausblenden|einschalten|ausschalten|toggle)\b/, 3]], run: layer },
   { id: 'time', desc: 'local time, sunrise and sunset at a place', kw: [[/\b(uhrzeit|wie spat|wie spaet|ortszeit|local time|what time|sonnenaufgang|sonnenuntergang|sunrise|sunset)\b/, 6]], run: time },

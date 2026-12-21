@@ -161,7 +161,8 @@ Messung noch Modell sind. Welchen Zeitpunkt eine Ebene gerade zeigt, melden die 
 - `raster` mit `timeMode` oder `frames`: der tatsächlich gezeigte Bildstand und der verfügbare Zeitraum
   (aus `timeInfo` bzw. der Bildfolge). Weicht der Bildstand vom gewählten Zeitpunkt ab, sagt das Fenster es.
 - `choropleth`: das gezeigte Jahr sowie die Jahre mit Ist-Werten, Schätzungen und Prognosen (`fc` des Datensatzes;
-  Jahre nach dem laufenden Jahr gelten immer als Prognose).
+  Jahre nach dem laufenden Jahr gelten immer als Prognose). Mit `style.mode: 'series'`: je Land das letzte Intervall
+  bis zum gewählten Zeitpunkt (Einheit Minute, „gemessen“) und der Zeitraum der geladenen Reihen.
 - `astro` und `satellites`: „berechnet“ für den gewählten Zeitpunkt.
 - Alle anderen Ebenen (ohne `timeField` bzw. `timeMode`, außerdem `tracks`, `grid` und `heat`) folgen der Zeitleiste
   nicht. Das Fenster nennt ihren Datenstand und warnt, sobald die Zeitleiste nicht auf „jetzt“ steht.
@@ -193,6 +194,17 @@ Stil je `kind`:
   (Float32 little-endian, zeilenweise, NaN = fehlend; mehrere Komponenten hintereinander) und beschreibt das Gitter
   in `extra: { nx, ny, lon0, lat0, dx, dy, unit, components: ['value'] | ['u','v'], validTime, refTime }`.
 - **custom**: `custom: '<renderer>'` – nur nach Absprache. Vorhanden: `choropleth`, `satellites`, `astro`, `buildings`.
+  - `choropleth` mit `style.mode: 'series'` (jüngere Zeitreihen je Land, z. B. `server/sources/energycharts.mjs`):
+    Datensatz liefert `{ kind: 'country-series', total, maxAgeMs, series: { <id>: { name, unit } },
+    countries: { <ISO3>: { cc, t: [ms…], s: { <id>: [Wert|null…] }, step (min), fetched, err } }, covered?, provider, link? }`
+    (`link` mit `{lang}` und `{CC}` für die Seite des Anbieters zu einem Land; `covered` = ISO3 aller Länder der Quelle,
+    abgerufen oder nicht – ORION unterscheidet damit „noch nicht abgerufen“ von „nicht abgedeckt“). Stil: `{ mode: 'series', field: '<id>',
+    colormap, min?, max? (feste Skala) | symmetric?: true (um null), scale?: 'ssqrt' (vorzeichenbehaftete Wurzel),
+    unit, fmt }`. Jedes Land zeigt sein letztes Intervall mit Wert bis zum gewählten Zeitpunkt; ist es älter als
+    `maxAgeMs`, bleibt das Land ungefärbt. `fields` mit den Reihen-ids als `key`; nicht deklarierte Reihen erscheinen
+    im Inspektor gesammelt unter `other_series`. Der CSV-Export schreibt alle geladenen Intervalle.
+  - Loader, die auf ihrem vorigen Ergebnis aufbauen (`previous`, z. B. ein Abruf Land für Land bei engem Abruflimit),
+    bekommen es seit 21.12.2026 auch nach einem Neustart (aus SQLite gelesen und geparst).
   - `buildings` (3D-Gebäude): Datensatz liefert `{ features: [{ id, title, polygons: [[außenring, loch…], …]
     (flache Ringe [lon,lat,…]), height (m, Darstellungshöhe), h?, hSource: 'tag'|'levels'|'default', levels?, cls }] }`.
     Stil wie `polygons`: `{ height: Zahl-Ausdruck (m), fill: Farbe/Ausdruck (z. B. nach cls), fillOpacity? }`. Die Grundfläche

@@ -28,10 +28,10 @@ Zwei Vorgaben des Eigentümers bestimmen den Umfang:
 | 1 | Recherche, Werkzeuge, Projektgerüst | fertig |
 | 2 | Globus, Oberfläche, erste echte Ebenen | fertig |
 | 3 | Datenarchitektur, Cache, Status, automatische Aktualisierung | fertig; Server-Unit-Tests für die Event Engine, weitere offen |
-| 4 | 25 → 100+ Ebenen | 284 Ebenen-Spezifikationen; letzter Volltest 152 von 160 getesteten Ebenen OK (Fehler: aus der Cloud gesperrte/gedrosselte Quellen) |
-| 5 | Dossiers, Time Machine, Vergleiche | Länderdossier, Ortsdossier, Ländervergleich fertig; Zeitleiste vorhanden, Vorher/Nachher-Vergleich offen |
-| 6 | Event Engine, ORION, Cinematic Live Mode | fertig (6 Detektoren, ORION mit 23 Fragearten, Live Mode); weitere Detektoren offen |
-| 7 | OSINT-Erweiterung (Vorgabe B) | Entitäten, Konnektoren, Graph, Projekte, Bericht, Änderungserkennung, 3D-Gebäude Hamburg/SH fertig; Document Intelligence offen |
+| 4 | 25 → 100+ Ebenen | 292 Ebenen-Spezifikationen aus 49 Quellen; letzter Volltest (21.12.2026) 162 von 168 getesteten Ebenen OK (Fehler: aus der Cloud gesperrte/gedrosselte Quellen, einzelne NASA-Kacheln ohne CORS) |
+| 5 | Dossiers, Time Machine, Vergleiche | fertig: Länderdossier, Ortsdossier, Ländervergleich, Länderbericht (PDF), Zeitleiste mit Zeitbezug je Ebene, Vorher/Nachher-Vergleich für 44 datierte Bildebenen |
+| 6 | Event Engine, ORION, Cinematic Live Mode | fertig (7 Detektoren, ORION mit 24 Fragearten inkl. Strom, Live Mode); weitere Detektoren offen |
+| 7 | OSINT-Erweiterung (Vorgabe B) | fertig: Entitäten, Konnektoren, Graph, Projekte, Bericht, Änderungserkennung, 3D-Gebäude Hamburg/SH, Dokumentenanalyse (PDF-Text, Texterkennung, Fundstellen je Angabe) |
 | 8 | QA, Performance, Startdateien, Dokumentation | Startdateien und Dokumente vorhanden; QA fortlaufend |
 
 Details zum tatsächlichen Stand: `PROJECT_STATE.md`. Reihenfolge der nächsten Arbeit: `NEXT_STEPS.md`.

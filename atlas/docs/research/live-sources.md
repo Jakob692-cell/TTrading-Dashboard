@@ -94,6 +94,14 @@
 - Licence: CC BY 4.0 (attribute Energy-Charts.info). Prices are CC BY 4.0 (Bundesnetzagentur | SMARD.de) only for AT, BE, CH, CZ, DE-LU, DE-AT-LU, DK1, DK2, FR, HU, IT-North, NL, NO2, PL, SE4, SI; other zones "private and internal use only".
 - CORS allows only its own origin — fetch server-side.
 - Evidence: `https://api.energy-charts.info/openapi.json` — high.
+- **Integrated 21.12.2026** (`server/sources/energycharts.mjs`): `/v2/public_power?country=<cc>&start=<ISO>&end=<ISO>`
+  → envelope `{…, timezone, interval_minutes, unit, generated_at, available_until, series:[{id,name,unit?}],
+  data:[{timestamp (local, interval start), values:{id: number|null}}], license}`; data end at `available_until`
+  (21.12.2026 18:30 CET: until 16:30 CET, i.e. ~2 h delay). `cross_border_electricity_trading` positive = net import
+  (DE +11 419 MW, FR −12 611 MW at the same time; DE generation + import ≈ load). Series ids seen: the German set plus
+  `nuclear`, `battery`, `battery_consumption`, `other_renewables`. "uk": only six series in 30-minute steps with
+  generation far below the British system (gas ≤ 287 MW, onshore wind ≤ 702 MW in 24 h) → not shown. `/v2/signal`
+  covers the whole day including future intervals without marking them as forecast → not used as a measurement.
 
 **15. Submarine cables — endpoints keyless, data NOT openly licensed**
 - TeleGeography: `https://www.submarinecablemap.com/api/v3/cable/cable-geo.json` (735 MultiLineStrings: `id, name, color`), `/api/v3/landing-point/landing-point-geo.json` (1,930 points), `/api/v3/cable/{id}.json` (details). Terms: CC BY-SA 4.0 covers only references to and screenshots of the map; the data itself is offered separately under licence ("you may license our map data"). The GitHub mirror is gone (404).

@@ -1,6 +1,6 @@
 # PROJECT_STATE — Wo ATLAS steht
 
-Stand: **21.12.2026, ca. 17:25 Uhr UTC** · Zweig `claude/admiring-shannon-mvylsd` · letzter Stand siehe `git log -1`.
+Stand: **21.12.2026, ca. 19:00 Uhr UTC** · Zweig `claude/admiring-shannon-mvylsd` · letzter Stand siehe `git log -1`.
 Dieses Dokument ist der Einstieg für jede neue Sitzung. Danach `NEXT_STEPS.md`, dann `ARCHITECTURE.md`.
 
 ## Starten
@@ -10,7 +10,7 @@ Dieses Dokument ist der Einstieg für jede neue Sitzung. Danach `NEXT_STEPS.md`,
 | Entwicklung | `NODE_USE_ENV_PROXY=1 node server/index.mjs --port 8484` (Variable nur in der Cloud-Umgebung nötig), dann http://localhost:8484/ |
 | Client mit Neuladen | `npm run dev` (Vite, Port 5173, leitet `/api` an 8484 weiter) |
 | Bauen | `npm run typecheck` · `npm run build` (schreibt `dist/`, wird eingecheckt) |
-| Tests | `npm test` (Server-Unit-Tests) · `node tests/e2e/smoke.mjs` (alle Ebenen im Browser) · `node tests/e2e/intel.mjs` (Recherche-Modul) · `node tests/e2e/orion.mjs` (ORION) · `node tests/e2e/live.mjs` (Live Mode) · `node tests/e2e/tools.mjs` (Messen, Tour/Orbit, Zeitvergleich, Einstellungen) · `briefing.mjs`, `capture.mjs`, `userfiles.mjs`, `workspaces.mjs`, `watchlist.mjs`, `report.mjs`, `timeref.mjs`, `cams.mjs`, `docs.mjs` (Tagesbriefing, Bild/Video, eigene Dateien, Arbeitsbereiche/Export, Beobachtungsliste, Länderbericht/Zwischenspeicher, Zeitbezug, Live-Kameras, Dokumentenanalyse) |
+| Tests | `npm test` (Server-Unit-Tests) · `node tests/e2e/smoke.mjs` (alle Ebenen im Browser) · `node tests/e2e/intel.mjs` (Recherche-Modul) · `node tests/e2e/orion.mjs` (ORION) · `node tests/e2e/live.mjs` (Live Mode) · `node tests/e2e/tools.mjs` (Messen, Tour/Orbit, Zeitvergleich, Einstellungen) · `briefing.mjs`, `capture.mjs`, `userfiles.mjs`, `workspaces.mjs`, `watchlist.mjs`, `report.mjs`, `timeref.mjs`, `cams.mjs`, `docs.mjs`, `power.mjs` (Tagesbriefing, Bild/Video, eigene Dateien, Arbeitsbereiche/Export, Beobachtungsliste, Länderbericht/Zwischenspeicher, Zeitbezug, Live-Kameras, Dokumentenanalyse, Strom in Europa) · Rauchtest fortsetzen: `--after <ebene>` |
 | Einzelprüfungen | `node scripts/try.mjs <datensatz> [k=v]` · `--layers` · `node scripts/try-osint.mjs <konnektor> search "<q>"` · `node scripts/try-events.mjs [detektor]` |
 
 Daten und Einstellungen liegen in `var/` (nicht eingecheckt): SQLite-Datenbank mit Cache, Quellenzustand, Recherche-Daten,
@@ -21,11 +21,11 @@ Ereignissen und Einstellungen. Optionale Zugangsdaten/Kontakte: Fenster „Einst
   Atmosphäre, Sterne, Mond, Höhenmodell (Terrarium-Kacheln, AWS Open Data, direkt im Browser geladen), Grenzen, Ortsnamen ohne
   Überlappung, Gradnetz; 3D-Globus, 2D-Karte, 2,5D; automatische Qualitätsstufen; Kamerapositionen speichern; Vollbild;
   Bildschirmfoto.
-- **Ebenen:** 289 Ebenen-Spezifikationen in 17 Kategorien (inkl. „Auffälligkeiten" und „Live-Kameras"), 48 Quellmodule, 117 Datensätze.
+- **Ebenen:** 292 Ebenen-Spezifikationen in 17 Kategorien (inkl. „Auffälligkeiten" und „Live-Kameras"), 49 Quellmodule, 118 Datensätze.
   Jede Ebene mit Status (LIVE … NICHT VERFÜGBAR), Datenstand, Quelle, Lizenz; Ausfälle werden angezeigt,
-  Cache-Kopien gekennzeichnet. Letzter Volltest (21.12.2026, 17:22 UTC): 159 von 165 getesteten Ebenen OK; 4 Fehler sind
+  Cache-Kopien gekennzeichnet. Letzter Volltest (21.12.2026, 18:53 UTC): 162 von 168 getesteten Ebenen OK; 4 Fehler sind
   Quellen, die aus der Cloud-Umgebung gesperrt oder gedrosselt sind (siehe `BUGS.md`), 2 waren einzelne NASA-GIBS-Kacheln
-  ohne CORS-Kopfzeile, die bei der Nachprüfung wieder normal kamen.
+  ohne CORS-Kopfzeile (wie im Lauf davor; bei der Nachprüfung damals wieder normal).
 - **Bildebenen:** 56 NASA-GIBS-Produkte (inkl. geostationärer 10-Minuten-Bilder mit Rückfall auf vollständige
   Zeitschritte), 34 weitere Basis-/Fachkarten (u. a. Hamburg/Schleswig-Holstein-Luftbilder, Bodenrichtwerte, Denkmäler).
 - **Live-Kameras (neu):** vier Ebenen mit über 5 000 Kameras von Behörden – Singapur (LTA über data.gov.sg, derzeit
@@ -33,6 +33,11 @@ Ereignissen und Einstellungen. Optionale Zugangsdaten/Kontakte: Fenster „Einst
   viele mit Live-Video). Inspektor mit neuestem Bild, Aufnahmezeit, Alter und Herkunft der Zeitangabe; Live-Video
   direkt vom Server der Behörde (hls.js); Kamerawand (Taste K) mit bis zu 12 Kameras. Bilder nur beim Öffnen,
   höchstens 30 s im Arbeitsspeicher, nie gespeichert; keine Bildauswertung, kein Bildarchiv.
+- **Strom in Europa (neu):** drei Länderflächen-Ebenen aus Energy-Charts (Fraunhofer ISE, CC BY 4.0) – Anteil
+  Erneuerbarer an der Erzeugung, an der Last, Import/Export-Saldo – für 36 Länder, gemessene Werte meist rund zwei
+  Stunden verzögert (VERZÖGERT). Je Land das letzte Intervall mit eigenem Zeitstempel; Inspektor mit allen
+  Energieträgern in MW; Zeitleiste über die letzten 24 Stunden; CSV-Export. Schonender Abruf (ein Land je 31 s,
+  jedes Land höchstens stündlich): nach dem ersten Einschalten füllt sich die Karte über rund 20 Minuten.
 - **Event Engine (neu):** sieben Detektoren vergleichen Live-Daten mit dokumentierter Vergleichsbasis – weltweite Rate
   starker Erdbeben (seit 2000), regionale Erdbebenhäufungen (5 Jahre, 5°-Felder), Schiffsverkehr an 28 Meerengen
   (12 Monate + Vorjahr), geomagnetische Stürme (Kp seit 1932, GFZ), Pegel gegen amtliche Kennwerte, Luftqualität gegen
@@ -69,7 +74,7 @@ Ereignissen und Einstellungen. Optionale Zugangsdaten/Kontakte: Fenster „Einst
   Gebäudeinspektor mit Bodenrichtwert, Denkmal, Bebauungsplan; private Wohngebäude nur mit Sachangaben.
 - **Cinematic Live Mode (neu):** Kinomodus für einen zweiten Bildschirm (Symbol in der Kopfleiste oder `?live=1`).
 - **ORION (neu):** Fragen auf Deutsch/Englisch über die integrierten Daten (Taste O, Leiste, Befehlspalette),
-  regelbasiert ohne bezahlte API, 23 Fragearten; jede Antwort mit Quelle, Status, Stand, Methode und Grenzen,
+  regelbasiert ohne bezahlte API, 24 Fragearten (neu: Strom, z. B. „Strommix Frankreich jetzt“); jede Antwort mit Quelle, Status, Stand, Methode und Grenzen,
   nummerierte Markierungen auf dem Globus, Kameraflug, passende Ebene. Optional ordnet ein lokales Ollama-Modell
   unklare Fragen zu (Einrichtung: `OWNER_ACTIONS.md`); es beantwortet nichts selbst.
 - **Werkzeuge (neu):** Messen von Strecke und Fläche (Taste M), Zeitvergleich vorher/nachher für 44 datierte

@@ -1,7 +1,7 @@
 # NEXT_STEPS — Priorisierte nächste Arbeit
 
 Reihenfolge = Priorität. Vor Beginn `PROJECT_STATE.md` lesen, Server starten, `npm test` und Rauchtest laufen lassen.
-Stand 21.12.2026, 16:30 Uhr UTC.
+Stand 21.12.2026, 18:30 Uhr UTC.
 
 ## 0 · Hilfsagenten
 Nichts offen: Länderdossier, Ländervergleich, Ortsdossier, Recherche-Konnektoren und 3D-Gebäude sind am 21.12.2026
@@ -62,11 +62,21 @@ eingecheckt.
 - Geokodierung von Geschäftsadressen (Nominatim nur auf Klick) für Stecknadeln.
 
 ## 4 · Weitere Quellen
-Wirtschaft (EZB-Leitzinsen, Eurostat, OECD, BIS, UNHCR, WITS), Energie/Digital/Konflikt (Energy-Charts, Kraftwerke, PeeringDB,
-IODA, UCDP), Wetter (MeteoAlarm, Tsunami-Warnungen), Wind-Animation (GFS). Zugangsart je Quelle: `DATA_SOURCES.md`.
+- ~~Energy-Charts: Strommix, Anteil Erneuerbarer und Handelssaldo je Land~~ – erledigt am 21.12.2026
+  (`server/sources/energycharts.mjs`, drei Länderflächen-Ebenen „Strom: …“, ORION-Frageart „Strom“). Prüfen: Dänemark,
+  Ukraine und Montenegro antworteten am 21.12.2026 mit HTTP 404 – bleibt das so, aus `COUNTRIES` nehmen und
+  dokumentieren (bis dahin im Inspektor als fehlgeschlagen, neuer Versuch alle 6 Stunden). Offen dort: Day-ahead-Börsenpreise
+  (`/v2/price`, je Gebotszone ein Abruf am Tag; offen lizenziert nur für AT, BE, CH, CZ, DE-LU, DK1, DK2, FR, HU,
+  IT-North, NL, NO2, PL, SE4, SI – andere Zonen nicht verwenden; Länder mit mehreren Zonen nicht als eine Fläche
+  färben); installierte Leistung je Energieträger (`/v2/installed_power`) im Inspektor; Großbritannien aus einer
+  vollständigen Quelle (Elexon, Bedingungen prüfen); Event-Engine-Detektor (z. B. Anteil Erneuerbarer gegen den
+  eigenen 365-Tage-Verlauf aus `/v2/ren_share_daily_avg`).
+- Wirtschaft (EZB-Leitzinsen, Eurostat, OECD, BIS, UNHCR, WITS), Energie/Digital/Konflikt (Kraftwerke, PeeringDB, IODA,
+  UCDP), Wetter (MeteoAlarm, Tsunami-Warnungen), Wind-Animation (GFS). Zugangsart je Quelle: `DATA_SOURCES.md`.
 
 ## 5 · Qualität und Betrieb
-- Unit-Tests für Hub-Cache, Statuslogik, Ebenen-Validierung, Parser.
+- Unit-Tests für Hub-Cache (erster Test: voriges Ergebnis nach Neustart, `tests/server/hub.test.mjs`), Statuslogik,
+  Ebenen-Validierung, Parser.
 - Bündel aufteilen (4,4 MB), Antwortkompression.
 - Messung auf echter Hardware, Windows-/macOS-Startdatei ausführen (siehe `TEST_RESULTS.md`, „nicht getestet").
 - Observatory-Thema: Hierarchie der Beschriftungen nachschärfen (`docs/DESIGN_REVIEW.md`).

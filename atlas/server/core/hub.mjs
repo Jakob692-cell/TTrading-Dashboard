@@ -122,6 +122,8 @@ export class DataHub {
     const t0 = Date.now();
     p = (async () => {
       try {
+        // an entry read back from SQLite carries only its bytes: adapters that build on their previous result get it parsed
+        if (prev && !prev.binary && prev.value === undefined) { try { prev.value = JSON.parse(prev.buf.toString('utf8')); } catch { prev.value = null; } }
         const result = await ds.load(this.ctx, params, prev?.value ?? null);
         if (!result || result.data === undefined) throw new Error('adapter returned no data');
         const e = this.#store(ds, key, result);

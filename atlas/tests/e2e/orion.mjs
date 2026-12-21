@@ -87,6 +87,8 @@ const CASES = [
   ['GDACS Wirbelstürme', 'alerts', {}],
   ['BIP pro Kopf Deutschland', 'indicator', { rows: 1, shot: 'kennzahl' }],
   ['Inflation Türkei', 'indicator', { rows: 1 }],
+  ['Strommix Frankreich jetzt', 'power', { layer: 'strom-ee-anteil-erzeugung' }],
+  ['Anteil erneuerbarer Strom Deutschland', 'indicator', { rows: 1 }],
   ['höchste Lebenserwartung', 'indicator', { rows: 10 }],
   ['Wie viele Einwohner hat Hamburg?', 'flyto', {}],
   ['Vergleiche Deutschland, Frankreich und Italien', 'compare', { nosrc: true, win: 'compare' }],

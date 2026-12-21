@@ -1,6 +1,44 @@
 # CHANGELOG
 
 ## 2026-12-21 (Sitzung 4)
+- **Strom in Europa (Energy-Charts, Fraunhofer ISE, CC BY 4.0)** – drei neue Länderflächen-Ebenen in „Energie“:
+  „Strom: Anteil Erneuerbarer an der Erzeugung“, „… an der Last“ und „Strom: Import und Export (Handelssaldo)“
+  (`server/sources/energycharts.mjs`). Gemessene öffentliche Netto-Stromerzeugung je Energieträger in 36 Ländern, die
+  letzten 24 Stunden in der Auflösung der Quelle (15 oder 60 Minuten, meist rund zwei Stunden verzögert, Status
+  VERZÖGERT). Jedes Land zeigt sein letztes Intervall mit Wert und behält seinen eigenen Zeitstempel; ohne Wert der
+  letzten 12 Stunden bleibt es ungefärbt; Datenstand der Ebene ist der älteste aktuelle Länderwert.
+- Inspektor je Land: beide Anteile, Last, Residuallast, Handelssaldo (+ Import, − Export, wie geliefert) und jeder
+  Energieträger in MW, mit Intervall, Abrufzeit und Verweis auf die Länderseite von Energy-Charts. Die Zeitleiste
+  wählt jedes Intervall der letzten 24 Stunden; davor zeigt die Ebene nichts, statt Werte zurückzutragen. CSV-Export
+  aller geladenen Intervalle mit Einheiten und Herkunft.
+- Schonender Abruf: Die API erlaubt 2 Abrufe pro Minute je Endpunkt. ATLAS startet höchstens einen je 31 s, fragt ein
+  Land je Abruf und jedes Land höchstens stündlich, befolgt HTTP 429 mit Retry-After. Der erste Abruf antwortet sofort
+  (Deutschland); solange eine Strom-Ebene gezeigt wird, füllt der Datenhub die Karte im Hintergrund (eine vollständige
+  Runde dauert rund 20 Minuten, gemessen 19 min), das Ergebnis bleibt im Cache. Das Vereinigte Königreich fehlt bewusst: Die Quelle
+  lieferte dafür nur sechs Reihen, deren Erzeugungswerte einen kleinen Teil des britischen Systems abbilden (Erdgas
+  höchstens 287 MW, Wind an Land höchstens 702 MW in 24 Stunden).
+- Plausibilitätsregel: Eine Last von genau 0 MW (so füllte die Quelle das noch offene letzte Intervall Sloweniens,
+  Residuallast dort −17 MW) gilt samt Residuallast und Anteil an der Last als fehlender Wert; 0 MW einer Erzeugungsart
+  (z. B. Solar nachts) bleibt ein echter Wert.
+- **ORION kennt Stromfragen** (Frageart `power`): „Strommix Frankreich jetzt“ nennt je Land das letzte Intervall mit
+  Anteil Erneuerbarer (Erzeugung und Last), Last, den drei größten Erzeugern und dem Handelssaldo, mit Zeitstempel,
+  Alter und Quelle je Land; „Wer exportiert gerade am meisten Strom?“ ordnet nach dem Saldo und schaltet die
+  Handelskarte ein; ohne Land eine Rangliste nach Erneuerbaren-Anteil. Nicht abgedeckte und noch nicht abgerufene
+  Länder werden als solche genannt. Fragen ohne Zeitbezug wie „Anteil erneuerbarer Strom Deutschland“ bleiben bei den
+  Jahreswerten (OWID), mit „jetzt“, „aktuell“ oder „gerade“ antwortet Energy-Charts. Ein Klick auf eine Zeile öffnet den
+  Inspektor mit genau dem genannten Intervall.
+- Länderflächen: neue Betriebsart `style.mode: 'series'` für jüngere Zeitreihen je Land (feste, um null symmetrische
+  oder Perzentil-Farbskala; vorzeichenbehaftete Wurzel für Salden); Beschreibung in `docs/dev/ADAPTER_GUIDE.md`.
+- Globus: Ein Klick (und das Überfahren) auf eine Beschriftung der Grundkarte sucht darunter weiter nach einem
+  ATLAS-Objekt; vorher öffnete ein Klick auf den Ländernamen einer Länderflächen-Karte das Länderdossier statt des
+  Werts (F-20, betraf auch die Jahreskennzahl-Karten).
+- Rauchtest: `--from <id>` / `--after <id>` setzen einen abgebrochenen Lauf fort; Länderflächen-Karten werden erst
+  gelesen, wenn sie gemeldet haben, wie viele Länder sie eingefärbt haben.
+- Datenhub: Ein Loader bekommt sein voriges Ergebnis jetzt auch nach einem Neustart (F-19; vorher kam `null` an,
+  betraf auch CelesTrak und OpenSky).
+- Tests: `tests/server/energycharts.test.mjs` (8), `tests/server/hub.test.mjs` (1), `tests/e2e/power.mjs` (Browser, mit
+  ORION-Fragen); `tests/e2e/smoke.mjs` prüft die Zeitreihen-Länderkarten jetzt immer (die Jahreskennzahl-Karten
+  weiter als Stichprobe); zwei Stromfragen im ORION-Test.
 - **Dokumentenanalyse (Document Intelligence, Vorgabe B §7/§8)** – neuer Reiter „Dokumente“ im Recherche-Fenster
   (auch Befehlspalette „Dokumente analysieren“; `server/api/docs.mjs`, `server/osint/docintel.mjs`,
   `web/src/intel/Docs.tsx`, `web/src/intel/docproc.ts`). Veröffentlichte Dokumente als Datei (Knopf oder Ziehen in den

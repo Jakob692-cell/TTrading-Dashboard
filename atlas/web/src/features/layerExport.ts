@@ -9,6 +9,7 @@ import { buildFilter } from '../layers/base';
 import { toTable } from '../layers/expr';
 import { manager } from '../layers/manager';
 import { normalizeGrid } from '../layers/renderers/grid';
+import type { CountrySeriesData } from '../layers/renderers/choropleth';
 import { USER_DATA } from '../layers/userdata';
 import { countryByIso } from '../globe/reference';
 import { fileStamp, isoStamp, toCsv } from './indicators';
@@ -86,6 +87,34 @@ function prepare(spec: LayerSpec): Prepared | null {
   const prov = provenance(spec, meta);
   const units: Record<string, string> = {}, labels: Record<string, string> = {};
   for (const f of spec.fields ?? []) { if (f.unit) units[f.key] = f.unit; labels[f.key] = trL(f); }
+
+  if (s === 'indicator' && (data as any)?.kind === 'country-series') {
+    // recent time series per country (e.g. the electricity mix): one row per country and interval, every series as
+    // delivered; the whole loaded window (each country's own timestamps), not only the instant on the globe
+    const d = data as CountrySeriesData;
+    const present = new Set<string>();
+    for (const c of Object.values(d.countries ?? {})) for (const k of Object.keys(c.s ?? {})) present.add(k);
+    const keys = [...(spec.fields ?? []).map((f) => f.key).filter((k) => present.has(k)), ...[...present].filter((k) => !(spec.fields ?? []).some((f) => f.key === k)).sort()];
+    const rows: Feature[] = [];
+    for (const [iso, c] of Object.entries(d.countries ?? {})) {
+      const cn = countryByIso(iso);
+      const name = cn ? (useStore.getState().lang === 'de' ? cn.props.nameDe || cn.props.name : cn.props.name) : '';
+      (c.t ?? []).forEach((t, i) => {
+        const r: Feature = { iso3: iso, name, start: isoStamp(t), minutes: c.step ?? '' };
+        let any = false;
+        for (const k of keys) { const v = c.s?.[k]?.[i]; if (typeof v === 'number' && Number.isFinite(v)) { r[k] = v; any = true; } }
+        if (any) rows.push(r);
+      });
+    }
+    for (const k of keys) {
+      const u = d.series?.[k]?.unit; if (u) units[k] = u;
+      if (!labels[k]) labels[k] = d.series?.[k]?.name ?? k;
+    }
+    if (d.provider?.name) { prov.source = d.provider.name; prov.url = d.provider.url || prov.url; prov.license = d.provider.license || prov.license; }
+    Object.assign(labels, { iso3: 'ISO 3166-1 alpha-3', name: tr('Land', 'Country'), start: tr('Beginn des Intervalls (UTC)', 'Interval start (UTC)'), minutes: tr('Länge des Intervalls', 'Interval length') });
+    units.minutes = 'min';
+    return { spec, prov, rows, total: rows.length, cols: ['iso3', 'name', 'start', 'minutes', ...keys], units, labels, limits: [tr('alle geladenen Intervalle (letzte 24 Stunden je Land), unabhängig von der Zeitleiste', 'all loaded intervals (last 24 hours per country), independent of the time slider')], geo: false };
+  }
 
   if (s === 'indicator') {
     const d = data as { years?: number[]; series?: Record<string, (number | null)[]>; fc?: number | null; est?: boolean; provider?: { name?: string; license?: string; url?: string } };
