@@ -21,7 +21,7 @@ export interface GraphData { nodes: Brief[]; edges: { id: string; type: string; 
 export type Tab = 'search' | 'dossier' | 'graph' | 'project' | 'changes' | 'sources';
 interface IntelState {
   tab: Tab; q: string; types: string; busy: string | null; error: string | null;
-  result: SearchResult | null; connectors: Connector[]; meta: { types: string[]; relationTypes: string[]; verification: string[] } | null;
+  result: SearchResult | null; /** live sources whose answer to the current search is still outstanding */ pending: string[]; connectors: Connector[]; meta: { types: string[]; relationTypes: string[]; verification: string[] } | null;
   entityId: string | null; dossier: Dossier | null; history: string[];
   graphIds: string[]; graphDepth: number; graph: GraphData | null; graphTypes: string[] | null; graphVerif: string[] | null; graphAt: string;
   projectId: string | null; stats: any; showPins: boolean; pinCount: number;
@@ -35,10 +35,11 @@ interface IntelState {
   loadGraph: (ids?: string[]) => Promise<void>;
   back: () => void;
 }
+let searchRun = 0;
 const msg = (e: any) => (e instanceof ApiError ? e.message : tr('Lokaler Server nicht erreichbar', 'Local server unreachable'));
 
 export const useIntel = create<IntelState>()((set, get) => ({
-  tab: 'search', q: '', types: '', busy: null, error: null, result: null, connectors: [], meta: null,
+  tab: 'search', q: '', types: '', busy: null, error: null, result: null, pending: [], connectors: [], meta: null,
   entityId: null, dossier: null, history: [],
   graphIds: [], graphDepth: 1, graph: null, graphTypes: null, graphVerif: null, graphAt: '',
   projectId: null, stats: null, showPins: true, pinCount: 0,
@@ -52,10 +53,30 @@ export const useIntel = create<IntelState>()((set, get) => ({
   search: async (q) => {
     const term = (q ?? get().q).trim();
     if (term.length < 2) return;
-    set({ q: term, busy: 'search', error: null, tab: 'search' });
-    try { set({ result: await getJson('/api/osint/search', { q: term, types: get().types || undefined, limit: 10 }) }); }
-    catch (e) { set({ error: msg(e) }); }
-    finally { set({ busy: null }); }
+    const run = ++searchRun, types = get().types || undefined;
+    set({ q: term, busy: 'search', error: null, tab: 'search', result: null, pending: [] });
+    if (!get().connectors.length) await get().init();
+    // local store and register links first, then every live source on its own request, so that a slow, rate-limited
+    // source (abgeordnetenwatch: one request per two seconds) does not hold back the others
+    const live = get().connectors.filter((c) => c.access === 'api' && c.search && c.ready && (!types || c.types.includes(types))).map((c) => c.id);
+    try {
+      const first: SearchResult = await getJson('/api/osint/search', { q: term, types, limit: 10, local: '1' });
+      if (run !== searchRun) return;
+      set({ result: { ...first, remote: [] }, pending: live });
+    } catch (e) { if (run === searchRun) set({ error: msg(e), busy: null }); return; }
+    await Promise.all(live.map(async (id) => {
+      let g: SearchResult['remote'][number];
+      try {
+        const r: SearchResult = await getJson('/api/osint/search', { q: term, types, limit: 10, sources: id });
+        g = r.remote.find((x) => x.source === id) ?? { source: id, hits: [] };
+      } catch (e) { g = { source: id, hits: [], error: msg(e) }; }
+      if (run !== searchRun) return;
+      set((s) => ({
+        result: s.result ? { ...s.result, remote: [...s.result.remote, g].sort((a, b) => live.indexOf(a.source) - live.indexOf(b.source)) } : s.result,
+        pending: s.pending.filter((x) => x !== id),
+      }));
+    }));
+    if (run === searchRun) set({ busy: null });
   },
   open: async (id, opts) => {
     const cur = get().entityId;

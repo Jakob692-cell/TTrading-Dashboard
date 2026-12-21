@@ -4,8 +4,8 @@ Reihenfolge = Priorität. Vor Beginn `PROJECT_STATE.md` lesen, Server starten, `
 Stand 20.12.2026, 21 Uhr UTC.
 
 ## 0 · Ergebnisse der laufenden Hilfsagenten übernehmen
-Prüfen, testen, einchecken: 3D-Gebäude-Renderer + Gebäudeinspektor; Recherche-Konnektoren abgeordnetenwatch,
-Lobbyregister, DIP, TED, Registerverweise. (Länderdossier-Diagramme, Ländervergleich und Ortsdossier sind am
+Prüfen, testen, einchecken: 3D-Gebäude-Renderer + Gebäudeinspektor. (Länderdossier-Diagramme, Ländervergleich,
+Ortsdossier und die Recherche-Konnektoren abgeordnetenwatch, Lobbyregister, DIP, TED, Registerverweise sind am
 21.12.2026 eingecheckt.)
 Danach `node scripts/gen-layer-registry.mjs` (Register-Dokumente) und Rauchtest.
 

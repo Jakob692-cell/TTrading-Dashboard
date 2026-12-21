@@ -14,6 +14,11 @@
   Weltwert bei Summen, Rang, Tabellenansicht, CSV-Export (`web/src/features/`).
 - **Ländervergleich** bis sechs Länder und sechs Kennzahlen, Jahr je Wert oder gemeinsames Jahr, CSV-Export.
 - **Ortsdossier** im Inspektor: Ortszeit, Sonne, Wetter, Luft, Pegel, Flughäfen, Wikipedia, Erdbeben, Befunde im Umkreis.
+- **Recherche:** neue Quellen abgeordnetenwatch (Mandate, Ausschüsse, Fraktionen, veröffentlichte Nebentätigkeiten),
+  Lobbyregister des Bundestags (Organisationen, Vertretungen, Auftraggeber, Ausgaben), Bundestag DIP (Drucksachen,
+  Plenarprotokolle, Urheber), TED (EU-Ausschreibungen und Zuschläge) und Direktverweise auf Handelsregister,
+  Unternehmensregister, Bundesanzeiger, DPMAregister, Transparenzregister, EU-Transparenzregister, Companies House,
+  OpenCorporates, EU-FTS. Die Suche zeigt Treffer jetzt je Quelle, sobald diese antwortet.
 
 ## 2026-12-20 (Sitzung 3)
 - **Event Engine:** sechs Detektoren mit Vergleichsbasis aus echten Daten (Erdbebenrate seit 2000, regionale

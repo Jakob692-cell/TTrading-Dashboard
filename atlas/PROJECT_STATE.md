@@ -34,8 +34,9 @@ Ereignissen und Einstellungen. Optionale Zugangsdaten/Kontakte: Fenster „Einst
   zugrunde liegende Beobachtungen; keine Ursachenbehauptungen; veraltete Daten bestätigen nie einen Befund.
   Anzeige: Ebene „Auffälligkeiten" (pulsierende Rauten), Fenster „Ereignisse" mit Reitern Auffälligkeiten /
   Meldungen / Detektoren, Hinweis bei neuen Befunden.
-- **Recherche-Modul (Vorgabe B):** Entitätsdatenbank mit Fakten samt Quelle und Datum, Konnektoren GLEIF und
-  Wikidata (Wikidata aus der Cloud oft HTTP 429), Dossier je Entität, Beziehungsgraph (Netz/Hierarchie, Tiefe 1–3,
+- **Recherche-Modul (Vorgabe B):** Entitätsdatenbank mit Fakten samt Quelle und Datum, Konnektoren GLEIF,
+  Wikidata (aus der Cloud oft HTTP 429), abgeordnetenwatch, Lobbyregister, Bundestag DIP, TED und Direktverweise auf
+  Register ohne offene Schnittstelle (Handelsregister, Bundesanzeiger, DPMA u. a.), Dossier je Entität, Beziehungsgraph (Netz/Hierarchie, Tiefe 1–3,
   Belegfilter, Stichtag, Pfadsuche, PNG), Projekte mit Notizen/Quellen/Ansichten, Bericht zum Drucken/als PDF,
   Beobachtungsliste mit Änderungserkennung (alter/neuer Wert + Quelle), Kandidaten-Zusammenführung nur manuell,
   Stecknadeln auf dem Globus. Datenschutzregeln aus `docs/dev/OSINT_SPEC.md` §1.
@@ -49,7 +50,6 @@ Ereignissen und Einstellungen. Optionale Zugangsdaten/Kontakte: Fenster „Einst
 ## Gerade in Arbeit (Hilfsagenten, Ergebnisse noch nicht eingecheckt)
 - 3D-Gebäude-Renderer (`custom: 'buildings'`) für OSM-, Hamburg- und Schleswig-Holstein-Gebäude plus Gebäudeinspektor
   (Bodenrichtwert, Denkmal, Bebauungsplan) – bis dahin sind diese drei Ebenen ausgeblendet.
-- Recherche-Konnektoren abgeordnetenwatch, Lobbyregister, Bundestag DIP, TED und Registerverweise.
 
 ## Nicht gebaut (Details und Reihenfolge in `NEXT_STEPS.md`)
 ORION-Assistent, Time-Machine-Vergleich (Schieberegler, zwei Zeitpunkte), Messwerkzeug, Touren,

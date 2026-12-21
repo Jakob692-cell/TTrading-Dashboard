@@ -63,7 +63,8 @@ Stand 20.12.2026, 21 Uhr UTC. Diese Liste beschönigt nichts; was hier „offen"
 | Knowledge Graph | fertig | Cytoscape: Netz/Hierarchie, Tiefe 1–3, Beziehungs- und Belegfilter, Stichtag, Pfadsuche, Knoten erweitern, PNG-Export |
 | Universelle Suche über Entitäten | teilweise | Suche im Recherche-Fenster (lokal + Quellen); Einbindung in die Befehlspalette offen |
 | Building Intelligence (Hamburg, Schleswig-Holstein) | teilweise | Gebäude, Bodenrichtwerte, Denkmäler, Bebauungspläne als Daten/Ebenen; Gebäudeinspektor in Arbeit |
-| Corporate Intelligence | teilweise | GLEIF (LEI, Mutter-/Tochtergesellschaften), Wikidata; Register DE/EU in Arbeit |
+| Corporate Intelligence | teilweise | GLEIF (LEI, Mutter-/Tochtergesellschaften), Wikidata, Lobbyregister (Vertretungen, Auftraggeber, Ausgaben), TED (öffentliche Aufträge und Zuschläge), Direktverweise auf Handelsregister, Unternehmensregister, Bundesanzeiger, DPMA, Transparenzregister, Companies House, OpenCorporates; SEC EDGAR, OpenAlex, Crossref, USAspending offen |
+| Politik und Verwaltung (DE) | fertig (Stufe 1) | abgeordnetenwatch (Mandate, Ausschüsse, Fraktionen, veröffentlichte Nebentätigkeiten), Bundestag DIP (Drucksachen, Plenarprotokolle, Urheber, Ressorts); nur öffentliche Funktion, keine Privatangaben |
 | Document Intelligence | offen | Bibliotheken gewählt (pdf.js, tesseract.js) |
 | Investigation Workspace | fertig (Stufe 1) | Projekte mit Einträgen, Notizen, Quellen, Ansichten, Graphen; Bericht zum Drucken/als PDF |
 | Änderungserkennung | fertig | Beobachtungsliste, tägliche Prüfung, alter/neuer Wert mit Quelle |

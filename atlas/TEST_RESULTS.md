@@ -72,6 +72,17 @@ abgefangen und geprüft), Telefon-Bildschirmgrößen.
 |---|---|---|
 | 20.12.2026 | „Hapag-Lloyd" | 9/9 Schritte OK, 0 Seitenfehler; GLEIF 10 Treffer, Wikidata HTTP 429 (ehrlich angezeigt) |
 | 20.12.2026 | „Hapag-Lloyd Aktiengesellschaft" (3 Läufe) | 9/9 OK; Dossier 10 Fakten (LEI HD52L5PJVBXJUUX8I539), Tochtergesellschaften 6 Beziehungen, Graph 7 Knoten/6 Kanten, Bericht 17 Zeilen mit 17 Quellenverweisen |
+| 21.12.2026 09:51 UTC | „Hapag-Lloyd" (sechs Live-Quellen, schrittweise Suche) | 9/9 OK, 0 Seitenfehler; abgeordnetenwatch 0, DIP 0, GLEIF 10, Lobbyregister 1, TED 0, Wikidata 6 Treffer (nach 429-Wiederholungen, 23 s); Test wählt die Aktiengesellschaft: 10 Angaben, 6 Tochtergesellschaften, Graph 7/6, Bericht 17 Zeilen |
+
+**Neue Konnektoren (Einzelprüfungen mit `scripts/try-osint.mjs`, 20./21.12.2026, echte Antworten, Form geprüft):**
+
+| Konnektor | Geprüft | Ergebnis |
+|---|---|---|
+| abgeordnetenwatch (CC0, 1 Anfrage/s) | Suche „Merz", Politiker 118559 und 79135, Ausschuss 6113 (+ Mitglieder 81), Fraktion 421 (+ 212), Parlament 5 (+ 630), Partei 2, Nebentätigkeits-Organisation 249 | alle mit Angaben und Beziehungen; Suche „Siemens" 3 Treffer in 8,7 s |
+| Lobbyregister (API v2, veröffentlichter Schlüssel) | Suche „Siemens" 10, „Verband der Automobilindustrie" 10; R001243 (63 Angaben, 29 Dokumente), R001413 (61 Angaben, 50 Beziehungen) | Pfad BEAUFTRAGTE (Auftragnehmer) nicht getestet – in den geprüften Einträgen nicht vorhanden |
+| Bundestag DIP (öffentlicher Schlüssel bis Mai 2027) | Suche „Friedrich Merz" 11, „312/24" 1; Person 8167, Drucksachen 223842, 19/6329, BR 312/24, Plenarprotokoll 5835, Urheber/Ressort-Listen | Listen enden nach der ersten Seite (100) |
+| TED (EU-Ausschreibungen, anonym) | Suche „Landeshauptstadt München", „Hamburg"; Bekanntmachungen 882467-2026, 883086-2026; Organisation per USt-IdNr. und Leitweg-ID | nur deutsche Bekanntmachungen geprüft |
+| Registerverweise (nur Links) | „Siemens" → 9 Links; Sonderzeichen korrekt kodiert | keine Anfrage an die Register selbst |
 
 ## Quelladapter (Einzelprüfungen mit `scripts/try.mjs`, 20.12.2026)
 Gebäude/Geodaten (Hilfsagent): `osm.buildings`, `osm.building`, `osm.pois`, `hh.buildings`, `hh.landvalues(.years)`,

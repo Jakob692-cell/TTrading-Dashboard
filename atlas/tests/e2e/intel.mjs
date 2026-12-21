@@ -48,7 +48,8 @@ await step('Fenster öffnen', async () => {
 await step(`Suche „${term}"`, async () => {
   await win.locator('input.inp').first().fill(term);
   await win.locator('input.inp').first().press('Enter');
-  await page.waitForFunction(() => { const s = window.__atlasIntel.getState(); return s.result && s.busy !== 'search'; }, null, { timeout: 40000 });
+  // results arrive per source; the step waits until every source has answered or timed out (Wikidata: up to 45 s)
+  await page.waitForFunction(() => { const s = window.__atlasIntel.getState(); return s.result && s.busy !== 'search'; }, null, { timeout: 75000 });
   const r = await intel((s) => s.result.remote.map((g) => `${g.source}: ${g.error ? 'Fehler ' + g.error : g.hits.length + ' Treffer'}`).join(', '));
   const n = await intel((s) => s.result.remote.reduce((a, g) => a + g.hits.length, 0));
   if (!n) throw new Error('keine Quelle lieferte einen Treffer (' + r + ')');
@@ -56,7 +57,10 @@ await step(`Suche „${term}"`, async () => {
 });
 
 await step('Treffer übernehmen → Dossier', async () => {
-  await win.locator('button:has-text("Übernehmen"), button:has-text("Öffnen")').first().click();
+  // prefer the parent company (stock corporation) so that the subsidiaries step has something to load
+  const rows = win.locator('.evt:has(button:has-text("Übernehmen")), .evt:has(button:has-text("Öffnen"))');
+  const parent = rows.filter({ hasText: /Aktiengesellschaft|\bAG\b/ }).first();
+  await ((await parent.count()) ? parent : rows.first()).locator('button:has-text("Übernehmen"), button:has-text("Öffnen")').click();
   await page.waitForFunction(() => { const s = window.__atlasIntel.getState(); return s.dossier && s.tab === 'dossier' && !s.busy; }, null, { timeout: 60000 });
   const d = await intel((s) => ({ name: s.dossier.entity.name, facts: s.dossier.facts.length, rel: s.dossier.relations.length, x: s.dossier.xrefs.map((x) => x.scheme + ':' + x.value).join(' ') }));
   if (!d.facts) throw new Error('Dossier ohne Angaben');

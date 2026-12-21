@@ -61,7 +61,7 @@ export function IntelWin() {
 // ---- search --------------------------------------------------------------------------------------------------------
 function SearchTab() {
   const t = useT();
-  const q = useIntel((s) => s.q), types = useIntel((s) => s.types), busy = useIntel((s) => s.busy), result = useIntel((s) => s.result), connectors = useIntel((s) => s.connectors), meta = useIntel((s) => s.meta);
+  const q = useIntel((s) => s.q), types = useIntel((s) => s.types), busy = useIntel((s) => s.busy), result = useIntel((s) => s.result), pending = useIntel((s) => s.pending), connectors = useIntel((s) => s.connectors), meta = useIntel((s) => s.meta);
   const I = useIntel.getState();
   const live = connectors.filter((c) => c.access === 'api' && c.search), ready = live.filter((c) => c.ready);
   return (
@@ -97,6 +97,12 @@ function SearchTab() {
               {g.error && <div className="err" style={{ margin: '0 10px 8px' }}>{t('Quelle derzeit nicht abrufbar', 'Source currently unavailable')}: {g.error}</div>}
               {!g.error && g.hits.length === 0 && <div className="dim" style={{ padding: '0 10px 9px', fontSize: 11.5 }}>{t('Kein Treffer bei dieser Quelle.', 'No hit at this source.')}</div>}
               {g.hits.map((h) => <HitRow key={h.ref.scheme + h.ref.value} h={h} />)}
+            </div>
+          ))}
+          {pending.map((id) => (
+            <div className="sec" style={{ padding: 0 }} key={'p-' + id}>
+              <div className="sec-h" style={{ margin: 0, padding: '7px 10px' }}><span className="lbl acc">{srcName(id, connectors)}</span><span className="grow" /><span className="spin" /></div>
+              <div className="dim2" style={{ padding: '0 10px 9px', fontSize: 11 }}>{t('Abfrage läuft …', 'Query running …')}{id === 'abgeordnetenwatch' ? t(' (die Quelle erlaubt nur eine Anfrage je Sekunde)', ' (the source allows only one request per second)') : ''}</div>
             </div>
           ))}
           {result.links.length > 0 && (

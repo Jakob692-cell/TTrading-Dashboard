@@ -133,3 +133,28 @@ Fenster „Recherche": Suche (alle Quellen, mit Quellenfilter) · Dossier einer 
 Beziehungen, Dokumente, Direktverweise) · Beziehungsgraph (Cytoscape; Filter nach Typ, Nachweisstufe, Stichtag;
 Knoten erweitern; gemeinsame Verbindungen) · Arbeitsbereich (Projekte, angeheftete Entitäten, Notizen, Quellen,
 Bericht drucken/PDF) · Änderungen. Entitäten mit Koordinaten erscheinen zugleich als Marker auf dem Globus.
+
+## 7. Kennungsschemata der Konnektoren für den öffentlichen Sektor (DE/EU)
+
+Ergänzt §2 um die Schemata der Konnektoren `abgeordnetenwatch`, `lobbyregister-de`, `bundestag-dip`, `ted`
+(`registers` ist nur ein Verweis-Konnektor und hat keine Kennungen). abgeordnetenwatch.de vergibt je Entitätsart
+eigene Nummernkreise, deshalb gibt es kein gemeinsames Schema `abgeordnetenwatch`, sondern eines je Art.
+
+| Schema | Wert (Beispiel) | Art |
+|---|---|---|
+| `aw-parliament` | Parlaments-ID bei abgeordnetenwatch.de (`5` = Bundestag) | stark |
+| `aw-committee` | Ausschuss-ID je Wahlperiode (`6113`) | stark |
+| `aw-fraction` | Fraktions-ID je Wahlperiode (`421`) | stark |
+| `bundestag-mdb` | Abgeordneten-ID der Bundestagsverwaltung (`11002735`) | stark |
+| `dip-drucksache` | DIP-Dokument-ID einer Drucksache (`223842`) | stark |
+| `dip-plenarprotokoll` | DIP-Dokument-ID eines Plenarprotokolls (`5835`) | stark |
+| `bt-drucksache` | Drucksachennummer des Bundestages, Wahlperiode/Nummer (`19/6329`) | stark |
+| `br-drucksache` | Drucksachennummer des Bundesrates, Nummer/Jahr (`312/24`) | stark |
+| `ted-org` | Kennung aus TED-Bekanntmachungen, nur `VAT:<USt-IdNr. ohne Leerzeichen>` (Muster des Landes der Stelle, Griechenland `EL`) oder `LEITWEG:<Leitweg-ID>` (nur DE) – anderes freies Kennungsfeld wird verworfen | stark |
+| `abgeordnetenwatch-ref` | `sidejob-organization/<id>` (Organisation aus veröffentlichten Nebentätigkeiten) | Quellverweis |
+| `lobbyregister-de-ref` | `<R-Nr>:<Nachname, Vorname>` (gesetzliche Vertretung), `<R-Nr>:vertretung:<Name>`, `<R-Nr>:auftraggeber:<Name>`, `<R-Nr>:auftragnehmer:<Name>` | Quellverweis |
+| `bundestag-dip-ref` | `urheber:<Bezeichnung>`, `ressort:<Bezeichnung>` (Urheber bzw. federführendes Ressort laut DIP) | Quellverweis |
+| `ted-ref` | `<Bekanntmachungsnr.>:buyer:<Name>` bzw. `…:winner:<Name>` (Stelle ohne eindeutige Kennung) | Quellverweis |
+
+Quellverweise (`-ref`) gelten nur innerhalb ihrer Quelle und werden nie über den Namen mit anderen Einträgen
+zusammengeführt; Personen aus dem Lobbyregister sind immer an die Registernummer des Eintrags gebunden.
