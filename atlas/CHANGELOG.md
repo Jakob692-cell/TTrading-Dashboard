@@ -1,6 +1,27 @@
 # CHANGELOG
 
 ## 2026-12-21 (Sitzung 4)
+- **Beobachtungsliste für Länder** (`web/src/features/Watchlist.tsx`, `watch.ts`; Leiste, Befehlspalette, Knopf
+  „Beobachten“ im Länderdossier): bis zu 20 Länder. Je Land die offenen Auffälligkeiten der Event Engine,
+  GDACS-Warnungen (laufend oder in den letzten 7 Tagen), der Reisehinweis des US-Außenministeriums,
+  WHO-Ausbruchsmeldungen (90 Tage), Vulkanaktivität (GVP-Wochenbericht) und Erdbeben ab M 4,5 im Staatsgebiet (USGS,
+  7 Tage). Jeder Block nennt Quelle, Status und Datenstand; Quellen ohne Einträge werden genannt, ausgefallene als
+  ausgefallen. „Neu“ zählt, was nach dem letzten „gesehen“ erschienen oder geändert wurde. Liste und Markierungen
+  bleiben gespeichert; solange das Fenster offen ist, wird alle 5 Minuten neu abgerufen.
+- **Länderbericht zum Drucken oder als PDF** (`web/src/features/countryReport.ts`, Knopf „Bericht (PDF)“ im
+  Länderdossier): eigenes Fenster mit den 18 Kennzahlen des Dossiers (Wert, Einheit, Jahr, Art
+  gemessen/Schätzung/Prognose, Median der Länder mit n, Rang, Quelle; fehlt der Median, steht der Grund dort:
+  Gesamtgröße, oder zu wenige Länder mit einem Wert in diesem Jahr), ihren Zeitreihen als Grafik (Land und Median,
+  Prognosen gestrichelt), den offenen Auffälligkeiten mit Abweichung, Vergleichsbasis, Datenqualität und
+  Unsicherheit, den aktuellen Meldungen der fünf Beobachtungsquellen und einem Quellenverzeichnis je Anbieter
+  (jede Kennzahl mit ihrer Seite beim Anbieter verlinkt, Lizenz, Stand, Abrufzeit). Fehlende Werte bleiben leer. Die Druck-Hilfen teilt er mit dem Tagesbriefing (`web/src/features/print.ts`).
+- **Verwaltung des Zwischenspeichers** (Einstellungen → „Zwischenspeicher (Offline-Kopien)“; `server/api/cache.mjs`,
+  `web/src/ui/CacheSection.tsx`): gespeicherte Antworten je Datensatz mit Größe, Alter und Gültigkeit bei Ausfall;
+  einen Datensatz oder alles löschen, jeweils mit einer Rückfrage, die die Folgen nennt (ohne Kopie zeigt eine
+  ausgefallene Quelle keinen letzten Stand mehr; nach „Alles löschen“ werden auch Länderkennzahlen und
+  Vergleichsdaten der Event Engine neu abgerufen). Danach gibt die Datenbank den Platz frei. Erkannte Befunde,
+  Recherche-Einträge, Dokumente, Untersuchungen und Einstellungen bleiben unberührt.
+- Neue Funktionstests `tests/e2e/watchlist.mjs` und `tests/e2e/report.mjs`.
 - **Neue Recherche-Quellen** (`server/osint/connectors/`): ROR (Forschungseinrichtungen und Förderer mit Ober- und
   Untereinheiten, Vorgängern und Nachfolgern, Standort mit GeoNames-Kennung; CC0), OpenAlex (Einrichtungen,
   Förderer, Veröffentlichungen und Autorenprofile; CC0), Crossref (Funder Registry, DOI-Metadaten, die neuesten

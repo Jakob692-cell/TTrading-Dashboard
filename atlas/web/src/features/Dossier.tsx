@@ -3,7 +3,7 @@
 // the country, and CSV export. Values are read from the server envelopes as delivered: missing years stay missing.
 import { useEffect, useMemo, useState } from 'react';
 import * as Astronomy from 'astronomy-engine';
-import { ChevronDown, ChevronRight, Crosshair, Download, ExternalLink, GitCompareArrows, Table2, ChartLine } from 'lucide-react';
+import { ChevronDown, ChevronRight, Crosshair, Download, ExternalLink, Eye, FileText, GitCompareArrows, Table2, ChartLine } from 'lucide-react';
 import { useStore, useT } from '../app/store';
 import type { Envelope } from '../app/types';
 import { age, num, si } from '../app/format';
@@ -19,6 +19,8 @@ import {
   type Ind, type IndData, type Range,
 } from './indicators';
 import { EChart, Key, YearTable, useInk, yearOption, type Ink, type YearChart } from './viz';
+import { toggleWatch } from './watch';
+import { openCountryReport } from './countryReport';
 
 const HEADLINE = ['population', 'pop_density', 'pop_growth', 'median_age', 'life_expectancy', 'urban_population', 'gdp', 'gdp_pc', 'gdp_growth', 'inflation', 'unemployment', 'imf_gov_debt', 'trade_gdp', 'co2_per_capita', 'renewables_share', 'internet_users', 'human_development', 'democracy_index'];
 interface Loaded { env?: Envelope<IndData>; err?: string }
@@ -51,6 +53,7 @@ export function Dossier() {
   const sel = useStore((s) => s.selection);
   const open = useStore((s) => s.wins.dossier?.open);
   const compare = useStore((s) => s.compare);
+  const watchList = useStore((s) => s.watch);
   const anomalies = useAnomalies((s) => s.list);
   const iso = sel?.kind === 'country' ? sel.iso3 : null;
   const [keep, setKeep] = useState<string | null>(null);
@@ -106,6 +109,14 @@ export function Dossier() {
     st.set({ compare: [...st.compare, p.iso3] });
     st.toast(t(`${p.nameDe} zum Vergleich hinzugefügt (${st.compare.length + 1}/6).`, `${p.name} added to the comparison (${st.compare.length + 1}/6).`));
   };
+  const report = () => {
+    openCountryReport({
+      iso3: p.iso3, iso2: p.iso2, name: cname, formal: p.formal ?? p.nameLong, region: [vocab(p.continent, lang), vocab(p.subregion, lang)].filter(Boolean).join(' · '),
+      capital: capital ? (lang === 'de' && capital.nameDe) || capital.name : null, localTime: localTime ? `${localTime}${capital?.tz ? ` · ${capital.tz}` : ''}` : null,
+      sun: sun ? `${t('Sonnenauf-/-untergang', 'Sunrise / sunset')} ${sun.rise} / ${sun.set} (${t('berechnet', 'computed')})` : null,
+      headline: HEADLINE, range, finds,
+    }).catch((e) => useStore.getState().toast(String(e?.message ?? e), 'err'));
+  };
   const exportTable = () => {
     const head = ['country_iso3', 'country', 'category', 'indicator_id', 'indicator', 'value', 'unit', 'year', 'value_kind', 'world_median_same_year', 'world_median_countries', 'rank_desc', 'rank_of', 'source', 'source_url', 'license', 'source_updated', 'retrieved_utc', 'note'];
     const rows = HEADLINE.map((id) => {
@@ -151,6 +162,10 @@ export function Dossier() {
             <GitCompareArrows size={11} />{inCmp ? t('Im Vergleich', 'In comparison') : t('Zum Vergleich', 'Add to comparison')}<span className="mono dim2">{compare.length}/6</span>
           </button>
           {compare.length > 0 && !inCmp && <button className="btn sm ghost" onClick={() => useStore.getState().openWin('compare')}>{t('Vergleich öffnen', 'Open comparison')}</button>}
+          <button className={`btn sm ${watchList.includes(p.iso3) ? 'on' : ''}`} data-watch-toggle onClick={() => toggleWatch(p.iso3)} title={watchList.includes(p.iso3) ? t('Wird beobachtet – erneut drücken, um es von der Beobachtungsliste zu nehmen', 'Watched – press again to remove it from the watchlist') : t('Auf die Beobachtungsliste: Warnungen, Reisehinweis, Meldungen und Auffälligkeiten dieses Landes im Blick', 'Add to the watchlist: alerts, travel advisory, news and findings of this country in view')}>
+            <Eye size={11} />{watchList.includes(p.iso3) ? t('Beobachtet', 'Watched') : t('Beobachten', 'Watch')}
+          </button>
+          <button className="btn sm" data-report onClick={report} title={t('Länderbericht zum Drucken oder Speichern als PDF: Kennzahlen mit Quelle, Zeitreihen, offene Auffälligkeiten, aktuelle Meldungen der Quellen', 'Country report to print or save as PDF: indicators with source, time series, open findings, current entries of the sources')}><FileText size={11} />{t('Bericht (PDF)', 'Report (PDF)')}</button>
           {p.wikidata && <a className="btn sm" href={`https://www.wikidata.org/wiki/${p.wikidata}`} target="_blank" rel="noreferrer"><ExternalLink size={11} />Wikidata</a>}
         </div>
       </div>

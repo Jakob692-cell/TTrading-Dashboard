@@ -28,7 +28,9 @@ eingecheckt.
 - ~~Arbeitsbereiche, Favoriten, Datenexport der Ebenen (CSV/GeoJSON)~~ – erledigt am 21.12.2026
   (`web/src/features/Workspaces.tsx`, `layerExport.ts`). Offen dort: Arbeitsbereiche über mehrere Bildschirme
   (Fenster des Live Mode einbeziehen), Export als GeoPackage/KML.
-- Beobachtungsliste für Länder (in Arbeit), PDF-Länderbericht, Verwaltung des Zwischenspeichers in den Einstellungen.
+- ~~Beobachtungsliste für Länder, PDF-Länderbericht, Verwaltung des Zwischenspeichers~~ – erledigt am 21.12.2026
+  (`web/src/features/Watchlist.tsx`, `countryReport.ts`, `web/src/ui/CacheSection.tsx`, `server/api/cache.mjs`).
+  Offen dort: Beobachtungsliste mit Benachrichtigung (Ton/Systemmeldung) bei neuen Einträgen; Bericht für Regionen.
 
 ## 2 · Event Engine ausbauen
 Weitere Detektoren mit echter Vergleichsbasis: Brandherde je Land gegen saisonalen Verlauf (FIRMS-Verlauf in SQLite

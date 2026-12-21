@@ -1,5 +1,6 @@
 // Smaller windows: settings, data source registry, saved views, live event list.
 import { ServicesSection } from './Services';
+import { CacheSection } from './CacheSection';
 import { useEffect, useMemo, useState } from 'react';
 import { Trash2, Crosshair, Plus, ExternalLink, RefreshCw, Play, Square, Orbit } from 'lucide-react';
 import { useStore, useT, type Quality, type Theme, type Settings } from '../app/store';
@@ -58,6 +59,7 @@ export function SettingsWin() {
         {tog('autoRotate', 'Langsame Eigendrehung im Leerlauf', 'Slow idle rotation')}
       </div>
       <ServicesSection />
+      <CacheSection />
       <div className="sec">
         <button className="btn" onClick={() => { localStorage.removeItem('atlas-ui-v1'); location.reload(); }}>{t('Oberfläche zurücksetzen', 'Reset interface')}</button>
       </div>

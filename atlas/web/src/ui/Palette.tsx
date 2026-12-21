@@ -56,6 +56,7 @@ export function Palette() {
       [t('Tagesbriefing: Lage aus allen Quellen, druckbar', 'Daily briefing: situation from all sources, printable'), 'tagesbriefing briefing lage lagebild tageslage weltlage bericht drucken pdf daily briefing situation report print', () => st.openWin('briefing'), 'T'],
       [t('Messen: Strecke und Fläche', 'Measure: distance and area'), 'messen messung strecke entfernung distanz flaeche measure distance area ruler lineal', () => st.openWin('measure'), 'M'],
       [t('Zeitvergleich: Bildebene vorher / nachher', 'Time comparison: image layer before / after'), 'zeitvergleich vorher nachher vergleich luftbild satellitenbild time machine before after split swipe', () => st.openWin('timecmp'), 'V'],
+      [t('Beobachtungsliste: Länder im Blick', 'Watchlist: countries in view'), 'beobachtungsliste beobachten beobachtete laender watchlist watch reisehinweis warnungen lage', () => st.openWin('watch')],
       [t('Arbeitsbereiche: Anordnung speichern und wechseln', 'Workspaces: save and switch arrangements'), 'arbeitsbereich arbeitsbereiche layout anordnung dashboard vorlage vorlagen workspace workspaces template', () => st.openWin('layouts'), 'W'],
       [t('Gespeicherte Ansichten, Tour und Orbit', 'Saved views, tour and orbit'), 'ansichten lesezeichen tour orbit kreisen bookmarks views', () => st.openWin('views')],
       [t('Bildschirmfoto mit Quellenangaben speichern', 'Save screenshot with source credits'), 'bildschirmfoto screenshot foto bild export png speichern', () => { void saveScreenshot(); }, 'P'],

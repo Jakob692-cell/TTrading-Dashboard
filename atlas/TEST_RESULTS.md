@@ -6,6 +6,9 @@ einzelnen Quellen gesperrt). „nicht getestet" heißt: nicht ausgeführt – ni
 ## Statische Prüfungen
 | Datum | Prüfung | Ergebnis |
 |---|---|---|
+| 21.12.2026 13:51 | `npm run typecheck` | bestanden (0 Fehler), Stand mit Beobachtungsliste, Länderbericht und Verwaltung des Zwischenspeichers |
+| 21.12.2026 13:51 | `npm run build` | bestanden; `index-*.js` 5,27 MB (gzip 1,51 MB) |
+| 21.12.2026 13:51 | `npm test` (Server-Unit-Tests) | 4/4 bestanden |
 | 21.12.2026 12:52 | `npm run typecheck` | bestanden (0 Fehler), Stand mit Arbeitsbereichen, Favoriten und Datenexport |
 | 21.12.2026 12:52 | `npm run build` | bestanden; `index-*.js` 5,24 MB (gzip 1,50 MB) |
 | 21.12.2026 12:19 | `npm run typecheck` | bestanden (0 Fehler), Stand mit eigenen Dateien als Ebenen |
@@ -30,6 +33,7 @@ Getestet werden alle Ebenen außer den Länderkennzahl-Karten, von denen eine St
 `tests/e2e/out/smoke.json`.
 | Datum | Umfang | Ergebnis |
 |---|---|---|
+| 21.12.2026 13:54–14:12 | Volllauf, 160 Ebenen (Katalog 285), Stand mit Beobachtungsliste, Länderbericht und Verwaltung des Zwischenspeichers | **156 OK, 4 Fehler** (Liste unten: OpenSky, Overpass, ReliefWeb ×2); PortWatch wieder „Too many requests“ – beide Meerengen-Ebenen mit letztem gültigem Stand, Status OFFLINE und Fehlertext, wie vorgesehen; GIBS diesmal ohne Fehler |
 | 21.12.2026 13:15 | Volllauf, 160 Ebenen (Katalog 285), Stand mit Arbeitsbereichen, Favoriten und Datenexport | **155 OK, 5 Fehler** (Liste unten); PortWatch meldete „Too many requests“ (ArcGIS) – beide Meerengen-Ebenen zeigten den letzten gültigen Stand mit Status OFFLINE und Fehlertext, wie vorgesehen |
 | 21.12.2026 12:41 | Volllauf, 160 Ebenen (Katalog 285), Stand mit eigenen Dateien als Ebenen | **156 OK, 4 Fehler** (Liste unten); ein erster Lauf um 12:05 brach ab Ebene 38 ab, weil der lokale Server sein Zeitlimit erreicht hatte und beendet wurde (kein Fehler von ATLAS), danach Neustart von Server und Lauf |
 | 21.12.2026 11:36 | nur Bildebenen (`--kind raster`), Stand mit Zeitvergleich (neue Bildstand-Beschriftung „Jahrgang …“) | **94/94 OK** |
@@ -37,7 +41,7 @@ Getestet werden alle Ebenen außer den Länderkennzahl-Karten, von denen eine St
 | 20.12.2026 ~20:30 | Volllauf, 156 Ebenen (Katalog 281) | **150 OK, 6 Fehler, 0 Seitenfehler** |
 | 20.12.2026 (früher) | nur Bildebenen (`--kind raster`) | 93/94 OK; der eine Fehler (Himawari, neuester Zeitschritt unvollständig) ist seitdem behoben – im Volllauf OK |
 
-Die Fehler der Vollläufe vom 21.12.2026 13:15 (5) und 12:41 (4) – bis auf GIBS alle mit korrekt angezeigtem Status „NICHT VERFÜGBAR“ und Fehlertext:
+Die Fehler der Vollläufe vom 21.12.2026 13:54 (4), 13:15 (5) und 12:41 (4) – bis auf GIBS alle mit korrekt angezeigtem Status „NICHT VERFÜGBAR“ und Fehlertext:
 | Ebene | Ursache |
 |---|---|
 | gibs-niederschlag-30min (nur 13:15) | Ebene gezeichnet (Status VERZÖGERT, Bildstand 07:00 UTC), aber eine Kachel kam von GIBS als Fehlerantwort ohne CORS-Kopfzeile zurück (Konsolenfehler); dieselbe Kachel lieferte bei zwei Nachprüfungen HTTP 200 mit `access-control-allow-origin: *` – vorübergehend, wie schon um ~10:15 (B-18) |
@@ -179,6 +183,7 @@ die Geodienste antworten in 5–30 s; Denkmalabgleich in Schleswig-Holstein nur 
 ## Tagesbriefing (`tests/e2e/briefing.mjs`, echte Quellen)
 | Datum | Ergebnis |
 |---|---|
+| 21.12.2026 13:48–13:50 UTC | 8/8 Schritte nach der Umstellung der Druckansicht auf die gemeinsamen Druck-Hilfen (`web/src/features/print.ts`, auch vom Länderbericht genutzt): 11 Abschnitte fertig (Meerengen OFFLINE – PortWatch „Too many requests“, ehrlich gemeldet), 15 Quellenangaben, Erdbeben-Abschnitt aus USGS (7 Beben ab M 4,5 in 24 h, stärkstes M 5,3 bei Erciş), Druckansicht mit 11 Abschnitten und 11 Quellentabellen |
 | 21.12.2026 12:01–12:03 UTC | 8/8 Schritte: Taste T öffnet, alle 11 Abschnitte fertig (Auffälligkeiten VERZÖGERT, Erdbeben/GDACS/DWD/Pegel LIVE, Meerengen OFFLINE – PortWatch „Too many requests“, ehrlich gemeldet); 15 Quellenangaben mit Status; Erdbeben-Abschnitt aus USGS (7 Beben ab M 4,5 in 24 h); Klick auf eine Zeile wählt den Eintrag; „Auf dem Globus zeigen“ schaltet die Ebene ein; Druckansicht mit 11 Abschnitten und 11 Quellentabellen; ORION „Lagebild“ öffnet das Briefing; Öffnen beim ersten Start eines Tages (nur am neuen Tag) |
 | 21.12.2026 11:53–11:56 UTC | 7/8 vor der Korrektur F-15: die USGS-ComCat-Vergleichsbasis hatte keinen Status |
 
@@ -204,6 +209,36 @@ Ebenenfenster. Beschriftungen nah beieinander liegender Punkte überlappen (wie 
 Sichtprüfung (`workspaces-02-vorlage.png`, `-03-fenster.png`, `-04-export.png`): Vorlagenliste mit Beschreibung und
 Umfang, Zurück-Knopf, eigene Arbeitsbereiche mit Überschreiben/Löschen und Hinweis „1 Ebene nicht mehr vorhanden“,
 Fehlermeldung unten rechts; Ebenendetails mit „neu laden · CSV · GeoJSON“ und gelbem Stern.
+
+## Beobachtungsliste (`tests/e2e/watchlist.mjs`, echte Quellen)
+Der Test wählt die Länder aus den gerade aktuellen Daten der Quellen (je ein Land mit GDACS-Warnung, WHO-Meldung,
+Reisehinweis Stufe 4 und GVP-Meldung) und vergleicht jede Karte mit der Quelle.
+| Datum | Ergebnis |
+|---|---|
+| 21.12.2026 13:41–13:45 UTC | 7/7 Schritte: Länder aus den Daten: Südsudan (GDACS), DR Kongo (WHO), Afghanistan (Reisehinweis Stufe 4), Indonesien (GVP); „Beobachten“ im Länderdossier setzt das Land auf die Liste und nimmt es wieder herunter; Karte Südsudan mit 34 GDACS-Warnungen, Status und Datenstand wie in der Quelle; weitere Länder über die Auswahl (DR Kongo 13 WHO-Meldungen, Afghanistan 2 Erdbeben ab M 4,5, Indonesien 7 GVP-Einträge, Argentinien 5 Erdbeben), jeweils gleich der Quelle; Luxemburg ohne Einträge nennt die stillen Quellen; „neu“ 35 → nach „gesehen“ 0; Liste und Markierungen nach dem Neuladen erhalten, Entfernen über den Papierkorb; simulierter Ausfall der GVP-Quelle steht in Karte und Quellenliste und zählt nicht als „keine Einträge“; Befehlspalette und Leiste öffnen das Fenster |
+| 21.12.2026 bis 13:34 UTC | 6/7 – Testfehler: der Test suchte das Leistensymbol über das Attribut `title`, die Leiste beschriftet ihre Symbole aber über `aria-label`; Test korrigiert |
+
+Sichtprüfung (`watchlist-02-liste.png`): Fenster mit Südsudan (auf dem Globus umrandet), GDACS-Block mit Status LIVE,
+Warnstufe, Datum und Quellenlink je Eintrag, „+ 26 weitere – Ebene „GDACS-Warnungen“ zeigt alle“, danach der
+Reisehinweis (PERIODISCH).
+
+## Länderbericht und Zwischenspeicher (`tests/e2e/report.mjs`, echte Quellen)
+Werte, Jahre, Ränge und Mediane werden gegen die Zeitreihen des Servers (`indicator.series`) nachgerechnet, die
+Meldungen gegen die Quellen, die Befunde gegen die Liste der App. „Alles löschen“ läuft nur auf einem zweiten Server
+mit einer Kopie der Daten (`--clear-url`), damit der Arbeitsstand seine Ausweichkopien behält.
+| Datum | Ergebnis |
+|---|---|
+| 21.12.2026 13:52–13:54 UTC | Tuvalu (`--iso TUV`, ein Land mit wenigen Daten): 9/9 – 15 Kennzahlen mit Wert, 3 ohne Wert leer gelassen (Art „kein Wert“), 15 Diagramme, keine offenen Befunde (der Hinweis steht da), Meldungen je Quelle, PDF A4 7 Seiten |
+| 21.12.2026 13:51–13:52 UTC | 9/9 Schritte (ohne „Alles löschen“) mit dem endgültigen Stand: 18 Kennzahlen wie in der Quelle, 18 Diagramme (2 mit Prognose gestrichelt), 3 offene Befunde, Meldungen je Quelle, Quellenverzeichnis 10 Zeilen (3 Anbieter, 18 verlinkte Kennzahl-Seiten), PDF A4 10 Seiten, Zwischenspeicher-Liste wie `/api/cache` (67 Datensätze, 154 Antworten, 6,3 MB), `eonet.events` gelöscht und neu abgerufen |
+| 21.12.2026 13:45–13:48 UTC | 10/10 Schritte, mit Wegwerf-Server: Kennzahlen (auch die Begründung „nicht berechnet: 46 Länder mit Wert 2025, nötig 125“ bei der Internetnutzung), Diagramme, Befunde, Meldungen, Quellenverzeichnis, PDF; „Alles löschen“ auf der Kopie: 154 Antworten (6,2 MB) gelöscht, Datenbankdatei 7,7 → 0,6 MB, keine alte Kopie übrig |
+| 21.12.2026 13:34–13:37 UTC | 9/10 – (1) Median der Internetnutzung leer: Die App rechnete richtig (2025 erst 46 Länder mit Wert, die Regel verlangt mindestens 60 % der Länder des am besten abgedeckten Jahres), der Bericht nannte den Grund aber nicht; steht jetzt in der Zelle, der Test prüft die Regel nach. (2) „Alles löschen“ bestand, gab aber keinen Platz frei (Datei 8 → 8 MB): `VACUUM` lief vor statt nach dem WAL-Checkpoint, die verdichtete Datenbank blieb im WAL. Reihenfolge korrigiert (vor dem Einchecken), der Test verlangt jetzt, dass die Datei um mindestens die Hälfte der gelöschten Daten schrumpft |
+
+Sichtprüfung (`report-DEU.png`, `report-cache.png`): Im ersten Stand brachen schmale Spalten mitten im Wort um
+(Jahr „202/5“, „gemesse/n“, Rang, Einheiten) und das Quellenverzeichnis wiederholte „World Bank Open Data“ für jede
+Kennzahl. Jetzt bleiben Jahr, Rang und Datumsangaben in einer Zeile, Wörter brechen nur an Leerzeichen, die Einheit
+steht unter dem Namen der Kennzahl, und das Quellenverzeichnis hat eine Zeile je Anbieter mit allen Kennzahl-Seiten.
+In der Liste des Zwischenspeichers werden die Angaben je Datensatz in schmalen Fenstern umbrochen statt
+abgeschnitten.
 
 ## Bild- und Videoexport (`tests/e2e/capture.mjs`)
 | Datum | Ergebnis |
@@ -259,4 +294,7 @@ Gebäude/Geodaten (Hilfsagent): `osm.buildings`, `osm.building`, `osm.pois`, `hh
 | ORION-Schritt „Ersatzantwort bei ausgefallener Wetterquelle führt zu den DWD-Warnungen“ | neu in `orion.mjs`, noch nicht gelaufen; der Schritt prüft nur, wenn Open-Meteo gerade ausfällt |
 | Datenexport sehr großer Ebenen (z. B. 8 000 Feinstaubsensoren, Raster mit 65 000 Zellen) auf Dauer und Speicher; Öffnen der CSV in Excel/LibreOffice | geprüft sind Inhalt und Format der Dateien (RFC 4180, UTF-8 mit BOM), nicht das Verhalten der Tabellenprogramme |
 | Arbeitsbereich-Dateien aus einem anderen Browser oder einer älteren ATLAS-Version | geprüft mit einer Datei derselben Version und einer absichtlich fehlerhaften Datei |
+| Beobachtungsliste: Benachrichtigung bei neuen Einträgen außerhalb des Fensters | nicht gebaut; „neu“ wird im Fenster gezählt |
+| Länderbericht auf Englisch, Ausdruck auf Papier bzw. über den Druckdialog des Browsers | geprüft: deutsche Oberfläche, Inhalt der Seite und PDF über `page.pdf` (A4) |
+| „Alles löschen“ auf dem echten Datenbestand und während laufender Abrufe | geprüft auf einer Kopie der Daten (zweiter Server) ohne gleichzeitige Last |
 | Hamburger LoD2-Gebäudemodelle (3D Tiles) | geprüft, aber nicht eingebunden: Adressen in den Attributen, eigene Klickbehandlung nötig, Höhenbezug unbestätigt |

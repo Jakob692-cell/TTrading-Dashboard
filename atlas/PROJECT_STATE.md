@@ -10,7 +10,7 @@ Dieses Dokument ist der Einstieg für jede neue Sitzung. Danach `NEXT_STEPS.md`,
 | Entwicklung | `NODE_USE_ENV_PROXY=1 node server/index.mjs --port 8484` (Variable nur in der Cloud-Umgebung nötig), dann http://localhost:8484/ |
 | Client mit Neuladen | `npm run dev` (Vite, Port 5173, leitet `/api` an 8484 weiter) |
 | Bauen | `npm run typecheck` · `npm run build` (schreibt `dist/`, wird eingecheckt) |
-| Tests | `npm test` (Server-Unit-Tests) · `node tests/e2e/smoke.mjs` (alle Ebenen im Browser) · `node tests/e2e/intel.mjs` (Recherche-Modul) · `node tests/e2e/orion.mjs` (ORION) · `node tests/e2e/live.mjs` (Live Mode) · `node tests/e2e/tools.mjs` (Messen, Tour/Orbit, Zeitvergleich, Einstellungen) · `briefing.mjs`, `capture.mjs`, `userfiles.mjs`, `workspaces.mjs` (Tagesbriefing, Bild/Video, eigene Dateien, Arbeitsbereiche/Export) |
+| Tests | `npm test` (Server-Unit-Tests) · `node tests/e2e/smoke.mjs` (alle Ebenen im Browser) · `node tests/e2e/intel.mjs` (Recherche-Modul) · `node tests/e2e/orion.mjs` (ORION) · `node tests/e2e/live.mjs` (Live Mode) · `node tests/e2e/tools.mjs` (Messen, Tour/Orbit, Zeitvergleich, Einstellungen) · `briefing.mjs`, `capture.mjs`, `userfiles.mjs`, `workspaces.mjs`, `watchlist.mjs`, `report.mjs` (Tagesbriefing, Bild/Video, eigene Dateien, Arbeitsbereiche/Export, Beobachtungsliste, Länderbericht/Zwischenspeicher) |
 | Einzelprüfungen | `node scripts/try.mjs <datensatz> [k=v]` · `--layers` · `node scripts/try-osint.mjs <konnektor> search "<q>"` · `node scripts/try-events.mjs [detektor]` |
 
 Daten und Einstellungen liegen in `var/` (nicht eingecheckt): SQLite-Datenbank mit Cache, Quellenzustand, Recherche-Daten,
@@ -66,10 +66,13 @@ Ereignissen und Einstellungen. Optionale Zugangsdaten/Kontakte: Fenster „Einst
 - **Arbeitsbereiche, Favoriten, Datenexport (neu):** Fenster „Arbeitsbereiche“ (Taste W) mit 7 Vorlagen und eigenen
   Arbeitsbereichen (Fenster, Ebenen, Kamera, Darstellung, Zeit; JSON-Datei); Stern für Lieblingsebenen; CSV- und
   GeoJSON-Export jeder Datenebene mit Quelle, Lizenz, Status und Datenstand in jeder Zeile.
+- **Beobachtungsliste, Länderbericht, Zwischenspeicher (neu):** Länder beobachten (Auffälligkeiten, GDACS,
+  Reisehinweis, WHO, Vulkane, Erdbeben je Land, „neu seit gesehen“); Länderbericht aus dem Dossier zum Drucken oder
+  als PDF; Einstellungen → „Zwischenspeicher“ zeigt die Offline-Kopien je Datensatz und löscht sie auf Wunsch.
 
 ## Nicht gebaut (Details und Reihenfolge in `NEXT_STEPS.md`)
 Wind-Animation, Document Intelligence
-(OCR/PDF), eigene Dashboards, wirtschaftliche Szenarien, PDF-Länderbericht, Verwaltung des Zwischenspeichers.
+(OCR/PDF), eigene Dashboards, wirtschaftliche Szenarien.
 
 ## Umgebungsbedingte Grenzen (Cloud-Container, nicht ATLAS)
 OpenSky (Zeitüberschreitung), Open-Meteo (HTTP 429), overpass-api.de und photon.komoot.io (Verbindungsabbruch),

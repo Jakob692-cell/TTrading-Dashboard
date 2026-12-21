@@ -12,6 +12,7 @@ import { byId, roleLabel, type Answer, type Src } from '../orion/intents';
 import { parse } from '../orion/parse';
 import { Rows, Sources } from '../orion/Orion';
 import { showAnswer, useOrion } from '../orion/state';
+import { PRINT_CSS, esc, link, printWindow } from './print';
 
 interface Sec { id: string; intent: string; label: [string, string]; q: [string, string] }
 /** the questions of the briefing, in the order they are shown and printed */
@@ -127,22 +128,9 @@ export function BriefingWin() {
 }
 
 // ---- printable page (own window: "Drucken → Als PDF speichern") ------------------------------------------------------
-const esc = (v: any) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
-const link = (url: string | null | undefined, label: string) => (url && /^https?:\/\//.test(url) ? `<a href="${esc(url)}">${esc(label)}</a>` : esc(label));
-const CSS = `
-*{box-sizing:border-box} html{font:10pt/1.45 "IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;color:#14181d;background:#fff}
-body{max-width:190mm;margin:14mm auto;padding:0 6mm} h1{font-size:19pt;line-height:1.2;margin:0 0 2mm} h2{font-size:12pt;margin:7mm 0 1.5mm;padding-bottom:1mm;border-bottom:1px solid #14181d;break-after:avoid-page}
-.k{font:600 7.5pt/1.2 "IBM Plex Sans Condensed","Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5b6672} .meta{color:#5b6672;font-size:8.5pt}
-p{margin:1mm 0} table{width:100%;border-collapse:collapse;margin:1.5mm 0 2mm;font-size:8.5pt} th{text-align:left;font-weight:600;border-bottom:1px solid #8a94a0;padding:.8mm 1.5mm;color:#39424c}
-td{border-bottom:1px solid #dfe3e8;padding:.8mm 1.5mm;vertical-align:top;word-break:break-word} a{color:#0b5f8a;text-decoration:none} .mono{font-family:"IBM Plex Mono",Consolas,monospace;font-size:8pt}
-.box{border:1px solid #8a94a0;padding:2.5mm 3mm;margin:4mm 0;font-size:8.5pt;color:#39424c} .err{color:#a3261b} section{break-inside:avoid-page}
-.bar{position:sticky;top:0;background:#14181d;color:#fff;padding:2mm 4mm;margin:-14mm -6mm 8mm;display:flex;gap:4mm;align-items:center;font-size:9pt} .bar button{font:inherit;padding:1mm 4mm;cursor:pointer}
-@media print{.bar{display:none} body{margin:0 auto} @page{size:A4;margin:15mm 14mm}}
-`;
 function openPrint(list: { s: Sec; a: Answer }[], at: number) {
   const de = useStore.getState().lang === 'de';
-  const w = window.open('', '_blank');
-  if (!w) throw new Error(tr('Das Browserfenster für den Druck wurde blockiert. Bitte Pop-ups für diese Seite erlauben.', 'The browser blocked the print window. Please allow pop-ups for this page.'));
+  const w = printWindow(de);
   const when = (ms?: number | null) => (ms ? utcDateTime(ms) : '');
   const body = list.map(({ s, a }) => {
     const rows = (a.rows ?? []).slice(0, 10);
@@ -156,7 +144,7 @@ function openPrint(list: { s: Sec; a: Answer }[], at: number) {
     </section>`;
   }).join('');
   const title = `${de ? 'Tagesbriefing' : 'Daily briefing'} ${new Date(at).toISOString().slice(0, 10)}`;
-  w.document.write(`<!doctype html><html lang="${de ? 'de' : 'en'}"><head><meta charset="utf-8"><title>${esc(title)} – ATLAS</title><style>${CSS}</style></head><body>
+  w.document.write(`<!doctype html><html lang="${de ? 'de' : 'en'}"><head><meta charset="utf-8"><title>${esc(title)} – ATLAS</title><style>${PRINT_CSS}</style></head><body>
     <div class="bar"><span>ATLAS · ${de ? 'Tagesbriefing' : 'Daily briefing'}</span><span style="flex:1"></span><button onclick="window.print()">${de ? 'Drucken / als PDF speichern' : 'Print / save as PDF'}</button></div>
     <div class="k">ATLAS · Global Intelligence System</div>
     <h1>${esc(title)}</h1>
