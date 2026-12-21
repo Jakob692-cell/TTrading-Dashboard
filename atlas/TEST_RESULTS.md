@@ -72,5 +72,5 @@ Gebäude/Geodaten (Hilfsagent): `osm.buildings`, `osm.building`, `osm.pois`, `hh
 | Windows-Startdatei (`.bat`/`.ps1`), macOS-Startdatei (`.command`) | Entwicklungsumgebung ist Linux; Linux-Startdatei getestet |
 | Bildrate/Speicher auf echter Grafikkarte, 4K, Mehrmonitorbetrieb | keine GPU in der Umgebung (Software-Rendering, 2–10 FPS sind kein Maßstab) |
 | OpenSky, Open-Meteo, Photon-Suche, data.europa.eu, ReliefWeb | aus der Cloud-Umgebung gesperrt/gedrosselt |
-| Wikidata-Konnektor Ende-zu-Ende mit Personen/Gebäuden | Wikidata antwortet der Cloud-Adresse meist mit HTTP 429; Klassen-IDs wurden gegen echte Wikidata-Beschriftungen geprüft |
+| Wikidata-Konnektor Ende-zu-Ende mit Personen/Gebäuden | Wikidata antwortet der Cloud-Adresse meist mit HTTP 429. Geprüft sind dagegen alle Kennungen, auf die der Konnektor sich stützt: 187 Klassen, 58 Merkmale (Beschriftung und Datentyp stimmen mit der Verwendung überein; P642 „of“ ist in Wikidata gelöscht und wird nur noch als optionaler Qualifikator gelesen) und 23 Währungen (ISO-4217-Code über P498 bestätigt), Stand 20.12.2026 |
 | 3D-Gebäude | Renderer in Arbeit; Ebenen bis dahin ausgeblendet |
