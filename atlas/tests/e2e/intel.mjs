@@ -135,6 +135,23 @@ await step('Quellenregister', async () => {
   return `${await win.locator('table.t tbody tr').count()} Quellen gelistet`;
 });
 
+await step('Befehlspalette findet Einträge des Recherche-Bestands', async () => {
+  const hit = await page.evaluate(async (q) => (await fetch(`/api/osint/search?q=${encodeURIComponent(q)}&local=1`).then((r) => r.json())).local?.[0] ?? null, term);
+  if (!hit) throw new Error(`kein Eintrag zu „${term}“ im Bestand`);
+  await page.keyboard.press('Control+k');
+  const pal = page.locator('.palette input');
+  await pal.waitFor({ timeout: 5000 });
+  await pal.fill(term);
+  const it = page.locator('.palette-it', { hasText: hit.name }).first();
+  await it.waitFor({ timeout: 10000 });
+  const label = (await it.innerText()).replace(/\s+/g, ' ').trim();
+  const others = await page.locator('.palette-it', { hasText: 'In öffentlichen Registern recherchieren' }).count();
+  await it.click();
+  await page.waitForFunction((id) => { const s = window.__atlasIntel.getState(); return s.dossier?.entity?.id === id && s.tab === 'dossier' && !s.busy; }, hit.id, { timeout: 30000 });
+  if (!others) throw new Error('Eintrag „In öffentlichen Registern recherchieren“ fehlt');
+  return `„${label}“ → Dossier geöffnet; Übergabe an die Quellen angeboten`;
+});
+
 const failed = steps.filter((s) => !s.ok).length;
 writeFileSync(join(outDir, 'intel.json'), JSON.stringify({ at: new Date().toISOString(), term, steps, pageErrors: errs }, null, 1));
 console.log(`\n${steps.length - failed}/${steps.length} Schritte in Ordnung · ${errs.length} Seitenfehler`);

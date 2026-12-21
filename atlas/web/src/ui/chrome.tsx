@@ -2,10 +2,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Layers, Search, Settings, Database, ListTree, Home, Compass, Maximize, Camera, Bookmark, Play, Pause, Radio, Plus, Minus, RotateCw, Info, Ruler, Activity,
-  Globe2, Map as MapIcon, Box, MonitorPlay, SquareSplitHorizontal,
+  Globe2, Map as MapIcon, Box, MonitorPlay, SquareSplitHorizontal, Newspaper, Video, Square,
 } from 'lucide-react';
 import { useStore, useT, type SceneMode } from '../app/store';
 import { engineOrNull } from '../globe/engine';
+import { saveScreenshot, toggleRecording, onRecording, recordingSince, canRecord } from '../features/capture';
 import { manager } from '../layers/manager';
 import { coord, dist, num, utcDate, utcTime, fmtField } from '../app/format';
 import { countryAt } from '../globe/reference';
@@ -29,6 +30,20 @@ function Clock() {
   return (<div className="tb-clock" title="Koordinierte Weltzeit"><span className="t">{utcTime(now)}<span className="dim2" style={{ fontSize: 10, marginLeft: 6 }}>UTC</span></span><span className="d">{utcDate(now)} · {new Date(now).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} lokal</span></div>);
 }
 
+/** video recording of the globe; hidden where the browser cannot record (no control without effect) */
+function RecButton() {
+  const t = useT();
+  const [since, setSince] = useState<number | null>(recordingSince());
+  const [, tick] = useState(0);
+  useEffect(() => onRecording(() => setSince(recordingSince())), []);
+  useEffect(() => { if (!since) return; const i = setInterval(() => tick((n) => n + 1), 1000); return () => clearInterval(i); }, [since]);
+  if (!canRecord()) return null;
+  const secs = since ? Math.max(0, Math.floor((Date.now() - since) / 1000)) : 0;
+  return since
+    ? <button className="btn ghost rec-on" title={t('Videoaufnahme beenden und speichern', 'Stop and save the recording')} onClick={toggleRecording}><Square size={11} /><span className="mono">{Math.floor(secs / 60)}:{String(secs % 60).padStart(2, '0')}</span></button>
+    : <button className="btn ghost icon" title={t('Videoaufnahme starten (Globus mit Zeitpunkt, Ebenen und Quellenangaben, höchstens 10 Minuten)', 'Start recording (globe with time, layers and source credits, at most 10 minutes)')} onClick={toggleRecording}><Video size={14} /></button>;
+}
+
 export function TopBar() {
   const t = useT();
   const mode = useStore((s) => s.mode);
@@ -38,13 +53,6 @@ export function TopBar() {
   const nTotal = useStore((s) => s.catalog.length);
   const issues = useStore((s) => Object.entries(s.runtime).filter(([id, r]) => s.layers[id]?.on && r.state === 'error').length);
   const setMode = (m: SceneMode) => { useStore.setState({ mode: m }); engineOrNull()?.setMode(m); };
-  const shot = async () => {
-    const e = engineOrNull(); if (!e) return;
-    const blob = await e.screenshot();
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `atlas-${new Date().toISOString().replace(/[:.]/g, '-')}.png`; a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-    useStore.getState().toast(t('Bildschirmfoto gespeichert.', 'Screenshot saved.'));
-  };
   const full = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); };
   return (
     <div className="topbar">
@@ -62,7 +70,8 @@ export function TopBar() {
       <div className="tb-sec">
         <button className="btn ghost icon" title={t('Gesamtansicht (H)', 'Home view (H)')} onClick={() => engineOrNull()?.home()}><Home size={14} /></button>
         <button className="btn ghost icon" title={t('Nach Norden ausrichten (N)', 'Face north (N)')} onClick={() => engineOrNull()?.north()}><Compass size={14} /></button>
-        <button className="btn ghost icon" title={t('Bildschirmfoto', 'Screenshot')} onClick={shot}><Camera size={14} /></button>
+        <button className="btn ghost icon" title={t('Bildschirmfoto mit Zeitpunkt, Ebenen und Quellenangaben (P)', 'Screenshot with time, layers and source credits (P)')} onClick={() => { void saveScreenshot(); }}><Camera size={14} /></button>
+        <RecButton />
         <button className="btn ghost icon" title={t('Vollbild (F)', 'Fullscreen (F)')} onClick={full}><Maximize size={14} /></button>
         <button className="btn ghost icon" title={t('Live-Modus: automatischer Lageüberblick, z. B. für einen zweiten Bildschirm', 'Live mode: automatic situation overview, e.g. for a second screen')} onClick={startLiveMode}><MonitorPlay size={14} /></button>
       </div>
@@ -84,7 +93,8 @@ const RAIL_ITEMS: { id: string; icon: any; de: string; en: string; sep?: boolean
   { id: 'layers', icon: Layers, de: 'Ebenen', en: 'Layers' },
   { id: 'legend', icon: ListTree, de: 'Legende', en: 'Legend' },
   { id: 'inspector', icon: Info, de: 'Inspektor', en: 'Inspector' },
-  { id: 'events', icon: Activity, de: 'Ereignisse', en: 'Events', sep: true },
+  { id: 'events', icon: Activity, de: 'Ereignisse', en: 'Events' },
+  { id: 'briefing', icon: Newspaper, de: 'Tagesbriefing (T)', en: 'Daily briefing (T)', sep: true },
   { id: 'views', icon: Bookmark, de: 'Gespeicherte Ansichten', en: 'Saved views' },
   { id: 'measure', icon: Ruler, de: 'Messen: Strecke und Fläche (M)', en: 'Measure: distance and area (M)' },
   { id: 'sources', icon: Database, de: 'Datenquellen-Register', en: 'Data source registry', sep: true },

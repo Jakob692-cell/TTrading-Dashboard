@@ -1,7 +1,7 @@
 # NEXT_STEPS — Priorisierte nächste Arbeit
 
 Reihenfolge = Priorität. Vor Beginn `PROJECT_STATE.md` lesen, Server starten, `npm test` und Rauchtest laufen lassen.
-Stand 21.12.2026, 11 Uhr UTC.
+Stand 21.12.2026, 12 Uhr UTC.
 
 ## 0 · Hilfsagenten
 Nichts offen: Länderdossier, Ländervergleich, Ortsdossier, Recherche-Konnektoren und 3D-Gebäude sind am 21.12.2026
@@ -14,8 +14,8 @@ eingecheckt.
 - ~~ORION~~ – erledigt am 21.12.2026 (`web/src/orion/`, `server/api/orion.mjs`). Offen dort: weitere Fragearten
   (Schiffe/AIS im Umkreis, Flugverkehr, Bildebenen eines Datums, Entitäten), Antworten als Diagramm, Test mit einem
   echten lokalen Modell (bisher nur mit einer Attrappe geprüft). Eine bezahlte Cloud-API ist bewusst nicht eingebaut.
-- **Tagesbriefing als eigenes Fenster** mit Druck/PDF: Inhalt wie ORION „Lagebild“, ergänzt um Meerengen-Abweichungen,
-  Pegel über Hochwassermarke, DWD-Warnungen und Weltraumwetter-Vorhersage.
+- ~~Tagesbriefing als eigenes Fenster mit Druck/PDF~~ – erledigt am 21.12.2026 (`web/src/features/Briefing.tsx`).
+- ~~Bild- und Videoexport mit Quellenangaben~~ – erledigt am 21.12.2026 (`web/src/features/capture.ts`).
 - ~~Einstellungsbereich „Dienste und Zugangsdaten“~~ – erledigt am 21.12.2026 (`web/src/ui/Services.tsx`). Neue
   Schlüssel erscheinen dort automatisch, sobald ein Adapter sie mit `config: [...]` deklariert und liest.
 - ~~Time Machine: Vorher/Nachher-Vergleich~~ – erledigt am 21.12.2026 (`web/src/features/TimeCompare.tsx`). Offen:
@@ -30,7 +30,7 @@ aufbauen), Temperatur-/Niederschlagsanomalien (Open-Meteo-Archiv, sobald erreich
 historische Volatilität (EZB-Referenzkurse), GDELT-Berichtsvolumen je Land. Befunde ins Länderdossier und in den Live Mode.
 
 ## 3 · Recherche-Modul (Vorgabe B)
-- Entitäten in der Befehlspalette/Universalsuche.
+- ~~Entitäten in der Befehlspalette/Universalsuche~~ – erledigt am 21.12.2026 (`web/src/ui/Palette.tsx`).
 - Weitere Konnektoren: ROR, OpenAlex, Crossref, USAspending (in Arbeit); SEC EDGAR nur als Verweis (die SEC verlangt
   eine Kontaktangabe in der Programmkennung, die ATLAS nicht sendet); OpenCorporates/Companies House nur mit Schlüssel
   bzw. als Verweis.

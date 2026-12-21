@@ -1,6 +1,27 @@
 # CHANGELOG
 
 ## 2026-12-21 (Sitzung 4)
+- **Tagesbriefing** (`web/src/features/Briefing.tsx`, Taste T, Leiste, Befehlspalette; ORION „Lagebild“ bietet es an):
+  11 Abschnitte in fester Reihenfolge – Auffälligkeiten, Erdbeben ab M 4,5 (24 h), GDACS, DWD-Warnungen, Pegel,
+  Meerengen, Weltraumwetter, Vulkane, aktive Feuer, Raketenstarts, Meldungen. Jeder Abschnitt nutzt dieselben
+  Fragearten wie ORION und nennt Quellen mit Status und Datenstand; fällt eine Quelle aus, steht das dort. Zeilen sind
+  anklickbar (Inspektor oder Kameraflug), „Auf dem Globus zeigen“ schaltet die Ebene ein. Druckansicht in eigenem
+  Fenster („Drucken / als PDF speichern“) mit Quellentabelle je Abschnitt; die Wertspalte entfällt, wenn ein Abschnitt
+  keine Werte hat. Option „Beim ersten Start eines Tages öffnen“.
+- **Bild- und Videoexport** (`web/src/features/capture.ts`): Taste P bzw. Kamerasymbol speichert ein PNG mit Fußzeile
+  (Zeitpunkt oder Zeitleistenstand, Kamera, eingeschaltete Ebenen mit Status und Datenstand, alle Quellenangaben).
+  Das neue Videosymbol nimmt den Globus als WebM auf (MediaRecorder auf einer Hilfsfläche, 30 Bilder/s, höchstens
+  10 min), mit derselben Fußzeile, die jede Sekunde neu geschrieben wird; Laufzeitanzeige im Knopf. Das Symbol fehlt,
+  wenn der Browser keine Aufnahme kann.
+- **Befehlspalette findet Recherche-Einträge**: Organisationen, Personen in öffentlicher Funktion und Dokumente aus
+  dem lokalen Bestand öffnen das Dossier; ab drei Zeichen bietet die Palette an, die Suche an die öffentlichen Register
+  zu übergeben.
+- ORION „Recherche“ nennt die angebundenen Quellen aus `/api/osint/connectors` statt aus einer festen Liste.
+- Vergleichsquellen tragen jetzt Status und Zeitraum: Die USGS-ComCat-Vergleichsbasis der Erdbeben-Detektoren ist
+  HISTORISCH mit „Vergleichszeitraum 2021-01-01 – 2025-12-31“. Briefing und ORION zeigen bei solchen Quellen den
+  Zeitraum statt eines Datenstands, und sie bestimmen nicht mehr den Status eines Abschnitts.
+- Neue Funktionstests `tests/e2e/briefing.mjs` (8 Schritte) und `tests/e2e/capture.mjs` (3 Schritte); neue Schritte in
+  `intel.mjs` (Befehlspalette) und `orion.mjs` (Ersatzantwort bei ausgefallener Wetterquelle).
 - **Zeitvergleich vorher/nachher** (`web/src/features/TimeCompare.tsx`, Taste V, Knopf an der Zeitleiste,
   Befehlspalette): dieselbe Bildebene zu zwei Zeitpunkten links und rechts eines ziehbaren Trenners (Cesium-Split),
   44 Bildebenen mit Tages- oder Jahresdimension, Seiten tauschbar. Jede Seite hat einen eigenen Raster-Renderer mit

@@ -6,6 +6,9 @@ einzelnen Quellen gesperrt). „nicht getestet" heißt: nicht ausgeführt – ni
 ## Statische Prüfungen
 | Datum | Prüfung | Ergebnis |
 |---|---|---|
+| 21.12.2026 11:58 | `npm run typecheck` | bestanden (0 Fehler), Stand mit Tagesbriefing, Bild-/Videoexport und Recherche in der Befehlspalette |
+| 21.12.2026 11:58 | `npm run build` | bestanden; `index-*.js` 5,18 MB (gzip 1,47 MB) |
+| 21.12.2026 12:09 | `npm test` (Server-Unit-Tests) | 4/4 bestanden (mit der Statusergänzung der Vergleichsquellen) |
 | 21.12.2026 11:24 | `npm run typecheck` | bestanden (0 Fehler), Stand mit ORION, Messwerkzeug, Tour/Orbit und Zeitvergleich |
 | 21.12.2026 11:24 | `npm run build` | bestanden; `index-*.js` 5,16 MB (gzip 1,46 MB); ORION-Zustand und Satellitenrechnung als eigene, nachgeladene Teile |
 | 21.12.2026 11:27 | `node scripts/try.mjs --layers` | 284 Ebenen-Spezifikationen, 0 ungültig |
@@ -159,9 +162,29 @@ abgefangen und geprüft), Telefon-Bildschirmgrößen.
 Bekannte Grenzen: Höhe = Geschosse × 3,2 m, wenn die Quelle keine Höhe nennt (im Inspektor als Schätzung gekennzeichnet);
 die Geodienste antworten in 5–30 s; Denkmalabgleich in Schleswig-Holstein nur über den Text.
 
+## Tagesbriefing (`tests/e2e/briefing.mjs`, echte Quellen)
+| Datum | Ergebnis |
+|---|---|
+| 21.12.2026 12:01–12:03 UTC | 8/8 Schritte: Taste T öffnet, alle 11 Abschnitte fertig (Auffälligkeiten VERZÖGERT, Erdbeben/GDACS/DWD/Pegel LIVE, Meerengen OFFLINE – PortWatch „Too many requests“, ehrlich gemeldet); 15 Quellenangaben mit Status; Erdbeben-Abschnitt aus USGS (7 Beben ab M 4,5 in 24 h); Klick auf eine Zeile wählt den Eintrag; „Auf dem Globus zeigen“ schaltet die Ebene ein; Druckansicht mit 11 Abschnitten und 11 Quellentabellen; ORION „Lagebild“ öffnet das Briefing; Öffnen beim ersten Start eines Tages (nur am neuen Tag) |
+| 21.12.2026 11:53–11:56 UTC | 7/8 vor der Korrektur F-15: die USGS-ComCat-Vergleichsbasis hatte keinen Status |
+
+Sichtprüfung der Druckansicht (`briefing-03-druck.png`): Kopf, Hinweiskasten, Befundliste, Quellentabelle mit Status;
+die ComCat-Vergleichsbasis steht als HISTORISCH mit „Vergleichszeitraum 2021-01-01 – 2025-12-31“, eine leere
+Wertspalte erscheint nicht mehr.
+
+## Bild- und Videoexport (`tests/e2e/capture.mjs`)
+| Datum | Ergebnis |
+|---|---|
+| 21.12.2026 12:00–12:01 UTC | 3/3 Schritte: Taste P speichert ein PNG (1360×860 px, Globus 1360×765, Fußzeile darunter, Globusbild nicht einfarbig); Fußzeile nennt Zeitpunkt, Kamera, Ebenen mit Status und „© OpenStreetMap contributors“; Videoknopf startet, zeigt die Laufzeit („0:12“) und speichert 394 KB WebM (EBML-Kopf geprüft) |
+| 21.12.2026 11:52 UTC | 2/3 – der Bildtest wartete nicht auf die Kartenkacheln (Bild noch einfarbig); Test wartet jetzt auf `globe.tilesLoaded` |
+
+Sichtprüfung `capture-bild.png`: Straßenkarte Hamburg, Fußzeile mit Zeitstempel, Kamera, vier Ebenen mit Status und
+allen Quellenangaben.
+
 ## Recherche-Modul (`tests/e2e/intel.mjs`, echte Quellen)
 | Datum | Suchbegriff | Ergebnis |
 |---|---|---|
+| 21.12.2026 12:04–12:07 UTC | „Hapag-Lloyd" | 10/10 Schritte, 0 Seitenfehler; GLEIF 10, Lobbyregister 1, Wikidata HTTP 429 (ehrlich angezeigt); neuer Schritt: Befehlspalette findet „Hapag-Lloyd Stiftung“ im lokalen Bestand, öffnet das Dossier und bietet die Übergabe an die Quellen an. Lauf mit neun Quellen, davon OpenAlex (9 Treffer) und ROR (0 Treffer) noch in Prüfung und nicht eingecheckt |
 | 20.12.2026 | „Hapag-Lloyd" | 9/9 Schritte OK, 0 Seitenfehler; GLEIF 10 Treffer, Wikidata HTTP 429 (ehrlich angezeigt) |
 | 20.12.2026 | „Hapag-Lloyd Aktiengesellschaft" (3 Läufe) | 9/9 OK; Dossier 10 Fakten (LEI HD52L5PJVBXJUUX8I539), Tochtergesellschaften 6 Beziehungen, Graph 7 Knoten/6 Kanten, Bericht 17 Zeilen mit 17 Quellenverweisen |
 | 21.12.2026 09:51 UTC | „Hapag-Lloyd" (sechs Live-Quellen, schrittweise Suche) | 9/9 OK, 0 Seitenfehler; abgeordnetenwatch 0, DIP 0, GLEIF 10, Lobbyregister 1, TED 0, Wikidata 6 Treffer (nach 429-Wiederholungen, 23 s); Test wählt die Aktiengesellschaft: 10 Angaben, 6 Tochtergesellschaften, Graph 7/6, Bericht 17 Zeilen |
@@ -191,4 +214,7 @@ Gebäude/Geodaten (Hilfsagent): `osm.buildings`, `osm.building`, `osm.pois`, `hh
 | OpenSky, Open-Meteo, Photon-Suche, data.europa.eu, ReliefWeb | aus der Cloud-Umgebung gesperrt/gedrosselt |
 | Wikidata-Konnektor Ende-zu-Ende mit Personen/Gebäuden | Wikidata antwortet der Cloud-Adresse meist mit HTTP 429. Geprüft sind dagegen alle Kennungen, auf die der Konnektor sich stützt: 187 Klassen, 58 Merkmale (Beschriftung und Datentyp stimmen mit der Verwendung überein; P642 „of“ ist in Wikidata gelöscht und wird nur noch als optionaler Qualifikator gelesen) und 23 Währungen (ISO-4217-Code über P498 bestätigt), Stand 20.12.2026 |
 | 3D-Gebäude auf echter Grafikkarte, im 2D-/Columbus-Modus, im Langzeitbetrieb | keine GPU; geprüft nur im 3D-Modus mit Software-Rendering |
+| Videoexport als MP4 (Safari) und auf echter Grafikkarte, Aufnahmen über mehrere Minuten | Headless-Chromium nimmt WebM auf; MP4 ist nur der Ausweichweg für Browser ohne WebM |
+| Ausdruck/PDF des Tagesbriefings auf Papier bzw. im PDF-Dialog | geprüft ist die Druckansicht (Inhalt, Tabellen), nicht der Druckdialog des Browsers |
+| ORION-Schritt „Ersatzantwort bei ausgefallener Wetterquelle führt zu den DWD-Warnungen“ | neu in `orion.mjs`, noch nicht gelaufen; der Schritt prüft nur, wenn Open-Meteo gerade ausfällt |
 | Hamburger LoD2-Gebäudemodelle (3D Tiles) | geprüft, aber nicht eingebunden: Adressen in den Attributen, eigene Klickbehandlung nötig, Höhenbezug unbestätigt |

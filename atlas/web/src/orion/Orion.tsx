@@ -7,7 +7,7 @@ import { sendJson } from '../app/api';
 import { utcDateTime, age, num } from '../app/format';
 import { StatusChip } from '../ui/LayerPanel';
 import { Win } from '../ui/Win';
-import { EXAMPLES, type Answer, type Row, type Src } from './intents';
+import { EXAMPLES, roleLabel, type Answer, type Row, type Src } from './intents';
 import { useOrion, ask, show, clearMarks, clearThread, setFollow, refreshStatus, type Turn } from './state';
 import '../styles/orion.css';
 
@@ -22,7 +22,7 @@ export function Sources({ list }: { list: Src[] }) {
           <StatusChip status={s.status ?? null} />
           <span className="ell">{s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.name} <ExternalLink size={9} /></a> : s.name}</span>
           <span className="grow" />
-          <span className="mono dim2">{s.dataTime ? `${t('Stand', 'as of')} ${utcDateTime(s.dataTime)}` : s.fetchedAt ? `${t('abgerufen', 'fetched')} ${age(s.fetchedAt)}` : ''}{s.stale ? ` · ${t('Zwischenspeicher', 'cache')}` : ''}</span>
+          <span className="mono dim2">{s.role ? `${roleLabel(s.role)}${s.period ? ` ${s.period}` : ''}` : s.dataTime ? `${t('Stand', 'as of')} ${utcDateTime(s.dataTime)}` : s.fetchedAt ? `${t('abgerufen', 'fetched')} ${age(s.fetchedAt)}` : ''}{s.stale ? ` · ${t('Zwischenspeicher', 'cache')}` : ''}</span>
           {s.error && <div className="err or-src-err">{s.error}</div>}
         </div>
       ))}

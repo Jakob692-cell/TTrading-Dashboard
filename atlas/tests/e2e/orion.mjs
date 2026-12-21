@@ -204,6 +204,20 @@ await step('Taste O schließt und öffnet das Fenster', async () => {
   return 'ok';
 });
 
+await step('Ersatzantwort bei ausgefallener Wetterquelle führt zu den DWD-Warnungen', async () => {
+  const a = await askAndRead('Wetter in Hamburg');
+  if (!a.error) return 'übersprungen: Open-Meteo antwortete, es gab keine Ersatzantwort';
+  const btn = win.locator('.or-turn').last().locator('.or-acts button', { hasText: 'DWD' });
+  if (!(await btn.count())) throw new Error('Ersatzantwort ohne Knopf zu den DWD-Warnungen');
+  const label = (await btn.first().innerText()).trim();
+  const n = await orion((s) => s.turns[s.turns.length - 1]?.id ?? 0);
+  await btn.first().click();
+  await page.waitForFunction((k) => { const t = window.__atlasOrion.getState().turns, l = t[t.length - 1]; return !!l && l.id > k && !l.busy; }, n, { timeout: 90000 });
+  const t = await orion((s) => { const x = s.turns[s.turns.length - 1]; return { q: x.q, intent: x.answer.intent }; });
+  if (t.intent !== 'dwd') throw new Error(`Frageart ${t.intent} nach Klick auf „${label}“`);
+  return `„${label}“ → „${t.q}“ → dwd`;
+});
+
 // ---- optional local model: stand-in for Ollama (fixed reply, not a model) ----------------------------------------
 let seen = null;
 if (mock) {

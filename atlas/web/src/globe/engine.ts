@@ -448,15 +448,6 @@ export class GlobeEngine {
   }
 
   /** PNG snapshot of the current frame */
-  screenshot(): Promise<Blob> {
-    return new Promise((resolve, reject) => {
-      const remove = this.scene.postRender.addEventListener(() => {
-        remove();
-        this.canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('screenshot failed'))), 'image/png');
-      });
-      this.scene.requestRender();
-    });
-  }
   /** insert a data raster above the base stack; z orders data rasters among themselves */
   private rasters: { layer: ImageryLayer; z: number }[] = [];
   addRaster(layer: ImageryLayer, z = 0) {

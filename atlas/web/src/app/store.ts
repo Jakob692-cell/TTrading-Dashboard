@@ -58,7 +58,7 @@ export const DEFAULT_WINS: Record<string, WinState> = {
   docs: { open: false, x: 380, y: 50, w: 920, h: 640, collapsed: false, z: 3, anchor: 'l' },
   workspace: { open: false, x: 400, y: 70, w: 880, h: 620, collapsed: false, z: 3, anchor: 'l' },
   space: { open: false, x: 392, y: 10, w: 420, h: 520, collapsed: false, z: 3, anchor: 'r' },
-  briefing: { open: false, x: 420, y: 40, w: 620, h: 640, collapsed: false, z: 3, anchor: 'l' },
+  briefing: { open: false, x: 360, y: 10, w: 470, h: 700, collapsed: false, z: 3, anchor: 'l' },
   measure: { open: false, x: 356, y: 320, w: 300, h: 330, collapsed: false, z: 3, anchor: 'l', vanchor: 'b' },
   timecmp: { open: false, x: 360, y: 10, w: 340, h: 285, collapsed: false, z: 3, anchor: 'l' },
   views: { open: false, x: 360, y: 90, w: 330, h: 420, collapsed: false, z: 3, anchor: 'l' },

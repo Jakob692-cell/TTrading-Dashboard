@@ -15,7 +15,11 @@ import { loadIndicators, loadSeries, latestOf, rankIn, medianAt, fmtInd, yearSta
 import { km, nkey, norm, restWords, type CI, type Parsed } from './parse';
 
 // ---- answer model -----------------------------------------------------------------------------------------------
-export interface Src { name: string; url?: string | null; status?: string | null; fetchedAt?: number | null; dataTime?: number | null; license?: string | null; stale?: boolean; error?: string | null }
+export interface Src { name: string; url?: string | null; status?: string | null; fetchedAt?: number | null; dataTime?: number | null; license?: string | null; stale?: boolean; error?: string | null;
+  /** set for a reference source, e.g. "Vergleichszeitraum" with its period: not current data, so it does not decide how current an answer is */
+  role?: string | null; period?: string | null }
+/** label of a reference role as the event engine records it (German) in the current language */
+export const roleLabel = (r: string) => ({ Vergleichszeitraum: ['Vergleichszeitraum', 'reference period'], Vergleichsreihe: ['Vergleichsreihe', 'reference series'], Vorauswahl: ['Vorauswahl', 'pre-selection'] } as Record<string, [string, string]>)[r]?.[de() ? 0 : 1] ?? r;
 export interface Row { key: string; n?: number; title: string; sub?: string; value?: string; color?: string; lon?: number | null; lat?: number | null; url?: string | null; ask?: string; pick?: () => void }
 export interface Act { label: string; run: () => void }
 export interface Mark { lon: number; lat: number; label: string; color: string; pick?: () => void }
@@ -168,7 +172,9 @@ async function anomalies(p: Parsed): Promise<Answer> {
   }));
   const marks = number(rows);
   const seen = new Set<string>(), sources: Src[] = [{ name: 'ATLAS Event Engine', status: detectors.every((d) => d.ok !== false) ? 'LIVE' : 'DELAYED', fetchedAt: Math.max(0, ...detectors.map((d) => d.lastRun ?? 0)) || null }];
-  for (const a of l.slice(0, lim)) for (const s of a.sources ?? []) if (s.name && !seen.has(s.name)) { seen.add(s.name); sources.push({ name: s.name, url: s.url, status: s.status, fetchedAt: s.fetchedAt, dataTime: s.dataTime, license: s.license }); }
+  // a comparison-period source (role set, e.g. "Vergleichszeitraum") is historical data by definition; findings stored
+  // before its status was recorded carry none
+  for (const a of l.slice(0, lim)) for (const s of a.sources ?? []) if (s.name && !seen.has(s.name)) { seen.add(s.name); sources.push({ name: s.name, url: s.url, status: s.status ?? ((s as any).role ? 'HISTORICAL' : undefined), fetchedAt: s.fetchedAt, dataTime: s.dataTime, license: s.license, role: (s as any).role ?? null, period: (s as any).period ?? null }); }
   return {
     intent: 'anomalies', title: T('Auffälligkeiten (Event Engine)', 'Findings (event engine)'), lines, rows, more: Math.max(0, l.length - rows.length), sources, marks, focus: focusOn(marks, 2_000_000),
     layers: [{ id: 'atlas-auffaelligkeiten' }],
@@ -798,11 +804,15 @@ async function research(p: Parsed): Promise<Answer> {
   if (q.length < 2) return askPlace('research', T('Recherche', 'Research'), T('Recherche Hapag-Lloyd', 'research Hapag-Lloyd'));
   let local: any[] = [];
   try { local = (await getJson<any>('/api/osint/search', { q, local: '1', limit: 8 })).local ?? []; } catch { /* the window shows the error */ }
+  // the sources the research window will query: connectors with a search that are ready (no key missing)
+  let names: string[] = [];
+  try { names = ((await getJson<any>('/api/osint/connectors')).connectors ?? []).filter((c: any) => c.access === 'api' && c.search && c.ready).map((c: any) => String(c.name).split(/ – | \(/)[0].trim()); } catch { /* the window lists them */ }
+  const via = names.length ? names.join(', ') : T('die angebundenen öffentlichen Quellen', 'the connected public sources');
   st().openWin('workspace');
   import('../intel/state').then((m) => m.useIntel.getState().search(q)).catch(() => {});
   return {
     intent: 'research', title: T(`Recherche „${q}“`, `Research "${q}"`),
-    lines: [T(`Das Recherche-Fenster fragt jetzt GLEIF, Wikidata, Lobbyregister, Bundestag DIP, abgeordnetenwatch und TED nach „${q}“ ab; Treffer erscheinen je Quelle, sobald sie antwortet. ${local.length ? `Im eigenen Bestand: ${local.length} Einträge.` : 'Im eigenen Bestand gibt es noch keinen passenden Eintrag.'}`, `The research window now queries GLEIF, Wikidata, the lobby register, Bundestag DIP, abgeordnetenwatch and TED for "${q}"; hits appear per source as soon as it answers. ${local.length ? `In the local store: ${local.length} entries.` : 'No matching entry in the local store yet.'}`),
+    lines: [T(`Das Recherche-Fenster fragt jetzt ${via} nach „${q}“ ab; Treffer erscheinen je Quelle, sobald sie antwortet. ${local.length ? `Im eigenen Bestand: ${local.length} Einträge.` : 'Im eigenen Bestand gibt es noch keinen passenden Eintrag.'}`, `The research window now queries ${via} for "${q}"; hits appear per source as soon as it answers. ${local.length ? `In the local store: ${local.length} entries.` : 'No matching entry in the local store yet.'}`),
       T('Personen erscheinen nur in ihrer öffentlichen beruflichen oder institutionellen Funktion; gleichnamige Einträge werden nie automatisch zusammengeführt.', 'Persons appear only in their public professional or institutional role; entries that merely share a name are never merged.')],
     rows: local.map((e) => ({ key: e.id, title: e.name, sub: [e.type, e.country, e.descr].filter(Boolean).join(' · '), pick: () => import('../intel/state').then((m) => m.openEntity(e.id)) })),
     sources: [], method: T('Suche im Recherche-Modul (eigener Bestand und angebundene öffentliche Register)', 'search in the research module (local store and connected public registers)'),
@@ -839,6 +849,7 @@ async function briefing(p: Parsed): Promise<Answer> {
   return {
     intent: 'briefing', title: T(`Lagebild ${utcDateTime(Date.now())}`, `Situation ${utcDateTime(Date.now())}`), lines, rows, sources, marks, focus: marks.length > 1 ? { lon: 20, lat: 20, height: 2.0e7 } : focusOn(marks),
     layers: [{ id: 'atlas-auffaelligkeiten' }, { id: 'gdacs-alerts' }, { id: 'earthquakes', opts: { window: 'day', minmag: '4.5' } }],
+    acts: [{ label: T('Ausführliches Tagesbriefing öffnen (T)', 'Open the full daily briefing (T)'), run: () => st().openWin('briefing') }],
     method: T('Zusammenstellung aus Event Engine, USGS, GDACS, NOAA SWPC und den Nachrichtenquellen in fester Reihenfolge; keine Gewichtung über Themen hinweg', 'compilation from the event engine, USGS, GDACS, NOAA SWPC and the news sources in fixed order; no weighting across topics'),
   };
 }

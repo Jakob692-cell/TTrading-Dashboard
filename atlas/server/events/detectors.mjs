@@ -97,7 +97,7 @@ const quakeRate = {
       deviation: { share: ge, de: `${shareDe(ge)} der Vergleichsfenster erreichten ${k} oder mehr`, en: `${shareEn(ge)} of reference windows reached ${k} or more` },
       quality: { status: meta.status, de: 'Echtzeitkatalog; Magnituden jüngster Beben können noch revidiert werden', en: 'real-time catalogue; magnitudes of recent events may still be revised' },
       uncertainty: { de: 'Annahme: der Katalog ist für M ≥ 6 seit 2000 vollständig. Überlappende Fenster sind nicht unabhängig – der Anteil ist eine beschreibende Häufigkeit, kein Signifikanztest.', en: 'Assumes the catalogue is complete for M ≥ 6 since 2000. Overlapping windows are not independent – the share is a descriptive frequency, not a significance test.' },
-      sources: [src(meta), { dataset: 'usgs.quakes.query', name: 'USGS ComCat (FDSN Event Web Service)', url: 'https://earthquake.usgs.gov/fdsnws/event/1/', role: 'Vergleichszeitraum' }],
+      sources: [src(meta), { dataset: 'usgs.quakes.query', name: 'USGS ComCat (FDSN Event Web Service)', url: 'https://earthquake.usgs.gov/fdsnws/event/1/', role: 'Vergleichszeitraum', status: 'HISTORICAL', period: `${base.from} – ${base.to}`, dataTime: Date.parse(`${base.to}T23:59:59Z`) }],
       window: { from: since, to: x.now },
       items: strong.slice(0, 10).map((f) => ({ t: f.t, value: f.mag, unit: 'M', title: f.title, lon: f.lon, lat: f.lat, url: f.url })),
     }];
@@ -192,7 +192,7 @@ const quakeCluster = {
         deviation: { share: ge, de: none ? 'keine Vergleichswoche erreichte diese Zahl' : `${shareDe(ge)} der Vergleichswochen erreichten ${k} oder mehr`, en: none ? 'no reference week reached this number' : `${shareEn(ge)} of reference weeks reached ${k} or more` },
         quality: { status: meta.status, de: 'Echtzeitkatalog; Magnituden und Lagen jüngster Beben können noch revidiert werden', en: 'real-time catalogue; magnitudes and locations of recent events may still be revised' },
         uncertainty: { de: `Feste ${CELL}°-Felder: Häufungen an Feldgrenzen verteilen sich auf zwei Felder und können unentdeckt bleiben. Rollierende 7 Tage gegenüber Kalenderwochen.`, en: `Fixed ${CELL}° cells: clusters on cell borders split across two cells and may go undetected. Rolling 7 days compared with calendar weeks.` },
-        sources: [src(meta), { dataset: 'usgs.quakes.query', name: 'USGS ComCat (FDSN Event Web Service)', url: 'https://earthquake.usgs.gov/fdsnws/event/1/', role: 'Vergleichszeitraum' }],
+        sources: [src(meta), { dataset: 'usgs.quakes.query', name: 'USGS ComCat (FDSN Event Web Service)', url: 'https://earthquake.usgs.gov/fdsnws/event/1/', role: 'Vergleichszeitraum', status: 'HISTORICAL', period: `${base.from} – ${base.to}`, dataTime: Date.parse(`${base.to}T23:59:59Z`) }],
         window: { from: since, to: x.now },
         items: list.slice(0, 12).map((f) => ({ t: f.t, value: f.mag, unit: 'M', title: f.title, lon: f.lon, lat: f.lat, url: f.url })),
       });

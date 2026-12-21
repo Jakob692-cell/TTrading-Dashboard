@@ -57,11 +57,13 @@ Ereignissen und Einstellungen. Optionale Zugangsdaten/Kontakte: Fenster „Einst
 - **Werkzeuge (neu):** Messen von Strecke und Fläche (Taste M), Zeitvergleich vorher/nachher für 44 datierte
   Bildebenen mit ziehbarem Trenner (Taste V, Knopf an der Zeitleiste), Tour und Orbit im Fenster „Ansichten“,
   Einstellungsbereich „Dienste und Zugangsdaten“ für die optionalen Schlüssel, die Adapter wirklich lesen.
+- **Tagesbriefing und Export (neu):** Fenster „Tagesbriefing“ (Taste T) mit 11 Abschnitten aus echten Quellen und
+  Druckansicht/PDF; Bildschirmfoto (Taste P) und Videoaufnahme (WebM) jeweils mit Fußzeile aus Zeitpunkt, Kamera,
+  Ebenen mit Status und Quellenangaben; die Befehlspalette findet auch Einträge des Recherche-Bestands.
 
 ## Nicht gebaut (Details und Reihenfolge in `NEXT_STEPS.md`)
 Wind-Animation, Document Intelligence
-(OCR/PDF), Entitätssuche in der Befehlspalette, eigenes Briefing-Fenster mit Druck (Inhalt heute: ORION „Lagebild“),
-Video-Export, eigene Dashboards, wirtschaftliche Szenarien.
+(OCR/PDF), eigene Dashboards, wirtschaftliche Szenarien.
 
 ## Umgebungsbedingte Grenzen (Cloud-Container, nicht ATLAS)
 OpenSky (Zeitüberschreitung), Open-Meteo (HTTP 429), overpass-api.de und photon.komoot.io (Verbindungsabbruch),
