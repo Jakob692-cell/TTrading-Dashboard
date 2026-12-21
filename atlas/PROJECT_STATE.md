@@ -41,17 +41,19 @@ Ereignissen und Einstellungen. Optionale Zugangsdaten/Kontakte: Fenster „Einst
   Stecknadeln auf dem Globus. Datenschutzregeln aus `docs/dev/OSINT_SPEC.md` §1.
 - **Oberfläche:** drei Designrichtungen (Orbital = Standard, Terminal, Observatory; Bewertung in
   `docs/DESIGN_REVIEW.md`), verschieb-/einklappbare Fenster, Befehlspalette (Strg+K), Deutsch/Englisch,
-  Zeitleiste mit Abspielen, Ticker, Inspektor mit Herkunftsangabe, Länderdossier (Stufe 1).
+  Zeitleiste mit Abspielen, Ticker, Inspektor mit Herkunftsangabe.
+- **Dossiers (neu):** Länderdossier mit Reitern Überblick / Zeitreihen / Befunde (18 Diagramme mit Einheit, Lücken,
+  Prognosen, Median aller Staaten, Rang, CSV-Export), Ländervergleich bis sechs Länder, Ortsdossier im Inspektor
+  (Zeit, Sonne, Wetter, Luft, Pegel, Flughäfen, Wikipedia, Erdbeben, Befunde im Umkreis).
 
 ## Gerade in Arbeit (Hilfsagenten, Ergebnisse noch nicht eingecheckt)
 - 3D-Gebäude-Renderer (`custom: 'buildings'`) für OSM-, Hamburg- und Schleswig-Holstein-Gebäude plus Gebäudeinspektor
   (Bodenrichtwert, Denkmal, Bebauungsplan) – bis dahin sind diese drei Ebenen ausgeblendet.
 - Recherche-Konnektoren abgeordnetenwatch, Lobbyregister, Bundestag DIP, TED und Registerverweise.
-- Länderdossier mit Zeitreihen-Diagrammen, Vergleich bis sechs Länder, Ortsdossier.
 
 ## Nicht gebaut (Details und Reihenfolge in `NEXT_STEPS.md`)
 ORION-Assistent, Time-Machine-Vergleich (Schieberegler, zwei Zeitpunkte), Messwerkzeug, Touren,
-Wind-Animation, Document Intelligence (OCR/PDF), Entitätssuche in der Befehlspalette, Tagesbriefing, CSV-/Video-Export,
+Wind-Animation, Document Intelligence (OCR/PDF), Entitätssuche in der Befehlspalette, Tagesbriefing, Video-Export,
 eigene Dashboards, wirtschaftliche Szenarien.
 
 ## Umgebungsbedingte Grenzen (Cloud-Container, nicht ATLAS)

@@ -40,9 +40,9 @@ Stand 20.12.2026, 21 Uhr UTC. Diese Liste beschönigt nichts; was hier „offen"
 | Ebenen K | Umwelt | teilweise | Luftqualität (UBA, sensor.community, CAMS), 56 NASA-GIBS-Produkte (Aerosole, Schnee, Vegetation, Brände …) |
 | Ebenen L | Internet & Digitales | teilweise | Kennzahlen, Seekabel (Europa); Ausfälle, Rechenzentren offen |
 | Ebenen M | Nachrichten | teilweise | RSS-Nachrichten öffentlicher Medien mit Länderzuordnung, GDELT, Wikipedia in der Umgebung, WHO-Ausbruchsmeldungen, US-Reisehinweise; ReliefWeb aus der Cloud gesperrt |
-| Dossiers | Länderdossier | teilweise | Stammdaten, Ortszeit, Sonnenzeiten, 18 Kennzahlen mit Jahr und Quelle; Diagramme, Nachrichten, Wetter offen |
-| Dossiers | Städte- und Regionsdossiers | offen | |
-| Dossiers | Vergleich bis sechs Länder | offen | |
+| Dossiers | Länderdossier | fertig | Reiter Überblick / Zeitreihen / Befunde: Stammdaten, Ortszeit, Sonnenzeiten, 18 Kennzahlen mit Jahr, Rang und Quelle; 18 Zeitreihen-Diagramme mit Einheit, beobachteten Jahren, Lücken (bleiben Lücken), gestrichelten Prognosen und Median aller Staaten bzw. Weltanteil bei Summen; Tabellenansicht; Befunde der Event Engine; CSV-Export (Tabelle und Zeitreihen mit Quelle, Lizenz, Abrufzeit) |
+| Dossiers | Orts- und Punktdossier | fertig | im Inspektor für Orte und angeklickte Punkte: Ortszeit/Zeitzone, Sonnenauf-/-untergang und Sonnenhöhe (berechnet), Modellwetter, UBA-Luftmessstationen, Pegel, Flughäfen mit Linienverkehr, Wikipedia-Artikel in der Nähe, Erdbeben (30 Tage, 300 km), Befunde im Umkreis – jeder Block mit Status, Quelle und Datenstand; Regionsdossiers (Bundesländer, Kreise) offen |
+| Dossiers | Vergleich bis sechs Länder | fertig | Fenster „Ländervergleich“ (Leiste, Dossier-Knopf „Zum Vergleich“): bis zu sechs Länder und sechs Kennzahlen, ein Diagramm je Kennzahl, feste Farbe je Land, Tabelle mit eigenem Jahr je Wert (Warnung bei abweichenden Jahren) oder gemeinsamem Jahr mit Median-Zeile; CSV-Export |
 | Time Machine | Zeitleiste, Abspielen, Geschwindigkeit, Live | teilweise | wirkt auf zeitabhängige Ebenen und Jahreskarten; Vergleichsmodus/Schieberegler, historische Grenzen offen |
 | Event Engine | Statistische Auffälligkeitserkennung | fertig | 6 Detektoren (Erdbebenrate, Erdbebenhäufungen, Meerengen, Weltraumwetter, Pegel, Luftqualität) mit Vergleichsbasis, Datenqualität, Unsicherheit, Quellen; Globus-Ebene und Ereignisfenster. Weitere Detektoren (Brände, Wetter, Wirtschaft) offen |
 | ORION | Assistent | offen | |

@@ -53,6 +53,20 @@ eingeblendet (Reacts Wiederholungs-Rendering verhungert hinter den Kamera-Aktual
 Nicht getestet: Sprachansage (keine lokale Stimme im Testbrowser), Fensterplatzierung auf zweitem Bildschirm (kein
 zweiter Bildschirm), Tonausgabe.
 
+## Dossiers und Ländervergleich (Sichtprüfung im Browser, 21.12.2026)
+Geprüft vom Hilfsagenten über den Entwicklungsserver gegen den lokalen Server (echte Daten); Typprüfung des
+eingecheckten Stands bestanden. Ein automatischer Test dafür fehlt noch.
+
+| Funktion | Ergebnis |
+|---|---|
+| Länderdossier | 18 Diagramme mit Einheit, beobachteten Jahren, Zahl fehlender Jahre, Rang, Quelle/Lizenz/Stand; Lücken bleiben Lücken, Prognosen gestrichelt; Median-Linie nur bei ≥ 60 % Abdeckung, bei Summen Weltanteil; Tabellenansicht; Befunde-Reiter; Design Terminal geprüft |
+| Ländervergleich | bis sechs Länder (deutsche/englische Suche), Jahr je Tabellenwert mit Warnung bei abweichenden Jahren (Syrien 2022), Modus „gemeinsames Jahr“ mit Median-Zeile, IWF-Prognosen gekennzeichnet; „Zum Vergleich“ lehnt ein siebtes Land mit Hinweis ab |
+| CSV-Export | vier Exporte (Dossier-Tabelle, Dossier-Zeitreihen, Vergleichstabelle, Vergleichszeitreihen) mit Jahr, Einheit, Quelle, Quell-URL, Lizenz, Abrufzeit; UTF-8-BOM vorhanden; Formelzeichen am Zellanfang werden entschärft |
+| Ortsdossier | Hamburg, Anchorage (162 Beben), Spitzbergen (Polarnacht): Ortszeit, Sonne, Pegel, Luftmessstationen, Flughäfen, Wikipedia, Erdbeben, Befunde je mit Status und Datenstand; Open-Meteo antwortete HTTP 429 → Block „NICHT VERFÜGBAR“ mit Grund, keine Werte |
+
+Nicht getestet: Wetterwerte bei antwortendem Open-Meteo (nur 429 erhalten), echter Download-Dialog (Dateiinhalt wurde
+abgefangen und geprüft), Telefon-Bildschirmgrößen.
+
 ## Recherche-Modul (`tests/e2e/intel.mjs`, echte Quellen)
 | Datum | Suchbegriff | Ergebnis |
 |---|---|---|

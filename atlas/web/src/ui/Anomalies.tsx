@@ -8,7 +8,7 @@ import { age, utcDateTime, num, statusLabel } from '../app/format';
 import { engineOrNull } from '../globe/engine';
 
 export const ANOM_COLOR: Record<string, string> = { natural: '#ff8a5c', maritime: '#4cc3ff', space: '#b99cff', environment: '#7fd88f', economy: '#ffd166', weather: '#6fb7ff' };
-const CAT_LABEL: Record<string, [string, string]> = {
+export const CAT_LABEL: Record<string, [string, string]> = {
   natural: ['Naturereignis', 'Natural event'], maritime: ['Schifffahrt', 'Shipping'], space: ['Weltraumwetter', 'Space weather'],
   environment: ['Umwelt', 'Environment'], economy: ['Wirtschaft', 'Economy'], weather: ['Wetter', 'Weather'],
 };
@@ -16,7 +16,7 @@ const CAT_LABEL: Record<string, [string, string]> = {
 const nv = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? '–' : v.toLocaleString(useStore.getState().lang === 'de' ? 'de-DE' : 'en-GB', { maximumFractionDigits: Math.abs(v) < 10 ? 2 : Math.abs(v) < 100 ? 1 : 0 }));
 const dur = (ms: number) => (ms >= 3600e3 ? `${Math.round(ms / 3600e3)} h` : `${Math.round(ms / 60e3)} min`);
 
-function Detail({ a }: { a: Anomaly }) {
+export function Detail({ a }: { a: Anomaly }) {
   const t = useT();
   const lang = useStore((s) => s.lang);
   const L = <T,>(de: T, en: T | undefined) => (lang === 'de' ? de : en ?? de);

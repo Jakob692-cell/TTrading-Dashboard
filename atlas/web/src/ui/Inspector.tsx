@@ -8,6 +8,7 @@ import { countryAt } from '../globe/reference';
 import { rampCss, stopsCss } from '../layers/expr';
 import { Win } from './Win';
 import { StatusChip } from './LayerPanel';
+import { PlaceDossier } from '../features/PlaceDossier';
 
 export function SourceBox({ meta, spec }: { meta?: Meta; spec?: LayerSpec }) {
   const t = useT();
@@ -85,6 +86,7 @@ function PointView() {
         <div>{t('Staat', 'Country')}</div><div>{c ? <a onClick={() => useStore.getState().select({ kind: 'country', iso3: c.iso3 })} style={{ cursor: 'pointer' }}>{lang === 'de' ? c.nameDe : c.name}</a> : t('Hohe See / kein Staatsgebiet', 'High seas / no state territory')}</div>
       </div>
       <div className="src-box">{t('Staatszuordnung nach Natural Earth 1:50 Mio. (gemeinfrei) – an Küsten und Grenzen ungenau.', 'Country assignment from Natural Earth 1:50m (public domain) – imprecise near coasts and borders.')}</div>
+      <PlaceDossier key={`${sel.lat},${sel.lon}`} lat={sel.lat} lon={sel.lon} place={sel.kind === 'place' ? sel.data : undefined} />
     </>
   );
 }

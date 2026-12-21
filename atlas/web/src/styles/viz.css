@@ -1,0 +1,31 @@
+/* Charts in dossiers and the comparison window (see features/viz.tsx). Inks come from the theme tokens. */
+.vz-card { padding: 8px var(--pad) 9px; border-bottom: 1px solid var(--line); min-width: 0; }
+.vz-head { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.vz-title { font: 500 12px/1.3 var(--font-ui); color: var(--text); min-width: 0; }
+.vz-val { margin-left: auto; font: 500 12px/1.2 var(--font-mono); color: var(--text); white-space: nowrap; }
+.vz-val small { font-size: 10.5px; color: var(--text-3); font-weight: 400; margin-left: 4px; }
+.vz-sub { font: 400 10.5px/1.45 var(--font-mono); color: var(--text-3); margin-top: 1px; }
+.vz-sub a { color: var(--text-2); }
+.vz-sub b { color: var(--text-2); font-weight: 400; }
+.vz-note { font: 400 10.5px/1.45 var(--font-ui); color: var(--text-3); margin-top: 2px; }
+.vz-key { display: inline-block; width: 14px; height: 0; border-top: 2px solid currentColor; vertical-align: middle; margin: 0 5px 2px 0; flex: none; }
+.vz-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 11px; color: var(--text-2); }
+.vz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.vz-empty { padding: 14px 0 10px; color: var(--text-3); font-size: 11.5px; text-align: center; border: 1px dashed var(--line); margin-top: 6px; }
+.vz-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.vz-chip { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 4px 0 7px; border: 1px solid var(--line-2); border-radius: var(--radius); background: rgba(255, 255, 255, 0.025); font-size: 11.5px; color: var(--text); white-space: nowrap; max-width: 100%; }
+.vz-chip button { display: grid; place-items: center; width: 16px; height: 16px; border: 0; background: none; color: var(--text-3); cursor: pointer; padding: 0; }
+.vz-chip button:hover { color: var(--text); }
+.vz-drop { position: absolute; left: 0; right: 0; top: calc(100% + 2px); z-index: 5; max-height: 260px; overflow: auto; background: var(--panel-2); border: 1px solid var(--line-2); border-radius: var(--radius); box-shadow: var(--shadow); }
+.vz-drop div { padding: 5px 9px; cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
+.vz-drop div.sel, .vz-drop div:hover { background: var(--accent-bg); }
+.vz-drop .k { margin-left: auto; color: var(--text-3); font: 400 10.5px/1 var(--font-mono); }
+.vz-warn { color: var(--warn); }
+/* tooltip (appended to <body>, so it inherits the theme tokens from :root) */
+.vz-tt { min-width: 150px; }
+.vz-tt-h { font: 500 11px/1.4 var(--font-mono); color: var(--text-2); margin-bottom: 3px; }
+.vz-tt-r { display: flex; align-items: baseline; gap: 7px; line-height: 1.5; white-space: nowrap; }
+.vz-tt-r b { font: 500 12px/1.4 var(--font-mono); color: var(--text); min-width: 54px; }
+.vz-tt-r span { color: var(--text-2); font-size: 11px; }
+.vz-tt-na { color: var(--text-3) !important; font-weight: 400; font-size: 11px; }
+.vz-tt .vz-key { margin: 0; align-self: center; }

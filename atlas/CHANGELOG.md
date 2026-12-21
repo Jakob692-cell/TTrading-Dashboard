@@ -9,6 +9,11 @@
 - Globus: Orbit-Modus (`flyOrbit`), Bildschirmprojektion von Punkten, Unterscheidung von Nutzereingaben und
   Programmflügen; ein neuerer Kameraflug beendet einen älteren sauber (vorher konnte die Drehung während eines
   Flugs einsetzen).
+- **Länderdossier** mit Reitern Überblick / Zeitreihen / Befunde: 18 Diagramme (ECharts) mit Einheit, Abdeckung,
+  Lücken, Prognosen gestrichelt, Median aller Staaten aus demselben Datensatz (nur bei ≥ 60 % Abdeckung) bzw. Anteil am
+  Weltwert bei Summen, Rang, Tabellenansicht, CSV-Export (`web/src/features/`).
+- **Ländervergleich** bis sechs Länder und sechs Kennzahlen, Jahr je Wert oder gemeinsames Jahr, CSV-Export.
+- **Ortsdossier** im Inspektor: Ortszeit, Sonne, Wetter, Luft, Pegel, Flughäfen, Wikipedia, Erdbeben, Befunde im Umkreis.
 
 ## 2026-12-20 (Sitzung 3)
 - **Event Engine:** sechs Detektoren mit Vergleichsbasis aus echten Daten (Erdbebenrate seit 2000, regionale
