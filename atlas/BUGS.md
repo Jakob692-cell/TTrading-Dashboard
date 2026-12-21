@@ -1,6 +1,6 @@
 # BUGS — Bekannte Fehler und Einschränkungen
 
-Stand 20.12.2026, 21 Uhr UTC. Schweregrad: **hoch** = Funktion unbrauchbar · **mittel** = stört · **niedrig** = Schönheitsfehler.
+Stand 21.12.2026, 15:30 Uhr UTC. Schweregrad: **hoch** = Funktion unbrauchbar · **mittel** = stört · **niedrig** = Schönheitsfehler.
 
 ## Offen
 | Nr. | Schwere | Beschreibung | Ursache / Idee |
@@ -13,7 +13,6 @@ Stand 20.12.2026, 21 Uhr UTC. Schweregrad: **hoch** = Funktion unbrauchbar · **
 | B-06 | niedrig | Auf Qualitätsstufe „niedrig" wirkt das Satellitenbild beim Hineinzoomen grob. | Absicht der Stufe (weniger Kacheln); auf echter Hardware greift „mittel" oder höher. |
 | B-07 | niedrig | Länder ohne Wert bleiben in Flächenkarten uneingefärbt (Satellitenbild scheint durch). | Hinweis steht in der Legende; eine Schraffur wäre deutlicher. |
 | B-08 | niedrig | Ein großes JavaScript-Bündel (4,4 MB) – längerer Erststart über langsame Datenträger. | Aufteilen in nachladbare Teile. |
-| B-10 | niedrig | Die Zeitleiste wirkt nur auf Ebenen mit Zeitbezug; andere Ebenen zeigen weiter den aktuellen Stand, ohne das deutlich zu sagen. | Im Katalog kennzeichnen, welche Ebenen der Zeitleiste folgen. |
 | B-11 | mittel | ReliefWeb-Ebenen (Katastrophen, Berichte) aus der Cloud-Umgebung „nicht verfügbar": HTTP 403. | Die Firewall von reliefweb.int sperrt User-Agent-Kennungen mit dem Wort „harvesting" (zentrale ATLAS-Kennung: „… no bulk harvesting"). Wird bewusst nicht umgangen. Sauberer Weg: offizieller API-Zugang mit genehmigtem `appname` (siehe `OWNER_ACTIONS.md`). |
 | B-12 | mittel | OSM-Einrichtungen außerhalb Europas nicht verfügbar. | overpass-api.de bricht Verbindungen aus der Cloud ab, overpass.private.coffee liefert eine Fehlerseite, ovp.dresel.systems deckt nur Europa ab. Eigene Instanz über Einstellung `osm.overpassUrl`. |
 | B-13 | niedrig | Ortssuche über Photon aus der Cloud nicht erreichbar; data.europa.eu antwortet 403; Transparenzportal Hamburg 503. | Netzseitig; auf einem Heimanschluss erneut prüfen. |
@@ -42,3 +41,4 @@ Stand 20.12.2026, 21 Uhr UTC. Schweregrad: **hoch** = Funktion unbrauchbar · **
 | F-15 | Die USGS-ComCat-Vergleichsbasis der Erdbeben-Detektoren hatte keinen Status; das Briefing zeigte die Quelle ohne Status, nach einer ersten Korrektur färbte sie den Abschnitt „HISTORISCH“. | Status HISTORISCH mit Vergleichszeitraum in `server/events/detectors.mjs`; Quellen mit Rolle zählen nicht für den Abschnittsstatus, Sitzung 4 |
 | F-16 | Befehlspalette: Bei acht Recherche-Treffern fiel der Eintrag „In öffentlichen Registern recherchieren“ unter die Obergrenze je Gruppe. | höchstens sieben Treffer, Sitzung 4 |
 | F-17 | Die 33 Ebenen der Kategorie „Basis & Referenz“ (OpenStreetMap, Sentinel-2-Jahrgänge, Luftbilder Hamburg, GIBS-Referenzkarten …) fehlten im Ebenenfenster: Der Abschnitt zeigte nur die Grundkartenwahl, seit die Grundkarten aus dem Katalog kommen. Erreichbar waren sie nur über Grundkartenwahl, Befehlspalette und Zeitvergleich. | Abschnitt listet sie unter „Karten- und Bildebenen“ mit Zähler und Suche, Sitzung 4 |
+| F-18 | Die Zeitleiste wirkte nur auf Ebenen mit Zeitbezug; andere zeigten weiter den aktuellen Stand, ohne das deutlich zu sagen (früher B-10). | Fenster „Zeitbezug“ an der Zeitleiste: jede aktive Ebene mit Art und gezeigtem Stand, Zähler „N ohne Zeitbezug“, Sitzung 4 (Zeitbezug-Commit) |

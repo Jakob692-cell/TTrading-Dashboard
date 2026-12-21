@@ -1,6 +1,25 @@
 # CHANGELOG
 
 ## 2026-12-21 (Sitzung 4)
+- **Zeitbezug je Ebene an der Zeitleiste** (Vorgabe §7: gemessen, rekonstruiert, geschätzt und Prognose sichtbar
+  getrennt). Neuer Knopf „Zeitbezug“ an der Zeitleiste mit einem Zähler je Art; sein Fenster nennt für jede aktive
+  Ebene die Art, den Stand, den sie für den gewählten Zeitpunkt tatsächlich zeigt, und den verfügbaren Zeitraum.
+  Weicht der gezeigte Stand vom gewählten Zeitpunkt ab (Satellitenbild vor Beginn des Archivs, Bildebene in der
+  Zukunft, Ereignisse nur bis heute), steht das in Warnfarbe da. Unter der Zeitachse zeigen Bänder, wo welche Art von
+  Daten liegt: gemessen durchgehend, rekonstruiert rosa gestreift, geschätzt violett gestreift, Prognose gestrichelt,
+  berechnet gepunktet. Ebenen, die der Zeitleiste nicht folgen (z. B. Wechselkurse, Flugverkehr), heißen „aktueller
+  Stand“. Steht die Zeitleiste nicht auf „jetzt“, zählt der Knopf sie als „N ohne Zeitbezug“ (behebt B-10).
+- Die Renderer melden dafür, welchen Zeitpunkt sie zeigen (`runtime.time`): Bildebenen den Bildstand, Jahreskarten
+  das Jahr und ihre Ist-, Schätz- und Prognosejahre, Ereignisebenen mit Zeitfeld den jüngsten gezeigten Eintrag,
+  Sonnenstand und Satelliten „berechnet“. Neues Feld `timeKind` in der Ebenen-Spezifikation (geprüft in
+  `layerspec.mjs`). Damit gelten Meeresoberflächentemperatur, ihre Anomalie, Meereis und Meeresspiegelanomalie (NASA
+  GIBS; lückenlos gerechnete Level-4-Analysen aus Messungen) als **rekonstruiert**.
+- Jahreskarten werten Jahre nach dem laufenden Jahr immer als Prognose, auch wenn die Quelle kein Prognosejahr nennt.
+  Die Beschreibung der IWF-Karten sagt jetzt, dass das jüngste Ist-Jahr für einzelne Länder noch auf Schätzungen des
+  IWF beruhen kann (die Schnittstelle kennzeichnet das nicht je Land).
+- Die Anzeige „ZUKUNFT – nur Prognosen/Berechnungen“ an der Zeitleiste ist durch „ZUKUNFT“ und den Zeitbezug ersetzt:
+  Sie stimmte nicht, denn Bildebenen zeigen in der Zukunft ihr letztes Bild. Das wird jetzt ausdrücklich gesagt.
+- Neuer Browsertest `tests/e2e/timeref.mjs` (echte Quellen): Gegenwart, Vergangenheit, Jahr 2029 und Jahr 1990.
 - **Neue Quelle: Euro-Referenzkurse der EZB** (`server/sources/ecb.mjs`; schlüssellose SDMX-Schnittstelle
   `data-api.ecb.europa.eu`, Nutzung laut EZB frei mit Quellenangabe). Tagesreihen aller notierten Währungen über rund
   26 Monate; neue Ebene „Euro-Referenzkurse (EZB)“ (Kategorie Wirtschaft): je Währung ein Punkt am Ländermittelpunkt,

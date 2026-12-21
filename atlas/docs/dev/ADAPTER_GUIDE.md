@@ -148,6 +148,27 @@ Ausdrücke: Farbe = `'#rrggbb'` | `{field, stops:[[wert,farbe],…]}` (linear in
 Zahl analog. Formate `fmt`: `int 0.0 0.00 0.000 exact si pct datetime date age text bool url deg duration`
 (`exact` zeigt eine Zahl mit allen gelieferten Nachkommastellen, etwa amtliche Kurse; `text` rundet Zahlen automatisch).
 
+**Zeitbezug an der Zeitleiste.** Jede aktive Ebene steht im Fenster „Zeitbezug“ (Knopf an der Zeitleiste) und als Band
+unter der Zeitachse, jeweils mit einer Art: gemessen, rekonstruiert, geschätzt, Prognose, berechnet oder „aktueller
+Stand“ (folgt der Zeitleiste nicht). Die Art folgt aus dem Status: `LIVE`, `DELAYED`, `PERIODIC` und `HISTORICAL`
+gelten als gemessen, `ESTIMATED` als geschätzt, `FORECAST` als Prognose. Passt das nicht, setzt die Ebene
+`timeKind: 'MEASURED' | 'RECONSTRUCTED' | 'ESTIMATED' | 'FORECAST' | 'COMPUTED'` (geprüft in `layerspec.mjs`) – etwa
+`RECONSTRUCTED` für lückenlos gerechnete Analysen aus Messungen (Level-4-Produkte wie GHRSST/MUR), die weder reine
+Messung noch Modell sind. Welchen Zeitpunkt eine Ebene gerade zeigt, melden die Renderer selbst (`runtime.time`, Typ
+`TimeRef` in `web/src/app/types.ts`; Auswertung in `web/src/features/timeRef.ts`):
+
+- `points`, `lines`, `polygons`, `arcs` mit `timeField`: jüngster gezeigter Eintrag und Zeitraum der Daten.
+- `raster` mit `timeMode` oder `frames`: der tatsächlich gezeigte Bildstand und der verfügbare Zeitraum
+  (aus `timeInfo` bzw. der Bildfolge). Weicht der Bildstand vom gewählten Zeitpunkt ab, sagt das Fenster es.
+- `choropleth`: das gezeigte Jahr sowie die Jahre mit Ist-Werten, Schätzungen und Prognosen (`fc` des Datensatzes;
+  Jahre nach dem laufenden Jahr gelten immer als Prognose).
+- `astro` und `satellites`: „berechnet“ für den gewählten Zeitpunkt.
+- Alle anderen Ebenen (ohne `timeField` bzw. `timeMode`, außerdem `tracks`, `grid` und `heat`) folgen der Zeitleiste
+  nicht. Das Fenster nennt ihren Datenstand und warnt, sobald die Zeitleiste nicht auf „jetzt“ steht.
+
+Wer einen neuen Renderer schreibt, meldet `time` über `report()`; sonst gilt die Ebene als „folgt der Zeitleiste
+nicht“.
+
 Stil je `kind`:
 
 - **points**: `{ shape: circle|ring|square|diamond|triangle|cross|star|hex, color, size (px), opacity?, stroke?, pulse?: {field:'t', withinMs}, label?: {field}, fade?: {field:'t', overMs, min} }`

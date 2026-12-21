@@ -1,7 +1,7 @@
 // Country choropleth: colours the country polygons by an indicator (World Bank / IMF / OWID time series).
 // One shared polygon primitive serves all indicator layers; only one indicator can be shown at a time.
 import { Primitive, GeometryInstance, PolygonGeometry, PolygonHierarchy, PerInstanceColorAppearance, ColorGeometryInstanceAttribute, Cartesian3, ArcType, Math as CMath } from 'cesium';
-import type { Feature, LegendSpec, Meta } from '../../app/types';
+import type { Feature, LegendSpec, Meta, TimeSpan } from '../../app/types';
 import type { GlobeEngine } from '../../globe/engine';
 import { countryIndex, countryByIso } from '../../globe/reference';
 import { css, lut, type RGBA } from '../expr';
@@ -59,6 +59,24 @@ class CountrySurface {
 }
 export const countrySurface = new CountrySurface();
 
+/** years with at least one country value: observed part (up to the present, before the first forecast year) and
+ *  forecast part (from the provider's first forecast year; values after the present are projections in any case) */
+function coverage(d: IndicatorData, nowY: number): TimeSpan[] {
+  let first: number | null = null, lastObs: number | null = null, fcFirst: number | null = null, fcLast: number | null = null;
+  const rows = Object.values(d.series);
+  d.years.forEach((y, k) => {
+    if (!rows.some((arr) => arr[k] !== null && arr[k] !== undefined)) return;
+    const fc = (d.fc !== null && y >= d.fc) || y > nowY;
+    if (fc) { if (fcFirst === null) fcFirst = y; fcLast = y; }
+    else { if (first === null) first = y; lastObs = y; }
+  });
+  const yr = (a: number, b: number) => ({ a: Date.UTC(a, 0, 1), b: Date.UTC(b, 11, 31, 23, 59, 59) });
+  const out: TimeSpan[] = [];
+  if (first !== null && lastObs !== null) out.push({ ...yr(first, lastObs), k: d.est ? 'ESTIMATED' : 'MEASURED' });
+  if (fcFirst !== null && fcLast !== null) out.push({ ...yr(fcFirst, fcLast), k: 'FORECAST' });
+  return out;
+}
+
 const quantile = (sorted: number[], q: number) => {
   if (!sorted.length) return NaN;
   const p = (sorted.length - 1) * q, lo = Math.floor(p), hi = Math.ceil(p);
@@ -69,8 +87,9 @@ export class ChoroplethRenderer implements Renderer {
   private d: IndicatorData | null = null; private meta: Meta | null = null; private dead = false;
   private values = new Map<string, { v: number; y: number }>(); private rank = new Map<string, number>();
   private shownYear: number | null = null; private kind: 'measured' | 'estimated' | 'forecast' = 'measured';
+  private spans: TimeSpan[] | null = null;
   constructor(private c: RCtx) { countrySurface.owner = c.spec.id; c.eng.setAnalytic(true); }
-  setData(data: any, meta: Meta | null) { this.d = data; this.meta = meta; this.paint(); }
+  setData(data: any, meta: Meta | null) { this.d = data; this.meta = meta; this.spans = null; this.paint(); }
   apply() { this.paint(); }
   setTime() { this.paint(); }
   private async paint() {
@@ -100,7 +119,7 @@ export class ChoroplethRenderer implements Renderer {
       }
     }
     this.shownYear = selY ?? (Number.isFinite(yMax) ? yMax : null);
-    this.kind = selY !== null && d.fc !== null && selY >= d.fc ? 'forecast' : d.est ? 'estimated' : 'measured';
+    this.kind = selY !== null && ((d.fc !== null && selY >= d.fc) || selY > nowY) ? 'forecast' : d.est ? 'estimated' : 'measured';
     // scale
     const scale: string = st.scale ?? 'lin';
     const tf = scale === 'log' ? (v: number) => (v > 0 ? Math.log10(v) : NaN) : (v: number) => v;
@@ -131,6 +150,12 @@ export class ChoroplethRenderer implements Renderer {
       shown: colors.size, legend,
       status: this.kind === 'forecast' ? 'FORECAST' : this.kind === 'estimated' ? 'ESTIMATED' : this.meta?.status,
       dataTime: this.shownYear ? Date.UTC(this.shownYear, 11, 31) : undefined,
+      time: {
+        follows: 'time', unit: 'year', kind: this.kind === 'forecast' ? 'FORECAST' : this.kind === 'estimated' ? 'ESTIMATED' : 'MEASURED',
+        at: colors.size && this.shownYear ? Date.UTC(this.shownYear, 6, 1) : null,
+        ...(selY === null && Number.isFinite(yMin) && yMin !== yMax ? { from: Date.UTC(yMin, 6, 1) } : {}),
+        spans: this.spans ??= coverage(d, nowY),
+      },
       note: `${selY !== null ? `Jahr ${yr}` : `Letzter verfügbarer Wert je Land (${yr})`} · ${colors.size} Länder · ohne Wert: nicht eingefärbt · Tag-/Nachtschattierung ausgesetzt`,
     });
   }

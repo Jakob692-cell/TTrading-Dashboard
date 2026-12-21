@@ -2,7 +2,7 @@
 // very large sets as GPU point primitives.
 import { BillboardCollection, PointPrimitiveCollection, LabelCollection, LabelStyle, Color, Cartesian2, DistanceDisplayCondition, NearFarScalar, HorizontalOrigin, VerticalOrigin, type Billboard } from 'cesium';
 import type { Feature } from '../../app/types';
-import { buildFilter, pos, spriteUrl, styleVal, toColor, type PickId, type RCtx, type Renderer } from '../base';
+import { buildFilter, eventTimeRef, pos, spriteUrl, styleVal, timeSpanOf, toColor, type PickId, type RCtx, type Renderer } from '../base';
 import { compileColor, compileNum, sprite, toTable, type Table } from '../expr';
 
 const SPRITE_D = 54;
@@ -13,8 +13,9 @@ export class PointsRenderer implements Renderer {
   private bb: BillboardCollection | null = null; private pp: PointPrimitiveCollection | null = null;
   private lb: LabelCollection | null = null; private ring: BillboardCollection | null = null;
   private t: Table = toTable(null); private pulses: Pulse[] = [];
+  private span: [number, number] | null = null;
   constructor(private c: RCtx) {}
-  setData(data: any) { this.t = toTable(data); this.build(); }
+  setData(data: any) { this.t = toTable(data); this.span = timeSpanOf(this.t, this.c.spec.timeField); this.build(); }
   apply() { this.build(); }
   setTime() { if (this.c.spec.timeField) this.build(); }
   private clear() {
@@ -25,7 +26,7 @@ export class PointsRenderer implements Renderer {
   private build() {
     this.clear();
     const { spec, eng } = this.c, st = spec.style ?? {}, t = this.t;
-    if (!t.n) { this.c.report({ shown: 0 }); return; }
+    if (!t.n) { this.c.report({ shown: 0, ...(spec.timeField ? { time: eventTimeRef(null, NaN) } : {}) }); return; }
     const colorF = compileColor(st.color), sizeF = compileNum(st.size, 5);
     const filter = buildFilter(spec, this.c.opt);
     const op = (st.opacity ?? 1) * this.c.user().opacity;
@@ -36,7 +37,7 @@ export class PointsRenderer implements Renderer {
     const shape = st.shape ?? 'circle';
     const prim = eng.scene.primitives;
     const L = spec.id;
-    let shown = 0;
+    let shown = 0, newest = -Infinity;
     const labelCand: { i: number; s: number }[] = [];
     const pulseCand: { i: number; t: number; s: number; col: Color }[] = [];
     if (big) this.pp = prim.add(new PointPrimitiveCollection({ blendOption: 2 } as any));
@@ -51,6 +52,7 @@ export class PointsRenderer implements Renderer {
       if (tf) {
         const tv = +t.get(i, tf);
         if (sel !== null && tv > sel) continue;
+        if (tv > newest) newest = tv;
         if (st.fade && Number.isFinite(tv)) a *= Math.max(st.fade.min ?? 0.3, 1 - (now - tv) / st.fade.overMs);
       }
       const col = toColor(colorF(t.get, i), a);
@@ -91,7 +93,7 @@ export class PointsRenderer implements Renderer {
         });
       }
     }
-    this.c.report({ shown });
+    this.c.report({ shown, ...(tf ? { time: eventTimeRef(this.span, newest) } : {}) });
   }
   tick(dt: number) {
     if (!this.pulses.length) return;

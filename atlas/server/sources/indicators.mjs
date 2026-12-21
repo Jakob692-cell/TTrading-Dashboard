@@ -186,8 +186,8 @@ export const layers = INDICATORS.map((ind) => ({
   id: `ind-${ind.id.replace(/_/g, '-')}`, cat: ind.cat,
   title: { de: ind.de, en: ind.en },
   desc: {
-    de: `Länderkarte „${ind.de}" (${ind.unit}). Quelle: ${PROVIDERS[ind.p].name}${ind.kindAll === 'e' ? ' – modellierte Schätzwerte' : ''}. Gezeigt wird je Land der jüngste verfügbare Jahreswert; über die Zeitleiste lassen sich frühere Jahre${ind.p === 'imf' ? ' und IWF-Projektionen' : ''} wählen.`,
-    en: `Country map "${ind.en}" (${ind.unit}). Source: ${PROVIDERS[ind.p].name}${ind.kindAll === 'e' ? ' – modelled estimates' : ''}. Shows each country's most recent annual value; earlier years${ind.p === 'imf' ? ' and IMF projections' : ''} can be selected on the timeline.`,
+    de: `Länderkarte „${ind.de}" (${ind.unit}). Quelle: ${PROVIDERS[ind.p].name}${ind.kindAll === 'e' ? ' – modellierte Schätzwerte' : ''}. Gezeigt wird je Land der jüngste verfügbare Jahreswert; über die Zeitleiste lassen sich frühere Jahre${ind.p === 'imf' ? ' und IWF-Projektionen' : ''} wählen.${ind.p === 'imf' ? ' Ab dem laufenden Jahr sind die Werte Projektionen des IWF; das jüngste Ist-Jahr kann für einzelne Länder noch auf Schätzungen des IWF beruhen – die Schnittstelle kennzeichnet das nicht je Land.' : ''}`,
+    en: `Country map "${ind.en}" (${ind.unit}). Source: ${PROVIDERS[ind.p].name}${ind.kindAll === 'e' ? ' – modelled estimates' : ''}. Shows each country's most recent annual value; earlier years${ind.p === 'imf' ? ' and IMF projections' : ''} can be selected on the timeline.${ind.p === 'imf' ? ' From the current year on the values are IMF projections; the latest actual year may still rest on IMF estimates for some countries – the interface does not flag this per country.' : ''}`,
   },
   kind: 'custom', custom: 'choropleth', dataset: 'indicator.series', params: { id: ind.id },
   style: { indicator: ind.id, scale: ind.scale, pal: ind.pal, dir: ind.dir, unit: ind.unit, fmt: FMT[ind.fmt] ?? '0.00' },

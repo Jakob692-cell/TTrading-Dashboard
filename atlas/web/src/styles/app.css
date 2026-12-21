@@ -277,6 +277,40 @@ input[type='range']::-moz-range-thumb { width: 8px; height: 8px; background: var
 .tl-knob::after { content: ''; position: absolute; left: -4px; top: -3px; width: 9px; height: 9px; border: 1.5px solid var(--accent); background: var(--bg); transform: rotate(45deg); }
 .tl-now { position: absolute; top: 4px; width: 1px; height: 13px; background: var(--ok); opacity: 0.8; }
 .tl-read { font: 500 13px/1 var(--font-mono); color: var(--text); min-width: 170px; }
+/* time reference (Time Machine, spec §7): which kind of data the active layers show along the time line */
+:root { --rose: #f29fc4; }
+.tl-band { position: absolute; left: 0; right: 0; pointer-events: none; }
+.tl-seg { position: absolute; top: 0; bottom: 0; pointer-events: auto; border-radius: 1px; }
+.tl-band.k-MEASURED .tl-seg { background: var(--ok); opacity: 0.8; }
+.tl-band.k-RECONSTRUCTED .tl-seg { background: repeating-linear-gradient(90deg, var(--rose) 0 4px, transparent 4px 6px); }
+.tl-band.k-ESTIMATED .tl-seg { background: repeating-linear-gradient(90deg, var(--violet) 0 3px, transparent 3px 5px); }
+.tl-band.k-FORECAST .tl-seg { background: repeating-linear-gradient(90deg, var(--accent) 0 5px, transparent 5px 8px); }
+.tl-band.k-COMPUTED .tl-seg { background: repeating-linear-gradient(90deg, var(--text-2) 0 1px, transparent 1px 3px); }
+.tl-refbtn { display: inline-flex; align-items: center; gap: 7px; height: 18px; padding: 0 6px; border: 1px solid var(--line-2); border-radius: 2px; background: transparent; color: var(--text-2); font: 500 10px/1 var(--font-mono); cursor: pointer; white-space: nowrap; }
+.tl-refbtn:hover, .tl-refbtn.on { border-color: var(--accent); color: var(--text); }
+.tl-refbtn .lbl { font: 600 9px/1 var(--font-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+.tk-n { display: inline-flex; align-items: center; gap: 3px; }
+.tk-n::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.tk-n.tk-MEASURED, .chip.tk-MEASURED { color: var(--ok); }
+.tk-n.tk-RECONSTRUCTED, .chip.tk-RECONSTRUCTED { color: var(--rose); }
+.tk-n.tk-ESTIMATED, .chip.tk-ESTIMATED { color: var(--violet); }
+.tk-n.tk-FORECAST, .chip.tk-FORECAST { color: var(--accent); }
+.tk-n.tk-COMPUTED, .chip.tk-COMPUTED { color: var(--text-2); }
+.tk-n.tk-CURRENT, .chip.tk-CURRENT { color: var(--text-3); }
+.tk-n.tk-USER, .chip.tk-USER { color: #d6c7a1; }
+.chip.tk-RECONSTRUCTED, .chip.tk-ESTIMATED, .chip.tk-FORECAST { border-style: dashed; }
+.chip.tk-COMPUTED, .chip.tk-USER { border-style: dotted; }
+.tl-fixed { color: var(--warn); font: 500 10px/1 var(--font-ui); }
+.tl-pop { position: absolute; left: 14px; bottom: calc(100% + 6px); width: min(580px, calc(100vw - 140px)); max-height: min(76vh, 720px); display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line-2); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.55); z-index: 60; }
+.tl-pop-h { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--text); }
+.tl-pop-list { overflow: auto; padding: 2px 0; flex: 1 1 auto; min-height: 60px; }
+.tl-pop-row { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 8px; align-items: start; padding: 5px 10px; border-bottom: 1px solid var(--line); font-size: 11.5px; color: var(--text); }
+.tl-pop-row:last-child { border-bottom: 0; }
+.tl-pop-row .chip, .tl-pop-legend .chip { justify-self: start; }
+.tl-pop-d { color: var(--text-3); font-size: 10.5px; line-height: 1.4; margin-top: 2px; }
+.tl-pop-d.warn { color: var(--warn); }
+.tl-pop-legend { flex: none; border-top: 1px solid var(--line); padding: 6px 10px 8px; display: grid; gap: 4px; font-size: 10.5px; line-height: 1.35; color: var(--text-2); }
+.tl-pop-legend > div { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 8px; align-items: center; }
 .ticker { position: absolute; left: var(--rail-w); right: 0; bottom: var(--bottom-h); height: 24px; display: flex; align-items: center; overflow: hidden; background: rgba(4, 6, 9, 0.82); border-top: 1px solid var(--line); z-index: 37; font-size: 11.5px; }
 .ticker-tag { flex: none; height: 100%; display: flex; align-items: center; padding: 0 10px; border-right: 1px solid var(--line); background: #05070a; position: relative; z-index: 1; color: var(--danger); font: 600 10px/1 var(--font-label); letter-spacing: 0.1em; }
 .ticker-run { display: flex; gap: 34px; white-space: nowrap; padding-left: 14px; animation: tick 240s linear infinite; }

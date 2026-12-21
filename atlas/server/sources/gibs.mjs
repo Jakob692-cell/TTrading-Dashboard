@@ -333,11 +333,11 @@ const PRODUCTS = [
   ['gibs-meerestemperatur', 'GHRSST_L4_MUR_Sea_Surface_Temperature', '1km', 'png', 'maritime', 'DELAYED', day('2002-06-01', 2, { pt: '2026-12-18' }), OC,
     ['Meeresoberflächentemperatur (MUR, 1 km, täglich)', 'Sea surface temperature (MUR, 1 km, daily)'],
     ['Lückenlose Tagesanalyse der Meeresoberflächentemperatur (GHRSST Level 4 MUR, ca. 1 km) aus mehreren Satelliten und Bojenmessungen, Archiv ab 01.06.2002, etwa 2 Tage Verzug. Analyse, daher auch unter Wolken Werte.', 'Gap-free daily analysis of sea surface temperature (GHRSST level 4 MUR, about 1 km) from several satellites and buoy measurements, archive since 2002-06-01, about 2 days behind. An analysis, so values exist under clouds too.'],
-    { cm: 'GHRSST_Sea_Surface_Temperature', lt: ['Meeresoberflächentemperatur', 'Sea surface temperature'], opacity: 0.85 }],
+    { cm: 'GHRSST_Sea_Surface_Temperature', lt: ['Meeresoberflächentemperatur', 'Sea surface temperature'], opacity: 0.85, timeKind: 'RECONSTRUCTED' }],
   ['gibs-meerestemperatur-anomalie', 'GHRSST_L4_MUR_Sea_Surface_Temperature_Anomalies', '1km', 'png', 'maritime', 'DELAYED', day('2019-07-23', 2, { pt: '2026-12-18' }), OC,
     ['Meerestemperatur-Anomalie (MUR, täglich)', 'Sea surface temperature anomaly (MUR, daily)'],
     ['Abweichung der Meeresoberflächentemperatur (MUR-Analyse, ca. 1 km) vom langjährigen Mittel für den jeweiligen Tag, in GIBS ab 23.07.2019, etwa 2 Tage Verzug. Rot: wärmer als üblich (z. B. marine Hitzewellen, El Niño), Blau: kälter.', 'Departure of sea surface temperature (MUR analysis, about 1 km) from the long-term mean for the respective day, in GIBS since 2019-07-23, about 2 days behind. Red: warmer than usual (e.g. marine heatwaves, El Niño), blue: colder.'],
-    { cm: 'GHRSST_Sea_Surface_Temperature_Anomalies', lt: ['Temperaturabweichung', 'Temperature anomaly'], opacity: 0.85 }],
+    { cm: 'GHRSST_Sea_Surface_Temperature_Anomalies', lt: ['Temperaturabweichung', 'Temperature anomaly'], opacity: 0.85, timeKind: 'RECONSTRUCTED' }],
   ['gibs-chlorophyll', 'VIIRS_NOAA20_Chlorophyll_a', '1km', 'png', 'environment', 'DELAYED', day('2017-12-13', 1, { pt: '2026-12-18' }), OC,
     ['Chlorophyll im Meer (VIIRS NOAA-20, täglich)', 'Ocean chlorophyll (VIIRS NOAA-20, daily)'],
     ['Chlorophyll-a-Konzentration an der Meeresoberfläche (Maß für Phytoplankton, Algenblüten) von VIIRS auf NOAA-20, 1-km-Raster, täglich. Nur bei wolkenfreiem Himmel und Tageslicht, daher lückenhaft.', 'Chlorophyll a concentration at the sea surface (a measure of phytoplankton, algal blooms) from VIIRS on NOAA-20, 1 km grid, daily. Clear sky and daylight only, hence patchy.'],
@@ -349,11 +349,11 @@ const PRODUCTS = [
   ['gibs-meereis', 'GHRSST_L4_MUR25_Sea_Ice_Concentration', '2km', 'png', 'maritime', 'DELAYED', day('2002-09-01', 2, { pt: '2026-12-18' }), AR,
     ['Meereis-Konzentration (MUR25, täglich)', 'Sea ice concentration (MUR25, daily)'],
     ['Anteil der eisbedeckten Meeresfläche in Prozent aus der GHRSST-Level-4-Analyse MUR25 (0,25°), Arktis und Antarktis, täglich, etwa 2 Tage Verzug.', 'Fraction of ice-covered sea surface in percent from the GHRSST level 4 analysis MUR25 (0.25°), Arctic and Antarctic, daily, about 2 days behind.'],
-    { cm: 'GHRSST_Sea_Ice_Concentration', lt: ['Meereis-Konzentration', 'Sea ice concentration'], opacity: 0.85 }],
+    { cm: 'GHRSST_Sea_Ice_Concentration', lt: ['Meereis-Konzentration', 'Sea ice concentration'], opacity: 0.85, timeKind: 'RECONSTRUCTED' }],
   ['gibs-meeresspiegel-anomalie', 'JPL_MEaSUREs_L4_Sea_Surface_Height_Anomalies', '2km', 'png', 'maritime', 'HISTORICAL', day('1992-09-30', 0, { end: '2019-01-22', pt: '2019-01-22' }), OC,
     ['Meeresspiegel-Anomalie (Altimetrie, Archiv 1992–2019)', 'Sea surface height anomaly (altimetry, archive 1992–2019)'],
     ['Abgeschlossene Reihe: Abweichung der Meeresoberflächenhöhe vom Mittel aus den Radaraltimetern TOPEX/Poseidon und Jason-1/-2/-3 (JPL MEaSUREs, Level 4), 5-Tage-Schritte vom 30.09.1992 bis 22.01.2019. GIBS bietet kein aktuelleres Meeresspiegelprodukt an.', 'Completed series: departure of sea surface height from the mean, from the radar altimeters TOPEX/Poseidon and Jason-1/-2/-3 (JPL MEaSUREs, level 4), 5-day steps from 1992-09-30 to 2019-01-22. GIBS offers no more recent sea level product.'],
-    { cm: 'MEaSUREs_Sea_Surface_Height_Anomalies', lt: ['Höhenabweichung', 'Height anomaly'], opacity: 0.85 }],
+    { cm: 'MEaSUREs_Sea_Surface_Height_Anomalies', lt: ['Höhenabweichung', 'Height anomaly'], opacity: 0.85, timeKind: 'RECONSTRUCTED' }],
   ['gibs-salzgehalt', 'SMAP_L3_Sea_Surface_Salinity_CAP_8Day_RunningMean', '2km', 'png', 'maritime', 'DELAYED', day('2015-05-08', 5, { pt: '2026-12-15' }), OC,
     ['Salzgehalt der Meeresoberfläche (SMAP, 8-Tage-Mittel)', 'Sea surface salinity (SMAP, 8-day mean)'],
     ['Salzgehalt der Meeresoberfläche aus dem SMAP-Radiometer (JPL-CAP-Verfahren), gleitendes 8-Tage-Mittel, täglich neu, etwa 5 Tage Verzug. Niedrige Werte an Flussmündungen und in Regengebieten.', 'Sea surface salinity from the SMAP radiometer (JPL CAP algorithm), rolling 8-day mean, updated daily, about 5 days behind. Low values at river mouths and in rainy regions.'],
@@ -567,7 +567,7 @@ function gibsLayer(p) {
   }
   const lg = p.cm ? legend(p.cm, { de: p.lt[0], en: p.lt[1] }, p) : undefined;
   return {
-    id: p.id, cat: p.cat, title: p.title, desc: p.desc, kind: 'raster', source: 'gibs', nominal: p.nominal,
+    id: p.id, cat: p.cat, title: p.title, desc: p.desc, kind: 'raster', source: 'gibs', nominal: p.nominal, ...(p.timeKind ? { timeKind: p.timeKind } : {}),
     ...(t.mode === 'geo' ? { params: { layer: p.layer }, refreshMs: 5 * 60e3 } : {}),
     style, ...(lg ? { legend: lg } : {}), preview, defaultOn: false,
   };

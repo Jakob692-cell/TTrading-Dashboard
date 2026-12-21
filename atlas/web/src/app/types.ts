@@ -22,6 +22,23 @@ export interface LegendSpec {
   stops?: [number, string][]; items?: { color?: string; size?: number; de: string; en: string }[];
 }
 export type LayerKind = 'points' | 'lines' | 'polygons' | 'raster' | 'grid' | 'tracks' | 'heat' | 'arcs' | 'custom';
+/** what a layer shows relative to the time line (Time Machine, spec §7): measured, reconstructed, estimated and forecast
+ *  data are kept apart; COMPUTED = derived for the chosen instant (sun, orbits); CURRENT = ignores the time line */
+export type TimeKind = 'MEASURED' | 'RECONSTRUCTED' | 'ESTIMATED' | 'FORECAST' | 'COMPUTED' | 'CURRENT' | 'USER';
+export interface TimeSpan { a: number; b: number; k?: TimeKind }
+export interface TimeRef {
+  /** time: shows data of the chosen instant/period · computed: calculated for it · no: always the last fetched state */
+  follows: 'time' | 'computed' | 'no';
+  kind?: TimeKind;
+  /** time of the data actually shown (image date, year, newest event up to the cursor) */
+  at?: number | null;
+  /** when the shown data mix several times (e.g. the latest year per country): the earliest of them */
+  from?: number | null;
+  /** how precise `at` is meant */
+  unit?: 'year' | 'month' | 'day' | 'minute';
+  /** where along the time axis this layer has data, by kind */
+  spans?: TimeSpan[];
+}
 
 export interface LayerSpec {
   id: string; cat: string; title: Bi; desc: Bi; kind: LayerKind; custom?: string;
@@ -31,6 +48,8 @@ export interface LayerSpec {
   /** near-range follow layers: re-query after the view centre moved this many metres (see ADAPTER_GUIDE) */
   followStep?: number;
   source?: string; nominal?: Status | null; datasetStatus?: string | null; lastOk?: number | null;
+  /** overrides the time kind derived from the status (e.g. RECONSTRUCTED for a reanalysis) */
+  timeKind?: TimeKind;
   /** client-only flags */
   builtin?: boolean; computed?: boolean;
   /** a file the user loaded into this browser (see layers/userfiles.ts) */
@@ -53,6 +72,8 @@ export interface LayerUser { on: boolean; opacity: number; opts: Record<string, 
 export interface LayerRuntime {
   state: 'idle' | 'loading' | 'ok' | 'error';
   status?: Status | 'COMPUTED' | 'USER'; meta?: Meta; count?: number | null; shown?: number; error?: string; updated?: number; dataTime?: number | null; note?: string | null; legend?: LegendSpec | LegendSpec[];
+  /** relation to the time line, reported by renderers that follow it (absent = ignores the time line) */
+  time?: TimeRef;
 }
 
 export interface Hover { x: number; y: number; layerId: string; title: string; feature: Feature }

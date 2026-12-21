@@ -65,7 +65,7 @@ export class AstroRenderer implements Renderer {
     };
     add(0, this.sun, 'star', '#ffcc55', de ? 'SONNE IM ZENIT' : 'SUBSOLAR POINT');
     add(1, this.moon, 'circle', '#cfd6dd', de ? 'MOND IM ZENIT' : 'SUBLUNAR POINT');
-    this.c.report({ status: 'COMPUTED', shown: 2, dataTime: t });
+    this.c.report({ status: 'COMPUTED', shown: 2, dataTime: t, time: { follows: 'computed', at: t, unit: 'minute' } });
   }
   resolve(id: PickId): Feature | null {
     const de = document.documentElement.lang !== 'en';

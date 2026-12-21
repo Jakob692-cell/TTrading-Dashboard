@@ -25,6 +25,8 @@ const CAT_IDS = new Set(CATEGORIES.map((c) => c.id));
 export const KINDS = ['points', 'lines', 'polygons', 'raster', 'grid', 'tracks', 'heat', 'arcs', 'custom'];
 export const SHAPES = ['circle', 'ring', 'square', 'diamond', 'triangle', 'cross', 'star', 'hex'];
 export const COLORMAPS = ['turbo', 'viridis', 'inferno', 'magma', 'plasma', 'blues', 'greens', 'ylorrd', 'rdbu', 'cloud', 'aurora', 'rain', 'temp'];
+// how the data relate to the time line when the status alone does not say it (Time Machine, spec §7)
+const TIME_KINDS = ['MEASURED', 'RECONSTRUCTED', 'ESTIMATED', 'FORECAST', 'COMPUTED'];
 const FMTS = ['int', '0.0', '0.00', '0.000', 'exact', 'si', 'pct', 'datetime', 'date', 'age', 'text', 'bool', 'url', 'deg', 'duration'];
 
 const isBi = (v) => v && typeof v === 'object' && typeof v.de === 'string' && typeof v.en === 'string' && v.de && v.en;
@@ -106,6 +108,7 @@ export function validateLayer(l, datasets) {
     if (typeof l.source !== 'string') e.push('source: raster layers must name their source id');
   }
   if (l.kind === 'custom' && typeof l.custom !== 'string') e.push('custom: renderer name required');
+  if (l.timeKind !== undefined && !TIME_KINDS.includes(l.timeKind)) e.push(`timeKind: one of ${TIME_KINDS.join(', ')}`);
   if (l.followStep !== undefined) {
     if (typeof l.followStep !== 'number' || !Number.isFinite(l.followStep) || l.followStep <= 0 || l.followStep > 50_000) e.push('followStep: distance in metres (0 < followStep ≤ 50000)');
     if (l.follow !== 'camera') e.push("followStep: only together with follow: 'camera'");

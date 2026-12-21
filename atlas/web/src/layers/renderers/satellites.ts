@@ -11,6 +11,8 @@ const REGIME = [
   { max: 40000, c: Color.fromCssColorString('#ff6b5a') },     // GEO belt
   { max: Infinity, c: Color.fromCssColorString('#b48cff') },  // HEO / beyond
 ];
+/** positions are computed for the chosen instant from orbital elements (follows the time line, kind COMPUTED) */
+const SAT_TIME = { follows: 'computed', unit: 'minute' } as const;
 export class SatellitesRenderer implements Renderer {
   private pts: PointPrimitiveCollection; private items: PointPrimitive[] = [];
   private w: Worker; private rows: any[][] = []; private gen = 0; private ready = false;
@@ -56,7 +58,7 @@ export class SatellitesRenderer implements Renderer {
         if (p.show !== ok) p.show = ok;
         if (ok) { shown++; if (first) { const alt = b[o + 6]; p.color = REGIME.find((r) => alt < r.max)!.c.withAlpha(op); } }
       }
-      this.c.report({ shown, status: 'COMPUTED' });
+      this.c.report({ shown, status: 'COMPUTED', time: SAT_TIME });
     } else if (m.type === 'detail') {
       if (m.ok) { this.details.set(m.i, m); if (m.i === this.selected && m.req === this.detailReq) this.drawTrack(m.track); }
     }

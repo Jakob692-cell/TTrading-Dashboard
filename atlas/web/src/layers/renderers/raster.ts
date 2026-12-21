@@ -9,7 +9,7 @@ import {
   type ImageryProvider, type TilingScheme,
 } from 'cesium';
 import { getData } from '../../app/api';
-import type { LayerRuntime, Meta } from '../../app/types';
+import type { LayerRuntime, Meta, TimeRef } from '../../app/types';
 import { styleVal, type RCtx, type Renderer } from '../base';
 import { gibsScheme, WORLD } from '../../globe/engine';
 
@@ -203,8 +203,27 @@ export class RasterRenderer implements Renderer {
     this.last = {
       state: 'ok', error: undefined, ...(cd.t !== null ? { dataTime: cd.t } : {}),
       ...(label ? { note: `Bildstand ${label}${stepped ? ' – jüngere Aufnahme beim Anbieter noch nicht abrufbar' : ''}` } : {}),
+      time: this.timeRef(cd),
     };
     this.c.report(this.last);
+  }
+  /** relation to the time line: dated products follow it (image date shown = `at`); the span is what the provider
+   *  says it has (timeInfo), else the layer's declared start/end, else the listed frames */
+  private timeRef(cd: Cand): TimeRef {
+    const st = this.c.spec.style ?? {};
+    const timed = !!st.frames || (!!st.timeMode && st.timeMode !== 'none');
+    if (!timed) return { follows: 'no' };
+    const unit: TimeRef['unit'] = st.frames ? 'minute' : st.timeMode === 'year' ? 'year' : st.timeMode === 'month' ? 'month' : 'day';
+    let a: number | null = null, b: number | null = null;
+    if (st.frames) { if (this.frames.length) { a = this.frames[0].t; b = this.frames[this.frames.length - 1].t; } }
+    else {
+      const start = this.info?.start ?? st.timeStart, end = this.info?.end ?? st.timeEnd;
+      const day0 = (s: any) => Date.parse(String(s).slice(0, 10) + 'T00:00:00Z');
+      const len = unit === 'year' ? 365.25 * DAY : unit === 'month' ? 31 * DAY : DAY;
+      if (start) a = day0(start);
+      b = end ? day0(end) + len - 1 : Date.now();
+    }
+    return { follows: 'time', at: cd.t, unit, spans: a !== null && b !== null && Number.isFinite(a) && Number.isFinite(b) && b > a ? [{ a, b }] : [] };
   }
   credit() { return this.c.spec.style?.credit ?? null; }
   destroy() { this.dead = true; clearTimeout(this.retryT); if (this.layer) this.c.eng.removeRaster(this.layer); this.layer = null; }

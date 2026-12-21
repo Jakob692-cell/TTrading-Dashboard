@@ -1,8 +1,8 @@
 // Renderer contract shared by all layer kinds.
 import { Cartesian3, Color } from 'cesium';
 import type { GlobeEngine } from '../globe/engine';
-import type { Feature, LayerRuntime, LayerSpec, LayerUser, Meta } from '../app/types';
-import type { Getter, RGBA } from './expr';
+import type { Feature, LayerRuntime, LayerSpec, LayerUser, Meta, TimeRef } from '../app/types';
+import type { Getter, RGBA, Table } from './expr';
 
 export interface PickId { L: string; i: number; k?: string }
 export interface RCtx {
@@ -31,6 +31,19 @@ export type RendererCtor = new (c: RCtx) => Renderer;
 export const toColor = (c: RGBA, a = 1) => new Color(c[0], c[1], c[2], c[3] * a);
 export const pos = (lon: number, lat: number, h = 0) => Cartesian3.fromDegrees(lon, lat, h);
 export const finite = (v: any): v is number => typeof v === 'number' && Number.isFinite(v);
+
+/** earliest and latest value of a time field (ms) over all features, or null */
+export function timeSpanOf(t: Table, field: string | undefined): [number, number] | null {
+  if (!field) return null;
+  let a = Infinity, b = -Infinity;
+  for (let i = 0; i < t.n; i++) { const v = +t.get(i, field); if (Number.isFinite(v)) { if (v < a) a = v; if (v > b) b = v; } }
+  return a <= b ? [a, b] : null;
+}
+/** time reference of a layer whose features carry a time field: it shows what happened up to the chosen instant;
+ *  `newest` is the latest feature time actually drawn (null: nothing up to that instant) */
+export function eventTimeRef(span: [number, number] | null, newest: number): TimeRef {
+  return { follows: 'time', at: Number.isFinite(newest) ? newest : null, unit: 'minute', spans: span ? [{ a: span[0], b: Math.max(span[1], span[0] + 60e3) }] : [] };
+}
 
 /** feature filter compiled from the layer's filter options */
 export function buildFilter(spec: LayerSpec, opt: (k: string) => any): ((g: Getter, i: number) => boolean) | null {

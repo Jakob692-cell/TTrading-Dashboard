@@ -12,6 +12,8 @@ import { coord, dist, num, utcDate, utcTime, fmtField } from '../app/format';
 import { countryAt } from '../globe/reference';
 import { useEvents } from '../app/events';
 import { startLiveMode } from '../live/open';
+import { useTimeRefs } from '../features/timeRef';
+import { TimeBands, TimeRefButton, TimeRefPanel } from '../features/TimeRefUI';
 
 export function BrandMark() {
   return (
@@ -178,6 +180,8 @@ function Timeline() {
     engineOrNull()?.setTime(v);
   };
   const tcOpen = useStore((s) => !!s.wins.timecmp?.open);
+  const refs = useTimeRefs();
+  const [refOpen, setRefOpen] = useState(false);
   const goLive = () => { useStore.setState({ live: true, playing: false, time: Date.now() }); engineOrNull()?.setTime(null); };
   const x = (v: number) => `${((v - a) / (b - a)) * 100}%`;
   const ticks = useMemo(() => range.ticks(a, b), [rid, Math.round(a / 60000)]);
@@ -193,7 +197,10 @@ function Timeline() {
       </div>
       <div className="tl">
         <div className="row" style={{ justifyContent: 'space-between', marginBottom: 2 }}>
-          <span className="tl-read" style={{ color: live ? 'var(--ok)' : 'var(--accent)' }}>{range.fmt(cur)}{!live && <span className="dim2" style={{ fontSize: 10, marginLeft: 8 }}>{cur > now ? t('ZUKUNFT – nur Prognosen/Berechnungen', 'FUTURE – forecasts/computations only') : t('VERGANGENHEIT', 'PAST')}</span>}</span>
+          <div className="row" style={{ gap: 10, minWidth: 0 }}>
+            <span className="tl-read" style={{ color: live ? 'var(--ok)' : 'var(--accent)' }}>{range.fmt(cur)}{!live && <span className="dim2" style={{ fontSize: 10, marginLeft: 8 }}>{cur > now ? t('ZUKUNFT', 'FUTURE') : t('VERGANGENHEIT', 'PAST')}</span>}</span>
+            <TimeRefButton rows={refs} live={live} open={refOpen} onToggle={() => setRefOpen((v) => !v)} />
+          </div>
           <div className="seg">{RANGES.map((r) => <button key={r.id} className={r.id === rid ? 'on' : ''} onClick={() => setRid(r.id)}>{t(r.de, r.en)}</button>)}</div>
         </div>
         <div className="tl-track" ref={ref}
@@ -202,9 +209,11 @@ function Timeline() {
           <div className="tl-axis" />
           {ticks.map((k) => <div key={k.t} className={`tl-tick ${k.major ? 'major' : ''}`} style={{ left: x(k.t) }} />)}
           {ticks.filter((k) => k.label).map((k) => <div key={'l' + k.t} className="tl-tick-l" style={{ left: x(k.t) }}>{k.label}</div>)}
+          <TimeBands rows={refs} a={a} b={b} />
           {now >= a && now <= b && <div className="tl-now" style={{ left: x(now) }} title={t('Gegenwart', 'Present')} />}
           {cur >= a && cur <= b && <div className="tl-knob" style={{ left: x(cur) }} />}
         </div>
+        {refOpen && <TimeRefPanel rows={refs} cur={cur} live={live} onClose={() => setRefOpen(false)} />}
       </div>
     </>
   );

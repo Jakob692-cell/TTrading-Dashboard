@@ -1,6 +1,6 @@
 # PROJECT_STATE — Wo ATLAS steht
 
-Stand: **21.12.2026, ca. 15 Uhr UTC** · Zweig `claude/admiring-shannon-mvylsd` · letzter Stand siehe `git log -1`.
+Stand: **21.12.2026, ca. 15:30 Uhr UTC** · Zweig `claude/admiring-shannon-mvylsd` · letzter Stand siehe `git log -1`.
 Dieses Dokument ist der Einstieg für jede neue Sitzung. Danach `NEXT_STEPS.md`, dann `ARCHITECTURE.md`.
 
 ## Starten
@@ -43,7 +43,10 @@ Ereignissen und Einstellungen. Optionale Zugangsdaten/Kontakte: Fenster „Einst
   Stecknadeln auf dem Globus. Datenschutzregeln aus `docs/dev/OSINT_SPEC.md` §1.
 - **Oberfläche:** drei Designrichtungen (Orbital = Standard, Terminal, Observatory; Bewertung in
   `docs/DESIGN_REVIEW.md`), verschieb-/einklappbare Fenster, Befehlspalette (Strg+K), Deutsch/Englisch,
-  Zeitleiste mit Abspielen, Ticker, Inspektor mit Herkunftsangabe.
+  Zeitleiste mit Abspielen, Ticker, Inspektor mit Herkunftsangabe. An der Zeitleiste zeigt „Zeitbezug“ für jede
+  aktive Ebene, ob sie gemessene, rekonstruierte, geschätzte, prognostizierte oder berechnete Daten zeigt oder der
+  Zeitleiste nicht folgt, welchen Stand sie zum gewählten Zeitpunkt wirklich zeigt und wo sie davon abweicht; Bänder
+  unter der Zeitachse zeigen die Zeiträume je Art.
 - **Dossiers (neu):** Länderdossier mit Reitern Überblick / Zeitreihen / Befunde (18 Diagramme mit Einheit, Lücken,
   Prognosen, Median aller Staaten, Rang, CSV-Export), Ländervergleich bis sechs Länder, Ortsdossier im Inspektor
   (Zeit, Sonne, Wetter, Luft, Pegel, Flughäfen, Wikipedia, Erdbeben, Befunde im Umkreis).

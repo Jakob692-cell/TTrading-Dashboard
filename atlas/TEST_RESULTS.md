@@ -6,6 +6,10 @@ einzelnen Quellen gesperrt). „nicht getestet" heißt: nicht ausgeführt – ni
 ## Statische Prüfungen
 | Datum | Prüfung | Ergebnis |
 |---|---|---|
+| 21.12.2026 14:57 | `npm run typecheck` | bestanden (0 Fehler), Stand mit Zeitbezug an der Zeitleiste |
+| 21.12.2026 14:50 | `npm run build` | bestanden; `index-*.js` 5,29 MB (gzip 1,51 MB) |
+| 21.12.2026 14:54 | `npm test` (Server-Unit-Tests) | 7/7 bestanden |
+| 21.12.2026 14:54 | `node scripts/try.mjs --layers` | 285 Ebenen-Spezifikationen, 0 ungültig (prüft jetzt auch `timeKind`) |
 | 21.12.2026 14:21 | `npm run typecheck` | bestanden (0 Fehler), Stand mit EZB-Kursen, Detektor `fx-move` und Feldformat `exact` |
 | 21.12.2026 14:21 | `npm run build` | bestanden; `index-*.js` 5,27 MB (gzip 1,51 MB) |
 | 21.12.2026 14:21 | `npm test` (Server-Unit-Tests) | 7/7 bestanden (neu: `tests/server/fx.test.mjs`) |
@@ -37,6 +41,7 @@ Getestet werden alle Ebenen außer den Länderkennzahl-Karten, von denen eine St
 `tests/e2e/out/smoke.json`.
 | Datum | Umfang | Ergebnis |
 |---|---|---|
+| 21.12.2026 14:56–15:15 | Volllauf, 161 Ebenen (Katalog 286), Stand mit Zeitbezug an der Zeitleiste | **157 OK, 4 Fehler** (Liste unten: OpenSky, Overpass, ReliefWeb ×2); PortWatch wieder „Too many requests“ – beide Meerengen-Ebenen mit letztem gültigem Stand als OFFLINE; GIBS ohne Fehler |
 | 21.12.2026 14:22–14:38 | Volllauf, 161 Ebenen (Katalog 286), Stand mit EZB-Kursen, Detektor `fx-move` und Feldformat `exact` | **157 OK, 4 Fehler** (Liste unten: OpenSky, Overpass, ReliefWeb ×2); neue Ebene „Euro-Referenzkurse (EZB)“ OK mit 29 Punkten; PortWatch meldete wieder „Too many requests“ – beide Meerengen-Ebenen zeigten den letzten gültigen Stand als OFFLINE |
 | 21.12.2026 13:54–14:12 | Volllauf, 160 Ebenen (Katalog 285), Stand mit Beobachtungsliste, Länderbericht und Verwaltung des Zwischenspeichers | **156 OK, 4 Fehler** (Liste unten: OpenSky, Overpass, ReliefWeb ×2); PortWatch wieder „Too many requests“ – beide Meerengen-Ebenen mit letztem gültigem Stand, Status OFFLINE und Fehlertext, wie vorgesehen; GIBS diesmal ohne Fehler |
 | 21.12.2026 13:15 | Volllauf, 160 Ebenen (Katalog 285), Stand mit Arbeitsbereichen, Favoriten und Datenexport | **155 OK, 5 Fehler** (Liste unten); PortWatch meldete „Too many requests“ (ArcGIS) – beide Meerengen-Ebenen zeigten den letzten gültigen Stand mit Status OFFLINE und Fehlertext, wie vorgesehen |
@@ -46,7 +51,7 @@ Getestet werden alle Ebenen außer den Länderkennzahl-Karten, von denen eine St
 | 20.12.2026 ~20:30 | Volllauf, 156 Ebenen (Katalog 281) | **150 OK, 6 Fehler, 0 Seitenfehler** |
 | 20.12.2026 (früher) | nur Bildebenen (`--kind raster`) | 93/94 OK; der eine Fehler (Himawari, neuester Zeitschritt unvollständig) ist seitdem behoben – im Volllauf OK |
 
-Die Fehler der Vollläufe vom 21.12.2026 14:22 (4), 13:54 (4), 13:15 (5) und 12:41 (4) – bis auf GIBS alle mit korrekt angezeigtem Status „NICHT VERFÜGBAR“ und Fehlertext:
+Die Fehler der Vollläufe vom 21.12.2026 14:56 (4), 14:22 (4), 13:54 (4), 13:15 (5) und 12:41 (4) – bis auf GIBS alle mit korrekt angezeigtem Status „NICHT VERFÜGBAR“ und Fehlertext:
 | Ebene | Ursache |
 |---|---|
 | gibs-niederschlag-30min (nur 13:15) | Ebene gezeichnet (Status VERZÖGERT, Bildstand 07:00 UTC), aber eine Kachel kam von GIBS als Fehlerantwort ohne CORS-Kopfzeile zurück (Konsolenfehler); dieselbe Kachel lieferte bei zwei Nachprüfungen HTTP 200 mit `access-control-allow-origin: *` – vorübergehend, wie schon um ~10:15 (B-18) |
@@ -102,6 +107,40 @@ gesichtet, korrekt.
 Nicht getestet: ein Befund aus Live-Daten im Fenster „Ereignisse“, in der Beobachtungsliste und im Länderbericht – seit
 dem Einbau gab es keinen ungewöhnlichen Kurstag (die Anzeige nutzt dieselben Wege wie die übrigen Detektoren, deren
 Befunde dort geprüft sind). Englische Befundtexte wurden nur im Unit-Test erzeugt, nicht in der Oberfläche angesehen.
+
+## Zeitbezug an der Zeitleiste (`tests/e2e/timeref.mjs`, echte Quellen, 21.12.2026)
+Sieben Ebenen aller Arten gleichzeitig: Satellitenbild VIIRS NOAA-20 (gemessen), Meeresoberflächentemperatur MUR
+(rekonstruiert), Bodenfeuchte SMAP L4 (geschätzt), IWF-Wirtschaftswachstum (Ist-Jahre und Prognosen), Erdbeben
+(Ereignisse mit Zeitfeld), Tag-Nacht-Grenze (berechnet), Euro-Referenzkurse (folgen der Zeitleiste nicht).
+
+| Zeit (UTC) | Prüfung | Ergebnis |
+|---|---|---|
+| 14:39–14:41 | erster Lauf | 2/7 – beide Fehler lagen im Test: der IWF-Datensatz wurde mit falschem Parameterformat abgefragt (`p.id=` statt `id=`), und das Warten auf das Fenster über `waitForSelector` dauerte bei Software-Rendering (ein Bildaufbau ≈ 0,7 s) länger als die gesetzten 3–5 s, obwohl das Fenster sichtbar war (mit einem eigenen Prüfskript nachgewiesen). Der Test fragt jetzt alle 250 ms ab |
+| 14:43–14:47 | zweiter Lauf mit Bildschirmfotos | 7/7 |
+| 14:47–14:49 | Sichtprüfung der vier Bildschirmfotos (1600×900: Gegenwart, vor vier Tagen, 2029, 1990) | Arten, Texte, Warnungen und Bänder stimmen. Gefunden und behoben: bei sieben Ebenen rollte die Liste die letzte Zeile aus dem sichtbaren Bereich (Fenster jetzt bis 76 % der Fensterhöhe); Erdbeben im Jahr 2029 hießen „Einträge bis zum gewählten Zeitpunkt“ ohne Warnung, obwohl es nach dem 21.12.2026 keine gibt – jetzt in Warnfarbe „danach keine Daten (gewählt …)“ |
+| 14:51–14:55 | dritter Lauf mit den neuen Prüfungen | 7/7, Einzelheiten unten |
+
+Ergebnisse des dritten Laufs:
+- Gegenwart: sieben Zeilen mit der erwarteten Art; IWF „jüngster Wert je Land: 2019–2025 · vorhanden 1980 – 2031“;
+  Wechselkurse „aktueller Stand“ ohne Warnung; Knopf zählt 3 gemessen, je 1 rekonstruiert, geschätzt, berechnet,
+  aktueller Stand.
+- Bänder bei „30 Tage“: je ein Band gemessen, rekonstruiert, geschätzt, Prognose (IWF 2026) und berechnet; das
+  berechnete Band deckt den ganzen Zeitraum; kein Band für Ebenen ohne Zeitbezug.
+- 17.12.2026 12:00 UTC: Satellitenbild vom 17.12.2026, Erdbeben bis 17.12.2026 11:39 UTC, Wechselkurse in Warnfarbe
+  „folgt der Zeitleiste nicht – Datenstand 2026-12-18 13:15 UTC“, Knopf „1 ohne Zeitbezug“. Laut Bildschirmfoto zeigt
+  die IWF-Karte dann das Jahr 2026 und nennt es Prognose (das erste Prognosejahr des IWF ist das laufende Jahr).
+- Jahr 2029 (Zeitraum 1960–2031): IWF als Prognose „Daten von 2029“; Prognose-Band beginnt bei 91,67 % der Achse
+  (= 1.1.2026); die drei Bildebenen in Warnfarbe mit ihrem letzten Bild (etwa „nächster verfügbarer Stand: 2026-12-20 (gewählt
+  2029-07-01)“); Erdbeben in
+  Warnfarbe „… jüngster 2026-12-21 14:17 UTC, danach keine Daten“; Liste ohne Rollen (389 von 389 px).
+- Jahr 1990: Satellitenbild „nächster verfügbarer Stand: 2018-01-05 (gewählt 1990-07-01)“ in Warnfarbe; IWF 1990
+  gemessen; Erdbeben „für diesen Zeitpunkt keine Daten“.
+- Bedienung: Knopf öffnet und schließt das Fenster, das Kreuz schließt es, „JETZT“ kehrt zur Gegenwart zurück, danach
+  verschwindet „ohne Zeitbezug“. Keine Seitenfehler.
+
+Nicht getestet: englische Texte des Fensters; Satelliten-Ebenen (berechnet) und eigene Dateien im Fenster; Linien- und
+Flächenebenen mit Zeitfeld (gleicher Weg wie bei Punkten, aber nicht im Browser geprüft); Fenstergrößen unter
+1600×900; der Zeitbezug während des Abspielens.
 
 ## Live-Modus (`tests/e2e/live.mjs`)
 | Datum | Umgebung | Ergebnis |

@@ -20,8 +20,11 @@ eingecheckt.
   GeoPackage, Farbwahl je Datei, Zeitfilter über eine Zeitspalte, Gauß-Krüger mit Datumsumrechnung.
 - ~~Einstellungsbereich „Dienste und Zugangsdaten“~~ – erledigt am 21.12.2026 (`web/src/ui/Services.tsx`). Neue
   Schlüssel erscheinen dort automatisch, sobald ein Adapter sie mit `config: [...]` deklariert und liest.
-- ~~Time Machine: Vorher/Nachher-Vergleich~~ – erledigt am 21.12.2026 (`web/src/features/TimeCompare.tsx`). Offen:
-  Kennzeichnung GEMESSEN / REKONSTRUIERT / GESCHÄTZT / PROGNOSE in der Zeitleiste; Vergleich auch für Bildfolgen
+- ~~Time Machine: Vorher/Nachher-Vergleich~~ – erledigt am 21.12.2026 (`web/src/features/TimeCompare.tsx`).
+- ~~Kennzeichnung GEMESSEN / REKONSTRUIERT / GESCHÄTZT / PROGNOSE in der Zeitleiste~~ – erledigt am 21.12.2026
+  (`web/src/features/timeRef.ts`, `TimeRefUI.tsx`). Offen dort: Art je Land bei den IWF-Karten (die Schnittstelle
+  sagt nicht, ab welchem Jahr ein Land geschätzt ist; die WEO-Gesamtdatei mit „Estimates Start After“ wäre die
+  Quelle), Zeitfilter für Wärmekarten (`heat`). Offen beim Zeitvergleich: Vergleich auch für Bildfolgen
   (geostationär, Radar) und für Datenebenen (zwei Zeitpunkte als Differenz).
 - ~~Messwerkzeug~~ (Strecke, Fläche, geodätisch) – erledigt am 21.12.2026 (`web/src/features/Measure.tsx`).
 - ~~Touren und Orbitmodus~~ – erledigt am 21.12.2026 (Fenster „Ansichten“, `web/src/ui/panels.tsx`).

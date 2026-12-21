@@ -4,7 +4,7 @@ import {
   ColorGeometryInstanceAttribute, ArcType, Cartesian3, Cartographic, EllipsoidGeodesic, Math as CMath,
 } from 'cesium';
 import type { Feature } from '../../app/types';
-import { buildFilter, toColor, type PickId, type RCtx, type Renderer } from '../base';
+import { buildFilter, eventTimeRef, timeSpanOf, toColor, type PickId, type RCtx, type Renderer } from '../base';
 import { compileColor, compileNum, toTable, type Table } from '../expr';
 
 function ring(flat: number[], h = 0): Cartesian3[] {
@@ -29,8 +29,9 @@ abstract class Batched implements Renderer {
   protected prims: Primitive[] = [];
   protected t: Table = toTable(null);
   private gen = 0;
+  private span: [number, number] | null = null;
   constructor(protected c: RCtx) {}
-  setData(data: any) { this.t = toTable(data); this.rebuild(); }
+  setData(data: any) { this.t = toTable(data); this.span = timeSpanOf(this.t, this.c.spec.timeField); this.rebuild(); }
   apply() { this.rebuild(); }
   setTime() { if (this.c.spec.timeField) this.rebuild(); }
   protected abstract make(i: number, opacity: number, out: { fills: GeometryInstance[]; lines: GeometryInstance[] }): void;
@@ -42,13 +43,14 @@ abstract class Batched implements Renderer {
     const op = (spec.style?.opacity ?? 1) * this.c.user().opacity;
     const sel = this.c.time(), tf = spec.timeField;
     const out = { fills: [] as GeometryInstance[], lines: [] as GeometryInstance[] };
-    let shown = 0;
+    let shown = 0, newest = -Infinity;
     for (let i = 0; i < t.n; i++) {
       if (filter && !filter(t.get, i)) continue;
-      if (tf && sel !== null && +t.get(i, tf) > sel) continue;
+      const tv = tf ? +t.get(i, tf) : NaN;
+      if (tf && sel !== null && tv > sel) continue;
       const before = out.fills.length + out.lines.length;
       try { this.make(i, op, out); } catch { /* skip malformed feature */ }
-      if (out.fills.length + out.lines.length > before) shown++;
+      if (out.fills.length + out.lines.length > before) { shown++; if (tv > newest) newest = tv; }
     }
     const big = out.fills.length + out.lines.length > 300;
     if (out.fills.length) this.prims.push(scene.primitives.add(new Primitive({ geometryInstances: out.fills, appearance: new PerInstanceColorAppearance({ flat: true, translucent: true, closed: false }), asynchronous: big })));
@@ -62,7 +64,7 @@ abstract class Batched implements Renderer {
       const wait = () => { if (g !== this.gen || this.prims.every((p) => (p as any).ready) || performance.now() - t0 > 8000) drop(); else requestAnimationFrame(wait); };
       wait();
     }
-    this.c.report({ shown });
+    this.c.report({ shown, ...(tf ? { time: eventTimeRef(this.span, newest) } : {}) });
   }
   resolve(id: PickId): Feature | null { return id.i < this.t.n ? this.t.row(id.i) : null; }
   destroy() { this.gen++; for (const p of this.prims) this.c.eng.scene.primitives.remove(p); this.prims = []; }
