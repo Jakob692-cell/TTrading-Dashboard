@@ -12,6 +12,7 @@ import { getJson } from '../app/api';
 import { typeLabel } from '../intel/vocab';
 import { saveScreenshot, toggleRecording } from '../features/capture';
 import { pickUserFiles } from '../layers/userfiles';
+import { TEMPLATES, applyTemplate, applyWorkspace } from '../features/Workspaces';
 
 interface Item { grp: string; label: string; hint?: string; run: () => void; score: number }
 interface Ent { id: string; type: string; name: string; country?: string | null; descr?: string | null; via?: string }
@@ -42,7 +43,7 @@ export function Palette() {
     if (!open) return [];
     const st = useStore.getState(), nq = norm(q.trim()), out: Item[] = [];
     const match = (s: string) => { const n = norm(s); if (!nq) return 1; if (n === nq) return 100; if (n.startsWith(nq)) return 60; const i = n.indexOf(nq); return i >= 0 ? 30 - Math.min(20, i) : 0; };
-    const G = { orion: 'ORION', cmd: t('Befehle', 'Commands'), country: t('Staaten', 'Countries'), place: t('Orte', 'Places'), layer: t('Datenebenen', 'Data layers'), coord: t('Koordinate', 'Coordinate'), ent: t('Recherche', 'Research') };
+    const G = { orion: 'ORION', cmd: t('Befehle', 'Commands'), country: t('Staaten', 'Countries'), place: t('Orte', 'Places'), layer: t('Datenebenen', 'Data layers'), coord: t('Koordinate', 'Coordinate'), ent: t('Recherche', 'Research'), ws: t('Arbeitsbereiche', 'Workspaces') };
     // coordinates "lat, lon"
     const m = q.trim().match(/^(-?\d{1,2}(?:[.,]\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:[.,]\d+)?)$/);
     if (m) { const lat = +m[1].replace(',', '.'), lon = +m[2].replace(',', '.'); if (Math.abs(lat) <= 90 && Math.abs(lon) <= 180) out.push({ grp: G.coord, label: `${lat.toFixed(4)}°, ${lon.toFixed(4)}°`, hint: t('anfliegen', 'fly to'), score: 200, run: () => { engineOrNull()?.flyTo({ lon, lat, height: 250_000, duration: 2 }); st.select({ kind: 'point', lon, lat }); } }); }
@@ -55,6 +56,7 @@ export function Palette() {
       [t('Tagesbriefing: Lage aus allen Quellen, druckbar', 'Daily briefing: situation from all sources, printable'), 'tagesbriefing briefing lage lagebild tageslage weltlage bericht drucken pdf daily briefing situation report print', () => st.openWin('briefing'), 'T'],
       [t('Messen: Strecke und Fläche', 'Measure: distance and area'), 'messen messung strecke entfernung distanz flaeche measure distance area ruler lineal', () => st.openWin('measure'), 'M'],
       [t('Zeitvergleich: Bildebene vorher / nachher', 'Time comparison: image layer before / after'), 'zeitvergleich vorher nachher vergleich luftbild satellitenbild time machine before after split swipe', () => st.openWin('timecmp'), 'V'],
+      [t('Arbeitsbereiche: Anordnung speichern und wechseln', 'Workspaces: save and switch arrangements'), 'arbeitsbereich arbeitsbereiche layout anordnung dashboard vorlage vorlagen workspace workspaces template', () => st.openWin('layouts'), 'W'],
       [t('Gespeicherte Ansichten, Tour und Orbit', 'Saved views, tour and orbit'), 'ansichten lesezeichen tour orbit kreisen bookmarks views', () => st.openWin('views')],
       [t('Bildschirmfoto mit Quellenangaben speichern', 'Save screenshot with source credits'), 'bildschirmfoto screenshot foto bild export png speichern', () => { void saveScreenshot(); }, 'P'],
       [t('Videoaufnahme starten oder beenden', 'Start or stop video recording'), 'video aufnahme aufzeichnen film record recording export webm', () => toggleRecording()],
@@ -80,6 +82,11 @@ export function Palette() {
       out.push({ grp: G.orion, label: t(`ORION fragen: „${q.trim()}“`, `Ask ORION: "${q.trim()}"`), hint: 'Enter', score: asks ? 150 : 28, run: () => askOrion(q) });
     }
     for (const [label, key, run, k] of cmds) { const s = Math.max(match(label), match(key)); if (s) out.push({ grp: G.cmd, label, hint: k, run, score: nq ? s - 5 : 1 }); }
+    // workspaces by name: templates and the user's own
+    if (nq) {
+      for (const tp of TEMPLATES) { const label = lang === 'de' ? tp.de : tp.en, s = Math.max(match(tp.de), match(tp.en)); if (s) out.push({ grp: G.ws, label, hint: t('Vorlage', 'template'), score: s + 4, run: () => applyTemplate(tp.id) }); }
+      for (const w of st.workspaces) { const s = match(w.name); if (s) out.push({ grp: G.ws, label: w.name, hint: t('eigener Arbeitsbereich', 'own workspace'), score: s + 6, run: () => applyWorkspace(w, w.name) }); }
+    }
     if (nq.length >= 1) {
       for (const c of countries) {
         const p = c.props, s = Math.max(match(p.nameDe), match(p.name), p.iso3.toLowerCase() === nq || p.iso2?.toLowerCase() === nq ? 90 : 0);

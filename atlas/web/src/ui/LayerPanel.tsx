@@ -1,11 +1,12 @@
 // Layer catalogue: every layer can be switched, filtered, made transparent; shows its real status and last update.
 import { memo, useEffect, useMemo, useState } from 'react';
-import { ChevronRight, ChevronDown, Search, ExternalLink, RefreshCw, X, Upload, Crosshair, Trash2 } from 'lucide-react';
+import { ChevronRight, ChevronDown, Search, ExternalLink, RefreshCw, X, Upload, Crosshair, Trash2, Star, Download } from 'lucide-react';
 import { useStore, useT, type Settings } from '../app/store';
 import type { LayerSpec, LayerOption } from '../app/types';
 import { age, num, statusLabel, utcDate, utcDateTime } from '../app/format';
 import { manager } from '../layers/manager';
 import { flyToUserLayer, loadUserFiles, pickUserFiles, removeUserLayer } from '../layers/userfiles';
+import { exportFormats, exportLayer } from '../features/layerExport';
 import { Win } from './Win';
 
 export function StatusChip({ status }: { status?: string | null }) {
@@ -27,7 +28,13 @@ function OptionCtl({ spec, o }: { spec: LayerSpec; o: LayerOption }) {
   );
 }
 
-const LayerRow = memo(function LayerRow({ spec, open, onOpen }: { spec: LayerSpec; open: boolean; onOpen: (id: string | null) => void }) {
+export function toggleFavorite(id: string) {
+  const st = useStore.getState();
+  st.set({ favorites: st.favorites.includes(id) ? st.favorites.filter((x) => x !== id) : [...st.favorites, id] });
+}
+
+/** okey: key of the open details (a layer can be listed twice, under its category and under favourites) */
+const LayerRow = memo(function LayerRow({ spec, open, onOpen, okey }: { spec: LayerSpec; open: boolean; onOpen: (id: string | null) => void; okey?: string }) {
   const lang = useStore((s) => s.lang);
   const t = useT();
   const user = useStore((s) => s.layers[spec.id]);
@@ -35,19 +42,21 @@ const LayerRow = memo(function LayerRow({ spec, open, onOpen }: { spec: LayerSpe
   const src = useStore((s) => (spec.source ? s.sources[spec.source] : undefined));
   // near-range layers (buildings …) are only queried and drawn below their maxZoomKm
   const far = useStore((s) => !!spec.followStep && !!spec.maxZoomKm && s.camera.height > spec.maxZoomKm * 1000);
+  const fav = useStore((s) => s.favorites.includes(spec.id));
   const on = !!user?.on;
   const status = on ? (rt?.state === 'loading' && !rt.status ? 'LOADING' : rt?.status ?? spec.nominal ?? (spec.computed ? 'COMPUTED' : null)) : spec.file ? 'USER' : spec.computed ? 'COMPUTED' : spec.nominal;
   const file = spec.file;
   return (
-    <div className={`lay ${on ? 'on' : ''}`}>
+    <div className={`lay ${on ? 'on' : ''}`} data-layer={spec.id}>
       <div className="lay-row" onClick={() => useStore.getState().toggleLayer(spec.id)}>
         <span className={`sw ${on ? 'on' : ''}`} role="switch" aria-checked={on} />
         <span className="lay-name ell" title={spec.title[lang]}>{spec.title[lang]}</span>
         {on && rt?.state === 'loading' && <span className="spin" />}
         <span style={{ opacity: on ? 1 : 0.5 }}><StatusChip status={status} /></span>
+        <button className={`btn ghost icon sm fav ${fav ? 'on' : ''}`} onClick={(e) => { e.stopPropagation(); toggleFavorite(spec.id); }} title={fav ? t('Aus den Favoriten entfernen', 'Remove from favourites') : t('Zu den Favoriten (oben im Fenster)', 'Add to favourites (top of the window)')} aria-pressed={fav}><Star size={12} fill={fav ? 'currentColor' : 'none'} /></button>
         {file && <button className="btn ghost icon sm" onClick={(e) => { e.stopPropagation(); flyToUserLayer(spec); }} title={t('Zum Inhalt der Datei fliegen', 'Fly to the file’s content')} disabled={!file.bbox}><Crosshair size={12} /></button>}
         {file && <button className="btn ghost icon sm" onClick={(e) => { e.stopPropagation(); void removeUserLayer(spec.id); }} title={t('Datei entfernen (auch aus dem Browserspeicher)', 'Remove file (also from browser storage)')}><Trash2 size={12} /></button>}
-        <button className="btn ghost icon sm" onClick={(e) => { e.stopPropagation(); onOpen(open ? null : spec.id); }} title={t('Details und Optionen', 'Details and options')}>{open ? <ChevronDown size={13} /> : <ChevronRight size={13} />}</button>
+        <button className="btn ghost icon sm" onClick={(e) => { e.stopPropagation(); onOpen(open ? null : okey ?? spec.id); }} title={t('Details und Optionen', 'Details and options')}>{open ? <ChevronDown size={13} /> : <ChevronRight size={13} />}</button>
       </div>
       {file && (
         <div className="lay-meta">
@@ -80,6 +89,12 @@ const LayerRow = memo(function LayerRow({ spec, open, onOpen }: { spec: LayerSpe
           <div className="lay-meta" style={{ paddingBottom: 9 }}>
             {src ? <span>{t('Quelle', 'Source')}: <a href={src.homepage} target="_blank" rel="noreferrer">{src.name} <ExternalLink size={9} /></a> · {src.license}</span> : spec.computed ? <span>{t('Lokal berechnet – keine externe Quelle', 'Computed locally – no external source')}</span> : file ? <span>{t('Quelle: eigene Datei – Inhalt von ATLAS nicht geprüft', 'Source: own file – content not checked by ATLAS')}</span> : null}
             {on && spec.dataset && <button className="btn ghost sm" style={{ height: 18 }} onClick={() => manager()?.load(spec.id)}><RefreshCw size={10} />{t('neu laden', 'reload')}</button>}
+            {on && rt?.state === 'ok' && exportFormats(spec).map((f) => (
+              <button key={f} className="btn ghost sm" style={{ height: 18 }} data-export={f} onClick={() => exportLayer(spec, f)}
+                title={t('Geladene Daten speichern – jede Zeile mit Quelle, Lizenz, Status und Zeitstempel, Einheiten in den Spaltennamen', 'Save the loaded data – every row with source, licence, status and time stamp, units in the column names')}>
+                <Download size={10} />{f === 'csv' ? 'CSV' : 'GeoJSON'}
+              </button>
+            ))}
           </div>
         </>
       )}
@@ -145,13 +160,18 @@ const BASE_TOGGLES: { k: keyof Settings; de: string; en: string }[] = [
   { k: 'atmosphere', de: 'Atmosphäre', en: 'Atmosphere' },
   { k: 'stars', de: 'Sternenhimmel', en: 'Star field' },
 ];
-function BaseSection({ open, toggle }: { open: boolean; toggle: () => void }) {
+/** base & reference: display settings of the globe and the map and image layers of the category (a search or the
+ * "active" filter shows the matching layers only) */
+function BaseSection({ open, toggle, list, filtered, openId, onOpen }: { open: boolean; toggle: () => void; list: LayerSpec[]; filtered: boolean; openId: string | null; onOpen: (id: string | null) => void }) {
   const t = useT();
   const s = useStore((x) => x.settings);
+  const active = useStore((x) => list.filter((l) => x.layers[l.id]?.on).length);
+  if (filtered && !list.length) return null;
   return (
     <>
-      <div className="cat-h" onClick={toggle}>{open ? <ChevronDown size={12} /> : <ChevronRight size={12} />}<span className="letter">·</span><span className="lbl grow" style={{ color: 'var(--text-2)' }}>{t('Basis & Referenz', 'Base & reference')}</span><span className="cnt"><b>{BASE_TOGGLES.filter((b) => s[b.k]).length}</b> / {BASE_TOGGLES.length}</span></div>
-      {open && (
+      <div className="cat-h" onClick={toggle}>{open ? <ChevronDown size={12} /> : <ChevronRight size={12} />}<span className="letter">·</span><span className="lbl grow" style={{ color: 'var(--text-2)' }}>{t('Basis & Referenz', 'Base & reference')}</span><span className="cnt">{active ? <b>{active}</b> : 0} / {list.length}</span></div>
+      {open && filtered && list.map((l) => <LayerRow key={l.id} spec={l} open={openId === l.id} onOpen={onOpen} />)}
+      {open && !filtered && (
         <>
           <div className="lay"><div className="lay-row" style={{ cursor: 'default' }}>
             <span className="lbl" style={{ width: 86 }}>{t('Grundkarte', 'Base map')}</span>
@@ -170,9 +190,23 @@ function BaseSection({ open, toggle }: { open: boolean; toggle: () => void }) {
               <span className={`sw ${s[b.k] ? 'on' : ''}`} /><span className="lay-name ell">{t(b.de, b.en)}</span>
             </div></div>
           ))}
+          {list.length > 0 && <div className="sub-h lbl">{t('Karten- und Bildebenen', 'Map and image layers')}</div>}
+          {list.map((l) => <LayerRow key={l.id} spec={l} open={openId === l.id} onOpen={onOpen} />)}
         </>
       )}
     </>
+  );
+}
+
+/** favourites: starred layers on top of the window (also listed under their category) */
+function FavSection({ list, open, toggle, openId, onOpen }: { list: LayerSpec[]; open: boolean; toggle: () => void; openId: string | null; onOpen: (id: string | null) => void }) {
+  const t = useT();
+  const active = useStore((s) => list.filter((l) => s.layers[l.id]?.on).length);
+  return (
+    <div className="fav-grp">
+      <div className="cat-h" onClick={toggle}>{open ? <ChevronDown size={12} /> : <ChevronRight size={12} />}<span className="letter"><Star size={10} fill="currentColor" /></span><span className="lbl grow" style={{ color: 'var(--text-2)' }}>{t('Favoriten', 'Favourites')}</span><span className="cnt">{active ? <b>{active}</b> : 0} / {list.length}</span></div>
+      {open && list.map((l) => <LayerRow key={l.id} spec={l} okey={`fav:${l.id}`} open={openId === `fav:${l.id}`} onOpen={onOpen} />)}
+    </div>
   );
 }
 
@@ -182,6 +216,7 @@ export function LayerPanel() {
   const catalog = useStore((s) => s.catalog), cats = useStore((s) => s.categories), loaded = useStore((s) => s.catalogLoaded);
   const openCats = useStore((s) => s.openCats);
   const onMap = useStore((s) => s.layers);
+  const favIds = useStore((s) => s.favorites);
   const [q, setQ] = useState(''), [onlyOn, setOnlyOn] = useState(false), [open, setOpen] = useState<string | null>(null);
   const groups = useMemo(() => {
     const ql = q.trim().toLowerCase();
@@ -196,6 +231,7 @@ export function LayerPanel() {
     return m;
   }, [catalog, q, onlyOn, onlyOn ? onMap : null, lang]);
   const nOn = catalog.filter((l) => onMap[l.id]?.on).length;
+  const favs = useMemo(() => { const by = new Map(catalog.map((l) => [l.id, l])); return favIds.map((id) => by.get(id)).filter((l): l is LayerSpec => !!l); }, [catalog, favIds]);
   const toggleCat = (id: string) => useStore.setState({ openCats: { ...openCats, [id]: !openCats[id] } });
   return (
     <Win id="layers" title={t('Datenebenen', 'Data layers')} count={`${nOn} / ${catalog.length}`}>
@@ -208,7 +244,8 @@ export function LayerPanel() {
         <button className={`btn sm ${onlyOn ? 'on' : ''}`} onClick={() => setOnlyOn(!onlyOn)} title={t('Nur eingeschaltete Ebenen zeigen', 'Show active layers only')}>{t('aktiv', 'active')}</button>
         <button className="btn sm" onClick={() => { const st = useStore.getState(); for (const l of catalog) if (st.layers[l.id]?.on) st.toggleLayer(l.id, false); }} title={t('Alle Ebenen ausschalten', 'Switch all layers off')}>{t('aus', 'off')}</button>
       </div>
-      {!q && !onlyOn && <BaseSection open={!!openCats.base} toggle={() => toggleCat('base')} />}
+      {!q && !onlyOn && favs.length > 0 && <FavSection list={favs} open={openCats.fav !== false} toggle={() => useStore.setState({ openCats: { ...openCats, fav: openCats.fav === false } })} openId={open} onOpen={setOpen} />}
+      <BaseSection list={groups.get('base') ?? []} filtered={!!q || onlyOn} open={!!q || onlyOn || !!openCats.base} toggle={() => toggleCat('base')} openId={open} onOpen={setOpen} />
       {((!q && !onlyOn) || !!groups.get('user')?.length) && <UserFilesSection list={groups.get('user') ?? []} open={!!q || onlyOn || !!openCats.user} toggle={() => toggleCat('user')} openId={open} onOpen={setOpen} />}
       {!loaded && <div className="empty"><span className="spin" style={{ display: 'inline-block' }} /></div>}
       {cats.filter((c) => c.id !== 'base' && c.id !== 'user').map((c) => {

@@ -20,6 +20,7 @@ Stand 20.12.2026, 21 Uhr UTC. Schweregrad: **hoch** = Funktion unbrauchbar · **
 | B-14 | niedrig | Wikidata antwortet der Cloud-Adresse häufig mit HTTP 429. | Gemeinsame Adresse vieler Nutzer; ATLAS taktet langsam (6,5 s) und zeigt den Fehler. Mit Kontaktangabe `wikimedia.contact` erlaubt Wikimedia mehr Anfragen. |
 | B-16 | niedrig | Ortsnamen in Erdbeben-Befunden teils englisch („46 km ENE of Ossora, Russia"). | Originaltext des USGS-Katalogs; Region und Land werden übersetzt. |
 | B-17 | niedrig | Ebene „Wikipedia-Artikel in der Umgebung" lädt aus der Cloud-Umgebung sehr langsam (37 s). | Wikipedia drosselt die gemeinsame Cloud-Adresse; Daten kommen vollständig an. Auf einem Heimanschluss erneut messen. |
+| B-18 | niedrig | NASA GIBS liefert gelegentlich einzelne Kacheln als Fehlerantwort ohne CORS-Kopfzeile; der Browser verwirft sie, die Kachel fehlt kurz (Konsolenfehler). Beobachtet bei „Niederschlag (IMERG, 30 min)“ in den Rauchtests vom 21.12.2026 ~10:15 und 13:15. | Extern: dieselbe Kachel kam bei Nachprüfung jeweils mit HTTP 200 und CORS-Kopfzeile. Cesium fordert fehlende Kacheln beim nächsten Neuzeichnen erneut an. |
 
 ## Behoben
 | Nr. | Beschreibung | Behoben in |
@@ -40,3 +41,4 @@ Stand 20.12.2026, 21 Uhr UTC. Schweregrad: **hoch** = Funktion unbrauchbar · **
 | F-14 | Zeitvergleich: Nach dem Ändern eines Zeitpunkts stand bis zum neuen Bild noch der alte Bildstand da. | Seite meldet „wird gesucht …", Sitzung 4 |
 | F-15 | Die USGS-ComCat-Vergleichsbasis der Erdbeben-Detektoren hatte keinen Status; das Briefing zeigte die Quelle ohne Status, nach einer ersten Korrektur färbte sie den Abschnitt „HISTORISCH“. | Status HISTORISCH mit Vergleichszeitraum in `server/events/detectors.mjs`; Quellen mit Rolle zählen nicht für den Abschnittsstatus, Sitzung 4 |
 | F-16 | Befehlspalette: Bei acht Recherche-Treffern fiel der Eintrag „In öffentlichen Registern recherchieren“ unter die Obergrenze je Gruppe. | höchstens sieben Treffer, Sitzung 4 |
+| F-17 | Die 33 Ebenen der Kategorie „Basis & Referenz“ (OpenStreetMap, Sentinel-2-Jahrgänge, Luftbilder Hamburg, GIBS-Referenzkarten …) fehlten im Ebenenfenster: Der Abschnitt zeigte nur die Grundkartenwahl, seit die Grundkarten aus dem Katalog kommen. Erreichbar waren sie nur über Grundkartenwahl, Befehlspalette und Zeitvergleich. | Abschnitt listet sie unter „Karten- und Bildebenen“ mit Zähler und Suche, Sitzung 4 |

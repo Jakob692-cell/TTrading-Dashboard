@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Layers, Search, Settings, Database, ListTree, Home, Compass, Maximize, Camera, Bookmark, Play, Pause, Radio, Plus, Minus, RotateCw, Info, Ruler, Activity,
-  Globe2, Map as MapIcon, Box, MonitorPlay, SquareSplitHorizontal, Newspaper, Video, Square,
+  Globe2, Map as MapIcon, Box, MonitorPlay, SquareSplitHorizontal, Newspaper, Video, Square, LayoutDashboard,
 } from 'lucide-react';
 import { useStore, useT, type SceneMode } from '../app/store';
 import { engineOrNull } from '../globe/engine';
@@ -95,6 +95,7 @@ const RAIL_ITEMS: { id: string; icon: any; de: string; en: string; sep?: boolean
   { id: 'inspector', icon: Info, de: 'Inspektor', en: 'Inspector' },
   { id: 'events', icon: Activity, de: 'Ereignisse', en: 'Events' },
   { id: 'briefing', icon: Newspaper, de: 'Tagesbriefing (T)', en: 'Daily briefing (T)', sep: true },
+  { id: 'layouts', icon: LayoutDashboard, de: 'Arbeitsbereiche (W)', en: 'Workspaces (W)' },
   { id: 'views', icon: Bookmark, de: 'Gespeicherte Ansichten', en: 'Saved views' },
   { id: 'measure', icon: Ruler, de: 'Messen: Strecke und Fläche (M)', en: 'Measure: distance and area (M)' },
   { id: 'sources', icon: Database, de: 'Datenquellen-Register', en: 'Data source registry', sep: true },

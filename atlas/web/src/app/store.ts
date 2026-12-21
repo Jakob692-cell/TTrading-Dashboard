@@ -16,6 +16,12 @@ export interface Settings {
 export interface Toast { id: number; text: string; kind?: 'info' | 'err' }
 export interface CameraView { lon: number; lat: number; height: number; heading: number; pitch: number }
 export interface Bookmark { id: string; name: string; view: CameraView; created: number }
+/** a named arrangement: windows, switched-on layers (opacity, options), camera, display settings, time (see features/Workspaces.tsx) */
+export interface Workspace {
+  id: string; name: string; created: number;
+  wins: Record<string, Partial<WinState>>; layers: Record<string, LayerUser>; camera: CameraView | null; settings: Partial<Settings>;
+  live: boolean; time: number | null;
+}
 
 interface State {
   theme: Theme; lang: 'de' | 'en'; quality: Quality; settings: Settings; mode: SceneMode;
@@ -27,7 +33,7 @@ interface State {
   live: boolean; time: number; playing: boolean; speed: number;
   toasts: Toast[]; palette: boolean; cinematic: boolean;
   server: { ok: boolean; version?: string; datasets?: number; sources?: number };
-  bookmarks: Bookmark[]; favorites: string[]; watch: string[]; compare: string[]; openCats: Record<string, boolean>;
+  bookmarks: Bookmark[]; favorites: string[]; watch: string[]; compare: string[]; openCats: Record<string, boolean>; workspaces: Workspace[];
   set: (p: Partial<State>) => void;
   setSetting: <K extends keyof Settings>(k: K, v: Settings[K]) => void;
   toggleLayer: (id: string, on?: boolean) => void;
@@ -62,6 +68,7 @@ export const DEFAULT_WINS: Record<string, WinState> = {
   measure: { open: false, x: 356, y: 320, w: 300, h: 330, collapsed: false, z: 3, anchor: 'l', vanchor: 'b' },
   timecmp: { open: false, x: 360, y: 10, w: 340, h: 285, collapsed: false, z: 3, anchor: 'l' },
   views: { open: false, x: 360, y: 90, w: 330, h: 420, collapsed: false, z: 3, anchor: 'l' },
+  layouts: { open: false, x: 360, y: 40, w: 390, h: 640, collapsed: false, z: 3, anchor: 'l' },
 };
 
 export const useStore = create<State>()(
@@ -77,7 +84,7 @@ export const useStore = create<State>()(
       live: true, time: Date.now(), playing: false, speed: 1,
       toasts: [], palette: false, cinematic: false,
       server: { ok: false },
-      bookmarks: [], favorites: [], watch: [], compare: [], openCats: { natural: true, space: true },
+      bookmarks: [], favorites: [], watch: [], compare: [], openCats: { natural: true, space: true }, workspaces: [],
       set: (p) => set(p),
       setSetting: (k, v) => set((s) => ({ settings: { ...s.settings, [k]: v } })),
       toggleLayer: (id, on) => set((s) => {
@@ -108,7 +115,7 @@ export const useStore = create<State>()(
       // v2: the ORION window got its place in the right column (over the event list), leaving the globe centre free
       // v3: the measuring window became usable and larger (it was persisted with its old, smaller default)
       migrate: (p: any, v) => { if (v < 2 && p?.wins) delete p.wins.orion; if (v < 3 && p?.wins) delete p.wins.measure; return p; },
-      partialize: (s) => ({ theme: s.theme, lang: s.lang, quality: s.quality, settings: s.settings, wins: s.wins, layers: s.layers, bookmarks: s.bookmarks, favorites: s.favorites, watch: s.watch, compare: s.compare, openCats: s.openCats }),
+      partialize: (s) => ({ theme: s.theme, lang: s.lang, quality: s.quality, settings: s.settings, wins: s.wins, layers: s.layers, bookmarks: s.bookmarks, favorites: s.favorites, watch: s.watch, compare: s.compare, openCats: s.openCats, workspaces: s.workspaces }),
       merge: (persisted: any, current) => ({ ...current, ...persisted, settings: { ...current.settings, ...(persisted?.settings ?? {}) }, wins: { ...current.wins, ...(persisted?.wins ?? {}) } }),
     },
   ),

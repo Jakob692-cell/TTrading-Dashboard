@@ -1,6 +1,24 @@
 # CHANGELOG
 
 ## 2026-12-21 (Sitzung 4)
+- **Arbeitsbereiche** (`web/src/features/Workspaces.tsx`, Taste W, Leiste, Befehlspalette): sieben Vorlagen
+  (Lagezentrum, Wetter und Pegel Deutschland, Schifffahrt und Seewege, Hamburg 3D, Weltraum, Länderanalyse, Recherche)
+  und eigene Arbeitsbereiche. Gespeichert werden Fensteranordnung, Ebenen mit Deckkraft und Optionen, Kamera,
+  Darstellung (Grundkarte, Grenzen, Beschriftung, Gelände …) und Zeit (LIVE oder fester Zeitpunkt), keine Daten.
+  Ein Wechsel schaltet nicht enthaltene Ebenen aus und schließt nicht enthaltene Fenster; „Zurück zum Zustand vor dem
+  letzten Wechsel“ macht ihn rückgängig. Austausch als JSON-Datei; beim Laden werden unbekannte Fenster, nicht
+  vorgesehene Einstellungen, ungültige Werte und verschachtelte Optionen verworfen, fehlende Ebenen gemeldet.
+- **Favoriten:** Stern an jeder Ebene im Ebenenfenster; Favoriten stehen in einer eigenen Gruppe oben.
+- **Datenexport der Ebenen** (`web/src/features/layerExport.ts`): Knöpfe „CSV“ und „GeoJSON“ in den Details jeder
+  eingeschalteten Datenebene. Exportiert wird, was der Globus zeigt (Filter und Zeitpunkt wie auf dem Globus), mit
+  Einheiten in den Spaltennamen, ISO-Zeiten und in jeder Zeile Quelle, Quelladresse, Lizenz, Status, Datenstand und
+  Abrufzeit; aus dem Zwischenspeicher stammende Daten tragen einen Hinweis. Linien und Flächen als WKT bzw.
+  GeoJSON-Geometrie (6 Nachkommastellen), Rasterwerte als Zellmittelpunkte, Länderkennzahlen im Langformat
+  (Land, Jahr, Wert, gemessen/Schätzung/Prognose). Bildebenen bieten keinen Export an.
+- **Behoben:** Die 33 Ebenen der Kategorie „Basis & Referenz“ (Karten- und Bildebenen wie OpenStreetMap,
+  Sentinel-2-Jahrgänge, Luftbilder Hamburg) fehlten im Ebenenfenster und waren nur über die Grundkartenwahl, die
+  Befehlspalette oder den Zeitvergleich erreichbar (BUGS F-17).
+- Neuer Funktionstest `tests/e2e/workspaces.mjs` (10 Schritte).
 - **Eigene Dateien als Ebenen** (`web/src/layers/userfiles.ts`, `renderers/userfile.ts`): GeoJSON, JSON-Datensatzlisten,
   CSV/TSV, KML, KMZ und GPX werden im Browser gelesen und als eigene Ebene gezeigt – Punkte, Linien und Flächen einer
   Datei in einer Ebene. Laden über „Datei laden …“ (Ebenenfenster, Abschnitt „Eigene Dateien“), die Befehlspalette oder

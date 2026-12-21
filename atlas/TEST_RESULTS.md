@@ -6,6 +6,8 @@ einzelnen Quellen gesperrt). „nicht getestet" heißt: nicht ausgeführt – ni
 ## Statische Prüfungen
 | Datum | Prüfung | Ergebnis |
 |---|---|---|
+| 21.12.2026 12:52 | `npm run typecheck` | bestanden (0 Fehler), Stand mit Arbeitsbereichen, Favoriten und Datenexport |
+| 21.12.2026 12:52 | `npm run build` | bestanden; `index-*.js` 5,24 MB (gzip 1,50 MB) |
 | 21.12.2026 12:19 | `npm run typecheck` | bestanden (0 Fehler), Stand mit eigenen Dateien als Ebenen |
 | 21.12.2026 12:19 | `npm run build` | bestanden; `index-*.js` 5,21 MB (gzip 1,49 MB) |
 | 21.12.2026 11:58 | `npm run typecheck` | bestanden (0 Fehler), Stand mit Tagesbriefing, Bild-/Videoexport und Recherche in der Befehlspalette |
@@ -28,15 +30,17 @@ Getestet werden alle Ebenen außer den Länderkennzahl-Karten, von denen eine St
 `tests/e2e/out/smoke.json`.
 | Datum | Umfang | Ergebnis |
 |---|---|---|
+| 21.12.2026 13:15 | Volllauf, 160 Ebenen (Katalog 285), Stand mit Arbeitsbereichen, Favoriten und Datenexport | **155 OK, 5 Fehler** (Liste unten); PortWatch meldete „Too many requests“ (ArcGIS) – beide Meerengen-Ebenen zeigten den letzten gültigen Stand mit Status OFFLINE und Fehlertext, wie vorgesehen |
 | 21.12.2026 12:41 | Volllauf, 160 Ebenen (Katalog 285), Stand mit eigenen Dateien als Ebenen | **156 OK, 4 Fehler** (Liste unten); ein erster Lauf um 12:05 brach ab Ebene 38 ab, weil der lokale Server sein Zeitlimit erreicht hatte und beendet wurde (kein Fehler von ATLAS), danach Neustart von Server und Lauf |
 | 21.12.2026 11:36 | nur Bildebenen (`--kind raster`), Stand mit Zeitvergleich (neue Bildstand-Beschriftung „Jahrgang …“) | **94/94 OK** |
 | 21.12.2026 ~10:15 | Volllauf, 160 Ebenen (Katalog 285), mit 3D-Gebäuden | **152 OK, 8 Fehler** (Liste unten) |
 | 20.12.2026 ~20:30 | Volllauf, 156 Ebenen (Katalog 281) | **150 OK, 6 Fehler, 0 Seitenfehler** |
 | 20.12.2026 (früher) | nur Bildebenen (`--kind raster`) | 93/94 OK; der eine Fehler (Himawari, neuester Zeitschritt unvollständig) ist seitdem behoben – im Volllauf OK |
 
-Die 4 Fehler des Volllaufs vom 21.12.2026 12:41 – alle mit korrekt angezeigtem Status „NICHT VERFÜGBAR“ und Fehlertext:
+Die Fehler der Vollläufe vom 21.12.2026 13:15 (5) und 12:41 (4) – bis auf GIBS alle mit korrekt angezeigtem Status „NICHT VERFÜGBAR“ und Fehlertext:
 | Ebene | Ursache |
 |---|---|
+| gibs-niederschlag-30min (nur 13:15) | Ebene gezeichnet (Status VERZÖGERT, Bildstand 07:00 UTC), aber eine Kachel kam von GIBS als Fehlerantwort ohne CORS-Kopfzeile zurück (Konsolenfehler); dieselbe Kachel lieferte bei zwei Nachprüfungen HTTP 200 mit `access-control-allow-origin: *` – vorübergehend, wie schon um ~10:15 (B-18) |
 | opensky-weltflugverkehr | Zeitüberschreitung; OpenSky sperrt Rechenzentrumsadressen |
 | osm-einrichtungen | Overpass: Verbindungsabbruch (ECONNRESET) bei overpass-api.de |
 | reliefweb-katastrophen, reliefweb-berichte | HTTP 403 der Firewall von reliefweb.int (wird nicht umgangen) |
@@ -191,6 +195,16 @@ Sichtprüfung (`userfiles-02-ablegen.png`, `userfiles-03-globus.png`): Ablegehin
 Quelle „Eigene Datei“, Linien, Fläche und beschriftete Punkte über Hamburg/Kiel/Lübeck, Abschnitt „Eigene Dateien“ im
 Ebenenfenster. Beschriftungen nah beieinander liegender Punkte überlappen (wie bei anderen Punktebenen).
 
+## Arbeitsbereiche, Favoriten, Datenexport (`tests/e2e/workspaces.mjs`, echte Quellen)
+| Datum | Ergebnis |
+|---|---|
+| 21.12.2026 12:52–12:58 UTC | 10/10 Schritte: Stern macht „Erdbeben“ zum Favoriten (Gruppe oben, auch nach dem Neuladen); Taste W + Vorlage „Wetter und Pegel Deutschland“ schaltet 3 Ebenen, 3 Fenster und fliegt nach 51,2° N 10,4° O; eigener Arbeitsbereich „Test Kiel“ hält Deckkraft 60 %, Messfenster, Zeitpunkt 14.12.2026 06:00 UTC und Kamera; Lagezentrum → „Test Kiel“ → „Zurück“ stellt jeweils Ebenen, Fenster, Zeit und Kamera her; JSON-Datei gespeichert, gelöscht, wieder geladen (unverändert); Fremddatei: Fenster „boese“, Ton, Bildrate, ungültige Grundkarte, Text statt Wahrheitswert, Deckkraft 7 und verschachtelte Option verworfen, fehlende Ebene im Fenster und in der Meldung genannt; USGS-Erdbeben als CSV (378 Zeilen = 378 auf dem Globus, Status LIVE, ISO-Zeiten, Einheiten im Kopf, Quelle/Lizenz je Zeile) und GeoJSON (`atlas.fields.depth.unit` = km); eigene Datei mit Punkt, Linie und Fläche mit Loch: WKT exakt, GeoJSON-Koordinaten identisch mit der Eingabe, Komma/Anführung/Zeilenumbruch erhalten; BIP pro Kopf (KKP) als CSV im Langformat (7 031 Zeilen, Spalte „value [Int$ (laufend)]“, Deutschland mit deutschem Namen), kein GeoJSON-Knopf; OpenStreetMap-Kacheln ohne Exportknöpfe; Befehlspalette „Lagezentrum“ findet die Vorlage |
+| 21.12.2026 12:43–12:50 UTC | 6/10 – (1) die Fenster einer Vorlage öffneten sich über dem Fenster „Arbeitsbereiche“ und verdeckten dessen Liste (Klick nicht möglich): das Fenster bleibt jetzt vorn; (2) zwei kurz nacheinander geladene Dateien konnten sich überschreiben, weil die Liste vor dem Lesen der Datei gemerkt wurde: wird jetzt danach gelesen; (3) der erste Abruf der Weltbank-Kennzahl nach dem Serverstart dauerte über 90 s (danach aus dem Zwischenspeicher sofort), (4) eine Wartezeit von 5 s für die Ebenendetails war bei Software-Rendering zu knapp: Wartezeiten im Test verlängert |
+
+Sichtprüfung (`workspaces-02-vorlage.png`, `-03-fenster.png`, `-04-export.png`): Vorlagenliste mit Beschreibung und
+Umfang, Zurück-Knopf, eigene Arbeitsbereiche mit Überschreiben/Löschen und Hinweis „1 Ebene nicht mehr vorhanden“,
+Fehlermeldung unten rechts; Ebenendetails mit „neu laden · CSV · GeoJSON“ und gelbem Stern.
+
 ## Bild- und Videoexport (`tests/e2e/capture.mjs`)
 | Datum | Ergebnis |
 |---|---|
@@ -237,4 +251,6 @@ Gebäude/Geodaten (Hilfsagent): `osm.buildings`, `osm.building`, `osm.pois`, `hh
 | Videoexport als MP4 (Safari) und auf echter Grafikkarte, Aufnahmen über mehrere Minuten | Headless-Chromium nimmt WebM auf; MP4 ist nur der Ausweichweg für Browser ohne WebM |
 | Ausdruck/PDF des Tagesbriefings auf Papier bzw. im PDF-Dialog | geprüft ist die Druckansicht (Inhalt, Tabellen), nicht der Druckdialog des Browsers |
 | ORION-Schritt „Ersatzantwort bei ausgefallener Wetterquelle führt zu den DWD-Warnungen“ | neu in `orion.mjs`, noch nicht gelaufen; der Schritt prüft nur, wenn Open-Meteo gerade ausfällt |
+| Datenexport sehr großer Ebenen (z. B. 8 000 Feinstaubsensoren, Raster mit 65 000 Zellen) auf Dauer und Speicher; Öffnen der CSV in Excel/LibreOffice | geprüft sind Inhalt und Format der Dateien (RFC 4180, UTF-8 mit BOM), nicht das Verhalten der Tabellenprogramme |
+| Arbeitsbereich-Dateien aus einem anderen Browser oder einer älteren ATLAS-Version | geprüft mit einer Datei derselben Version und einer absichtlich fehlerhaften Datei |
 | Hamburger LoD2-Gebäudemodelle (3D Tiles) | geprüft, aber nicht eingebunden: Adressen in den Attributen, eigene Klickbehandlung nötig, Höhenbezug unbestätigt |

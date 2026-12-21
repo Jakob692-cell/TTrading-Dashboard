@@ -27,6 +27,8 @@ const DEFAULT_USER: LayerUser = { on: false, opacity: 1, opts: {} };
 type LonLat = { lon: number; lat: number };
 interface Active {
   spec: LayerSpec; r: Renderer; timer: any; key: string; meta: Meta | null; dead: boolean; applyT: any; reloadT: any; loadedAt: number;
+  /** the data last handed to the renderer, as delivered (export of the layer's data) */
+  data?: any;
   /** view centre of the data shown (follow layers) */
   center?: LonLat;
   /** view centre of the last request, also while it is still running (near-range follow layers only) */
@@ -108,6 +110,11 @@ export class LayerManager {
     useStore.setState({ catalog: st.catalog.filter((s) => s.id !== id), layers, runtime });
   }
   renderer(id: string) { return this.active.get(id)?.r; }
+  /** data and envelope of an active layer as last loaded (null: off, still loading or failed before any data) */
+  exportData(id: string): { data: any; meta: Meta | null } | null {
+    const a = this.active.get(id);
+    return a && a.data !== undefined && a.data !== null ? { data: a.data, meta: a.meta } : null;
+  }
   private user(id: string): LayerUser { return useStore.getState().layers[id] ?? DEFAULT_USER; }
   private opt(spec: LayerSpec, key: string) {
     const v = this.user(spec.id).opts[key];
@@ -225,6 +232,7 @@ export class LayerManager {
       if (a.dead || (a as any).tag !== tag) return;
       a.meta = meta; a.loadedAt = Date.now(); if (center) a.center = center;
       set(id, { state: 'ok', status: meta.status, meta, count: meta.count, updated: Date.now(), dataTime: meta.dataTime, note: meta.note, error: meta.error ?? undefined });
+      a.data = data;
       a.r.setData(data, meta);
     } catch (e: any) {
       if (a.dead || (a as any).tag !== tag) return;

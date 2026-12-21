@@ -21,8 +21,9 @@ import { OrionWin } from '../orion/Orion';
 import { MeasureWin } from '../features/Measure';
 import { TimeCompareWin } from '../features/TimeCompare';
 import { BriefingWin } from '../features/Briefing';
+import { WorkspacesWin } from '../features/Workspaces';
 
-const AVAILABLE = new Set(['layers', 'legend', 'inspector', 'events', 'briefing', 'views', 'measure', 'timecmp', 'sources', 'settings', 'dossier', 'compare', 'workspace', 'orion']);
+const AVAILABLE = new Set(['layers', 'legend', 'inspector', 'events', 'briefing', 'layouts', 'views', 'measure', 'timecmp', 'sources', 'settings', 'dossier', 'compare', 'workspace', 'orion']);
 // the research module (with the graph library) is loaded when its window is first opened
 const IntelWin = lazy(() => import('../intel/Intel').then((m) => ({ default: m.IntelWin })));
 const RAIL_EXTRA = [{ id: 'orion', icon: Telescope, de: 'ORION – Fragen an die Daten (O)', en: 'ORION – ask the data (O)' }, { id: 'compare', icon: GitCompareArrows, de: 'Ländervergleich (bis zu sechs Länder)', en: 'Country comparison (up to six countries)' }, { id: 'workspace', icon: Waypoints, de: 'Recherche: Unternehmen, Organisationen, Beziehungen', en: 'Research: companies, organisations, relations', sep: true }];
@@ -97,6 +98,7 @@ export function App() {
         case 'm': case 'M': st.toggleWin('measure'); break;
         case 'v': case 'V': st.toggleWin('timecmp'); break;
         case 't': case 'T': st.toggleWin('briefing'); break;
+        case 'w': case 'W': st.toggleWin('layouts'); break;
         case 'p': case 'P': void import('../features/capture').then((m) => m.saveScreenshot()); break;
       }
     };
@@ -111,7 +113,7 @@ export function App() {
       <TopBar />
       <Rail available={AVAILABLE} extra={RAIL_EXTRA} />
       <div className="wins">
-        <LayerPanel /><Legend /><Inspector /><EventsWin /><Dossier /><CompareWin /><OrionWin /><ViewsWin /><MeasureWin /><TimeCompareWin /><BriefingWin /><SourcesWin /><SettingsWin />
+        <LayerPanel /><Legend /><Inspector /><EventsWin /><Dossier /><CompareWin /><OrionWin /><ViewsWin /><WorkspacesWin /><MeasureWin /><TimeCompareWin /><BriefingWin /><SourcesWin /><SettingsWin />
         {intelUsed && boot.done && <Suspense fallback={null}><IntelWin /></Suspense>}
       </div>
       <Credits />

@@ -25,6 +25,10 @@ eingecheckt.
   (geostationär, Radar) und für Datenebenen (zwei Zeitpunkte als Differenz).
 - ~~Messwerkzeug~~ (Strecke, Fläche, geodätisch) – erledigt am 21.12.2026 (`web/src/features/Measure.tsx`).
 - ~~Touren und Orbitmodus~~ – erledigt am 21.12.2026 (Fenster „Ansichten“, `web/src/ui/panels.tsx`).
+- ~~Arbeitsbereiche, Favoriten, Datenexport der Ebenen (CSV/GeoJSON)~~ – erledigt am 21.12.2026
+  (`web/src/features/Workspaces.tsx`, `layerExport.ts`). Offen dort: Arbeitsbereiche über mehrere Bildschirme
+  (Fenster des Live Mode einbeziehen), Export als GeoPackage/KML.
+- Beobachtungsliste für Länder (in Arbeit), PDF-Länderbericht, Verwaltung des Zwischenspeichers in den Einstellungen.
 
 ## 2 · Event Engine ausbauen
 Weitere Detektoren mit echter Vergleichsbasis: Brandherde je Land gegen saisonalen Verlauf (FIRMS-Verlauf in SQLite
